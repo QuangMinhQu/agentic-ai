@@ -1,0 +1,47 @@
+# ARIS runtime
+.aris/traces/
+.aris/pending_review/
+.aris/meta/
+.env
+
+# Machine-local symlinks into the ARIS repo — regenerate with install_aris.sh.
+# The manifest that drives that install (.aris/installed-skills.txt) IS tracked.
+.aris/tools
+.claude/skills/
+
+# OpenCode runtime (nested .opencode/.gitignore says the same; repeated here so
+# a fresh clone is covered before that file exists)
+.opencode/node_modules/
+.opencode/package.json
+.opencode/package-lock.json
+.opencode/bun.lock
+
+# Timestamped backups written by the opencode config helpers
+*.bak.*
+
+# LaTeX build
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# Experiment output
+runs/
+checkpoints/
+wandb/
+*.ckpt
+*.pt
+
+# Regenerable docx-pipeline build products (.docx / contact-sheet .png).
+# Inputs live in experiments/templates and experiments/content and ARE tracked.
+experiments/output/
