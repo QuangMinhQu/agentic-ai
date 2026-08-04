@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "docx",
+  "model": "sglang/Qwen3.6-27B-GGUF",
+  "permission": {
+    "skill": {
+      "*": "deny",
+      "analyzing-docx-template": "allow",
+      "building-docx-from-template": "allow"
+    }
+  }
+}
