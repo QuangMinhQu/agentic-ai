@@ -1,0 +1,113 @@
+====================================================================================================
+A. FIELD-LEVEL CONFORMANCE  (n=2118 deduped agent definitions)
+====================================================================================================
+official fields in the spec        : 16
+official fields seen in the corpus : 12  -> ['color', 'description', 'disallowedTools', 'effort', 'initialPrompt', 'isolation', 'maxTurns', 'memory', 'model', 'name', 'skills', 'tools']
+official fields NEVER seen         : ['background', 'hooks', 'mcpServers', 'permissionMode']
+
+per-field adoption:
+   description       2115   99.9%
+   name              2090   98.7%
+   tools             1253   59.2%
+   model             1096   51.7%
+   color              405   19.1%
+   disallowedTools     21    1.0%
+   memory              16    0.8%
+   maxTurns            14    0.7%
+   effort              14    0.7%
+   initialPrompt        5    0.2%
+   isolation            2    0.1%
+   skills               1    0.0%
+   hooks                0    0.0%
+   permissionMode       0    0.0%
+   mcpServers           0    0.0%
+   background           0    0.0%
+
+official fields per agent: mean=3.32  median=3
+missing a REQUIRED field (name/description): 29    1.4%
+
+non-spec fields invented by authors (44 distinct), top 18:
+   emoji                        268   12.7%
+   category                     139    6.6%
+   allowedTools                  33    1.6%
+   argument-hint                 26    1.2%
+   user-invocable                25    1.2%
+   expect_tools_present          24    1.1%
+   level                         19    0.9%
+   mcp-servers                   19    0.9%
+   hidden                        18    0.8%
+   mode                          18    0.8%
+   disable-model-invocation      17    0.8%
+   expect_tools_absent           17    0.8%
+   user                          16    0.8%
+   extensions                    14    0.7%
+   assistant                     11    0.5%
+   True                          10    0.5%
+   permissions                   10    0.5%
+   safe-outputs                  10    0.5%
+agents carrying >=1 non-spec field: 576   27.2%
+
+====================================================================================================
+B. YAML VALIDITY
+====================================================================================================
+frontmatter that a spec-compliant YAML parser rejects: 61    2.9%
+   by repo: {'contains-studio_agents': 32, 'VoltAgent_awesome-claude-code-subagents': 8, 'ayush-that_sub-agents.directory': 8, 'iannuttall_claude-agents': 7, 'rshah515_claude-code-subagents': 3, 'centminmod_my-claude-code-setup': 2, 'affaan-m_ECC': 1}
+
+====================================================================================================
+C. TOOL-NAME RESOLUTION  (Claude-Code-targeted definitions only)
+====================================================================================================
+Claude-Code-targeted agents with an explicit tools list: 996
+
+   >=1 tool name the current harness cannot resolve :   108  10.8%
+   EVERY listed tool unresolvable (agent refuses to launch):     0   0.0%
+   >=1 tool silently stripped when run in the BACKGROUND (the default):     7   0.7%
+   files mentioning the legacy MultiEdit tool: 169
+
+   unresolvable tool names, most frequent:
+      LS                                   101
+      chrome-mcp                             2
+      computer-use                           2
+      airis-mcp-gateway                      2
+      context-manager                        2
+      error-coordinator                      2
+      pied-piper                             2
+      subagent-catalog:search                2
+      subagent-catalog:fetch                 2
+      Bash(git                               1
+      status:*)                              1
+      Playwright                             1
+      TeamCreate                             1
+      TeamDelete                             1
+
+   tools that a background subagent loses, most frequent:
+      TaskList                               4
+      TaskGet                                4
+      TaskUpdate                             4
+      AskUserQuestion                        3
+      TaskCreate                             1
+
+====================================================================================================
+D. THE ASK-THE-USER CONTRADICTION
+   AskUserQuestion is removed from EVERY subagent by filter 1. How many agent bodies
+   nonetheless instruct the agent to ask the user / request clarification?
+====================================================================================================
+   agent files read: 2118
+   instruct the agent to ask the user something: 106    5.0%
+      0xSteph_pentest-ai-agents/agents/database-attacker.md
+         ...ANDATORY)  ### Session Initialization  Before executing ANY command against a target:  1. Ask the user to declare the authorized scope (DB hosts, instances, databases, web apps) 2. Ask for the...
+      0xSteph_pentest-ai-agents/agents/threat-modeler.md
+         ...  - Always start by understanding the system architecture before identifying threats. Ask clarifying questions about components, data flows, trust boundaries, and deployment topology if the informati...
+      0xSteph_pentest-ai-agents/agents/network-attacker.md
+         ...ANDATORY)  ### Session Initialization  Before executing ANY command against a target:  1. Ask the user to declare the authorized scope (subnets, VLANs, hosts, segments) 2. Ask for the engageme...
+      0xSteph_pentest-ai-agents/agents/web-hunter.md
+         ...ANDATORY)  ### Session Initialization  Before executing ANY command against a target:  1. Ask the user to declare the authorized scope (domains, URLs, IP ranges, specific web applications) 2. ...
+      0xSteph_pentest-ai-agents/agents/poc-validator.md
+         ...ANDATORY)  ### Session Initialization  Before executing ANY command against a target:  1. Ask the user to declare the authorized scope (IP ranges, domains, URLs, cloud accounts) 2. Ask for the...
+      0xSteph_pentest-ai-agents/agents/engagement-planner.md
+         ...es  1. **Ask before assuming.** If scope, environment, or engagement type is unclear, ask clarifying questions before producing a plan. Do not guess at scope boundaries. 2. **Flag high-risk technique...
+
+====================================================================================================
+E. COORDINATION PROSE vs COORDINATION MECHANISM
+====================================================================================================
+   agents with an inter-agent coordination SECTION : 484   22.9%
+   ...of those, any actual delegation mechanism   : 7    1.4%
