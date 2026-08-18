@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fidelity-report-v1.schema.json",
+  "type": "object",
+  "required": ["schema", "verdict", "gates", "visual", "summary"],
+  "properties": {
+    "schema": {"const": "fidelity-report-v1"},
+    "verdict": {"enum": ["PASS", "REJECT", "UNSUPPORTED", "LIMITED"]},
+    "gates": {"type": "array"},
+    "visual": {"type": "object"}
+  }
+}

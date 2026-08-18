@@ -1,0 +1,341 @@
+#!/usr/bin/env python3
+"""Independent OfficeCLI readback verifier for V2 operation plans."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import math
+import re
+import zipfile
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from common import FidelityError, command, load_json, normalize_color, officecli_json, sha256, write_json
+
+W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+
+
+def normalize(value: Any) -> Any:
+    value = normalize_color(value)
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, str):
+        low = value.casefold()
+        if low in {"true", "false"}:
+            return low
+    return value
+
+
+def point_value(value: Any) -> float | None:
+    if not isinstance(value, str):
+        return None
+    match = re.fullmatch(r"(-?\d+(?:\.\d+)?)pt", value.strip())
+    return float(match.group(1)) if match else None
+
+
+def equivalent(want: Any, have: Any, key: str) -> bool:
+    want, have = normalize(want), normalize(have)
+    if key == "colWidths":
+        clean = lambda value: str(value).replace("dxa", "").replace(" ", "")
+        return clean(want) == clean(have)
+    if key == "align" and {str(want).casefold(), str(have).casefold()} <= {"justify", "both"}:
+        return True
+    want_pt, have_pt = point_value(want), point_value(have)
+    if want_pt is not None and have_pt is not None:
+        return abs(want_pt - have_pt) <= 0.10 + 1e-9
+    return str(want).casefold() == str(have).casefold()
+
+
+def gate(gates: list[dict], name: str, ok: bool, evidence: Any = None,
+         status: str = "REJECT") -> None:
+    gates.append({"name": name, "status": "PASS" if ok else status, "evidence": evidence})
+
+
+def text_runs(node: Any) -> list[dict]:
+    found: list[dict] = []
+    if isinstance(node, dict):
+        if node.get("type") == "run" and node.get("text", ""):
+            found.append(node)
+        for child in node.get("children", []):
+            found.extend(text_runs(child))
+    elif isinstance(node, list):
+        for child in node:
+            found.extend(text_runs(child))
+    return found
+
+
+def resolved_actual(fmt: dict, key: str) -> Any:
+    direct = {
+        "effective.size": ("size",),
+        "effective.font.ascii": ("font.latin", "font"),
+        "effective.font.hAnsi": ("font.latin", "font"),
+        "effective.font.eastAsia": ("font.ea", "font"),
+        "effective.font.cs": ("font.cs", "font"),
+        "effective.color": ("color",)
+    }
+    if key in fmt:
+        return fmt[key]
+    return next((fmt[source] for source in direct.get(key, ()) if source in fmt), None)
+
+
+def top_level(results: list[dict], element: str) -> list[dict]:
+    token = "p" if element == "paragraph" else "tbl"
+    return [item for item in results if re.match(rf"^/body/{token}(?:\[|$)", item.get("path", ""))]
+
+
+def compare_paragraph(gates: list[dict], expected: dict, actual: dict) -> None:
+    prefix = f"{expected['blockId']} {expected['path']}"
+    base = expected["baseStyle"]
+    gate(gates, prefix + " base style",
+         actual.get("style") in {base.get("id"), base.get("name")},
+         {"want": base, "have": actual.get("style")})
+    fmt = actual.get("format", {})
+    aliases = {"indent": ("indent", "leftIndent"), "smallcaps": ("smallcaps", "smallCaps")}
+    for key, want in expected.get("paragraph", {}).items():
+        if key == "style":
+            continue  # base style ID/name was checked above
+        if key in {"listStyle", "start"}:
+            have = fmt.get(key)
+        else:
+            have = next((fmt.get(alias) for alias in aliases.get(key, (key,)) if alias in fmt), None)
+        gate(gates, prefix + f" paragraph.{key}", have is not None and equivalent(want, have, key),
+             {"want": want, "have": have})
+    actual_runs = text_runs(actual)
+    expected_text = "".join(item.get("text", "") for item in expected.get("runs", [])
+                            if item.get("type") in {"run", "hyperlink"})
+    actual_text = "".join(item.get("text", "") for item in actual_runs)
+    gate(gates, prefix + " text", expected_text == actual_text,
+         {"want": expected_text[:300], "have": actual_text[:300]})
+    effective = expected.get("effective", {})
+    critical_map = {
+        "effective.font.ascii": "effective.font.ascii",
+        "effective.font.hAnsi": "effective.font.hAnsi",
+        "effective.font.eastAsia": "effective.font.eastAsia",
+        "effective.font.cs": "effective.font.cs",
+        "effective.size": "effective.size",
+        "effective.color": "effective.color"
+    }
+    for key, actual_key in critical_map.items():
+        if key not in effective:
+            continue
+        bad = []
+        for index, run in enumerate(actual_runs, 1):
+            have = resolved_actual(run.get("format", {}), actual_key)
+            if have is None or not equivalent(effective[key], have, key):
+                bad.append({"run": index, "text": run.get("text", "")[:60],
+                            "want": effective[key], "have": have})
+        gate(gates, prefix + " " + key, bool(actual_runs) and not bad, bad or {"runs": len(actual_runs)})
+
+
+def compare_cell(gates: list[dict], block_id: str, expected: dict, actual: dict) -> None:
+    prefix = f"{block_id} cell[{expected['row']},{expected['column']}]"
+    gate(gates, prefix + " text", expected["text"] == actual.get("text", ""),
+         {"want": expected["text"], "have": actual.get("text", "")})
+    paragraphs = [child for child in actual.get("children", []) if child.get("type") == "paragraph"]
+    if not paragraphs:
+        gate(gates, prefix + " paragraph", False, "cell has no paragraph")
+        return
+    paragraph = paragraphs[0]
+    recipe = expected["recipe"]
+    base = recipe["baseStyle"]
+    gate(gates, prefix + " base style", paragraph.get("style") in {base.get("id"), base.get("name")},
+         {"want": base, "have": paragraph.get("style")})
+    fmt = paragraph.get("format", {})
+    for key, want in recipe.get("paragraphDirect", {}).items():
+        have = fmt.get(key, fmt.get("leftIndent") if key == "indent" else None)
+        gate(gates, prefix + f" paragraph.{key}", have is not None and equivalent(want, have, key),
+             {"want": want, "have": have})
+    for key in ("effective.font.ascii", "effective.font.hAnsi", "effective.font.eastAsia",
+                "effective.font.cs", "effective.size", "effective.color"):
+        if key not in recipe.get("effective", {}):
+            continue
+        have = resolved_actual(fmt, key)
+        gate(gates, prefix + " " + key,
+             have is not None and equivalent(recipe["effective"][key], have, key),
+             {"want": recipe["effective"][key], "have": have})
+
+
+def validate_package(output: Path) -> tuple[bool | None, str]:
+    proc = command(["officecli", "validate", str(output)], check=False, timeout=300)
+    text = (proc.stdout + "\n" + proc.stderr).strip()
+    if "no errors found" in text.casefold():
+        return True, text[:500]
+    if proc.returncode == 0 and not text:
+        return None, "validator exited 0 without evidence"
+    return False, text[:1000] or f"validator exit {proc.returncode}"
+
+
+def package_readback(output: Path) -> dict:
+    with zipfile.ZipFile(output) as archive:
+        root = ET.fromstring(archive.read("word/document.xml"))
+        sections = list(root.iter(W + "sectPr"))
+        geometry = []
+        for index, section in enumerate(sections, 1):
+            size, margins = section.find(W + "pgSz"), section.find(W + "pgMar")
+            geometry.append({"index": index,
+                             "pageSize": dict(size.attrib) if size is not None else {},
+                             "pageMargins": dict(margins.attrib) if margins is not None else {}})
+        body = root.find(W + "body")
+        text = "" if body is None else "".join(body.itertext()).strip()
+        parts = {}
+        for name in archive.namelist():
+            payload = archive.read(name)
+            if name.endswith(".xml"):
+                try:
+                    payload = ET.canonicalize(payload.decode("utf-8")).encode("utf-8")
+                except (ET.ParseError, UnicodeDecodeError):
+                    pass
+            parts[name] = hashlib.sha256(payload).hexdigest()
+        return {"sectionCount": len(sections), "geometry": geometry, "hasBodyText": bool(text),
+                "parts": parts}
+
+
+def verify(plan: dict, output: Path, report_path: Path, screenshot: Path | None,
+           visual_review: str, use_existing_screenshot: bool = False) -> dict:
+    gates: list[dict] = []
+    gate(gates, "output exists", output.is_file(), str(output))
+    if not output.is_file():
+        return finish(gates, output, report_path, {"generated": False, "reviewed": False,
+                                                    "accepted": False, "status": "UNREVIEWED"})
+    gate(gates, "template self-reconstruction qualified",
+         plan.get("qualification", {}).get("deliveryEligible") is True
+         or plan.get("qualification", {}).get("purpose") == "self-reconstruction",
+         plan.get("qualification"), "LIMITED")
+    valid, evidence = validate_package(output)
+    gate(gates, "OpenXML package validity", valid is True, evidence,
+         "LIMITED" if valid is None else "REJECT")
+    package = package_readback(output)
+    expected_package = plan.get("expectedPackage", {})
+    expected_sections = expected_package.get("sections", {})
+    gate(gates, "section count and placement scope",
+         package["sectionCount"] == expected_sections.get("count", package["sectionCount"]),
+         {"want": expected_sections.get("count"), "have": package["sectionCount"]})
+    gate(gates, "section page geometry",
+         package["geometry"] == expected_sections.get("geometry", package["geometry"]),
+         {"want": expected_sections.get("geometry"), "have": package["geometry"]})
+    gate(gates, "main section is not blank", package["hasBodyText"], None)
+    for part, want_hash in expected_package.get("preservedPartSha256", {}).items():
+        have_hash = package["parts"].get(part)
+        gate(gates, f"preserved package part {part}", have_hash == want_hash,
+             {"want": want_hash, "have": have_hash})
+    paragraphs_data = officecli_json("query", str(output), "paragraph", timeout=600)
+    tables_data = officecli_json("query", str(output), "table", timeout=600)
+    cells_data = officecli_json("query", str(output), "cell", timeout=600)
+    equations_data = officecli_json("query", str(output), "equation", timeout=600)
+    paragraphs = top_level(paragraphs_data.get("results", []), "paragraph")
+    tables = top_level(tables_data.get("results", []), "table")
+    expected_paragraphs = [item for item in plan["expectedReadback"] if item["kind"] == "paragraph"]
+    expected_tables = [item for item in plan["expectedReadback"] if item["kind"] == "table"]
+    expected_equations = [item for item in plan["expectedReadback"] if item["kind"] == "equation"]
+    gate(gates, "generated paragraph count", len(paragraphs) == len(expected_paragraphs),
+         {"want": len(expected_paragraphs), "have": len(paragraphs)})
+    for expected, actual in zip(expected_paragraphs, paragraphs):
+        compare_paragraph(gates, expected, actual)
+    gate(gates, "generated table count", len(tables) == len(expected_tables),
+         {"want": len(expected_tables), "have": len(tables)})
+    all_cells = cells_data.get("results", [])
+    for table_index, (expected, actual) in enumerate(zip(expected_tables, tables), 1):
+        want_text = "".join("".join(row) for row in expected["rows"])
+        table_cells = [cell for cell in all_cells
+                       if cell.get("path", "").startswith(f"/body/tbl[{table_index}]/")]
+        table_cells.sort(key=lambda cell: tuple(map(int, re.search(
+            r"/tr\[(\d+)\]/tc\[(\d+)\]", cell["path"]).groups())))
+        have_text = re.sub(r"\s+", "", "".join(cell.get("text", "") for cell in table_cells))
+        gate(gates, f"{expected['blockId']} table text",
+             re.sub(r"\s+", "", want_text) == have_text,
+             {"want": want_text[:300], "have": "".join(cell.get("text", "") for cell in table_cells)[:300]})
+        for key, want in expected.get("props", {}).items():
+            if key in {"rows", "cols", "style", "padding", "border.all"}:
+                continue
+            have = actual.get("format", {}).get(key)
+            gate(gates, f"{expected['blockId']} table.{key}",
+                 have is not None and equivalent(want, have, key), {"want": want, "have": have})
+        actual_by_position = {}
+        for cell in table_cells:
+            found = re.search(r"/tr\[(\d+)\]/tc\[(\d+)\]", cell["path"])
+            if found:
+                actual_by_position[(int(found.group(1)), int(found.group(2)))] = cell
+        for expected_cell in expected.get("cells", []):
+            actual_cell = actual_by_position.get((expected_cell["row"], expected_cell["column"]))
+            if actual_cell:
+                compare_cell(gates, expected["blockId"], expected_cell, actual_cell)
+            else:
+                gate(gates, f"{expected['blockId']} cell[{expected_cell['row']},{expected_cell['column']}] exists",
+                     False, "missing")
+    expected_equation_count = len(expected_equations) + sum(
+        item.get("type") == "equation" for paragraph in expected_paragraphs
+        for item in paragraph.get("runs", []))
+    have_equations = equations_data.get("matches", 0)
+    gate(gates, "equation semantic count", have_equations == expected_equation_count,
+         {"want": expected_equation_count, "have": have_equations})
+    receipt_path = output.with_suffix(".execution.json")
+    receipt = load_json(receipt_path) if receipt_path.is_file() else None
+    gate(gates, "recorded atomic execution", bool(receipt) and receipt.get("status") == "PASS"
+         and receipt.get("planSha256") == plan.get("planSha256"), receipt)
+    visual = {"generated": False, "reviewed": visual_review != "unreviewed",
+              "accepted": visual_review == "accepted", "status": visual_review.upper(),
+              "path": None, "renderer": "html"}
+    if screenshot:
+        screenshot.parent.mkdir(parents=True, exist_ok=True)
+        visual["path"] = str(screenshot.resolve())
+        if use_existing_screenshot and screenshot.is_file():
+            visual["generated"] = True
+            visual["evidence"] = "existing OfficeCLI-rendered screenshot supplied for review"
+        else:
+            proc = command(["officecli", "view", str(output), "screenshot", "--grid", "auto",
+                            "--render", "html", "--out", str(screenshot)], check=False, timeout=900)
+            visual["generated"] = proc.returncode == 0 and screenshot.is_file()
+            visual["evidence"] = (proc.stdout or proc.stderr).strip()[:500]
+    if visual_review == "accepted" and not visual["generated"]:
+        visual["accepted"] = False
+        visual["status"] = "UNREVIEWED"
+    gate(gates, "visual review accepted", visual["accepted"], visual,
+         "REJECT" if visual_review == "rejected" else "LIMITED")
+    return finish(gates, output, report_path, visual)
+
+
+def finish(gates: list[dict], output: Path, report_path: Path, visual: dict) -> dict:
+    statuses = [item["status"] for item in gates]
+    verdict = "REJECT" if "REJECT" in statuses else "UNSUPPORTED" if "UNSUPPORTED" in statuses \
+        else "LIMITED" if "LIMITED" in statuses else "PASS"
+    report = {
+        "schema": "fidelity-report-v1", "verdict": verdict,
+        "verifiedAt": datetime.now(timezone.utc).isoformat(),
+        "output": {"path": str(output.resolve()), "sha256": sha256(output) if output.is_file() else None},
+        "gates": gates, "visual": visual,
+        "summary": {"pass": statuses.count("PASS"), "reject": statuses.count("REJECT"),
+                    "unsupported": statuses.count("UNSUPPORTED"), "limited": statuses.count("LIMITED")}
+    }
+    write_json(report_path, report)
+    return report
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--plan", required=True, type=Path)
+    parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--report", required=True, type=Path)
+    parser.add_argument("--screenshot", type=Path)
+    parser.add_argument("--visual-review", choices=("unreviewed", "accepted", "rejected"),
+                        default="unreviewed")
+    parser.add_argument("--use-existing-screenshot", action="store_true",
+                        help="use an already generated OfficeCLI screenshot instead of rendering again")
+    args = parser.parse_args()
+    try:
+        report = verify(load_json(args.plan), args.output, args.report, args.screenshot,
+                        args.visual_review, args.use_existing_screenshot)
+        print(f"FIDELITY {report['verdict']}: {report['summary']} -> {args.report}")
+        for item in report["gates"]:
+            if item["status"] != "PASS":
+                print(f"  {item['status']} {item['name']}: {item.get('evidence')}")
+        return 0 if report["verdict"] == "PASS" else (1 if report["verdict"] == "REJECT" else 3)
+    except FidelityError as exc:
+        print(f"{exc.status}: {exc}")
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

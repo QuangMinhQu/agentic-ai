@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "officecli-plan-v1.schema.json",
+  "type": "object",
+  "required": ["schema", "mode", "inputs", "operations", "expectedReadback", "planSha256"],
+  "properties": {
+    "schema": {"const": "officecli-plan-v1"},
+    "mode": {"enum": ["strict-fidelity", "normalized-styles"]},
+    "operations": {"type": "array"},
+    "expectedReadback": {"type": "array"}
+  }
+}

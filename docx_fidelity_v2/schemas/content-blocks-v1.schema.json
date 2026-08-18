@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "content-blocks-v1.schema.json",
+  "type": "object",
+  "required": ["schema", "content", "pandocApiVersion", "blocks"],
+  "properties": {
+    "schema": {"const": "content-blocks-v1"},
+    "blocks": {"type": "array", "items": {"type": "object", "required": ["id", "kind", "sourceOrder", "ast"]}}
+  }
+}

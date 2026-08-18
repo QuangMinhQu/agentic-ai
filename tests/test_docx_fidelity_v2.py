@@ -1,0 +1,227 @@
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "docx_fidelity_v2"))
+
+from bind_content_v2 import bind
+from common import json_envelope, stable_hash
+from compile_officecli_plan import binding_contract_issues
+from execute_officecli_plan import batch_summary
+from extract_content_blocks import extract
+from verify_fidelity_v2 import compare_cell, compare_paragraph, equivalent, package_readback
+
+
+class StableContentTests(unittest.TestCase):
+    def test_ids_are_deterministic_and_content_based(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            first = Path(folder) / "first.md"
+            second = Path(folder) / "second.md"
+            first.write_text("# Title\n\nAlpha.\n\nBeta.\n", encoding="utf-8")
+            second.write_text("# Inserted\n\n# Title\n\nAlpha.\n\nBeta.\n", encoding="utf-8")
+            one = extract(first)
+            again = extract(first)
+            shifted = extract(second)
+            self.assertEqual([x["id"] for x in one["blocks"]], [x["id"] for x in again["blocks"]])
+            self.assertEqual([x["id"] for x in one["blocks"]], [x["id"] for x in shifted["blocks"]][1:])
+
+    def test_duplicate_blocks_have_unique_stable_occurrences(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "same.md"
+            path.write_text("Same.\n\nSame.\n", encoding="utf-8")
+            ids = [item["id"] for item in extract(path)["blocks"]]
+            self.assertEqual(len(ids), len(set(ids)))
+            self.assertTrue(ids[0].endswith("-01"))
+            self.assertTrue(ids[1].endswith("-02"))
+
+
+class BindingTests(unittest.TestCase):
+    def test_caption_and_reference_are_explicitly_distinct(self) -> None:
+        blocks = {
+            "content": {"sha256": "content"},
+            "blocks": [
+                {"id": "b1", "kind": "Para", "plainText": "[Hình 1. X]", "sourceOrder": 1,
+                 "headingLevel": None, "sectionPath": [], "ast": {"t": "Para", "c": []}},
+                {"id": "h", "kind": "Header", "plainText": "References", "sourceOrder": 2,
+                 "headingLevel": 1, "sectionPath": [], "ast": {"t": "Header", "c": [1, ["", [], []], []]}},
+                {"id": "b2", "kind": "Para", "plainText": "[1] Source", "sourceOrder": 3,
+                 "headingLevel": None, "sectionPath": [{"level": 1, "text": "References"}],
+                 "ast": {"t": "Para", "c": []}}
+            ]
+        }
+        profile = {"template": {"sha256": "template"}, "recipes": {"cap": {}, "ref": {}, "head": {}},
+                   "roles": {"caption": {"recipe": "cap"}, "reference": {"recipe": "ref"},
+                             "heading-1": {"recipe": "head"}}}
+        role_map = {"roles": [
+            {"id": "caption", "style": "x", "match": {"block": "Para", "pattern": "^%[Hình"}},
+            {"id": "reference", "style": "y", "match": {"block": "Para", "section": "^References"}}
+        ]}
+        result = bind(blocks, profile, role_map, True)
+        mapping = {item["blockId"]: item.get("role") for item in result["bindings"]}
+        self.assertEqual(mapping["b1"], "caption")
+        self.assertEqual(mapping["b2"], "reference")
+
+    def test_reference_cannot_use_caption_recipe(self) -> None:
+        profile = {"recipes": {"caption": {}, "reference": {}},
+                   "roles": {"caption": {"recipe": "caption"},
+                             "reference": {"recipe": "reference"}}}
+        blocks = {"blocks": [{"id": "ref-1"}]}
+        binding = {"bindings": [{"blockId": "ref-1", "state": "bound", "verified": True,
+                                  "role": "reference", "recipe": "caption"}], "issues": []}
+        issues = binding_contract_issues(profile, blocks, binding)
+        self.assertEqual(issues[0]["type"], "semantic-recipe-mismatch")
+
+    def test_role_cannot_fall_back_to_body_recipe(self) -> None:
+        profile = {"recipes": {"body": {}, "caption": {}},
+                   "roles": {"body": {"recipe": "body"},
+                             "caption": {"recipe": "caption"}}}
+        blocks = {"blocks": [{"id": "caption-1"}]}
+        binding = {"bindings": [{"blockId": "caption-1", "state": "bound", "verified": True,
+                                  "role": "caption", "recipe": "body"}], "issues": []}
+        issues = binding_contract_issues(profile, blocks, binding)
+        self.assertEqual(issues[0]["type"], "semantic-recipe-mismatch")
+
+    def test_required_unclaimed_role_blocks_compilation(self) -> None:
+        profile = {"recipes": {"body": {}}, "roles": {"body": {"recipe": "body"}}}
+        blocks = {"blocks": [{"id": "body-1"}]}
+        binding = {"bindings": [{"blockId": "body-1", "state": "bound", "verified": True,
+                                  "role": "body", "recipe": "body"}],
+                   "issues": [{"type": "required-role-unclaimed", "role": "abstract"}]}
+        issues = binding_contract_issues(profile, blocks, binding)
+        self.assertEqual(issues[0]["type"], "binding-artifact-issue")
+
+    def test_claim_count_without_semantic_confirmation_is_rejected(self) -> None:
+        profile = {"recipes": {"reference": {}},
+                   "roles": {"reference": {"recipe": "reference"}}}
+        blocks = {"blocks": [{"id": "claim-1"}]}
+        binding = {"bindings": [{"blockId": "claim-1", "state": "bound", "verified": False,
+                                  "role": "reference", "recipe": "reference"}], "issues": []}
+        issues = binding_contract_issues(profile, blocks, binding)
+        self.assertEqual(issues[0]["type"], "unverified-binding")
+
+
+class FidelityFaultInjectionTests(unittest.TestCase):
+    def expected_paragraph(self) -> dict:
+        return {
+            "blockId": "b", "path": "/body/p[1]",
+            "baseStyle": {"id": "Normal", "name": "Normal"},
+            "paragraph": {"style": "Normal", "outlineLvl": "1", "align": "both"},
+            "effective": {"effective.size": "13pt", "effective.font.ascii": "Times New Roman",
+                          "effective.font.hAnsi": "Times New Roman"},
+            "runs": [{"type": "run", "text": "Text", "format": {}}]
+        }
+
+    def actual_paragraph(self) -> dict:
+        return {"style": "Normal", "text": "Text",
+                "format": {"outlineLvl": "1", "align": "justify"},
+                "children": [{"type": "run", "text": "Text",
+                              "format": {"size": "13pt", "font.latin": "Times New Roman"},
+                              "children": []}]}
+
+    def failed_names(self, expected: dict, actual: dict) -> set[str]:
+        gates: list[dict] = []
+        compare_paragraph(gates, expected, actual)
+        return {item["name"] for item in gates if item["status"] != "PASS"}
+
+    def test_body_12pt_vs_13pt_is_rejected(self) -> None:
+        actual = self.actual_paragraph()
+        actual["children"][0]["format"]["size"] = "12pt"
+        self.assertIn("b /body/p[1] effective.size", self.failed_names(self.expected_paragraph(), actual))
+
+    def test_body_14pt_vs_13pt_is_rejected(self) -> None:
+        actual = self.actual_paragraph()
+        actual["children"][0]["format"]["size"] = "14pt"
+        self.assertIn("b /body/p[1] effective.size", self.failed_names(self.expected_paragraph(), actual))
+
+    def test_font_slot_change_is_rejected(self) -> None:
+        actual = self.actual_paragraph()
+        actual["children"][0]["format"]["font.latin"] = "Arial"
+        failed = self.failed_names(self.expected_paragraph(), actual)
+        self.assertIn("b /body/p[1] effective.font.ascii", failed)
+        self.assertIn("b /body/p[1] effective.font.hAnsi", failed)
+
+    def test_heading_without_outline_is_rejected(self) -> None:
+        actual = self.actual_paragraph()
+        actual["format"].pop("outlineLvl")
+        self.assertIn("b /body/p[1] paragraph.outlineLvl",
+                      self.failed_names(self.expected_paragraph(), actual))
+
+    def test_wrong_base_style_is_rejected(self) -> None:
+        actual = self.actual_paragraph()
+        actual["style"] = "Caption"
+        self.assertIn("b /body/p[1] base style", self.failed_names(self.expected_paragraph(), actual))
+
+    def test_caption_using_body_style_is_rejected(self) -> None:
+        expected = self.expected_paragraph()
+        expected["baseStyle"] = {"id": "Caption", "name": "Caption"}
+        self.assertIn("b /body/p[1] base style",
+                      self.failed_names(expected, self.actual_paragraph()))
+
+    def test_correct_named_style_with_wrong_effective_size_is_rejected(self) -> None:
+        expected = self.expected_paragraph()
+        expected["baseStyle"] = {"id": "Caption", "name": "Caption"}
+        actual = self.actual_paragraph()
+        actual["style"] = "Caption"
+        actual["children"][0]["format"]["size"] = "12pt"
+        self.assertIn("b /body/p[1] effective.size", self.failed_names(expected, actual))
+
+    def test_justify_and_ooxml_both_are_same_canonical_alignment(self) -> None:
+        self.assertTrue(equivalent("justify", "both", "align"))
+
+    def test_table_cell_12pt_vs_13pt_is_rejected(self) -> None:
+        expected = {"row": 1, "column": 1, "text": "Header", "recipe": {
+            "baseStyle": {"id": "Normal", "name": "Normal"}, "paragraphDirect": {},
+            "effective": {"effective.size": "13pt", "effective.font.ascii": "Times New Roman"}}}
+        actual = {"text": "Header", "children": [{"type": "paragraph", "style": "Normal",
+                  "format": {"size": "12pt", "font.latin": "Times New Roman"}}]}
+        gates: list[dict] = []
+        compare_cell(gates, "table", expected, actual)
+        self.assertTrue(any(item["status"] == "REJECT" and item["name"].endswith("effective.size")
+                            for item in gates))
+
+
+class RuntimeProtocolTests(unittest.TestCase):
+    def test_batch_warning_can_still_be_atomically_complete(self) -> None:
+        value = {"results": [{"success": True}],
+                 "summary": {"total": 1, "succeeded": 1, "failed": 0, "skipped": 0},
+                 "warnings": [{"code": "warning"}]}
+        self.assertEqual(batch_summary(value)["failed"], 0)
+
+    def test_output_file_spill_is_read(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            spill = Path(folder) / "spill.json"
+            spill.write_text(json.dumps({"summary": {"failed": 0}}), encoding="utf-8")
+            proc = subprocess.CompletedProcess([], 0, stdout=json.dumps(
+                {"success": True, "data": {"outputFile": str(spill)}}), stderr="")
+            self.assertEqual(json_envelope(proc)["summary"]["failed"], 0)
+
+    def test_plan_fingerprint_is_order_independent(self) -> None:
+        self.assertEqual(stable_hash({"b": 2, "a": 1}), stable_hash({"a": 1, "b": 2}))
+
+    def test_package_readback_detects_blank_body_and_multiple_sections(self) -> None:
+        document = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    <w:p><w:pPr><w:sectPr/></w:pPr></w:p>
+    <w:sectPr/>
+  </w:body>
+</w:document>
+"""
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "blank-two-section.docx"
+            with zipfile.ZipFile(path, "w") as archive:
+                archive.writestr("word/document.xml", document)
+            package = package_readback(path)
+        self.assertFalse(package["hasBodyText"])
+        self.assertEqual(package["sectionCount"], 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

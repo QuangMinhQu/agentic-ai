@@ -1,0 +1,3414 @@
+{
+  "schema": "officecli-capabilities-v1",
+  "measuredAt": "2026-08-18T17:04:25.579558+00:00",
+  "runtime": {
+    "officecli": "1.0.144",
+    "python": "3.13.12",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+  },
+  "helpSchema": {
+    "paragraph": {
+      "available": true,
+      "properties": {
+        "lineRule": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "auto | exact | atLeast"
+        },
+        "align": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "one of values"
+        },
+        "style": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "styleId as stored on the paragraph"
+        },
+        "spaceBefore": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "unit-qualified, e.g. \"12pt\""
+        },
+        "spaceAfter": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "unit-qualified, e.g. \"6pt\""
+        },
+        "spaceBeforeAuto": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true|false"
+        },
+        "spaceAfterAuto": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true|false"
+        },
+        "listStyle": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "'bullet' or 'ordered' (normalized from the numbering format)"
+        },
+        "numId": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "numbering id as stored on the paragraph"
+        },
+        "numLevel": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "integer level as stored on the paragraph (only when numId is set)"
+        },
+        "start": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": "n/a (write-only via paragraph; query numbering part)"
+        },
+        "bold": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": null
+        },
+        "italic": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": null
+        },
+        "font": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "strict",
+          "readback": null
+        },
+        "size": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": null
+        },
+        "color": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": null
+        },
+        "underline": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": null
+        },
+        "underline.color": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": null
+        },
+        "strike": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": null
+        },
+        "highlight": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": null
+        },
+        "caps": {
+          "add": true,
+          "set": false,
+          "get": false,
+          "enforcement": "strict",
+          "readback": null
+        },
+        "smallcaps": {
+          "add": true,
+          "set": false,
+          "get": false,
+          "enforcement": "strict",
+          "readback": null
+        },
+        "dstrike": {
+          "add": true,
+          "set": false,
+          "get": false,
+          "enforcement": "strict",
+          "readback": null
+        },
+        "vanish": {
+          "add": true,
+          "set": false,
+          "get": false,
+          "enforcement": "strict",
+          "readback": null
+        },
+        "outline": {
+          "add": true,
+          "set": false,
+          "get": false,
+          "enforcement": "strict",
+          "readback": null
+        },
+        "shadow": {
+          "add": true,
+          "set": false,
+          "get": false,
+          "enforcement": "strict",
+          "readback": null
+        },
+        "emboss": {
+          "add": true,
+          "set": false,
+          "get": false,
+          "enforcement": "strict",
+          "readback": null
+        },
+        "imprint": {
+          "add": true,
+          "set": false,
+          "get": false,
+          "enforcement": "strict",
+          "readback": null
+        },
+        "noproof": {
+          "add": true,
+          "set": false,
+          "get": false,
+          "enforcement": "strict",
+          "readback": null
+        },
+        "superscript": {
+          "add": true,
+          "set": false,
+          "get": false,
+          "enforcement": "strict",
+          "readback": null
+        },
+        "subscript": {
+          "add": true,
+          "set": false,
+          "get": false,
+          "enforcement": "strict",
+          "readback": null
+        },
+        "vertAlign": {
+          "add": true,
+          "set": false,
+          "get": false,
+          "enforcement": "strict",
+          "readback": null
+        },
+        "charSpacing": {
+          "add": true,
+          "set": false,
+          "get": false,
+          "enforcement": "strict",
+          "readback": null
+        },
+        "rtl": {
+          "add": true,
+          "set": false,
+          "get": false,
+          "enforcement": "strict",
+          "readback": null
+        },
+        "direction": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "rtl | ltr (only emitted when explicitly set)"
+        },
+        "font.cs": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "font.ea": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "font.latin": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "font.asciiTheme": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "font.hAnsiTheme": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "font.eaTheme": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "font.csTheme": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "bold.cs": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "true | false"
+        },
+        "italic.cs": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "true | false"
+        },
+        "size.cs": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "unit-qualified, e.g. \"14pt\""
+        },
+        "shd": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": null
+        },
+        "firstLineIndent": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "rightIndent": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "hangingIndent": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "unit-qualified length (e.g. \"28.35pt\")"
+        },
+        "keepNext": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "keepLines": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "pageBreakBefore": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "widowControl": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "wordWrap": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "contextualSpacing": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "effective.size": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "unit-qualified, e.g. \"14pt\""
+        },
+        "effective.size.src": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "style/docDefaults path"
+        },
+        "effective.font.ascii": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "font family name"
+        },
+        "effective.font.ascii.src": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "style/docDefaults path"
+        },
+        "effective.font.eastAsia": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "font family name"
+        },
+        "effective.font.eastAsia.src": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "style/docDefaults path"
+        },
+        "effective.font.hAnsi": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "font family name"
+        },
+        "effective.font.hAnsi.src": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "style/docDefaults path"
+        },
+        "effective.font.cs": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "font family name"
+        },
+        "effective.font.cs.src": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "style/docDefaults path"
+        },
+        "effective.bold": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true | false"
+        },
+        "effective.bold.src": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "style/docDefaults path"
+        },
+        "effective.italic": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true | false"
+        },
+        "effective.italic.src": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "style/docDefaults path"
+        },
+        "effective.color": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "#RRGGBB uppercase or scheme color"
+        },
+        "effective.color.src": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "style/docDefaults path"
+        },
+        "effective.underline": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "underline style name"
+        },
+        "effective.underline.src": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "style/docDefaults path"
+        },
+        "effective.rtl": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true | false"
+        },
+        "effective.rtl.src": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "style/docDefaults path"
+        },
+        "numFmt": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "numbering format token"
+        },
+        "fill": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "#RRGGBB uppercase"
+        },
+        "shading.val": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "shading pattern token (pattern shading only)"
+        },
+        "shading.fill": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "#RRGGBB (pattern shading only)"
+        },
+        "shading.color": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "#RRGGBB (pattern shading only)"
+        },
+        "paraId": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "paraId hex string"
+        },
+        "outlineLvl": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "integer"
+        },
+        "rStyle": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "style id"
+        },
+        "tabs": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "array of tab stop descriptors"
+        },
+        "pbdr.top": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "n/a (handler does not surface paragraph borders today)"
+        },
+        "pbdr.bottom": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "n/a (handler does not surface paragraph borders today)"
+        },
+        "pbdr.left": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "n/a (handler does not surface paragraph borders today)"
+        },
+        "pbdr.right": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "n/a (handler does not surface paragraph borders today)"
+        },
+        "pbdr.between": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "n/a (handler does not surface paragraph borders today)"
+        },
+        "pbdr.bar": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "n/a (handler does not surface paragraph borders today)"
+        },
+        "firstLineChars": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "integer 1/100-char units"
+        },
+        "hangingChars": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "integer 1/100-char units"
+        },
+        "markRPr.bold": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true|false"
+        },
+        "markRPr.italic": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true|false"
+        },
+        "markRPr.strike": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true|false"
+        },
+        "markRPr.rtl": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true|false"
+        },
+        "markRPr.rStyle": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "markRPr.underline": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "underline style enum (single, double, dotted, …)"
+        },
+        "markRPr.size": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "unit-qualified pt (e.g. 11pt)"
+        },
+        "markRPr.color": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "scheme color name or #RRGGBB"
+        },
+        "markRPr.highlight": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "highlight color enum"
+        },
+        "markRPr.font.latin": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "font name"
+        },
+        "markRPr.font.ea": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "font name"
+        },
+        "markRPr.font.cs": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "font name"
+        },
+        "markRPr.font.hint": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "eastAsia / cs / default"
+        },
+        "markRPr.font.asciiTheme": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "markRPr.font.hAnsiTheme": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "markRPr.font.eaTheme": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "markRPr.font.csTheme": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "markRPr.charSpacing": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "unit-qualified pt (e.g. 1pt)"
+        },
+        "markRPr.size.cs": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "unit-qualified pt (e.g. 11pt)"
+        },
+        "markRPr.bold.cs": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true|false"
+        },
+        "markRPr.italic.cs": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true|false"
+        },
+        "markRPr.kern": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "integer half-points"
+        },
+        "markRPr.font.ascii": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "font name"
+        },
+        "markRPr.font.hAnsi": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "font name"
+        },
+        "markRPr.lang.latin": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "BCP-47 tag"
+        },
+        "markRPr.lang.ea": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "BCP-47 tag"
+        },
+        "markRPr.lang.cs": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "BCP-47 tag"
+        },
+        "kern": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "integer half-points"
+        },
+        "adjustRightInd": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "autoSpaceDE": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "autoSpaceDN": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "kinsoku": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "leftChars": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "lineSpacing": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "mirrorIndents": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "overflowPunct": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "rightChars": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "snapToGrid": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "spaceAfterLines": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "spaceBeforeLines": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "suppressAutoHyphens": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "suppressLineNumbers": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "suppressOverlap": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "textAlignment": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "textboxTightWrap": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "topLinePunct": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "indent": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "length string (cm or twips, format-dependent)"
+        },
+        "text": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "plain text content of paragraph"
+        }
+      }
+    },
+    "run": {
+      "available": true,
+      "properties": {
+        "highlight": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "highlight color name"
+        },
+        "strike": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "true | false"
+        },
+        "dstrike": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "true | false"
+        },
+        "caps": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "true | false"
+        },
+        "smallcaps": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "true | false"
+        },
+        "vanish": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "true | false"
+        },
+        "outline": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "true | false"
+        },
+        "shadow": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "true | false"
+        },
+        "emboss": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "true | false"
+        },
+        "imprint": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "true | false"
+        },
+        "noproof": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "true | false"
+        },
+        "rtl": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "strict",
+          "readback": null
+        },
+        "direction": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "rtl | ltr"
+        },
+        "font.cs": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "font.ea": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "font.latin": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "font.hint": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "font.asciiTheme": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "font.hAnsiTheme": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "font.eaTheme": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "font.csTheme": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "bold.cs": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "true | false"
+        },
+        "italic.cs": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "true | false"
+        },
+        "size.cs": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "unit-qualified, e.g. \"14pt\""
+        },
+        "lang.latin": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "lenient",
+          "readback": "BCP-47 / xml:lang tag, e.g. \"en-US\""
+        },
+        "lang.ea": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "lenient",
+          "readback": "BCP-47 / xml:lang tag"
+        },
+        "lang.cs": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "lenient",
+          "readback": "BCP-47 / xml:lang tag"
+        },
+        "vertAlign": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": "n/a (surfaces as superscript/subscript flag)"
+        },
+        "kern": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "integer half-points, e.g. \"28\""
+        },
+        "position": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "unit-qualified pt, e.g. \"6pt\""
+        },
+        "charSpacing": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "unit-qualified pt, e.g. \"1pt\""
+        },
+        "fill": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "#RRGGBB uppercase"
+        },
+        "shading": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": null
+        },
+        "shading.val": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "shading pattern token (pattern shading only)"
+        },
+        "shading.fill": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "#RRGGBB (pattern shading only)"
+        },
+        "shading.color": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "#RRGGBB (pattern shading only)"
+        },
+        "textOutline": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "\"{width}pt\" or \"{width}pt;#RRGGBB\""
+        },
+        "textFill": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "#RRGGBB (solid) | C1;C2;angle (gradient) | radial:C1;C2"
+        },
+        "w14shadow": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "#RRGGBB;blur_pt;angle_deg;dist_pt;opacity"
+        },
+        "w14glow": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "#RRGGBB;radius_pt;opacity"
+        },
+        "w14reflection": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "semicolon-delimited reflection parameters"
+        },
+        "effective.size.src": {
+          "add": false,
+          "set": false,
+          "get": false,
+          "enforcement": "report",
+          "readback": "n/a (planned — only effective.size emits today)"
+        },
+        "effective.font.ascii": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "font family name"
+        },
+        "effective.font.ascii.src": {
+          "add": false,
+          "set": false,
+          "get": false,
+          "enforcement": "report",
+          "readback": "n/a (planned)"
+        },
+        "effective.font.eastAsia": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "font family name"
+        },
+        "effective.font.eastAsia.src": {
+          "add": false,
+          "set": false,
+          "get": false,
+          "enforcement": "report",
+          "readback": "n/a (planned)"
+        },
+        "effective.font.hAnsi": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "font family name"
+        },
+        "effective.font.hAnsi.src": {
+          "add": false,
+          "set": false,
+          "get": false,
+          "enforcement": "report",
+          "readback": "n/a (planned)"
+        },
+        "effective.font.cs": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "font family name"
+        },
+        "effective.font.cs.src": {
+          "add": false,
+          "set": false,
+          "get": false,
+          "enforcement": "report",
+          "readback": "n/a (planned)"
+        },
+        "effective.bold.src": {
+          "add": false,
+          "set": false,
+          "get": false,
+          "enforcement": "report",
+          "readback": "n/a (planned)"
+        },
+        "effective.italic": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true | false"
+        },
+        "effective.italic.src": {
+          "add": false,
+          "set": false,
+          "get": false,
+          "enforcement": "report",
+          "readback": "n/a (planned)"
+        },
+        "effective.color.src": {
+          "add": false,
+          "set": false,
+          "get": false,
+          "enforcement": "report",
+          "readback": "n/a (planned)"
+        },
+        "effective.underline": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "underline style name"
+        },
+        "effective.underline.src": {
+          "add": false,
+          "set": false,
+          "get": false,
+          "enforcement": "report",
+          "readback": "n/a (planned)"
+        },
+        "effective.rtl": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true | false"
+        },
+        "effective.rtl.src": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "style/docDefaults path"
+        },
+        "dirty": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true|false"
+        },
+        "font.ascii": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "font family name"
+        },
+        "font.eastAsia": {
+          "add": false,
+          "set": false,
+          "get": false,
+          "enforcement": "report",
+          "readback": "see font.ea"
+        },
+        "font.hAnsi": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "font family name"
+        },
+        "color": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "#RRGGBB uppercase, or bare scheme name (accent1). Theme-linked colors (e.g. hyperlink runs) read back as '#RRGGBB;themeColor=NAME' — the compound form is accepted back by add/set and preserves the w:themeColor linkage on round-trip."
+        },
+        "em": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "bdr": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "specVanish": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "snapToGrid": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "subscript": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "true | false"
+        },
+        "superscript": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "true | false"
+        },
+        "effective.bold": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true/false"
+        },
+        "effective.color": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "#-prefixed uppercase hex (scheme colors pass through)"
+        },
+        "effective.size": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "unit-qualified, e.g. \"14pt\""
+        },
+        "underline": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "underline style name"
+        },
+        "bold": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "true | false"
+        },
+        "font": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "strict",
+          "readback": "see font.latin / font.ea / font.cs"
+        },
+        "italic": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "true | false"
+        },
+        "size": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "unit-qualified, e.g. \"14pt\""
+        },
+        "text": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "plain text of run"
+        }
+      }
+    },
+    "style": {
+      "available": true,
+      "properties": {
+        "id": {
+          "add": true,
+          "set": false,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "StyleId value"
+        },
+        "name": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "StyleName.Val"
+        },
+        "type": {
+          "add": true,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "one of values (innerText of StyleValues)"
+        },
+        "basedOn": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "BasedOn.Val"
+        },
+        "basedOn.path": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "/styles/{styleId}"
+        },
+        "next": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "NextParagraphStyle.Val"
+        },
+        "linked": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "LinkedStyle.Val"
+        },
+        "qFormat": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "presence of <w:qFormat/>"
+        },
+        "uiPriority": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "UIPriority.Val"
+        },
+        "semiHidden": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "presence of <w:semiHidden/>"
+        },
+        "unhideWhenUsed": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "presence of <w:unhideWhenUsed/>"
+        },
+        "locked": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "presence of <w:locked/>"
+        },
+        "customStyle": {
+          "add": true,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "CustomStyle.Val (always emitted, true or false)"
+        },
+        "align": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "one of values"
+        },
+        "spaceBefore": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "unit-qualified"
+        },
+        "spaceAfter": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "unit-qualified"
+        },
+        "spaceBeforeAuto": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true|false"
+        },
+        "spaceAfterAuto": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true|false"
+        },
+        "font": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "font name"
+        },
+        "font.ea": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "font.cs": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "font.asciiTheme": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "font.hAnsiTheme": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "font.eaTheme": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "font.csTheme": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "size": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "unit-qualified pt"
+        },
+        "bold": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true/false"
+        },
+        "italic": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true/false"
+        },
+        "color": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "#-prefixed uppercase hex"
+        },
+        "underline": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "underline style or true/false"
+        },
+        "strike": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true/false"
+        },
+        "dstrike": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true/false"
+        },
+        "highlight": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "highlight color name"
+        },
+        "caps": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true/false"
+        },
+        "smallCaps": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true/false"
+        },
+        "vanish": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true/false"
+        },
+        "rtl": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true/false"
+        },
+        "vertAlign": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "one of values"
+        },
+        "charSpacing": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "unit-qualified pt"
+        },
+        "shading": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "#-prefixed uppercase hex"
+        },
+        "lineSpacing": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "\"<N>x\" or \"<N>pt\""
+        },
+        "lineRule": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "auto | exact | atLeast"
+        },
+        "contextualSpacing": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true/false"
+        },
+        "outlineLvl": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "integer 0-9"
+        },
+        "kinsoku": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true/false"
+        },
+        "snapToGrid": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": "n/a"
+        },
+        "wordWrap": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": "n/a"
+        },
+        "autoSpaceDE": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true/false"
+        },
+        "autoSpaceDN": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true/false"
+        },
+        "bidi": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true/false"
+        },
+        "direction": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "rtl | ltr"
+        },
+        "overflowPunct": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true/false"
+        },
+        "topLinePunct": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": "n/a"
+        },
+        "suppressAutoHyphens": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": "n/a"
+        },
+        "suppressLineNumbers": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": "n/a"
+        },
+        "keepNext": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true/false"
+        },
+        "keepLines": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true/false"
+        },
+        "pageBreakBefore": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true/false"
+        },
+        "widowControl": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true/false"
+        },
+        "pbdr": {
+          "add": false,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": "n/a"
+        },
+        "numId": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "integer numId on style/pPr/numPr"
+        },
+        "ilvl": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "integer 0-8"
+        },
+        "effective.alignment": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "alignment token (left|center|right|both|distribute)"
+        },
+        "effective.alignment.src": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "style id or `docDefaults`"
+        },
+        "effective.direction": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "`rtl` | `ltr`"
+        },
+        "effective.direction.src": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "style id or `docDefaults`"
+        },
+        "effective.highlight": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "highlight token"
+        },
+        "effective.lineSpacing": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "unit-qualified spacing"
+        },
+        "effective.lineSpacing.src": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "style id or `docDefaults`"
+        },
+        "effective.spaceBefore": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "unit-qualified length"
+        },
+        "effective.spaceBefore.src": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "style id or `docDefaults`"
+        },
+        "effective.spaceAfter": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "unit-qualified length"
+        },
+        "effective.spaceAfter.src": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "style id or `docDefaults`"
+        },
+        "effective.strike": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true|false"
+        }
+      }
+    },
+    "table": {
+      "available": true,
+      "properties": {
+        "colWidths": {
+          "add": true,
+          "set": false,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "comma-separated column widths in OOXML units"
+        },
+        "direction": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "rtl when set, key absent otherwise"
+        },
+        "align": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "one of values"
+        },
+        "indent": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "twips"
+        },
+        "cellSpacing": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "twips"
+        },
+        "layout": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "one of values"
+        },
+        "padding": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": "n/a"
+        },
+        "caption": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "string value"
+        },
+        "description": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "string value"
+        },
+        "rowBandSize": {
+          "add": true,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "integer value"
+        },
+        "colBandSize": {
+          "add": true,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "integer value"
+        },
+        "tblLook": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "4-digit uppercase hex bitmask"
+        },
+        "border.all": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": null
+        },
+        "border.bottom": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": null
+        },
+        "border.horizontal": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": null
+        },
+        "border.left": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": null
+        },
+        "border.right": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": null
+        },
+        "border.top": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": null
+        },
+        "border.vertical": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": null
+        },
+        "cols": {
+          "add": true,
+          "set": false,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "integer column count from first row"
+        },
+        "data": {
+          "add": true,
+          "set": false,
+          "get": false,
+          "enforcement": "strict",
+          "readback": "n/a (seeds cells at Add time)"
+        },
+        "rows": {
+          "add": true,
+          "set": false,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "integer row count"
+        },
+        "width": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "Dxa twips or pct50ths"
+        },
+        "style": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "style name when resolvable, else GUID"
+        }
+      }
+    },
+    "table-cell": {
+      "available": true,
+      "properties": {
+        "width": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "'Ndxa' | 'N%' | 'auto' | 'nil' | '0dxa'"
+        },
+        "skipGridSync": {
+          "add": false,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": "n/a"
+        },
+        "font": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "from first run's RunFonts.Ascii"
+        },
+        "size": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "unit-qualified, e.g. \"14pt\""
+        },
+        "bold": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true | (absent)"
+        },
+        "italic": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true | (absent)"
+        },
+        "underline": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "one of values"
+        },
+        "strike": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true | (absent)"
+        },
+        "color": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "#RRGGBB uppercase"
+        },
+        "highlight": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "highlight palette name"
+        },
+        "fill": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "#RRGGBB uppercase, or 'gradient' (with a separate 'gradient' key)"
+        },
+        "align": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "one of values (from first paragraph)"
+        },
+        "valign": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "one of values"
+        },
+        "colspan": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "under key 'colspan' when > 1"
+        },
+        "fitText": {
+          "add": false,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": "n/a"
+        },
+        "textDirection": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "OpenXML enum inner text"
+        },
+        "direction": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "rtl when set, key absent otherwise"
+        },
+        "nowrap": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true | (absent)"
+        },
+        "hideMark": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true | (absent)"
+        },
+        "tcFitText": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true | (absent)"
+        },
+        "padding.top": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "twips integer"
+        },
+        "padding.bottom": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "twips integer"
+        },
+        "padding.left": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "twips integer"
+        },
+        "padding.right": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "twips integer"
+        },
+        "vmerge": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "restart|continue"
+        },
+        "hmerge": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "restart|continue"
+        },
+        "cnfStyle": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "12-digit binary bitmask string"
+        },
+        "border.all": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": null
+        },
+        "border.bottom": {
+          "add": false,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": null
+        },
+        "border.left": {
+          "add": false,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": null
+        },
+        "border.right": {
+          "add": false,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": null
+        },
+        "border.tl2br": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "border.top": {
+          "add": false,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": null
+        },
+        "border.tr2bl": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": null
+        },
+        "text": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "concatenated run text"
+        }
+      }
+    },
+    "section": {
+      "available": true,
+      "properties": {
+        "type": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "one of values (innerText)"
+        },
+        "pageWidth": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "unit-qualified cm (e.g. \"21cm\")"
+        },
+        "pageHeight": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "unit-qualified cm (e.g. \"29.7cm\")"
+        },
+        "orientation": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "innerText of PageOrientationValues"
+        },
+        "marginTop": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "unit-qualified cm"
+        },
+        "marginBottom": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "unit-qualified cm"
+        },
+        "marginLeft": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "unit-qualified cm"
+        },
+        "marginRight": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "unit-qualified cm"
+        },
+        "marginHeader": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "unit-qualified cm"
+        },
+        "marginFooter": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "unit-qualified cm"
+        },
+        "marginGutter": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "unit-qualified cm"
+        },
+        "columns": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "integer column count"
+        },
+        "columnSpace": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "unit-qualified cm"
+        },
+        "titlePage": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "true when <w:titlePg/> is present"
+        },
+        "pageNumFmt": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "innerText of NumberFormatValues"
+        },
+        "direction": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "rtl (only emitted when sectPr/<w:bidi/> is present)"
+        },
+        "rtlGutter": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true (only emitted when sectPr/<w:rtlGutter/> is present)"
+        },
+        "pageStart": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "integer start value"
+        },
+        "lineNumbers": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "one of values"
+        },
+        "lineNumberCountBy": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "integer"
+        },
+        "lineNumberDistance": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "integer twips"
+        },
+        "headerRef": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "OOXML part path"
+        },
+        "headerRef.default": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "OOXML part path"
+        },
+        "headerRef.first": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "OOXML part path"
+        },
+        "headerRef.even": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "OOXML part path"
+        },
+        "footerRef": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "OOXML part path"
+        },
+        "footerRef.default": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "OOXML part path"
+        },
+        "footerRef.first": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "OOXML part path"
+        },
+        "footerRef.even": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "OOXML part path"
+        },
+        "colSpaces": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "comma-separated integer twips"
+        },
+        "columns.equalWidth": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true|false"
+        },
+        "columns.separator": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true when set"
+        },
+        "pgBorders": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": null
+        },
+        "pgBorders.top": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "STYLE on the key, SIZE/COLOR/SPACE on .sz/.color/.space sub-keys"
+        },
+        "pgBorders.left": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "STYLE on the key, SIZE/COLOR/SPACE on .sz/.color/.space sub-keys"
+        },
+        "pgBorders.bottom": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "STYLE on the key, SIZE/COLOR/SPACE on .sz/.color/.space sub-keys"
+        },
+        "pgBorders.right": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "STYLE on the key, SIZE/COLOR/SPACE on .sz/.color/.space sub-keys"
+        },
+        "pgBorders.offsetFrom": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "page|text"
+        },
+        "pgBorders.zOrder": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "front|back"
+        },
+        "pgBorders.display": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "allPages|firstPage|notFirstPage"
+        },
+        "paperSrc.first": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "integer bin id"
+        },
+        "paperSrc.other": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "integer bin id"
+        },
+        "formProt": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true when set"
+        },
+        "vAlign": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "top|center|both|bottom"
+        },
+        "textDirection": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "lrTb|tbRl|btLr|lrTbV|tbRlV|tbLrV"
+        },
+        "footnotePr.numFmt": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "innerText of NumberFormatValues"
+        },
+        "footnotePr.numRestart": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "continuous|eachSect|eachPage"
+        },
+        "footnotePr.numStart": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "non-negative integer"
+        },
+        "footnotePr.pos": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "pageBottom|beneath|sectEnd"
+        },
+        "endnotePr.numFmt": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "innerText of NumberFormatValues"
+        },
+        "endnotePr.numRestart": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "continuous|eachSect|eachPage"
+        },
+        "endnotePr.numStart": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "non-negative integer"
+        },
+        "endnotePr.pos": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "sectEnd|docEnd"
+        }
+      }
+    },
+    "picture": {
+      "available": true,
+      "properties": {
+        "decorative": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true (only when the decorative ext is present)"
+        },
+        "crop": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "left,top,right,bottom percent"
+        },
+        "cropLeft": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": null
+        },
+        "cropTop": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": null
+        },
+        "cropRight": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": null
+        },
+        "cropBottom": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": null
+        },
+        "anchor": {
+          "add": true,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true on floating pictures"
+        },
+        "wrap": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "wrap token"
+        },
+        "behindText": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true on behind-text floats"
+        },
+        "relativeHeight": {
+          "add": true,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "raw uint z-order on floating pictures (e.g. `251664384`)"
+        },
+        "effectExtent": {
+          "add": true,
+          "set": false,
+          "get": false,
+          "enforcement": "report",
+          "readback": null
+        },
+        "hPosition": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "length in cm (e.g. `5.0cm`)"
+        },
+        "vPosition": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "length in cm (e.g. `4.0cm`)"
+        },
+        "hRelative": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "OOXML positionH @relativeFrom token"
+        },
+        "vRelative": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "OOXML positionV @relativeFrom token"
+        },
+        "hAlign": {
+          "add": true,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "OOXML positionH/align keyword"
+        },
+        "vAlign": {
+          "add": true,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "OOXML positionV/align keyword"
+        },
+        "link": {
+          "add": true,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "resolved external URL, or internal anchor name"
+        },
+        "width": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "length string"
+        },
+        "height": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "length string"
+        },
+        "fallback": {
+          "add": true,
+          "set": false,
+          "get": false,
+          "enforcement": "report",
+          "readback": "n/a (SVG-only)"
+        },
+        "id": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "integer shape id"
+        },
+        "alt": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "string"
+        },
+        "contentType": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "MIME-style content-type string from the image part"
+        },
+        "fileSize": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "byte length of the embedded image part"
+        },
+        "relId": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "relationship id token"
+        },
+        "src": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": "add/set-only input; not echoed by Get. Use Format[\"relId\"] to inspect the embedded image relationship."
+        }
+      }
+    },
+    "equation": {
+      "available": true,
+      "properties": {
+        "mode": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "display | inline"
+        },
+        "formula": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": "n/a in the shared base. pptx overrides to get:true (LaTeX reconstructed from <m:oMath>); docx does not surface a formula key on Get."
+        }
+      }
+    }
+  },
+  "runtimeProbe": {
+    "checks": [
+      {
+        "name": "atomic-mixed-element-batch",
+        "classification": "typed-roundtrip",
+        "returnCode": 0,
+        "evidence": "{\n  \"success\": true,\n  \"data\": {\n    \"results\": [\n      {\n        \"index\": 0,\n        \"success\": true,\n        \"output\": \"Added style at /styles/ProbeStyle\"\n      },\n      {\n        \"index\": 1,\n        \"success\": true,\n        \"output\": \"Updated /styles/ProbeStyle: align=center, spaceBefore=12pt, spaceAfter=6pt, lineSpacing=1.15x, lineRule=auto, outlineLvl=1\"\n      },\n      {\n        \"index\": 2,\n        \"success\": true,\n        \"output\": \"Added paragraph at /body/p[@paraId=00100000]\"\n      },\n      {\n        \"index\": 3,\n        \"success\": true,\n        \"output\": \"Added run at /body/p[@paraId=00100000]/r[1]\"\n      },\n      {\n        \"index\": 4,\n        \"success\": true,\n        \"output\": \"Added paragraph at /body/p[@paraId=00100003]\"\n      },\n      {\n        \"index\": 5,\n        \"success\": true,\n        \"output\": \"Added table at /body/tbl[1]\"\n      },\n      {\n        \"index\": 6,\n        \"success\": true,\n        \"output\": \"Updated /body/tbl[1]/tr[1]/tc[1]: text=cell\"\n      },\n      {\n     "
+      },
+      {
+        "name": "paragraph",
+        "path": "/body/p[1]",
+        "classification": "typed-roundtrip",
+        "expectedKeys": [
+          "align",
+          "keepLines",
+          "keepNext",
+          "lineRule",
+          "lineSpacing",
+          "spaceAfter",
+          "spaceBefore",
+          "style"
+        ],
+        "presentKeys": [
+          "align",
+          "keepLines",
+          "keepNext",
+          "lineRule",
+          "lineSpacing",
+          "spaceAfter",
+          "spaceBefore",
+          "style"
+        ],
+        "readback": {
+          "path": "/body/p[@paraId=00100000]",
+          "type": "paragraph",
+          "text": "probe",
+          "preview": "probe",
+          "style": "Probe Style",
+          "childCount": 1,
+          "format": {
+            "paraId": "00100000",
+            "style": "ProbeStyle",
+            "styleId": "ProbeStyle",
+            "styleName": "Probe Style",
+            "align": "center",
+            "spaceBefore": "12pt",
+            "spaceAfter": "6pt",
+            "lineSpacing": "1.15x",
+            "lineRule": "auto",
+            "keepNext": true,
+            "keepLines": true,
+            "font.latin": "Arial",
+            "font.ea": "Arial",
+            "size": "13pt",
+            "bold": true,
+            "italic": true,
+            "font.cs": "Arial",
+            "color": "#123456",
+            "underline": "single",
+            "effective.font.ascii": "Arial",
+            "effective.font.eastAsia": "Arial",
+            "effective.font.hAnsi": "Arial"
+          },
+          "children": [
+            {
+              "path": "/body/p[@paraId=00100000]/r[1]",
+              "type": "run",
+              "text": "probe",
+              "childCount": 0,
+              "format": {
+                "font.latin": "Arial",
+                "font.ea": "Arial",
+                "size": "13pt",
+                "bold": true,
+                "italic": true,
+                "font.cs": "Arial",
+                "color": "#123456",
+                "underline": "single",
+                "effective.font.ascii": "Arial",
+                "effective.font.eastAsia": "Arial",
+                "effective.font.hAnsi": "Arial"
+              },
+              "children": []
+            }
+          ]
+        }
+      },
+      {
+        "name": "run",
+        "path": "/body/p[1]/r[1]",
+        "classification": "typed-lossy",
+        "expectedKeys": [
+          "bold",
+          "color",
+          "effective.font.ascii",
+          "effective.font.cs",
+          "effective.font.eastAsia",
+          "effective.font.hAnsi",
+          "italic",
+          "size",
+          "underline"
+        ],
+        "presentKeys": [
+          "bold",
+          "color",
+          "effective.font.ascii",
+          "effective.font.eastAsia",
+          "effective.font.hAnsi",
+          "italic",
+          "size",
+          "underline"
+        ],
+        "readback": {
+          "path": "/body/p[@paraId=00100000]/r[1]",
+          "type": "run",
+          "text": "probe",
+          "childCount": 0,
+          "format": {
+            "font.latin": "Arial",
+            "font.ea": "Arial",
+            "size": "13pt",
+            "bold": true,
+            "italic": true,
+            "font.cs": "Arial",
+            "color": "#123456",
+            "underline": "single",
+            "effective.font.ascii": "Arial",
+            "effective.font.eastAsia": "Arial",
+            "effective.font.hAnsi": "Arial"
+          },
+          "children": []
+        }
+      },
+      {
+        "name": "style",
+        "path": "/styles/ProbeStyle",
+        "classification": "typed-roundtrip",
+        "expectedKeys": [
+          "align",
+          "lineRule",
+          "lineSpacing",
+          "outlineLvl",
+          "spaceAfter",
+          "spaceBefore"
+        ],
+        "presentKeys": [
+          "align",
+          "lineRule",
+          "lineSpacing",
+          "outlineLvl",
+          "spaceAfter",
+          "spaceBefore"
+        ],
+        "readback": {
+          "path": "/styles/ProbeStyle",
+          "type": "style",
+          "text": "Probe Style",
+          "childCount": 0,
+          "format": {
+            "id": "ProbeStyle",
+            "name": "Probe Style",
+            "type": "paragraph",
+            "basedOn": "Normal",
+            "basedOn.path": "/styles/Normal",
+            "customStyle": true,
+            "align": "center",
+            "spaceBefore": "12pt",
+            "spaceAfter": "6pt",
+            "lineSpacing": "1.15x",
+            "lineRule": "auto",
+            "outlineLvl": 1
+          },
+          "children": []
+        }
+      },
+      {
+        "name": "list",
+        "path": "/body/p[2]",
+        "classification": "typed-roundtrip",
+        "expectedKeys": [
+          "listStyle",
+          "numId",
+          "numLevel"
+        ],
+        "presentKeys": [
+          "listStyle",
+          "numId",
+          "numLevel"
+        ],
+        "readback": {
+          "path": "/body/p[@paraId=00100003]",
+          "type": "paragraph",
+          "text": "list",
+          "preview": "list",
+          "style": "Normal",
+          "childCount": 1,
+          "format": {
+            "paraId": "00100003",
+            "numId": "1",
+            "numLevel": "0",
+            "numFmt": "bullet",
+            "listStyle": "bullet",
+            "start": 1,
+            "effective.size": "11pt",
+            "effective.size.src": "/docDefaults",
+            "effective.font.ascii": "Calibri",
+            "effective.font.ascii.src": "/docDefaults",
+            "effective.font.hAnsi": "Calibri",
+            "effective.font.hAnsi.src": "/docDefaults"
+          },
+          "children": [
+            {
+              "path": "/body/p[@paraId=00100003]/r[1]",
+              "type": "run",
+              "text": "list",
+              "childCount": 0,
+              "format": {
+                "effective.size": "11pt",
+                "effective.size.src": "/docDefaults",
+                "effective.font.ascii": "Calibri",
+                "effective.font.ascii.src": "/docDefaults",
+                "effective.font.hAnsi": "Calibri",
+                "effective.font.hAnsi.src": "/docDefaults"
+              },
+              "children": []
+            }
+          ]
+        }
+      },
+      {
+        "name": "table",
+        "path": "/body/tbl[1]",
+        "classification": "typed-roundtrip",
+        "expectedKeys": [
+          "align",
+          "layout"
+        ],
+        "presentKeys": [
+          "align",
+          "layout"
+        ],
+        "readback": {
+          "path": "/body/tbl[1]",
+          "type": "table",
+          "childCount": 1,
+          "format": {
+            "cols": "1",
+            "rows": "1",
+            "_gridCols": "1",
+            "border.top": "single",
+            "border.top.sz": 4,
+            "border.bottom": "single",
+            "border.bottom.sz": 4,
+            "border.insideH": "single",
+            "border.insideH.sz": 4,
+            "border.insideV": "single",
+            "border.insideV.sz": 4,
+            "border.left": "single",
+            "border.left.sz": 4,
+            "border.right": "single",
+            "border.right.sz": 4,
+            "width": "8306",
+            "align": "center",
+            "layout": "fixed",
+            "colWidths": "8306dxa"
+          },
+          "children": [
+            {
+              "path": "/body/tbl[1]/tr[1]",
+              "type": "row",
+              "childCount": 1,
+              "format": {},
+              "children": []
+            }
+          ]
+        }
+      },
+      {
+        "name": "table-cell",
+        "path": "/body/tbl[1]/tr[1]/tc[1]",
+        "classification": "typed-roundtrip",
+        "expectedKeys": [],
+        "presentKeys": [],
+        "readback": {
+          "path": "/body/tbl[1]/tr[1]/tc[1]",
+          "type": "cell",
+          "text": "cell",
+          "childCount": 1,
+          "format": {
+            "width": "8306dxa",
+            "_widthDerived": true
+          },
+          "children": [
+            {
+              "path": "/body/tbl[1]/tr[1]/tc[1]/p[@paraId=00100005]",
+              "type": "paragraph",
+              "text": "cell",
+              "preview": "cell",
+              "style": "Normal",
+              "childCount": 1,
+              "format": {
+                "paraId": "00100005",
+                "effective.size": "11pt",
+                "effective.size.src": "/docDefaults",
+                "effective.font.ascii": "Calibri",
+                "effective.font.ascii.src": "/docDefaults",
+                "effective.font.hAnsi": "Calibri",
+                "effective.font.hAnsi.src": "/docDefaults"
+              },
+              "children": []
+            }
+          ]
+        }
+      },
+      {
+        "name": "equation",
+        "classification": "typed-roundtrip",
+        "matches": 1
+      },
+      {
+        "name": "picture",
+        "classification": "typed-roundtrip",
+        "matches": 1
+      }
+    ]
+  },
+  "classification": {
+    "typed-roundtrip": "write/save/close/readback retained the asserted value",
+    "typed-lossy": "typed write succeeded but required readback evidence was absent or changed",
+    "raw-required": "typed API cannot represent the property; only a tested raw fallback may use it",
+    "unsupported": "the runtime refused the operation or independent readback failed"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "template-profile-v2.schema.json",
+  "type": "object",
+  "required": ["schema", "template", "support", "recipes", "roles", "inventory", "provenance"],
+  "properties": {
+    "schema": {"const": "template-profile-v2"},
+    "template": {"type": "object", "required": ["path", "sha256"]},
+    "support": {"type": "object", "required": ["status", "singleFlow"]},
+    "recipes": {"type": "object"},
+    "roles": {"type": "object"},
+    "inventory": {"type": "object"},
+    "provenance": {"type": "object"}
+  }
+}
