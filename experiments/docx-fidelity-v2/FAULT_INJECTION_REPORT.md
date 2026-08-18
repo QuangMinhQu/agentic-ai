@@ -28,4 +28,3 @@ python3 -m unittest discover -s tests -v
 Current result: 20 tests passed. The suite includes stable AST IDs, duplicate occurrence IDs,
 explicit caption/reference binding, deterministic plan hashing, table-cell typography, and the
 faults above.
-

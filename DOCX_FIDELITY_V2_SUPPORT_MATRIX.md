@@ -23,4 +23,3 @@ the probe.
 The initial strict boundary intentionally rejects block kinds or formatting for which a template
 has no exemplar. `normalized-styles` may be extended later, but it must not weaken these strict
 decisions.
-

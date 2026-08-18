@@ -94,4 +94,3 @@ allowed ignores (for example, a Markdown horizontal rule explicitly declared non
 - A contact sheet exists but nobody/vision has reviewed it: visual `UNREVIEWED`, final
   `LIMITED`.
 - A two-section cover template has no insertion anchor: `UNSUPPORTED` before writing output.
-
