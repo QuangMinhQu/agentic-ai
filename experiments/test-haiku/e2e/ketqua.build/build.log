@@ -1,0 +1,91 @@
+MATH 24 node(s) -> OMML
+MAP auto experiments/test-haiku/e2e/template.map.json -- found beside the template; pass --map to override
+WARN this template declares no monospace font, so inline `code` keeps the body face. Introducing one would put a typeface in the document that the template never had (invariants 1).
+BUILD tool=build_docx.py tool_sha=bcee0ddcb5a515d3 defaults=11 kind(s)
+STRIP Batch complete: 139 succeeded, 0 failed, 139 total
+STYLES Heading1 RESTYLED to the template's own measured values (align=justify bold=true size=13pt)
+STYLES Heading2 RESTYLED to the template's own measured values (align=justify bold=true italic=true)
+STYLES Heading3 RESTYLED to the template's own measured values (align=justify italic=true)
+STYLES ListParagraph RESTYLED to the template's own measured values (align=justify size=13pt)
+STYLES created 10 role style(s): Batch complete: 24 succeeded, 0 failed, 24 total
+PACKAGE paragraphs_kept=0 tables_kept=0 section_break_carriers=0
+MATH dropped \big -- a sizing/layout hint officecli's parser does not know; it changes how the formula looks, not what it says.
+CLAIM title 1 Header ESEP: Hệ thống AI có thể giải thích được để dự đoán sớm nguy
+ROLE title -> Tpl Title : 1 block(s)
+CLAIM titleEn 13 Header ESEP: An explainable AI system for early sepsis risk predict
+ROLE titleEn -> Tpl Title En : 1 block(s) (optional)
+CLAIM author 2 Para Trần Hoàng Long: 11247401@st.neu.edu.vn
+CLAIM author 4 Para Phạm Minh Anh: 11247405@st.neu.edu.vn
+CLAIM author 6 Para Vũ Khánh Linh: 11247412@st.neu.edu.vn
+CLAIM author 8 Para TS. Lê Thị Thu Hà: haltt@neu.edu.vn
+ROLE author -> Tpl Author : 4 block(s)
+CLAIM affiliation1 3 Para Khoa Khoa học dữ liệu và Trí tuệ nhân tạo, Trường Công nghệ,
+ROLE affiliation1 -> Tpl Affiliation : 1 block(s)
+CLAIM affiliation2 5 Para Khoa Khoa học dữ liệu và Trí tuệ nhân tạo, Trường Công nghệ,
+ROLE affiliation2 -> Tpl Affiliation : 1 block(s) (optional)
+CLAIM affiliation3 7 Para Khoa Khoa học dữ liệu và Trí tuệ nhân tạo, Trường Công nghệ,
+ROLE affiliation3 -> Tpl Affiliation : 1 block(s) (optional)
+CLAIM affiliation4 9 Para Khoa Khoa học dữ liệu và Trí tuệ nhân tạo, Trường Công nghệ,
+ROLE affiliation4 -> Tpl Affiliation : 1 block(s) (optional)
+CLAIM keywordsVi 12 Para Từ khoá: AI có khả năng diễn giải (XAI), Dấu hiệu sinh tồn, 
+ROLE keywordsVi -> Tpl Keywords : 1 block(s) (optional)
+CLAIM keywordsEn 16 Para Keywords: Explainable AI (XAI), Vital signs, Machine Learnin
+ROLE keywordsEn -> Tpl Keywords En : 1 block(s) (optional)
+CLAIM figureCaption 31 Para [Hình 1. Sơ đồ khái quát phương pháp ESEP: (0) Nhập dấu hiệu
+CLAIM figureCaption 40 Para [Hình 2. Quy trình tiền xử lý dữ liệu.]
+CLAIM figureCaption 68 Para [Hình 4. Đường cong ROC của các mô hình.]
+CLAIM figureCaption 73 Para [Hình 5. Biểu đồ SHAP với những tham số quan trọng nhất tron
+ROLE figureCaption -> Tpl Figure Caption : 4 block(s) (optional)
+CLAIM tableCaption 61 Para [Bảng 1. Kết quả đánh giá hiệu năng dự đoán của các mô hình.
+ROLE tableCaption -> Tpl Table Caption : 1 block(s) (optional)
+CLAIM reference 81 Para [1] Singer M., Deutschman C. S., Seymour C. W., et al. (2016
+CLAIM reference 82 Para [2] Seymour C. W., Liu V. X., Iwashyna T. J., et al. (2016),
+CLAIM reference 83 Para [3] Nemati S., Holder A., Razmi F., Stanley M. D., Clifford 
+CLAIM reference 84 Para [4] Tjoa E., Guan C. (2021), A survey on explainable artific
+CLAIM reference 85 Para [5] Lundberg S. M., Lee S. I. (2017), A unified approach to 
+ROLE reference -> Tpl Reference : 5 block(s)
+CLAIM body 11 Para Nhiễm khuẩn huyết là một trong những nguyên nhân hàng đầu gâ
+CLAIM body 15 Para Sepsis is one of the leading causes of mortality in intensiv
+CLAIM body 18 Para Nhiễm khuẩn huyết (Sepsis) là phản ứng rối loạn điều hòa của
+CLAIM body 19 Para Mặc dù nhu cầu chẩn đoán sớm là rất lớn, việc tiên lượng nhi
+CLAIM body 20 Para Trong nghiên cứu này, chúng tôi đề xuất khung mô hình ESEP –
+CLAIM body 23 Para Nhiều nghiên cứu trước đây đã ứng dụng các mô hình Học máy đ
+CLAIM body 24 Para Tuy nhiên, một hạn chế chung là khả năng giải thích còn thấp
+CLAIM body 26 Para XAI là hướng nghiên cứu giúp các mô hình AI cung cấp lý giải
+CLAIM body 28 Para Dựa trên tổng hợp lý thuyết, nhóm đề xuất mô hình ESEP – một
+CLAIM body 33 Para Chúng tôi đề xuất ESEP, một framework tích hợp Machine Learn
+CLAIM body 35 Para Nghiên cứu sử dụng bộ dữ liệu mô phỏng dựa trên cấu trúc của
+CLAIM body 36 Para 
+CLAIM body 37 Para trong đó  là mức tăng điểm suy chức năng cơ quan so với giá 
+CLAIM body 39 Para Bộ dữ liệu được làm sạch, xử lý giá trị thiếu bằng phương ph
+CLAIM body 42 Para Bốn mô hình Học máy được sử dụng gồm Hồi quy Logistic, Rừng 
+CLAIM body 43 Para 
+CLAIM body 44 Para Mô hình được huấn luyện bằng cách tối thiểu hóa hàm mất mát 
+CLAIM body 45 Para 
+CLAIM body 46 Para XGBoost tối ưu hàm mục tiêu gồm thành phần mất mát và thành 
+CLAIM body 47 Para 
+CLAIM body 48 Para trong đó  là số lá của cây,  và  là các hệ số điều chuẩn. Tậ
+CLAIM body 50 Para Khung SHAP được sử dụng để tăng khả năng giải thích cho các 
+CLAIM body 51 Para 
+CLAIM body 52 Para trong đó  là tập toàn bộ đặc trưng,  là một tập con không ch
+CLAIM body 53 Para 
+CLAIM body 54 Para với  là giá trị kỳ vọng (giá trị nền). LinearExplainer được 
+CLAIM body 56 Para Hệ thống ESEP tạo ra đầu ra gồm dự đoán nhị phân, điểm rủi r
+CLAIM body 59 Para Nghiên cứu được thực hiện trên bộ dữ liệu gồm 4.520 bản ghi 
+CLAIM body 63 Para Do dữ liệu mất cân bằng nghiêm trọng, chỉ số Precision và Re
+CLAIM body 64 Para 
+CLAIM body 65 Para trong đó  lần lượt là số ca dương tính thật, dương tính giả 
+CLAIM body 66 Para 
+CLAIM body 67 Para với  và . Kết quả cho thấy XGBoost và Rừng ngẫu nhiên có khả
+CLAIM body 71 Para Phân tích SHAP cho thấy các đặc trưng có giá trị trung bình 
+CLAIM body 75 Para Kết quả thực nghiệm cho thấy XGBoost vượt trội với ROC-AUC đ
+CLAIM body 76 Para Về tính khả thi, ESEP chỉ sử dụng các thông số sẵn có tại mọ
+CLAIM body 78 Para Nhóm đã thực hiện được toàn bộ mục tiêu đề ra, từ thu thập, 
+CLAIM body 79 Para Trong thời gian tới, nhóm dự kiến mở rộng quy mô dữ liệu san
+ROLE body -> Tpl Body : 38 block(s)
+PLAN 273 operation(s)
+PREFLIGHT 15 distinct style(s), all resolvable
+WRITE Batch complete: 273 succeeded, 0 failed, 273 total
+SANITISE dropped 12 template part(s): customXml/_rels/item1.xml.rels, customXml/_rels/item2.xml.rels, customXml/_rels/item3.xml.rels, customXml/_rels/item4.xml.rels, customXml/item1.xml, customXml/item2.xml, customXml/item3.xml, customXml/item4.xml, customXml/itemProps1.xml, customXml/itemProps2.xml, customXml/itemProps3.xml, customXml/itemProps4.xml
+SANITISE scrubbed author metadata: creator=Admin; lastModifiedBy=Nguyen Quang Minh; lastPrinted=2014-06-24T04:26:00Z; revision=3
+SANITISE updateFields=true (Word refreshes TOC/PAGE on open)

@@ -1,0 +1,82 @@
+BLOCKS 90
+CLAIM title 1 Header Deep Learning Approaches for Biomedical Image Segmentation
+ROLE title -> Tpl Chapter Title : 1 block(s)
+CLAIM authors 2 Para Nguyen Thi Lan1, Tran Minh Duc2, Le Hoang Anh3, Pham Quoc Ba
+ROLE authors -> Tpl Authors : 1 block(s)
+CLAIM affiliation 3 Para 1Department of Computer Science, Hanoi University of Science
+CLAIM affiliation 4 Para 2Faculty of Biomedical Engineering, Vietnam National Univers
+CLAIM affiliation 5 Para 3Institute of Artificial Intelligence, Vingroup Big Data Ins
+CLAIM affiliation 6 Para 4Department of Radiology, Bach Mai Hospital, Hanoi, Vietnam
+ROLE affiliation -> Tpl Affiliation : 4 block(s)
+CLAIM chapter-note 7 Para This chapter is dedicated to all healthcare workers who tire
+ROLE chapter-note -> Tpl Chapter Note : 1 block(s)
+CLAIM motto 9 Para The goal of computer vision in medicine is not to replace th
+ROLE motto -> Tpl Motto : 1 block(s)
+CLAIM abstract 10 Para Abstract Accurate segmentation of anatomical structures in m
+ROLE abstract -> Tpl Abstract : 1 block(s)
+CLAIM keywords 11 Para Keywords Deep Learning, Image Segmentation, Convolutional Ne
+ROLE keywords -> Tpl Keywords : 1 block(s)
+CLAIM reference 78 Para Aaron M (2022) Self-supervised representation learning for m
+CLAIM reference 79 Para Bahdanau D, Cho K, Bengio Y (2015) Neural machine translatio
+CLAIM reference 80 Para Chen J, Lu Y, Yu Q et al (2021) TransUNet: transformers make
+CLAIM reference 81 Para Dosovitskiy A, Beyer L, Kolesnikov A et al (2021) An image i
+CLAIM reference 82 Para He K, Zhang X, Ren S, Sun J (2016) Deep residual learning fo
+CLAIM reference 83 Para Isensee F, Jaeger PF, Kohl SAA et al (2021) nnU-Net: a self-
+CLAIM reference 84 Para Litjens G, Kooi T, Bejnordi BE et al (2017) A survey on deep
+CLAIM reference 85 Para Milletari F, Navab N, Ahmadi S-A (2016) V-Net: fully convolu
+CLAIM reference 86 Para Ronneberger O, Fischer P, Brox T (2015) U-Net: convolutional
+CLAIM reference 87 Para Simonyan K, Zisserman A (2015) Very deep convolutional netwo
+CLAIM reference 88 Para Vaswani A, Shazeer N, Parmar N et al (2017) Attention is all
+CLAIM reference 89 Para Wang W, Chen C, Ding M et al (2022) TransBTS: multimodal bra
+CLAIM reference 90 Para Zhou Z, Rahman Siddiquee MM, Tajbakhsh N, Liang J (2019) UNe
+ROLE reference -> Tpl Reference : 13 block(s)
+CLAIM table-caption 57 Para Table 1 Comparison of segmentation methods on the Synapse mu
+ROLE table-caption -> Tpl Caption : 1 block(s)
+CLAIM computer-code 28 CodeBlock 
+ROLE computer-code -> Tpl Computer Code : 1 block(s)
+CLAIM important 23 Para Important Skip connections are essential in biomedical segme
+ROLE important -> Tpl Important : 1 block(s)
+CLAIM definition 39 Para Definition A vision transformer (ViT) is a neural network ar
+ROLE definition -> Tpl Definition : 1 block(s)
+CLAIM example 61 Para Example To reproduce our best result, initialise the encoder
+ROLE example -> Tpl Example : 1 block(s)
+ROLE question -> Tpl Warning : 0 block(s) (optional)
+CLAIM warning 46 Para Warning Do not apply augmentations that alter the semantic c
+ROLE warning -> Tpl Warning : 1 block(s)
+CLAIM appendix-subheading-1 67 Header Appendix 1: Hyperparameter Search Protocol
+ROLE appendix-subheading-1 -> Tpl Appendix Subheading : 1 block(s)
+CLAIM appendix-subheading-2 69 Header Appendix 2: Implementation Details
+ROLE appendix-subheading-2 -> Tpl Appendix Subheading : 1 block(s) (optional)
+CLAIM body-text 13 Para The automated analysis of biomedical images has become an in
+CLAIM body-text 14 Para Image segmentation — the task of assigning a semantic label 
+CLAIM body-text 15 Para This chapter is organised as follows. → Section 2 introduces
+CLAIM body-text 18 Para The U-Net architecture (Ronneberger et al. 2015) revolutioni
+CLAIM body-text 19 Para Several extensions of U-Net have been proposed to address it
+CLAIM body-text 22 Para Prior to U-Net, fully convolutional networks (FCNs) establis
+CLAIM body-text 25 Para The choice of loss function has a substantial impact on segm
+CLAIM body-text 27 Para In practice, a combination of cross-entropy and Dice loss is
+CLAIM body-text 31 Para The introduction of the Transformer architecture (Vaswani et
+CLAIM body-text 32 Para For biomedical segmentation, this global context is particul
+CLAIM body-text 33 Para The self-attention operation is defined as:
+CLAIM body-text 34 Para 
+CLAIM body-text 35 Para where Q, K, and V denote the query, key, and value matrices,
+CLAIM body-text 37 Para Pure transformer models require large amounts of training da
+CLAIM body-text 38 Para TransUNet (Chen et al. 2021) exemplifies this approach: imag
+CLAIM body-text 42 Para Training deep segmentation networks from scratch on small me
+CLAIM body-text 44 Para Medical imaging datasets are expensive to annotate and often
+CLAIM body-text 48 Para When even unlabelled data is scarce, self-supervised learnin
+CLAIM body-text 51 Para Experiments were conducted on three publicly available datas
+CLAIM body-text 53 Para The primary evaluation metric is the Dice Similarity Coeffic
+CLAIM body-text 54 Para 
+CLAIM body-text 55 Para where P and G denote the predicted and ground-truth binary m
+CLAIM body-text 59 Para aAll methods trained with identical augmentation pipelines a
+CLAIM body-text 60 Para The proposed hybrid model achieves the highest mean DSC acro
+CLAIM body-text 63 Para This chapter has reviewed the landscape of deep learning met
+CLAIM body-text 64 Para Several open challenges remain. First, the reliance on large
+CLAIM body-text 65 Para Future work will explore foundation models pre-trained on la
+CLAIM body-text 68 Para All hyperparameters were selected via a random search over 5
+CLAIM body-text 70 Para All models were implemented in PyTorch 2.1 and trained on a 
+CLAIM body-text 72 Para The authors thank the clinical teams at Bach Mai Hospital fo
+CLAIM body-text 74 Para Nguyen Thi Lan has received a research grant from MedAI Solu
+CLAIM body-text 76 Para All imaging data used in this study were collected in line w
+ROLE body-text -> Tpl Body Text : 32 block(s)

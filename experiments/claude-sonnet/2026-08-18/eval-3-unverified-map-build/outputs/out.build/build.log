@@ -1,0 +1,21 @@
+MATH 2 node(s) -> OMML
+MAP auto experiments/claude-sonnet/2026-08-18/eval-3-unverified-map-build/template.map.json -- found beside the template; pass --map to override
+WARN this template declares no monospace font, so inline `code` keeps the body face. Introducing one would put a typeface in the document that the template never had (invariants 1).
+BUILD tool=build_docx.py tool_sha=2a4256f11941cc5c defaults=11 kind(s)
+STRIP Batch complete: 139 succeeded, 0 failed, 139 total
+STYLES Heading1 RESTYLED to the template's own measured values (align=justify bold=true bold.cs=true font.cs=Times New Roman lineRule=atLeast lineSpacing=1.3pt size=13pt size.cs=13pt spaceAfter=10pt spaceBefore=10pt)
+STYLES Heading2 RESTYLED to the template's own measured values (align=justify bold=true color=#000000 font.cs=Times New Roman font.latin=Times New Roman italic=true italic.cs=true lineRule=atLeast lineSpacing=1.3pt spaceAfter=2pt)
+STYLES Heading3 RESTYLED to the template's own measured values (align=justify font.latin=Times New Roman italic=true lineRule=atLeast lineSpacing=1.3pt spaceAfter=2pt spaceBefore=2pt)
+STYLES ListParagraph RESTYLED to the template's own measured values (align=justify color=#000000 font.latin=Times New Roman lineRule=atLeast lineSpacing=1.3pt numLevel=0 size=13pt size.cs=13pt spaceAfter=6pt spaceBefore=6pt)
+STYLES created 3 role style(s): Batch complete: 10 succeeded, 0 failed, 10 total
+PACKAGE paragraphs_kept=0 tables_kept=0 section_break_carriers=0
+CLAIM title 1 Header CHƯƠNG 1. CƠ SỞ LÝ THUYẾT
+ROLE title -> Tpl Title : 1 block(s)
+ROLE author -> Tpl Author : 0 block(s)
+ROLE reference -> Tpl Reference : 0 block(s)
+PLAN 130 operation(s)
+PREFLIGHT 4 distinct style(s), all resolvable
+WRITE Batch complete: 130 succeeded, 0 failed, 130 total
+SANITISE dropped 12 template part(s): customXml/_rels/item1.xml.rels, customXml/_rels/item2.xml.rels, customXml/_rels/item3.xml.rels, customXml/_rels/item4.xml.rels, customXml/item1.xml, customXml/item2.xml, customXml/item3.xml, customXml/item4.xml, customXml/itemProps1.xml, customXml/itemProps2.xml, customXml/itemProps3.xml, customXml/itemProps4.xml
+SANITISE scrubbed author metadata: creator=Admin; lastModifiedBy=Nguyen Quang Minh; lastPrinted=2014-06-24T04:26:00Z; revision=3
+SANITISE updateFields=true (Word refreshes TOC/PAGE on open)

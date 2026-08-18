@@ -1,0 +1,12 @@
+File: test_format_template.docx | 57 paragraphs | 1 tables | 1 images
+Header: "v"
+Header: "51"
+
+├── [32] "DANH MỤC CÁC KÝ HIỆU, CHỮ VIẾT TẮT" (Normal)
+├── [36] "DANH MỤC CÁC HÌNH VẼ" (Normal)
+├── [43] "GIỚI THIỆU" (heading 1)
+├── [45] "CƠ SỞ LÝ THUYẾT" (heading 1)
+  ├── [46] "Tầm quan trọng dữ liệu ảnh huấn luyện trong thị giác máy tính " (heading 2)
+    ├── [51] "Thu thập dữ liệu ảnh thủ công" (heading 3)
+├── [54] "KẾT LUẬN" (heading 1)
+├── [56] "TÀI LIỆU THAM KHẢO" (heading 1)

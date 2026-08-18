@@ -1,0 +1,23 @@
+GATES for /home/minhquang/research/agentic-ai/experiments/skill-eval/iteration-2/eval-1-flattening-direct-format/with_skill/outputs/out.docx
+  OK   built by the shipped build script
+  OK   schema validate
+  OK   section count matches the template (1)
+  OK   page geometry matches per section
+  OK   OPC content types agree with the package
+  OK   no template metadata reached the output
+  OK   updateFields is on (Word refreshes TOC/PAGE on open)
+  OK   heading styles are applied (not a wall of body text)
+  OK   no dangling style references
+  OK   font vocabulary and provenance
+  OK   no placeholder tokens
+  WARN 7 literal LaTeX token(s) in the body -- expected: the build reported 2 math node(s) written as text. Say so in the report, and never call the document maths-complete
+  OK   every image reference resolves to a part that exists
+  OK   every image the build embedded is in the body (0)
+  OK   inline formatting reached the document
+  OK   role map fully matched
+  OK   the map was produced by the compiler
+  OK   role styles match the map
+  WARN typography coverage: the template uses 5 distinct sizes, the output 4. A large drop means the front matter needs roles; the output may also legitimately be more uniform than the template.
+  OK   visual contact sheet -> /home/minhquang/research/agentic-ai/experiments/skill-eval/iteration-2/eval-1-flattening-direct-format/with_skill/outputs/out.contact.png
+       READ THIS IMAGE if you can see images at all. If you cannot, that is not a build failure: report visual_verification: none and say you did not look.
+GATE PASS

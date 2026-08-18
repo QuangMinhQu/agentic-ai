@@ -1,0 +1,143 @@
+{
+  "template": "template.docx",
+  "generated": "2026-08-13",
+  "verdict": "TRUTHFUL+ROLES",
+  "definitions_truthful": true,
+  "map_required": true,
+  "note": "no content .md, selectors keyed on structural shape",
+  "styles": [
+    {
+      "id": "TplSectionTitle",
+      "name": "Tpl Section Title",
+      "basedOn": "Normal",
+      "align": "center",
+      "bold": true,
+      "measured": "cluster #4, 3 paragraphs: align=center bold=True widowControl=False"
+    },
+    {
+      "id": "TplReportTitle",
+      "name": "Tpl Report Title",
+      "basedOn": "Normal",
+      "align": "center",
+      "bold": true,
+      "measured": "cluster #5, 2 paragraphs: align=center bold=True"
+    },
+    {
+      "id": "TplResearchTitle",
+      "name": "Tpl Research Title",
+      "basedOn": "Normal",
+      "align": "center",
+      "bold": true,
+      "size": "15pt",
+      "measured": "cluster #9, 1 paragraphs: lineRule=auto align=center bold=True size=15pt size.cs=15pt lineSpacing=1.5x"
+    },
+    {
+      "id": "TplTOCHeading",
+      "name": "Tpl TOC Heading",
+      "basedOn": "Normal",
+      "align": "center",
+      "spaceBefore": "6pt",
+      "bold": true,
+      "measured": "cluster #11, 1 paragraphs: align=center spaceBefore=6pt bold=True widowControl=False"
+    },
+    {
+      "id": "TplContent",
+      "name": "Tpl Content",
+      "basedOn": "Normal",
+      "align": "justify",
+      "spaceBefore": "4pt",
+      "firstLineIndent": "28.35pt",
+      "measured": "cluster #8, 2 paragraphs: lineRule=auto align=justify spaceBefore=4pt firstLineIndent=28.35pt widowControl=False lineSpacing=1.5x"
+    }
+  ],
+  "roles": [
+    {
+      "id": "tpl-section-title",
+      "style": "Tpl Section Title",
+      "match": {
+        "block": "Header",
+        "level": 1,
+        "index": 1,
+        "align": "center",
+        "bold": true
+      },
+      "as": "para",
+      "why": "cluster #4, 3 paragraphs align=center bold=True | MỤC LỤC | DANH MỤC CÁC HÌNH VẼ"
+    },
+    {
+      "id": "tpl-report-title",
+      "style": "Tpl Report Title",
+      "match": {
+        "block": "Header",
+        "level": 1,
+        "index": 2,
+        "align": "center",
+        "bold": true
+      },
+      "as": "para",
+      "why": "cluster #5, 2 paragraphs align=center bold=True | BÁO CÁO CHUYÊN ĐỀ"
+    },
+    {
+      "id": "tpl-research-title",
+      "style": "Tpl Research Title",
+      "match": {
+        "block": "Header",
+        "level": 1,
+        "index": 3,
+        "align": "center",
+        "bold": true,
+        "size": "15pt"
+      },
+      "as": "para",
+      "why": "cluster #9, 1 paragraphs align=center bold=True size=15pt size.cs=15pt lineSpacing=1.5x | NGHIÊN CỨU VÀ ĐÁNH GIÁ PHƯƠNG PHÁP SINH DỮ LIỆU HUẤN LUYỆN S..."
+    },
+    {
+      "id": "tpl-toc-heading",
+      "style": "Tpl TOC Heading",
+      "match": {
+        "block": "Header",
+        "level": 1,
+        "index": 4,
+        "align": "center",
+        "spaceBefore": "6pt",
+        "bold": true
+      },
+      "as": "para",
+      "why": "cluster #11, 1 paragraphs align=center spaceBefore=6pt bold=True | DANH MỤC CÁC KÝ HIỆU, CHỮ VIẾT TẮT"
+    },
+    {
+      "id": "tpl-content",
+      "style": "Tpl Content",
+      "match": {
+        "block": "Para",
+        "align": "justify",
+        "spaceBefore": "4pt",
+        "firstLineIndent": "28.35pt",
+        "lineSpacing": "1.5x"
+      },
+      "as": "para",
+      "why": "cluster #8, 2 paragraphs lineRule=auto align=justify spaceBefore=4pt firstLineIndent=28.35pt lineSpacing=1.5x | Nội dung..."
+    }
+  ],
+  "compiled": {
+    "tool": "map-compiler v3",
+    "at": "2026-08-13",
+    "tool_sha": "37d7caef1ff75bf4",
+    "inputs_sha": "9b4ad54e071fdac7",
+    "body_sha": "3a978ca5405f46c0",
+    "geom": [
+      "size",
+      "align",
+      "indent",
+      "spaceBefore",
+      "spaceAfter",
+      "hangingIndent",
+      "firstLineIndent",
+      "rightIndent"
+    ],
+    "bool": [
+      "bold",
+      "italic"
+    ]
+  }
+}

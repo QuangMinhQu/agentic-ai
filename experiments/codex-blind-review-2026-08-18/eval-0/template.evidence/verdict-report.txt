@@ -1,0 +1,13 @@
+Bảng biểu - title        lineRule=auto align=center spa truthful
+List Paragraph           lineRule=auto align=both space numId=23 but 1/1 paragraphs say otherwise; size.cs=11pt but 1/1 paragraphs say otherwise
+Normal_style             lineRule=auto align=both space truthful
+header                   -                              truthful
+heading 1                lineRule=auto align=center spa numId=1 but 4/4 paragraphs say otherwise
+heading 2                lineRule=auto align=both space truthful
+heading 3                lineRule=auto align=both space truthful
+table of figures         spaceBefore=6pt indent=28.05pt truthful
+toc 1                    spaceBefore=6pt bold=true      truthful
+toc 2                    spaceBefore=6pt indent=13.9pt  truthful
+toc 3                    spaceBefore=6pt firstLineInden truthful
+
+DIRECT-FORMATTED   truthful=False  map_required=True (8 paragraphs on Normal carry real text)

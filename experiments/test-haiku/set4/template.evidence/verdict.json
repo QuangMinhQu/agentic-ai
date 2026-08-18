@@ -1,0 +1,12 @@
+{
+  "definitions_truthful": false,
+  "map_required": true,
+  "label": "DIRECT-FORMATTED",
+  "contradicted": [
+    "Normal (Web)",
+    "Văn bản nội dung"
+  ],
+  "normal_real_text": 2863,
+  "font_silent": false,
+  "font_note": "declared by: Normal (Web)"
+}

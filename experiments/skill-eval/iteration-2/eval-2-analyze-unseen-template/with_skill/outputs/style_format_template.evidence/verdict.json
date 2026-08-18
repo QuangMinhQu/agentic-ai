@@ -1,0 +1,12 @@
+{
+  "definitions_truthful": false,
+  "map_required": true,
+  "label": "DIRECT-FORMATTED",
+  "contradicted": [
+    "List Paragraph",
+    "heading 1"
+  ],
+  "normal_real_text": 67,
+  "font_silent": false,
+  "font_note": "declared by: List Paragraph, heading 2, heading 3"
+}

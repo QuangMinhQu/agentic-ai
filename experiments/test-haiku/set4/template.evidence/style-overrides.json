@@ -1,0 +1,41 @@
+{
+  "Normal (Web)": {
+    "paragraphs": 9,
+    "props": {
+      "size": {
+        "value": "10pt",
+        "n": 9
+      },
+      "align": {
+        "value": "justify",
+        "n": 9
+      }
+    }
+  },
+  "Văn bản nội dung": {
+    "paragraphs": 15,
+    "props": {
+      "size": {
+        "value": "10pt",
+        "n": 15
+      },
+      "align": {
+        "value": "center",
+        "n": 13
+      }
+    }
+  },
+  "style=": {
+    "paragraphs": 166,
+    "props": {
+      "bold": {
+        "value": "True",
+        "n": 128
+      },
+      "align": {
+        "value": "center",
+        "n": 140
+      }
+    }
+  }
+}

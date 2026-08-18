@@ -1,0 +1,83 @@
+{
+  "map": "map.candidate.json",
+  "body_sha": "7487cadbbf8154ae",
+  "tool_sha": "85628ebd1441c0f0",
+  "content_corpus": "/home/minhquang/research/agentic-ai/noidung.md",
+  "warn": [
+    "cluster #10 is skipped but differs from every role you wrote: 3 propert(ies) from the nearest (#1) -- align, contextualSpacing. Colour-only and export-noise differences are already ignored here, so this is a look the map styles nowhere. Confirm the skip reason still holds.",
+    "cluster #12 is skipped but differs from every role you wrote: 6 propert(ies) from the nearest (#1) -- align, contextualSpacing, firstLineIndent, size. Colour-only and export-noise differences are already ignored here, so this is a look the map styles nowhere. Confirm the skip reason still holds.",
+    "cluster #16 is skipped but differs from every role you wrote: 6 propert(ies) from the nearest (#2) -- contextualSpacing, firstLineIndent, spaceAfter, spaceBefore. Colour-only and export-noise differences are already ignored here, so this is a look the map styles nowhere. Confirm the skip reason still holds."
+  ],
+  "roles": [
+    {
+      "id": "heading1",
+      "style": "Tpl Heading1",
+      "why": "cluster #1, 8 paragraphs, bold + justify + 14pt + 36pt first-line indent + exact 17pt line spacing: this is the exact geometry of the template's own three numbered openers ('1. Khai quat...', '2. Thuc trang...', '3. Kien nghi...'). Keyed on the numbering DEPTH (one digit-group then a space, e.g. '1. ') rather than on `level`, because a bare `level` selector carries no pattern/section/index and the compiler counts more than one such role in a map as an ambiguous multi-fallback (`MAP REJECT: ... at most one role may be the fallback`); the digit-group pattern is a genuine structural narrowing relative to `block:\"Header\"` alone (3 of this content's 22 headers) and reaches exactly the same 3 level-1 blocks `level:1` would have",
+      "fallback": false,
+      "selects_own_cluster": false,
+      "template": {
+        "n": 0,
+        "types": {}
+      },
+      "content": {
+        "n": 3,
+        "types": {
+          "Header": 3
+        }
+      }
+    },
+    {
+      "id": "heading2",
+      "style": "Tpl Heading2",
+      "why": "cluster #14, 1 paragraph, bold + justify + 14pt + 36pt indent but AUTO 1.2x line spacing (not cluster #1's exact 17pt) -- 'Yeu cau chung:' is the template's only other bold, left-aligned label, and the nearest measured weight below the section-opener geometry. Keyed on a two-digit-group numbering prefix (e.g. '1.1. ') for the same fallback-ambiguity reason given for heading1",
+      "fallback": false,
+      "selects_own_cluster": false,
+      "template": {
+        "n": 0,
+        "types": {}
+      },
+      "content": {
+        "n": 13,
+        "types": {
+          "Header": 13
+        }
+      }
+    },
+    {
+      "id": "heading3",
+      "style": "Tpl Heading2",
+      "why": "the template measures no third distinct bold heading geometry; reuses the style role heading2 already created from cluster #14 rather than inventing an unmeasured one for this content's ### sub-subsections. Keyed on a three-digit-group numbering prefix (e.g. '2.2.1. ')",
+      "fallback": false,
+      "selects_own_cluster": null,
+      "template": {
+        "n": 0,
+        "types": {}
+      },
+      "content": {
+        "n": 6,
+        "types": {
+          "Header": 6
+        }
+      }
+    },
+    {
+      "id": "body",
+      "style": "Tpl Body",
+      "why": "cluster #2, 7 paragraphs, justify + 14pt + 36pt first-line indent + exact 17pt line spacing, NOT bold -- the template's own body/instruction paragraphs and its own typed dash-bullet lines share this exact record; the one true fallback (no pattern/section/index), last in the list, fills every ordinary paragraph no heading role claims",
+      "fallback": true,
+      "selects_own_cluster": true,
+      "template": {
+        "n": 24,
+        "types": {
+          "Para": 24
+        }
+      },
+      "content": {
+        "n": 27,
+        "types": {
+          "Para": 27
+        }
+      }
+    }
+  ]
+}

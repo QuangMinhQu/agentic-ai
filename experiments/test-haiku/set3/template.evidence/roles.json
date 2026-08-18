@@ -1,0 +1,147 @@
+{
+  "map": "map.candidate.json",
+  "body_sha": "ecf6b5ff0ca626ff",
+  "tool_sha": "99b37f992e1e193d",
+  "content_corpus": "/home/minhquang/research/agentic-ai/experiments/test-haiku/set3/noidung.md",
+  "warn": [
+    "cluster #41 declares indent=-0.25pt; officecli cannot write a negative length and rejects the whole batch, so it is clamped to 0. The measurement is kept verbatim in `measured`.",
+    "cluster #77 declares indent=-0.2pt; officecli cannot write a negative length and rejects the whole batch, so it is clamped to 0. The measurement is kept verbatim in `measured`.",
+    "cluster #73 declares indent=-0.2pt; officecli cannot write a negative length and rejects the whole batch, so it is clamped to 0. The measurement is kept verbatim in `measured`.",
+    "cluster #6 declares indent=-0.2pt; officecli cannot write a negative length and rejects the whole batch, so it is clamped to 0. The measurement is kept verbatim in `measured`."
+  ],
+  "roles": [
+    {
+      "id": "title",
+      "style": "Tpl Title",
+      "why": "cluster #43, 1 paragraph, 16pt bold left-aligned on Normal (\"Instructions for Using the Springer Nature Word Template\"): the template keeps its own title off the heading-1 style entirely, so the role demotes the document's first level-1 heading to a plain paragraph carrying this look, leaving every later `#` heading on the real `heading 1` style.",
+      "fallback": false,
+      "selects_own_cluster": false,
+      "template": {
+        "n": 1,
+        "types": {
+          "Header": 1
+        }
+      },
+      "content": {
+        "n": 1,
+        "types": {
+          "Header": 1
+        }
+      }
+    },
+    {
+      "id": "authors",
+      "style": "Tpl Authors",
+      "why": "cluster #41, 1 paragraph, bold left-aligned spaceAfter=11.4pt (\"Author Name1, Author Name2, Author Name3, Author Name4\"): the template's own worked example of the author-name line. Selector takes the first paragraph after the title, wherever the title lands.",
+      "fallback": false,
+      "selects_own_cluster": false,
+      "template": {
+        "n": 1,
+        "types": {
+          "Para": 1
+        }
+      },
+      "content": {
+        "n": 1,
+        "types": {
+          "Para": 1
+        }
+      }
+    },
+    {
+      "id": "affiliation",
+      "style": "Tpl Affiliation",
+      "why": "cluster #13, 3 paragraphs, 8.5pt indent=12.4pt (\"1Department, Institution, City, Country\"): affiliation lines are the only paragraphs in this document family that open with a digit -- `%u` was tried first but is an ASCII-only Lua class and this corpus carries non-ASCII text elsewhere (en dashes, alpha/beta symbols), so the selector keys on the leading digit alone.",
+      "fallback": false,
+      "selects_own_cluster": false,
+      "template": {
+        "n": 6,
+        "types": {
+          "Para": 6
+        }
+      },
+      "content": {
+        "n": 4,
+        "types": {
+          "Para": 4
+        }
+      }
+    },
+    {
+      "id": "abstract",
+      "style": "Tpl Abstract",
+      "why": "cluster #77, 1 paragraph, bold spaceAfter=24.1pt (\"Abstract This user manual provides instructions...\"): the template's own run-in Abstract callout is entirely bold, not just the label; `Abstract` is a fixed structural label of the genre, like the worked example's own \"Keywords\".",
+      "fallback": false,
+      "selects_own_cluster": false,
+      "template": {
+        "n": 2,
+        "types": {
+          "Para": 2
+        }
+      },
+      "content": {
+        "n": 1,
+        "types": {
+          "Para": 1
+        }
+      }
+    },
+    {
+      "id": "keywords",
+      "style": "Tpl Keywords",
+      "why": "cluster #73, 1 paragraph, bold spaceAfter=20.15pt (\"Keywords Manual, Instructions, User Guide, Word Template, Springer...\"): the template's own run-in Keywords callout, same bold-whole-paragraph convention as Abstract.",
+      "fallback": false,
+      "selects_own_cluster": false,
+      "template": {
+        "n": 2,
+        "types": {
+          "Para": 2
+        }
+      },
+      "content": {
+        "n": 1,
+        "types": {
+          "Para": 1
+        }
+      }
+    },
+    {
+      "id": "reference",
+      "style": "Tpl Reference",
+      "why": "cluster #1, 17 paragraphs, 8.5pt hangingIndent=17.65pt indent=16.95pt lineSpacing=1.0458x (\"Aaron M (1999) The future of genomics...\"): the template's own References section is set with a hanging indent; every paragraph under the content's own References heading gets it.",
+      "fallback": false,
+      "selects_own_cluster": true,
+      "template": {
+        "n": 29,
+        "types": {
+          "Para": 29
+        }
+      },
+      "content": {
+        "n": 13,
+        "types": {
+          "Para": 13
+        }
+      }
+    },
+    {
+      "id": "table-caption",
+      "style": "Tpl Caption",
+      "why": "cluster #6, 6 paragraphs, bold 8.5pt rightIndent=1.65pt (\"Fig. 3 Screenshot showing...\"): the template's caption convention for numbered figures, reused here for a numbered table caption (\"Table 1 ...\") -- the template itself never writes a \"Table N\" caption line (grep confirms 0 in its round-trip), so this selector is answered only by real content, which the compiler's own table treats as a legitimate structural quadrant.",
+      "fallback": false,
+      "selects_own_cluster": false,
+      "template": {
+        "n": 1,
+        "types": {
+          "Para": 1
+        }
+      },
+      "content": {
+        "n": 1,
+        "types": {
+          "Para": 1
+        }
+      }
+    }
+  ]
+}

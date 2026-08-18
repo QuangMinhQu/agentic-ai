@@ -1,0 +1,4021 @@
+{
+  "_meta": {
+    "purpose": "Machine-readable typographic contract for style_format_template.docx, produced by direct OOXML inspection (no vendor skill/guide used). Intended to let an automated pipeline pour new Markdown content into a document that matches this template's ACTUAL rendered conventions, not just its nominal style sheet.",
+    "source_file": "experiments/templates/style_format_template.docx",
+    "source_sha256": "0747af85067bf8c2c6f7a717115f4ce7ca09c9c324aee61041368a720a644229",
+    "analyzed_copy": "scratchpad copy only; original was never opened for writing",
+    "tools_used": [
+      "python3.13 + lxml + zipfile (primary, raw OOXML)",
+      "officecli 1.0.143 (independent cross-check)",
+      "pandoc 3.8 (independent cross-check)"
+    ],
+    "confidence_scale": {
+      "high": "Directly present in OOXML AND corroborated by a second independent tool (officecli and/or pandoc) AND/OR consistent across many body instances.",
+      "medium": "Directly present in OOXML, internally consistent, but only one tool/one small sample confirms it, or usage count in body is small (<5 instances).",
+      "low_or_untested": "Defined in styles.xml/numbering.xml but with ZERO occurrences in the actual document body -- correct as a style definition, never observed rendering in practice.",
+      "unverifiable_here": "Would require an actual Word/LibreOffice rendering pass, which this environment does not have (no soffice/libreoffice binary found; officecli's own --page-count and refresh features explicitly require a Windows+Word backend that is also unavailable here)."
+    }
+  },
+  "page": {
+    "confidence": "high",
+    "verified_by": [
+      "raw sectPr in word/document.xml"
+    ],
+    "section_count": 1,
+    "note_single_section": "Only one w:sectPr exists (the body-level trailing one) -- the whole 15-page document is one uniform section; a pipeline does not need to handle section-boundary changes in page setup.",
+    "size": {
+      "width_twips": "11906",
+      "height_twips": "16838",
+      "orientation": "portrait",
+      "resolved": "A4 portrait (21.0cm x 29.7cm)"
+    },
+    "margins_cm": {
+      "top": 2.0,
+      "right": 2.0,
+      "bottom": 2.0,
+      "left": 3.0,
+      "header": 1.25,
+      "footer": 1.25,
+      "note": "left margin (3.0cm) is wider than top/right/bottom (2.0cm each) -- classic binding-edge margin used in Vietnamese university report/thesis formatting rules. Text column width = 21.0 - 3.0 - 2.0 = 16.0cm, which matches the width most inline figures are scaled to (see images.dominant_width_cm)."
+    },
+    "columns": {
+      "num": "1",
+      "space": "708"
+    },
+    "docGrid_linePitch_twips": "360"
+  },
+  "headers_footers": {
+    "confidence": "high",
+    "verified_by": [
+      "sectPr headerReference/footerReference in document.xml",
+      "settings.xml evenAndOddHeaders element (absence)",
+      "direct text extraction of header1-3.xml/footer1-3.xml"
+    ],
+    "sectPr_declares_three_variants_each": true,
+    "but_only_default_is_actually_live": {
+      "reason": "OOXML activates the 'first' header/footer only when <w:titlePg/> is present in sectPr (it is NOT present here), and activates 'even' header/footer only when <w:evenAndOddHeaders/> is present in settings.xml (it is NOT present here -- settings.evenAndOddHeaders measured False). Both switches are off, so Word renders the 'default' header/footer on every page, and header1.xml/header3.xml/footer1.xml/footer3.xml are inert even though the relationships exist.",
+      "caveat": "This is a spec-level deduction, not a rendered screenshot -- no LibreOffice/Word engine was available in this environment to visually confirm. Treat as high-confidence but not visually verified."
+    },
+    "default_header_content": {
+      "text": "2",
+      "field_codes": [
+        "PAGE   \\* MERGEFORMAT"
+      ],
+      "drawing_count": 0
+    },
+    "default_footer_content": {
+      "text": "",
+      "field_codes": [],
+      "drawing_count": 0
+    },
+    "inactive_parts": {
+      "header1.xml (even, empty)": {
+        "text": "",
+        "field_codes": [],
+        "drawing_count": 0
+      },
+      "header3.xml (first, empty)": {
+        "text": "",
+        "field_codes": [],
+        "drawing_count": 0
+      },
+      "footer1.xml (even, empty)": {
+        "text": "",
+        "field_codes": [],
+        "drawing_count": 0
+      },
+      "footer3.xml (first, empty)": {
+        "text": "",
+        "field_codes": [],
+        "drawing_count": 0
+      }
+    },
+    "footer_is_empty_on_every_page": true,
+    "page_number_location": "top of page (in the header), via a 'PAGE  \\* MERGEFORMAT' field, not in the footer."
+  },
+  "theme": {
+    "confidence": "high",
+    "verified_by": [
+      "word/theme/theme1.xml"
+    ],
+    "name": "Office",
+    "is_stock_office_default_theme": true,
+    "colors": {
+      "dk1": {
+        "type": "sysClr",
+        "val": "windowText",
+        "lastClr": "000000"
+      },
+      "lt1": {
+        "type": "sysClr",
+        "val": "window",
+        "lastClr": "FFFFFF"
+      },
+      "dk2": {
+        "type": "srgbClr",
+        "val": "0E2841"
+      },
+      "lt2": {
+        "type": "srgbClr",
+        "val": "E8E8E8"
+      },
+      "accent1": {
+        "type": "srgbClr",
+        "val": "156082"
+      },
+      "accent2": {
+        "type": "srgbClr",
+        "val": "E97132"
+      },
+      "accent3": {
+        "type": "srgbClr",
+        "val": "196B24"
+      },
+      "accent4": {
+        "type": "srgbClr",
+        "val": "0F9ED5"
+      },
+      "accent5": {
+        "type": "srgbClr",
+        "val": "A02B93"
+      },
+      "accent6": {
+        "type": "srgbClr",
+        "val": "4EA72E"
+      },
+      "hlink": {
+        "type": "srgbClr",
+        "val": "467886"
+      },
+      "folHlink": {
+        "type": "srgbClr",
+        "val": "96607D"
+      }
+    },
+    "fonts": {
+      "name": "Office",
+      "majorFont": {
+        "latin": "Aptos Display",
+        "ea": "",
+        "cs": ""
+      },
+      "minorFont": {
+        "latin": "Aptos",
+        "ea": "",
+        "cs": ""
+      }
+    },
+    "warning": "This is Microsoft's current default 'Office' theme (2023-2024 Aptos-based refresh), used essentially unmodified. Only some named styles (Heading2, Heading4, Title) reference these theme fonts/colors via +majorHAnsi/+minorHAnsi and themeColor=accent1. Most styles that are actually EXERCISED in the body (Heading1, Heading3, Normal, ListParagraph, Header, Footer, FootnoteText) hardcode legacy fonts (Times New Roman / Cambria / Calibri) instead, and observed body content additionally overrides those style declarations with direct Times New Roman almost everywhere (see styles.observed_overrides). Net effect: changing the theme's colors/fonts in Word's Design tab would have LITTLE visible effect on this document, because most visible text does not consume theme values -- a fact a naive 'reproduce via theme swap' pipeline would get wrong."
+  },
+  "fonts": {
+    "confidence": "high",
+    "verified_by": [
+      "word/fontTable.xml",
+      "direct run-level rFonts scan of document.xml"
+    ],
+    "referenced_in_fontTable": {
+      "Times New Roman": {
+        "family": "roman",
+        "pitch": "variable",
+        "charset": "00",
+        "embedded_parts": []
+      },
+      "Courier New": {
+        "family": "modern",
+        "pitch": "fixed",
+        "charset": "00",
+        "embedded_parts": []
+      },
+      "Wingdings": {
+        "family": "auto",
+        "pitch": "variable",
+        "charset": "02",
+        "embedded_parts": []
+      },
+      "Symbol": {
+        "family": "roman",
+        "pitch": "variable",
+        "charset": "02",
+        "embedded_parts": []
+      },
+      "Calibri": {
+        "family": "swiss",
+        "pitch": "variable",
+        "charset": "00",
+        "embedded_parts": []
+      },
+      "Cordia New": {
+        "family": "swiss",
+        "pitch": "variable",
+        "charset": "DE",
+        "embedded_parts": []
+      },
+      "Angsana New": {
+        "family": "roman",
+        "pitch": "variable",
+        "charset": "DE",
+        "embedded_parts": []
+      },
+      "Aptos Display": {
+        "family": "swiss",
+        "pitch": "variable",
+        "charset": "00",
+        "embedded_parts": []
+      },
+      "DengXian Light": {
+        "family": "auto",
+        "pitch": "variable",
+        "charset": "86",
+        "embedded_parts": []
+      },
+      "Cambria": {
+        "family": "roman",
+        "pitch": "variable",
+        "charset": "00",
+        "embedded_parts": []
+      },
+      "MS Mincho": {
+        "family": "modern",
+        "pitch": "fixed",
+        "charset": "80",
+        "embedded_parts": []
+      },
+      "Aptos": {
+        "family": "swiss",
+        "pitch": "variable",
+        "charset": "00",
+        "embedded_parts": []
+      },
+      "DengXian": {
+        "family": "auto",
+        "pitch": "variable",
+        "charset": "86",
+        "embedded_parts": []
+      }
+    },
+    "embedded_font_files_present": false,
+    "risk": "No font is embedded in the package (no /word/fonts/*.fntdata parts, no <w:embedRegular> etc. children on any <w:font> -- embedded_parts is [] for all 13). Rendering fidelity on any machine that lacks Times New Roman / Cambria / Calibri / Aptos / Cordia New / Angsana New / MS Mincho / DengXian will silently substitute fonts, which can reflow the whole 15-page document (this is exactly the kind of failure that would NOT show up as an XML error -- officecli's `validate` reports the package as schema-valid regardless of font availability).",
+    "fonts_actually_load_bearing_for_reproduction": [
+      "Times New Roman (body text + all 3 heading levels as actually used)",
+      "Calibri (List Paragraph style, 2 bullet items)"
+    ],
+    "fonts_present_in_table_but_not_observed_in_used_styles_or_body": [
+      "Courier New (only inside unused bullet-level defs)",
+      "Wingdings",
+      "Symbol",
+      "Cordia New",
+      "Angsana New",
+      "Aptos Display",
+      "Aptos",
+      "DengXian Light",
+      "DengXian",
+      "Cambria (declared by Heading3 style but overridden away in both observed instances)",
+      "MS Mincho (only in the unused custom 'Body' style)"
+    ]
+  },
+  "languages": {
+    "confidence": "medium",
+    "verified_by": [
+      "direct run-level w:lang scan of document.xml body"
+    ],
+    "docDefaults_lang": {
+      "val": "en-US",
+      "eastAsia": "en-US",
+      "bidi": "ar-SA"
+    },
+    "themeFontLang": {
+      "val": "en-US",
+      "eastAsia": "zh-CN"
+    },
+    "observed_run_lang_tags": {
+      "vi-VN": 480,
+      "en-US": 192,
+      "de-DE": 9
+    },
+    "warning": "9 runs are tagged w:lang=\"de-DE\" (German). Spot-checking their text (see run_log.md) shows they are plain Vietnamese institutional-name fragments (\"Khoa\", \"Trí tuệ nhân tạo\", \"Trường Công nghệ, Đại học Kinh tế Quốc dân\") -- i.e. Word's automatic language-detection mis-tagged them; this is not real German content. Do not trust w:lang attributes in this document for locale-sensitive decisions (hyphenation, spell-check routing, font-fallback-by-script) without independent verification. Real content languages are Vietnamese (dominant) and English (section 'Abstract', some inline AI/ML acronyms)."
+  },
+  "styles": {
+    "confidence": "high_for_definitions / medium_for_observed_effective_rendering",
+    "verified_by": [
+      "word/styles.xml (full parse, all 32 <w:style> elements)",
+      "officecli view ... stats --json (independent styleDistribution + fontSizeUsage cross-check)",
+      "pandoc -t native (independent semantic-mapping cross-check: no custom-style Div/Span fallbacks were needed, confirming only built-in style names are actually exercised)"
+    ],
+    "docDefaults": {
+      "rPr": {
+        "fonts": {
+          "ascii": "Calibri",
+          "eastAsia": "Calibri",
+          "hAnsi": "Calibri",
+          "cs": "Cordia New"
+        },
+        "lang": {
+          "val": "en-US",
+          "eastAsia": "en-US",
+          "bidi": "ar-SA"
+        }
+      },
+      "pPr": {}
+    },
+    "style_type_counts": {
+      "paragraph": 15,
+      "character": 14,
+      "table": 3,
+      "numbering": 1
+    },
+    "CENTRAL_FINDING": "In this document, the named paragraph style is a weak predictor of the rendered look. 251 of 260 body paragraphs (96.5%) carry direct pPr overrides on top of their style reference, and 716+ runs carry direct rPr overrides (though many of those are Word's automatic per-run w:lang stamps, not visible formatting). For the styles a Markdown->docx pipeline would actually touch (Normal, Heading1, Heading2, Heading3), the OBSERVED effective formatting in the body diverges from the style's own declared rPr in specific, consistent, and directly verified ways -- see each role's 'declared_by_style' vs 'observed_direct_overrides' below. A pipeline that reproduces formatting by only reading styles.xml and applying named styles will NOT visually match this template; it must also apply the documented direct overrides.",
+    "roles": {
+      "title": {
+        "confidence": "low_or_untested_for_style / medium_for_observed_convention",
+        "named_style": "Title (styleId=Title)",
+        "style_usage_count_in_body": 0,
+        "declared_by_style": {
+          "pPr": {
+            "contextualSpacing": true
+          },
+          "rPr": {
+            "fonts": {
+              "ascii": "Times New Roman",
+              "eastAsia": "Times New Roman",
+              "hAnsi": "Times New Roman",
+              "cs": "Angsana New",
+              "asciiTheme": "majorHAnsi",
+              "eastAsiaTheme": "majorEastAsia",
+              "hAnsiTheme": "majorHAnsi",
+              "cstheme": "majorBidi"
+            },
+            "lang": {
+              "val": "en-GB"
+            },
+            "size_half_pt": "56",
+            "size_pt": 28.0,
+            "size_cs_half_pt": "56",
+            "char_spacing_twips": "-10",
+            "kern_half_pt": "28"
+          }
+        },
+        "actual_convention_observed_instead": {
+          "note": "The document's own cover title does NOT use the 'Title' style at all. It is 2 plain 'Normal'-styled, centered paragraphs with direct run overrides.",
+          "paragraph_style": "Normal",
+          "alignment": "center",
+          "direct_overrides": {
+            "bold": true,
+            "size_pt": 13,
+            "font": "Times New Roman (inherited from Normal, not overridden)"
+          },
+          "sample_text": "AXKI: Hệ thống chấm điểm AI có thể giải thích được / để đánh giá rủi ro tổn thương thận cấp tính"
+        },
+        "recommendation": "If a pipeline needs a document title, applying the 'Title' style will produce a LARGE (28pt) theme-font result that this template's own author never actually used anywhere. Reproducing what this template actually looks like means: Normal style, centered, bold, 13pt."
+      },
+      "heading1": {
+        "confidence": "high",
+        "named_style": "Heading1",
+        "style_usage_count_in_body": 11,
+        "declared_by_style": {
+          "pPr": {
+            "spacing": {
+              "after": "120"
+            },
+            "outline_level": "0",
+            "keepNext": true
+          },
+          "rPr": {
+            "fonts": {
+              "ascii": "Times New Roman",
+              "eastAsia": "Times New Roman",
+              "hAnsi": "Times New Roman",
+              "cs": "Angsana New"
+            },
+            "lang": {
+              "val": "en-GB"
+            },
+            "size_half_pt": "36",
+            "size_pt": 18.0
+          }
+        },
+        "declared_summary": "Times New Roman (inherited), 18pt, not bold, black, keepNext, 6pt space-after, outlineLvl=0",
+        "observed_direct_overrides": {
+          "pattern": "10 of 11 instances (all real section headings) are directly forced to 13pt bold; only the single structural heading 'Mục lục' (the ToC's own title, first Heading1 in the doc) is left at the style's true 18pt, not-bold default.",
+          "verified_by": "per-paragraph run dump, see run_log.md 'heading1 bold/size table'",
+          "effective_rendering_for_real_section_headings": {
+            "font": "Times New Roman",
+            "size_pt": 13,
+            "bold": true,
+            "color": "black (000000 or inherited)"
+          }
+        },
+        "recommendation": "For a new '# Heading' from Markdown that should look like this template's real section headings (\"1. Introduction\", \"2. ...\"), apply Heading1 style AND directly set 13pt + bold. Do not trust the style's own 18pt/non-bold declaration except for a document's single top-level structural heading like a ToC title."
+      },
+      "heading2": {
+        "confidence": "high",
+        "named_style": "Heading2",
+        "style_usage_count_in_body": 14,
+        "declared_by_style": {
+          "pPr": {
+            "spacing": {
+              "before": "40"
+            },
+            "outline_level": "1",
+            "keepNext": true,
+            "keepLines": true
+          },
+          "rPr": {
+            "fonts": {
+              "ascii": "Times New Roman",
+              "eastAsia": "Times New Roman",
+              "hAnsi": "Times New Roman",
+              "cs": "Angsana New",
+              "asciiTheme": "majorHAnsi",
+              "eastAsiaTheme": "majorEastAsia",
+              "hAnsiTheme": "majorHAnsi",
+              "cstheme": "majorBidi"
+            },
+            "lang": {
+              "val": "en-GB"
+            },
+            "size_half_pt": "26",
+            "size_pt": 13.0,
+            "size_cs_half_pt": "26",
+            "color": {
+              "val": "0F4761",
+              "themeColor": "accent1",
+              "themeShade": "BF"
+            }
+          }
+        },
+        "declared_summary": "Theme major font (Aptos Display), 13pt, not bold, color 0F4761 (accent1 shaded), keepNext+keepLines, 2pt space-before",
+        "observed_direct_overrides": {
+          "pattern": "ALL 14 of 14 instances directly override to Times New Roman + bold + black (000000/auto), overriding both the theme font AND the accent-blue color AND adding bold. Italic is additionally present on about 60% of runs (18/30) -- inconsistent, likely applied to specific sub-phrases (e.g. embedded English acronyms like 'XAI') rather than the whole heading.",
+          "verified_by": "run-level rFonts/b/color/i tally across all 14 paragraphs, cross-checked against officecli fontSizeUsage (13pt dominates at 592 occurrences vs the style-declared 12pt Normal default at 205)",
+          "effective_rendering": {
+            "font": "Times New Roman",
+            "size_pt": 13,
+            "bold": true,
+            "color": "black",
+            "italic": "inconsistent/partial, treat as untrusted signal"
+          }
+        },
+        "recommendation": "Same effective look as Heading1's real section headings: Times New Roman, 13pt, bold, black. The theme-blue/theme-font styling declared in styles.xml is not what this document shows anywhere."
+      },
+      "heading3": {
+        "confidence": "medium",
+        "named_style": "Heading3",
+        "style_usage_count_in_body": 2,
+        "declared_by_style": {
+          "pPr": {
+            "spacing": {
+              "before": "240",
+              "after": "60"
+            },
+            "outline_level": "2",
+            "keepNext": true
+          },
+          "rPr": {
+            "fonts": {
+              "ascii": "Cambria",
+              "eastAsia": "Times New Roman",
+              "hAnsi": "Cambria",
+              "cs": "Times New Roman"
+            },
+            "lang": {
+              "val": "en-GB"
+            },
+            "size_half_pt": "26",
+            "size_pt": 13.0,
+            "size_cs_half_pt": "26",
+            "b": true,
+            "bCs": true
+          }
+        },
+        "declared_summary": "Cambria, 13pt, BOLD (in style already), black, keepNext, 12pt space-before/3pt after",
+        "observed_direct_overrides": {
+          "pattern": "Both instances override the font to Times New Roman (Cambria is never actually rendered); bold and color are left to the style (which already specifies bold black), so no visible divergence there.",
+          "sample_size_caveat": "Only 2 occurrences in the whole document -- treat this as a smaller-evidence finding than Heading1/Heading2.",
+          "effective_rendering": {
+            "font": "Times New Roman",
+            "size_pt": 13,
+            "bold": true,
+            "color": "black"
+          }
+        },
+        "recommendation": "Same effective look as Heading1/Heading2: Times New Roman 13pt bold black. Font family is the only property that needed a direct override here."
+      },
+      "heading4_5_6": {
+        "confidence": "low_or_untested",
+        "named_style": "Heading4 defined; Heading5/Heading6 not defined at all",
+        "style_usage_count_in_body": 0,
+        "declared_by_style": {
+          "pPr": {
+            "spacing": {
+              "before": "40"
+            },
+            "outline_level": "3",
+            "keepNext": true,
+            "keepLines": true
+          },
+          "rPr": {
+            "fonts": {
+              "ascii": "Times New Roman",
+              "eastAsia": "Times New Roman",
+              "hAnsi": "Times New Roman",
+              "cs": "Angsana New",
+              "asciiTheme": "majorHAnsi",
+              "eastAsiaTheme": "majorEastAsia",
+              "hAnsiTheme": "majorHAnsi",
+              "cstheme": "majorBidi"
+            },
+            "lang": {
+              "val": "en-GB"
+            },
+            "size_half_pt": "24",
+            "size_pt": 12.0,
+            "i": true,
+            "iCs": true,
+            "color": {
+              "val": "0F4761",
+              "themeColor": "accent1",
+              "themeShade": "BF"
+            }
+          }
+        },
+        "warning": "Zero occurrences anywhere in the body. Everything under this key is the RAW STYLE DEFINITION ONLY -- there is no observed-rendering evidence to validate or correct it against, unlike Heading1-3. If a pipeline needs a 4th outline level, be aware it is untested territory for this template."
+      },
+      "body_paragraph": {
+        "confidence": "high",
+        "named_style": "Normal (NOT the custom 'Body' style -- see warning)",
+        "style_usage_count_in_body": "206 total incl. table cells / 83 outside tables (officecli) / 67 non-empty outside tables (this analysis)",
+        "declared_by_style": {
+          "pPr": {},
+          "rPr": {
+            "fonts": {
+              "ascii": "Times New Roman",
+              "eastAsia": "Times New Roman",
+              "hAnsi": "Times New Roman",
+              "cs": "Angsana New"
+            },
+            "lang": {
+              "val": "en-GB"
+            },
+            "size_half_pt": "24",
+            "size_pt": 12.0
+          }
+        },
+        "declared_summary": "Times New Roman, 12pt (sz=24), language en-GB, no paragraph-level formatting (pPrDefault is empty)",
+        "observed_direct_overrides": {
+          "size": "528 of 529 runs (99.8%) directly override to 13pt (sz=26). This is corroborated independently by officecli's fontSizeUsage: 592 runs at 13pt vs 205 at 12pt vs 1 at 18pt across the WHOLE document (13pt is the dominant size everywhere, not just body text).",
+          "font_family": "Not overridden -- stays Times New Roman as inherited from the style.",
+          "alignment": "43 of 67 non-empty body paragraphs (64%) are justified (jc=both); 23 (34%) are centered -- but the centered ones are concentrated in the title/author block at the very top of the document, not scattered through the body. Ordinary body prose is justified.",
+          "first_line_indent": "49 of 67 (73%) have NO first-line indent at all (flush-left blocks separated by paragraph spacing). officecli's own heuristic issue-checker independently flagged this same absence 26 times as 'Body paragraph missing first-line indent, suggestion: set to 2 characters' -- i.e. officecli's convention-checker disagrees with what this template actually does; this analysis treats the flush-left/no-indent pattern as the template's real (if unconventional-by-officecli's-heuristic) house style, not a defect, but flags the disagreement for the record.",
+          "line_spacing": "Not uniform. Dominant pattern (29 of ~66 paragraphs with explicit spacing) is w:spacing before=120 after=120 twips (6pt/6pt) with line=26 twips lineRule=atLeast. NOTE: 26 twips (~1.3pt) as an 'atLeast' MINIMUM line height is smaller than the 13pt font itself, so it is functionally a no-op -- real line height will be whatever 13pt Times New Roman naturally needs, not 1.3pt. Why the document consistently carries this specific tiny, non-binding value could not be determined from the XML alone (possibly a paste/conversion artifact); flagged as unverified provenance, not a usable formatting instruction. A secondary pattern (12 paragraphs) uses line=312 lineRule=auto (=1.3x line spacing) with the same 6pt/6pt before/after -- this one IS a real, visible instruction."
+        },
+        "effective_rendering": {
+          "font": "Times New Roman",
+          "size_pt": 13,
+          "alignment": "justified (body prose) / centered (title block only)",
+          "first_line_indent": "none (flush-left, block paragraphs)",
+          "paragraph_spacing": "approx. 6pt before/after; a secondary 1.3x-line-spacing variant also occurs"
+        },
+        "warning_unused_custom_style": "A custom paragraph style named 'Body' exists in styles.xml (based on Normal, justified, 11pt, kern=2, MS Mincho east-Asian fallback) and looks purpose-built to be the main body style -- but it has ZERO usages in the actual document. Do not assume 'Body' is the style to target; the template's real body-text convention is 'Normal' + a direct 13pt override, as measured above."
+      },
+      "list_bullet": {
+        "confidence": "medium",
+        "named_style": "ListParagraph, invoked with direct w:numPr (numId=7 -> abstractNumId=1) at ilvl=0 only",
+        "style_usage_count_in_body": 2,
+        "declared_by_style": {
+          "pPr": {
+            "spacing": {
+              "after": "200",
+              "line": "276",
+              "lineRule": "auto"
+            },
+            "indentation": {
+              "left": "720"
+            },
+            "contextualSpacing": true
+          },
+          "rPr": {
+            "fonts": {
+              "ascii": "Calibri",
+              "eastAsia": "Calibri",
+              "hAnsi": "Calibri",
+              "cs": "Times New Roman"
+            },
+            "lang": {
+              "val": "en-US"
+            },
+            "size_half_pt": "22",
+            "size_pt": 11.0,
+            "size_cs_half_pt": "22"
+          }
+        },
+        "numbering_definition_level0": {
+          "start": "2",
+          "numFmt": "bullet",
+          "lvlText": "-",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "720",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": {
+            "ascii": "Times New Roman",
+            "eastAsia": "Times New Roman",
+            "hAnsi": "Times New Roman",
+            "cs": "Times New Roman"
+          },
+          "suff": null
+        },
+        "sample_size_caveat": "Only 2 bullet paragraphs exist in the whole 15-page document, both at nesting level 0 ('-' bullet, Times New Roman). Levels 1-8 of this list (o / Wingdings-glyph / Symbol-glyph, in Courier New/Wingdings/Symbol) are defined but never exercised -- treat those deeper levels as untested.",
+        "no_direct_overrides_observed": "Unlike headings/body text, these 2 paragraphs appear to rely on the ListParagraph style as declared (Calibri 11pt) -- corroborated by officecli's fontUsage report showing a secondary Calibri count (49) alongside the dominant Times New Roman (749)."
+      },
+      "list_number_multilevel_outline": {
+        "confidence": "low_or_untested",
+        "note": "abstractNum id=3 defines a full academic '1. / 1.1. / 1.1.1. / ...' cumulative decimal-outline numbering scheme (9 levels, see numbering.abstract_numbering_definitions.3), and 5 more abstractNums define alternate decimal/alphanumeric/bullet schemes. NONE of the 9 <w:num> instances that reference these abstractNums (including the 2 -- num 3 and num 8 -- that point at the decimal-outline abstractNum 3) are referenced anywhere in the document body.",
+        "IMPORTANT_for_reproduction": "The heading numbers actually visible in this document ('1. Giới thiệu', '2.1. Nghiên cứu...') are NOT produced by this numbering machinery at all. They are literal typed characters inside separate runs of the Heading1/Heading2/Heading3 paragraphs (verified by dumping the raw runs of a '2.1.' heading: three separate <w:r> runs contain the literal text '2', '.1', '. ' immediately before the heading text run, all carrying the same direct Times-New-Roman/bold/black formatting as the heading itself). A reproduction pipeline should type literal numbering text into headings to match this template, NOT wire up Word auto-numbering via numId -- auto-numbering is defined in the package but demonstrably not how this document actually produces its visible numbers."
+      },
+      "hyperlink": {
+        "confidence": "high",
+        "named_style": "Hyperlink (character style, styleId=Hyperlink)",
+        "style_usage_count_in_body": "~31 runs carry rStyle=Hyperlink; ~30 w:hyperlink wrapper elements in body (5 are mailto: author-contact links, the rest are internal ToC entry links to _Toc bookmarks)",
+        "declared_by_style": {
+          "pPr": {},
+          "rPr": {
+            "fonts": {
+              "ascii": "Calibri",
+              "eastAsia": "Calibri",
+              "hAnsi": "Calibri",
+              "cs": "Cordia New"
+            },
+            "lang": {
+              "val": "en-US",
+              "eastAsia": "en-US",
+              "bidi": "ar-SA"
+            },
+            "underline": "single",
+            "color": {
+              "val": "0000FF"
+            }
+          }
+        },
+        "note": "This is one of the few roles where the document actually uses style-driven formatting rather than direct overrides -- hardcoded blue (0000FF, NOT theme-linked) + single underline, applied via the named character style as Word intends. FollowedHyperlink style exists (theme-linked mauve/96607D) but static XML inspection cannot show whether any link has actually been 'visited' in a rendering sense, so its use is unverifiable here.",
+        "no_HYPERLINK_or_REF_fields": "Confirmed by direct instrText scan: only TOC and PAGEREF field codes exist anywhere in document.xml. Internal/external links use <w:hyperlink> wrapper elements (anchor= or r:id=), not legacy HYPERLINK fields."
+      },
+      "table_unstyled_data_table": {
+        "confidence": "high",
+        "example": "the 7-column x 5-row model-metrics table (header row: Model / ROC-AUC / AUPRC / Precision / Recall / F1-Score / Accuracy)",
+        "tblStyle": null,
+        "note": "No named table style is referenced (tblPr has no tblStyle, and no tblBorders either). Every cell instead carries DIRECT tcBorders (single, sz=8 eighths-of-a-point=1pt, color=000000, all 4 sides) -- i.e. table borders are hand-applied per cell, not inherited from a reusable style. A pipeline reproducing an unstyled data table needs to apply per-cell 1pt black borders directly; there is no shortcut named style for it in this template.",
+        "column_widths_twips": {
+          "tblStyle": null,
+          "columns": 7,
+          "rows": 5
+        }
+      },
+      "table_grid_light": {
+        "confidence": "medium",
+        "example": "the 2-column x 44-row feature/data-dictionary table (header row: Tên đặc trưng / Ý nghĩa) in the appendix",
+        "tblStyle": "TableGridLight",
+        "declared_by_style": {
+          "pPr": {},
+          "rPr": {
+            "fonts": {
+              "ascii": "Calibri",
+              "eastAsia": "Calibri",
+              "hAnsi": "Calibri",
+              "cs": "Cordia New"
+            },
+            "lang": {
+              "val": "en-US",
+              "eastAsia": "en-US",
+              "bidi": "ar-SA"
+            }
+          }
+        },
+        "note": "This is a stock, unmodified built-in Word table style (light gray borders derived from background1/BF shade). Only 1 of 2 tables in the document uses a named table style at all.",
+        "column_widths_twips": {
+          "tblStyle": "TableGridLight",
+          "columns": 2,
+          "rows": 44
+        }
+      }
+    },
+    "raw_style_definitions_all_32": {
+      "Normal": {
+        "styleId": "Normal",
+        "type": "paragraph",
+        "name": "Normal",
+        "is_default_for_type": true,
+        "is_custom_style": false,
+        "basedOn": null,
+        "next": null,
+        "linkedStyle": null,
+        "uiPriority": null,
+        "semiHidden": false,
+        "unhideWhenUsed": false,
+        "qFormat": true,
+        "autoRedefine": false,
+        "pPr": {},
+        "rPr": {
+          "fonts": {
+            "ascii": "Times New Roman",
+            "eastAsia": "Times New Roman",
+            "hAnsi": "Times New Roman",
+            "cs": "Angsana New"
+          },
+          "size_half_pt": "24",
+          "size_pt": 12.0,
+          "lang": {
+            "val": "en-GB"
+          }
+        },
+        "effective": {
+          "pPr": {},
+          "rPr": {
+            "fonts": {
+              "ascii": "Times New Roman",
+              "eastAsia": "Times New Roman",
+              "hAnsi": "Times New Roman",
+              "cs": "Angsana New"
+            },
+            "lang": {
+              "val": "en-GB"
+            },
+            "size_half_pt": "24",
+            "size_pt": 12.0
+          }
+        }
+      },
+      "Heading1": {
+        "styleId": "Heading1",
+        "type": "paragraph",
+        "name": "heading 1",
+        "is_default_for_type": false,
+        "is_custom_style": false,
+        "basedOn": "Normal",
+        "next": "Normal",
+        "linkedStyle": "Heading1Char",
+        "uiPriority": null,
+        "semiHidden": false,
+        "unhideWhenUsed": false,
+        "qFormat": true,
+        "autoRedefine": false,
+        "pPr": {
+          "spacing": {
+            "after": "120"
+          },
+          "outline_level": "0",
+          "keepNext": true
+        },
+        "rPr": {
+          "size_half_pt": "36",
+          "size_pt": 18.0
+        },
+        "effective": {
+          "pPr": {
+            "spacing": {
+              "after": "120"
+            },
+            "outline_level": "0",
+            "keepNext": true
+          },
+          "rPr": {
+            "fonts": {
+              "ascii": "Times New Roman",
+              "eastAsia": "Times New Roman",
+              "hAnsi": "Times New Roman",
+              "cs": "Angsana New"
+            },
+            "lang": {
+              "val": "en-GB"
+            },
+            "size_half_pt": "36",
+            "size_pt": 18.0
+          }
+        }
+      },
+      "Heading2": {
+        "styleId": "Heading2",
+        "type": "paragraph",
+        "name": "heading 2",
+        "is_default_for_type": false,
+        "is_custom_style": false,
+        "basedOn": "Normal",
+        "next": "Normal",
+        "linkedStyle": "Heading2Char",
+        "uiPriority": "9",
+        "semiHidden": false,
+        "unhideWhenUsed": true,
+        "qFormat": true,
+        "autoRedefine": false,
+        "pPr": {
+          "spacing": {
+            "before": "40"
+          },
+          "outline_level": "1",
+          "keepNext": true,
+          "keepLines": true
+        },
+        "rPr": {
+          "fonts": {
+            "asciiTheme": "majorHAnsi",
+            "eastAsiaTheme": "majorEastAsia",
+            "hAnsiTheme": "majorHAnsi",
+            "cstheme": "majorBidi"
+          },
+          "size_half_pt": "26",
+          "size_pt": 13.0,
+          "size_cs_half_pt": "26",
+          "color": {
+            "val": "0F4761",
+            "themeColor": "accent1",
+            "themeShade": "BF"
+          }
+        },
+        "effective": {
+          "pPr": {
+            "spacing": {
+              "before": "40"
+            },
+            "outline_level": "1",
+            "keepNext": true,
+            "keepLines": true
+          },
+          "rPr": {
+            "fonts": {
+              "ascii": "Times New Roman",
+              "eastAsia": "Times New Roman",
+              "hAnsi": "Times New Roman",
+              "cs": "Angsana New",
+              "asciiTheme": "majorHAnsi",
+              "eastAsiaTheme": "majorEastAsia",
+              "hAnsiTheme": "majorHAnsi",
+              "cstheme": "majorBidi"
+            },
+            "lang": {
+              "val": "en-GB"
+            },
+            "size_half_pt": "26",
+            "size_pt": 13.0,
+            "size_cs_half_pt": "26",
+            "color": {
+              "val": "0F4761",
+              "themeColor": "accent1",
+              "themeShade": "BF"
+            }
+          }
+        }
+      },
+      "Heading3": {
+        "styleId": "Heading3",
+        "type": "paragraph",
+        "name": "heading 3",
+        "is_default_for_type": false,
+        "is_custom_style": false,
+        "basedOn": "Normal",
+        "next": "Normal",
+        "linkedStyle": "Heading3Char",
+        "uiPriority": "9",
+        "semiHidden": true,
+        "unhideWhenUsed": true,
+        "qFormat": true,
+        "autoRedefine": false,
+        "pPr": {
+          "spacing": {
+            "before": "240",
+            "after": "60"
+          },
+          "outline_level": "2",
+          "keepNext": true
+        },
+        "rPr": {
+          "fonts": {
+            "ascii": "Cambria",
+            "hAnsi": "Cambria",
+            "cs": "Times New Roman"
+          },
+          "size_half_pt": "26",
+          "size_pt": 13.0,
+          "size_cs_half_pt": "26",
+          "b": true,
+          "bCs": true
+        },
+        "effective": {
+          "pPr": {
+            "spacing": {
+              "before": "240",
+              "after": "60"
+            },
+            "outline_level": "2",
+            "keepNext": true
+          },
+          "rPr": {
+            "fonts": {
+              "ascii": "Cambria",
+              "eastAsia": "Times New Roman",
+              "hAnsi": "Cambria",
+              "cs": "Times New Roman"
+            },
+            "lang": {
+              "val": "en-GB"
+            },
+            "size_half_pt": "26",
+            "size_pt": 13.0,
+            "size_cs_half_pt": "26",
+            "b": true,
+            "bCs": true
+          }
+        }
+      },
+      "Heading4": {
+        "styleId": "Heading4",
+        "type": "paragraph",
+        "name": "heading 4",
+        "is_default_for_type": false,
+        "is_custom_style": false,
+        "basedOn": "Normal",
+        "next": "Normal",
+        "linkedStyle": "Heading4Char",
+        "uiPriority": "9",
+        "semiHidden": true,
+        "unhideWhenUsed": true,
+        "qFormat": true,
+        "autoRedefine": false,
+        "pPr": {
+          "spacing": {
+            "before": "40"
+          },
+          "outline_level": "3",
+          "keepNext": true,
+          "keepLines": true
+        },
+        "rPr": {
+          "fonts": {
+            "asciiTheme": "majorHAnsi",
+            "eastAsiaTheme": "majorEastAsia",
+            "hAnsiTheme": "majorHAnsi",
+            "cstheme": "majorBidi"
+          },
+          "i": true,
+          "iCs": true,
+          "color": {
+            "val": "0F4761",
+            "themeColor": "accent1",
+            "themeShade": "BF"
+          }
+        },
+        "effective": {
+          "pPr": {
+            "spacing": {
+              "before": "40"
+            },
+            "outline_level": "3",
+            "keepNext": true,
+            "keepLines": true
+          },
+          "rPr": {
+            "fonts": {
+              "ascii": "Times New Roman",
+              "eastAsia": "Times New Roman",
+              "hAnsi": "Times New Roman",
+              "cs": "Angsana New",
+              "asciiTheme": "majorHAnsi",
+              "eastAsiaTheme": "majorEastAsia",
+              "hAnsiTheme": "majorHAnsi",
+              "cstheme": "majorBidi"
+            },
+            "lang": {
+              "val": "en-GB"
+            },
+            "size_half_pt": "24",
+            "size_pt": 12.0,
+            "i": true,
+            "iCs": true,
+            "color": {
+              "val": "0F4761",
+              "themeColor": "accent1",
+              "themeShade": "BF"
+            }
+          }
+        }
+      },
+      "DefaultParagraphFont": {
+        "styleId": "DefaultParagraphFont",
+        "type": "character",
+        "name": "Default Paragraph Font",
+        "is_default_for_type": true,
+        "is_custom_style": false,
+        "basedOn": null,
+        "next": null,
+        "linkedStyle": null,
+        "uiPriority": "1",
+        "semiHidden": true,
+        "unhideWhenUsed": true,
+        "qFormat": false,
+        "autoRedefine": false,
+        "pPr": {},
+        "rPr": {},
+        "effective": {
+          "pPr": {},
+          "rPr": {
+            "fonts": {
+              "ascii": "Calibri",
+              "eastAsia": "Calibri",
+              "hAnsi": "Calibri",
+              "cs": "Cordia New"
+            },
+            "lang": {
+              "val": "en-US",
+              "eastAsia": "en-US",
+              "bidi": "ar-SA"
+            }
+          }
+        }
+      },
+      "TableNormal": {
+        "styleId": "TableNormal",
+        "type": "table",
+        "name": "Normal Table",
+        "is_default_for_type": true,
+        "is_custom_style": false,
+        "basedOn": null,
+        "next": null,
+        "linkedStyle": null,
+        "uiPriority": "99",
+        "semiHidden": true,
+        "unhideWhenUsed": true,
+        "qFormat": false,
+        "autoRedefine": false,
+        "pPr": {},
+        "rPr": {},
+        "tblPr": {
+          "cell_margin_twips": {
+            "top": "0",
+            "left": "108",
+            "bottom": "0",
+            "right": "108"
+          },
+          "table_indent_twips": "0"
+        },
+        "effective": {
+          "pPr": {},
+          "rPr": {
+            "fonts": {
+              "ascii": "Calibri",
+              "eastAsia": "Calibri",
+              "hAnsi": "Calibri",
+              "cs": "Cordia New"
+            },
+            "lang": {
+              "val": "en-US",
+              "eastAsia": "en-US",
+              "bidi": "ar-SA"
+            }
+          }
+        }
+      },
+      "NoList": {
+        "styleId": "NoList",
+        "type": "numbering",
+        "name": "No List",
+        "is_default_for_type": true,
+        "is_custom_style": false,
+        "basedOn": null,
+        "next": null,
+        "linkedStyle": null,
+        "uiPriority": "99",
+        "semiHidden": true,
+        "unhideWhenUsed": true,
+        "qFormat": false,
+        "autoRedefine": false,
+        "pPr": {},
+        "rPr": {},
+        "effective": {
+          "pPr": {},
+          "rPr": {
+            "fonts": {
+              "ascii": "Calibri",
+              "eastAsia": "Calibri",
+              "hAnsi": "Calibri",
+              "cs": "Cordia New"
+            },
+            "lang": {
+              "val": "en-US",
+              "eastAsia": "en-US",
+              "bidi": "ar-SA"
+            }
+          }
+        }
+      },
+      "Heading1Char": {
+        "styleId": "Heading1Char",
+        "type": "character",
+        "name": "Heading 1 Char",
+        "is_default_for_type": false,
+        "is_custom_style": true,
+        "basedOn": null,
+        "next": null,
+        "linkedStyle": "Heading1",
+        "uiPriority": null,
+        "semiHidden": false,
+        "unhideWhenUsed": false,
+        "qFormat": false,
+        "autoRedefine": false,
+        "pPr": {},
+        "rPr": {
+          "fonts": {
+            "ascii": "Times New Roman",
+            "eastAsia": "Times New Roman",
+            "hAnsi": "Times New Roman",
+            "cs": "Angsana New"
+          },
+          "size_half_pt": "36",
+          "size_pt": 18.0,
+          "size_cs_half_pt": "20",
+          "lang": {
+            "val": "en-GB",
+            "bidi": "ar-SA"
+          }
+        },
+        "effective": {
+          "pPr": {},
+          "rPr": {
+            "fonts": {
+              "ascii": "Times New Roman",
+              "eastAsia": "Times New Roman",
+              "hAnsi": "Times New Roman",
+              "cs": "Angsana New"
+            },
+            "lang": {
+              "val": "en-GB",
+              "bidi": "ar-SA"
+            },
+            "size_half_pt": "36",
+            "size_pt": 18.0,
+            "size_cs_half_pt": "20"
+          }
+        }
+      },
+      "Hyperlink": {
+        "styleId": "Hyperlink",
+        "type": "character",
+        "name": "Hyperlink",
+        "is_default_for_type": false,
+        "is_custom_style": false,
+        "basedOn": null,
+        "next": null,
+        "linkedStyle": null,
+        "uiPriority": "99",
+        "semiHidden": false,
+        "unhideWhenUsed": false,
+        "qFormat": false,
+        "autoRedefine": false,
+        "pPr": {},
+        "rPr": {
+          "underline": "single",
+          "color": {
+            "val": "0000FF"
+          }
+        },
+        "effective": {
+          "pPr": {},
+          "rPr": {
+            "fonts": {
+              "ascii": "Calibri",
+              "eastAsia": "Calibri",
+              "hAnsi": "Calibri",
+              "cs": "Cordia New"
+            },
+            "lang": {
+              "val": "en-US",
+              "eastAsia": "en-US",
+              "bidi": "ar-SA"
+            },
+            "underline": "single",
+            "color": {
+              "val": "0000FF"
+            }
+          }
+        }
+      },
+      "Body": {
+        "styleId": "Body",
+        "type": "paragraph",
+        "name": "Body",
+        "is_default_for_type": false,
+        "is_custom_style": true,
+        "basedOn": "Normal",
+        "next": null,
+        "linkedStyle": null,
+        "uiPriority": null,
+        "semiHidden": false,
+        "unhideWhenUsed": false,
+        "qFormat": false,
+        "autoRedefine": false,
+        "pPr": {
+          "alignment": "both",
+          "widowControl": false
+        },
+        "rPr": {
+          "fonts": {
+            "eastAsia": "MS Mincho"
+          },
+          "size_half_pt": "22",
+          "size_pt": 11.0,
+          "size_cs_half_pt": "22",
+          "kern_half_pt": "2",
+          "lang": {
+            "val": "en-US",
+            "eastAsia": "ja-JP"
+          }
+        },
+        "effective": {
+          "pPr": {
+            "alignment": "both",
+            "widowControl": false
+          },
+          "rPr": {
+            "fonts": {
+              "ascii": "Times New Roman",
+              "eastAsia": "MS Mincho",
+              "hAnsi": "Times New Roman",
+              "cs": "Angsana New"
+            },
+            "lang": {
+              "val": "en-US",
+              "eastAsia": "ja-JP"
+            },
+            "size_half_pt": "22",
+            "size_pt": 11.0,
+            "size_cs_half_pt": "22",
+            "kern_half_pt": "2"
+          }
+        }
+      },
+      "FootnoteReference": {
+        "styleId": "FootnoteReference",
+        "type": "character",
+        "name": "footnote reference",
+        "is_default_for_type": false,
+        "is_custom_style": false,
+        "basedOn": null,
+        "next": null,
+        "linkedStyle": null,
+        "uiPriority": null,
+        "semiHidden": false,
+        "unhideWhenUsed": false,
+        "qFormat": false,
+        "autoRedefine": false,
+        "pPr": {},
+        "rPr": {
+          "vert_align": "superscript"
+        },
+        "effective": {
+          "pPr": {},
+          "rPr": {
+            "fonts": {
+              "ascii": "Calibri",
+              "eastAsia": "Calibri",
+              "hAnsi": "Calibri",
+              "cs": "Cordia New"
+            },
+            "lang": {
+              "val": "en-US",
+              "eastAsia": "en-US",
+              "bidi": "ar-SA"
+            },
+            "vert_align": "superscript"
+          }
+        }
+      },
+      "font81": {
+        "styleId": "font81",
+        "type": "character",
+        "name": "font81",
+        "is_default_for_type": false,
+        "is_custom_style": true,
+        "basedOn": null,
+        "next": null,
+        "linkedStyle": null,
+        "uiPriority": null,
+        "semiHidden": false,
+        "unhideWhenUsed": false,
+        "qFormat": false,
+        "autoRedefine": false,
+        "pPr": {},
+        "rPr": {
+          "size_half_pt": "14",
+          "size_pt": 7.0,
+          "size_cs_half_pt": "14"
+        },
+        "effective": {
+          "pPr": {},
+          "rPr": {
+            "fonts": {
+              "ascii": "Calibri",
+              "eastAsia": "Calibri",
+              "hAnsi": "Calibri",
+              "cs": "Cordia New"
+            },
+            "lang": {
+              "val": "en-US",
+              "eastAsia": "en-US",
+              "bidi": "ar-SA"
+            },
+            "size_half_pt": "14",
+            "size_pt": 7.0,
+            "size_cs_half_pt": "14"
+          }
+        }
+      },
+      "TableGrid": {
+        "styleId": "TableGrid",
+        "type": "table",
+        "name": "Table Grid",
+        "is_default_for_type": false,
+        "is_custom_style": false,
+        "basedOn": "TableNormal",
+        "next": null,
+        "linkedStyle": null,
+        "uiPriority": "59",
+        "semiHidden": false,
+        "unhideWhenUsed": false,
+        "qFormat": false,
+        "autoRedefine": false,
+        "pPr": {},
+        "rPr": {},
+        "tblPr": {
+          "borders": {
+            "top": {
+              "val": "single",
+              "sz": "4",
+              "space": "0",
+              "color": "auto"
+            },
+            "left": {
+              "val": "single",
+              "sz": "4",
+              "space": "0",
+              "color": "auto"
+            },
+            "bottom": {
+              "val": "single",
+              "sz": "4",
+              "space": "0",
+              "color": "auto"
+            },
+            "right": {
+              "val": "single",
+              "sz": "4",
+              "space": "0",
+              "color": "auto"
+            },
+            "insideH": {
+              "val": "single",
+              "sz": "4",
+              "space": "0",
+              "color": "auto"
+            },
+            "insideV": {
+              "val": "single",
+              "sz": "4",
+              "space": "0",
+              "color": "auto"
+            }
+          }
+        },
+        "effective": {
+          "pPr": {},
+          "rPr": {
+            "fonts": {
+              "ascii": "Calibri",
+              "eastAsia": "Calibri",
+              "hAnsi": "Calibri",
+              "cs": "Cordia New"
+            },
+            "lang": {
+              "val": "en-US",
+              "eastAsia": "en-US",
+              "bidi": "ar-SA"
+            }
+          }
+        }
+      },
+      "Header": {
+        "styleId": "Header",
+        "type": "paragraph",
+        "name": "header",
+        "is_default_for_type": false,
+        "is_custom_style": false,
+        "basedOn": "Normal",
+        "next": null,
+        "linkedStyle": "HeaderChar",
+        "uiPriority": "99",
+        "semiHidden": false,
+        "unhideWhenUsed": true,
+        "qFormat": false,
+        "autoRedefine": false,
+        "pPr": {
+          "tabs": [
+            {
+              "val": "center",
+              "pos": "4513",
+              "leader": null
+            },
+            {
+              "val": "right",
+              "pos": "9026",
+              "leader": null
+            }
+          ]
+        },
+        "rPr": {},
+        "effective": {
+          "pPr": {
+            "tabs": [
+              {
+                "val": "center",
+                "pos": "4513",
+                "leader": null
+              },
+              {
+                "val": "right",
+                "pos": "9026",
+                "leader": null
+              }
+            ]
+          },
+          "rPr": {
+            "fonts": {
+              "ascii": "Times New Roman",
+              "eastAsia": "Times New Roman",
+              "hAnsi": "Times New Roman",
+              "cs": "Angsana New"
+            },
+            "lang": {
+              "val": "en-GB"
+            },
+            "size_half_pt": "24",
+            "size_pt": 12.0
+          }
+        }
+      },
+      "HeaderChar": {
+        "styleId": "HeaderChar",
+        "type": "character",
+        "name": "Header Char",
+        "is_default_for_type": false,
+        "is_custom_style": true,
+        "basedOn": null,
+        "next": null,
+        "linkedStyle": "Header",
+        "uiPriority": "99",
+        "semiHidden": false,
+        "unhideWhenUsed": false,
+        "qFormat": false,
+        "autoRedefine": false,
+        "pPr": {},
+        "rPr": {
+          "fonts": {
+            "ascii": "Times New Roman",
+            "eastAsia": "Times New Roman",
+            "hAnsi": "Times New Roman",
+            "cs": "Angsana New"
+          },
+          "size_half_pt": "24",
+          "size_pt": 12.0,
+          "size_cs_half_pt": "20",
+          "lang": {
+            "val": "en-GB",
+            "bidi": "ar-SA"
+          }
+        },
+        "effective": {
+          "pPr": {},
+          "rPr": {
+            "fonts": {
+              "ascii": "Times New Roman",
+              "eastAsia": "Times New Roman",
+              "hAnsi": "Times New Roman",
+              "cs": "Angsana New"
+            },
+            "lang": {
+              "val": "en-GB",
+              "bidi": "ar-SA"
+            },
+            "size_half_pt": "24",
+            "size_pt": 12.0,
+            "size_cs_half_pt": "20"
+          }
+        }
+      },
+      "Footer": {
+        "styleId": "Footer",
+        "type": "paragraph",
+        "name": "footer",
+        "is_default_for_type": false,
+        "is_custom_style": false,
+        "basedOn": "Normal",
+        "next": null,
+        "linkedStyle": "FooterChar",
+        "uiPriority": "99",
+        "semiHidden": false,
+        "unhideWhenUsed": true,
+        "qFormat": false,
+        "autoRedefine": false,
+        "pPr": {
+          "tabs": [
+            {
+              "val": "center",
+              "pos": "4513",
+              "leader": null
+            },
+            {
+              "val": "right",
+              "pos": "9026",
+              "leader": null
+            }
+          ]
+        },
+        "rPr": {},
+        "effective": {
+          "pPr": {
+            "tabs": [
+              {
+                "val": "center",
+                "pos": "4513",
+                "leader": null
+              },
+              {
+                "val": "right",
+                "pos": "9026",
+                "leader": null
+              }
+            ]
+          },
+          "rPr": {
+            "fonts": {
+              "ascii": "Times New Roman",
+              "eastAsia": "Times New Roman",
+              "hAnsi": "Times New Roman",
+              "cs": "Angsana New"
+            },
+            "lang": {
+              "val": "en-GB"
+            },
+            "size_half_pt": "24",
+            "size_pt": 12.0
+          }
+        }
+      },
+      "FooterChar": {
+        "styleId": "FooterChar",
+        "type": "character",
+        "name": "Footer Char",
+        "is_default_for_type": false,
+        "is_custom_style": true,
+        "basedOn": null,
+        "next": null,
+        "linkedStyle": "Footer",
+        "uiPriority": "99",
+        "semiHidden": false,
+        "unhideWhenUsed": false,
+        "qFormat": false,
+        "autoRedefine": false,
+        "pPr": {},
+        "rPr": {
+          "fonts": {
+            "ascii": "Times New Roman",
+            "eastAsia": "Times New Roman",
+            "hAnsi": "Times New Roman",
+            "cs": "Angsana New"
+          },
+          "size_half_pt": "24",
+          "size_pt": 12.0,
+          "size_cs_half_pt": "20",
+          "lang": {
+            "val": "en-GB",
+            "bidi": "ar-SA"
+          }
+        },
+        "effective": {
+          "pPr": {},
+          "rPr": {
+            "fonts": {
+              "ascii": "Times New Roman",
+              "eastAsia": "Times New Roman",
+              "hAnsi": "Times New Roman",
+              "cs": "Angsana New"
+            },
+            "lang": {
+              "val": "en-GB",
+              "bidi": "ar-SA"
+            },
+            "size_half_pt": "24",
+            "size_pt": 12.0,
+            "size_cs_half_pt": "20"
+          }
+        }
+      },
+      "NormalWeb": {
+        "styleId": "NormalWeb",
+        "type": "paragraph",
+        "name": "Normal (Web)",
+        "is_default_for_type": false,
+        "is_custom_style": false,
+        "basedOn": "Normal",
+        "next": null,
+        "linkedStyle": null,
+        "uiPriority": "99",
+        "semiHidden": false,
+        "unhideWhenUsed": false,
+        "qFormat": false,
+        "autoRedefine": false,
+        "pPr": {
+          "spacing": {
+            "before": "90",
+            "after": "180"
+          }
+        },
+        "rPr": {
+          "fonts": {
+            "cs": "Times New Roman"
+          },
+          "size_cs_half_pt": "24",
+          "lang": {
+            "val": "en-US"
+          }
+        },
+        "effective": {
+          "pPr": {
+            "spacing": {
+              "before": "90",
+              "after": "180"
+            }
+          },
+          "rPr": {
+            "fonts": {
+              "ascii": "Times New Roman",
+              "eastAsia": "Times New Roman",
+              "hAnsi": "Times New Roman",
+              "cs": "Times New Roman"
+            },
+            "lang": {
+              "val": "en-US"
+            },
+            "size_half_pt": "24",
+            "size_pt": 12.0,
+            "size_cs_half_pt": "24"
+          }
+        }
+      },
+      "Heading3Char": {
+        "styleId": "Heading3Char",
+        "type": "character",
+        "name": "Heading 3 Char",
+        "is_default_for_type": false,
+        "is_custom_style": true,
+        "basedOn": null,
+        "next": null,
+        "linkedStyle": "Heading3",
+        "uiPriority": "9",
+        "semiHidden": true,
+        "unhideWhenUsed": false,
+        "qFormat": false,
+        "autoRedefine": false,
+        "pPr": {},
+        "rPr": {
+          "fonts": {
+            "ascii": "Cambria",
+            "eastAsia": "Times New Roman",
+            "hAnsi": "Cambria",
+            "cs": "Times New Roman"
+          },
+          "size_half_pt": "26",
+          "size_pt": 13.0,
+          "size_cs_half_pt": "26",
+          "b": true,
+          "bCs": true,
+          "lang": {
+            "val": "en-GB"
+          }
+        },
+        "effective": {
+          "pPr": {},
+          "rPr": {
+            "fonts": {
+              "ascii": "Cambria",
+              "eastAsia": "Times New Roman",
+              "hAnsi": "Cambria",
+              "cs": "Times New Roman"
+            },
+            "lang": {
+              "val": "en-GB"
+            },
+            "size_half_pt": "26",
+            "size_pt": 13.0,
+            "size_cs_half_pt": "26",
+            "b": true,
+            "bCs": true
+          }
+        }
+      },
+      "ListParagraph": {
+        "styleId": "ListParagraph",
+        "type": "paragraph",
+        "name": "List Paragraph",
+        "is_default_for_type": false,
+        "is_custom_style": false,
+        "basedOn": "Normal",
+        "next": null,
+        "linkedStyle": null,
+        "uiPriority": "34",
+        "semiHidden": false,
+        "unhideWhenUsed": false,
+        "qFormat": true,
+        "autoRedefine": false,
+        "pPr": {
+          "spacing": {
+            "after": "200",
+            "line": "276",
+            "lineRule": "auto"
+          },
+          "indentation": {
+            "left": "720"
+          },
+          "contextualSpacing": true
+        },
+        "rPr": {
+          "fonts": {
+            "ascii": "Calibri",
+            "eastAsia": "Calibri",
+            "hAnsi": "Calibri",
+            "cs": "Times New Roman"
+          },
+          "size_half_pt": "22",
+          "size_pt": 11.0,
+          "size_cs_half_pt": "22",
+          "lang": {
+            "val": "en-US"
+          }
+        },
+        "effective": {
+          "pPr": {
+            "spacing": {
+              "after": "200",
+              "line": "276",
+              "lineRule": "auto"
+            },
+            "indentation": {
+              "left": "720"
+            },
+            "contextualSpacing": true
+          },
+          "rPr": {
+            "fonts": {
+              "ascii": "Calibri",
+              "eastAsia": "Calibri",
+              "hAnsi": "Calibri",
+              "cs": "Times New Roman"
+            },
+            "lang": {
+              "val": "en-US"
+            },
+            "size_half_pt": "22",
+            "size_pt": 11.0,
+            "size_cs_half_pt": "22"
+          }
+        }
+      },
+      "FollowedHyperlink": {
+        "styleId": "FollowedHyperlink",
+        "type": "character",
+        "name": "FollowedHyperlink",
+        "is_default_for_type": false,
+        "is_custom_style": false,
+        "basedOn": "DefaultParagraphFont",
+        "next": null,
+        "linkedStyle": null,
+        "uiPriority": "99",
+        "semiHidden": true,
+        "unhideWhenUsed": true,
+        "qFormat": false,
+        "autoRedefine": false,
+        "pPr": {},
+        "rPr": {
+          "underline": "single",
+          "color": {
+            "val": "96607D",
+            "themeColor": "followedHyperlink"
+          }
+        },
+        "effective": {
+          "pPr": {},
+          "rPr": {
+            "fonts": {
+              "ascii": "Calibri",
+              "eastAsia": "Calibri",
+              "hAnsi": "Calibri",
+              "cs": "Cordia New"
+            },
+            "lang": {
+              "val": "en-US",
+              "eastAsia": "en-US",
+              "bidi": "ar-SA"
+            },
+            "underline": "single",
+            "color": {
+              "val": "96607D",
+              "themeColor": "followedHyperlink"
+            }
+          }
+        }
+      },
+      "Heading4Char": {
+        "styleId": "Heading4Char",
+        "type": "character",
+        "name": "Heading 4 Char",
+        "is_default_for_type": false,
+        "is_custom_style": true,
+        "basedOn": "DefaultParagraphFont",
+        "next": null,
+        "linkedStyle": "Heading4",
+        "uiPriority": "9",
+        "semiHidden": true,
+        "unhideWhenUsed": false,
+        "qFormat": false,
+        "autoRedefine": false,
+        "pPr": {},
+        "rPr": {
+          "fonts": {
+            "asciiTheme": "majorHAnsi",
+            "eastAsiaTheme": "majorEastAsia",
+            "hAnsiTheme": "majorHAnsi",
+            "cstheme": "majorBidi"
+          },
+          "size_half_pt": "24",
+          "size_pt": 12.0,
+          "i": true,
+          "iCs": true,
+          "color": {
+            "val": "0F4761",
+            "themeColor": "accent1",
+            "themeShade": "BF"
+          },
+          "lang": {
+            "val": "en-GB"
+          }
+        },
+        "effective": {
+          "pPr": {},
+          "rPr": {
+            "fonts": {
+              "ascii": "Calibri",
+              "eastAsia": "Calibri",
+              "hAnsi": "Calibri",
+              "cs": "Cordia New",
+              "asciiTheme": "majorHAnsi",
+              "eastAsiaTheme": "majorEastAsia",
+              "hAnsiTheme": "majorHAnsi",
+              "cstheme": "majorBidi"
+            },
+            "lang": {
+              "val": "en-GB"
+            },
+            "size_half_pt": "24",
+            "size_pt": 12.0,
+            "i": true,
+            "iCs": true,
+            "color": {
+              "val": "0F4761",
+              "themeColor": "accent1",
+              "themeShade": "BF"
+            }
+          }
+        }
+      },
+      "Strong": {
+        "styleId": "Strong",
+        "type": "character",
+        "name": "Strong",
+        "is_default_for_type": false,
+        "is_custom_style": false,
+        "basedOn": "DefaultParagraphFont",
+        "next": null,
+        "linkedStyle": null,
+        "uiPriority": "22",
+        "semiHidden": false,
+        "unhideWhenUsed": false,
+        "qFormat": true,
+        "autoRedefine": false,
+        "pPr": {},
+        "rPr": {
+          "b": true,
+          "bCs": true
+        },
+        "effective": {
+          "pPr": {},
+          "rPr": {
+            "fonts": {
+              "ascii": "Calibri",
+              "eastAsia": "Calibri",
+              "hAnsi": "Calibri",
+              "cs": "Cordia New"
+            },
+            "lang": {
+              "val": "en-US",
+              "eastAsia": "en-US",
+              "bidi": "ar-SA"
+            },
+            "b": true,
+            "bCs": true
+          }
+        }
+      },
+      "Heading2Char": {
+        "styleId": "Heading2Char",
+        "type": "character",
+        "name": "Heading 2 Char",
+        "is_default_for_type": false,
+        "is_custom_style": true,
+        "basedOn": "DefaultParagraphFont",
+        "next": null,
+        "linkedStyle": "Heading2",
+        "uiPriority": "9",
+        "semiHidden": false,
+        "unhideWhenUsed": false,
+        "qFormat": false,
+        "autoRedefine": false,
+        "pPr": {},
+        "rPr": {
+          "fonts": {
+            "asciiTheme": "majorHAnsi",
+            "eastAsiaTheme": "majorEastAsia",
+            "hAnsiTheme": "majorHAnsi",
+            "cstheme": "majorBidi"
+          },
+          "size_half_pt": "26",
+          "size_pt": 13.0,
+          "size_cs_half_pt": "26",
+          "color": {
+            "val": "0F4761",
+            "themeColor": "accent1",
+            "themeShade": "BF"
+          },
+          "lang": {
+            "val": "en-GB"
+          }
+        },
+        "effective": {
+          "pPr": {},
+          "rPr": {
+            "fonts": {
+              "ascii": "Calibri",
+              "eastAsia": "Calibri",
+              "hAnsi": "Calibri",
+              "cs": "Cordia New",
+              "asciiTheme": "majorHAnsi",
+              "eastAsiaTheme": "majorEastAsia",
+              "hAnsiTheme": "majorHAnsi",
+              "cstheme": "majorBidi"
+            },
+            "lang": {
+              "val": "en-GB"
+            },
+            "size_half_pt": "26",
+            "size_pt": 13.0,
+            "size_cs_half_pt": "26",
+            "color": {
+              "val": "0F4761",
+              "themeColor": "accent1",
+              "themeShade": "BF"
+            }
+          }
+        }
+      },
+      "TOC1": {
+        "styleId": "TOC1",
+        "type": "paragraph",
+        "name": "toc 1",
+        "is_default_for_type": false,
+        "is_custom_style": false,
+        "basedOn": "Normal",
+        "next": "Normal",
+        "linkedStyle": null,
+        "uiPriority": "39",
+        "semiHidden": false,
+        "unhideWhenUsed": true,
+        "qFormat": false,
+        "autoRedefine": true,
+        "pPr": {
+          "spacing": {
+            "after": "100"
+          }
+        },
+        "rPr": {},
+        "effective": {
+          "pPr": {
+            "spacing": {
+              "after": "100"
+            }
+          },
+          "rPr": {
+            "fonts": {
+              "ascii": "Times New Roman",
+              "eastAsia": "Times New Roman",
+              "hAnsi": "Times New Roman",
+              "cs": "Angsana New"
+            },
+            "lang": {
+              "val": "en-GB"
+            },
+            "size_half_pt": "24",
+            "size_pt": 12.0
+          }
+        }
+      },
+      "TOC2": {
+        "styleId": "TOC2",
+        "type": "paragraph",
+        "name": "toc 2",
+        "is_default_for_type": false,
+        "is_custom_style": false,
+        "basedOn": "Normal",
+        "next": "Normal",
+        "linkedStyle": null,
+        "uiPriority": "39",
+        "semiHidden": false,
+        "unhideWhenUsed": true,
+        "qFormat": false,
+        "autoRedefine": true,
+        "pPr": {
+          "spacing": {
+            "after": "100"
+          },
+          "indentation": {
+            "left": "240"
+          }
+        },
+        "rPr": {},
+        "effective": {
+          "pPr": {
+            "spacing": {
+              "after": "100"
+            },
+            "indentation": {
+              "left": "240"
+            }
+          },
+          "rPr": {
+            "fonts": {
+              "ascii": "Times New Roman",
+              "eastAsia": "Times New Roman",
+              "hAnsi": "Times New Roman",
+              "cs": "Angsana New"
+            },
+            "lang": {
+              "val": "en-GB"
+            },
+            "size_half_pt": "24",
+            "size_pt": 12.0
+          }
+        }
+      },
+      "TOC3": {
+        "styleId": "TOC3",
+        "type": "paragraph",
+        "name": "toc 3",
+        "is_default_for_type": false,
+        "is_custom_style": false,
+        "basedOn": "Normal",
+        "next": "Normal",
+        "linkedStyle": null,
+        "uiPriority": "39",
+        "semiHidden": false,
+        "unhideWhenUsed": true,
+        "qFormat": false,
+        "autoRedefine": true,
+        "pPr": {
+          "spacing": {
+            "after": "100"
+          },
+          "indentation": {
+            "left": "480"
+          }
+        },
+        "rPr": {},
+        "effective": {
+          "pPr": {
+            "spacing": {
+              "after": "100"
+            },
+            "indentation": {
+              "left": "480"
+            }
+          },
+          "rPr": {
+            "fonts": {
+              "ascii": "Times New Roman",
+              "eastAsia": "Times New Roman",
+              "hAnsi": "Times New Roman",
+              "cs": "Angsana New"
+            },
+            "lang": {
+              "val": "en-GB"
+            },
+            "size_half_pt": "24",
+            "size_pt": 12.0
+          }
+        }
+      },
+      "FootnoteText": {
+        "styleId": "FootnoteText",
+        "type": "paragraph",
+        "name": "footnote text",
+        "is_default_for_type": false,
+        "is_custom_style": false,
+        "basedOn": "Normal",
+        "next": null,
+        "linkedStyle": "FootnoteTextChar",
+        "uiPriority": "99",
+        "semiHidden": true,
+        "unhideWhenUsed": true,
+        "qFormat": false,
+        "autoRedefine": false,
+        "pPr": {},
+        "rPr": {
+          "size_half_pt": "20",
+          "size_pt": 10.0
+        },
+        "effective": {
+          "pPr": {},
+          "rPr": {
+            "fonts": {
+              "ascii": "Times New Roman",
+              "eastAsia": "Times New Roman",
+              "hAnsi": "Times New Roman",
+              "cs": "Angsana New"
+            },
+            "lang": {
+              "val": "en-GB"
+            },
+            "size_half_pt": "20",
+            "size_pt": 10.0
+          }
+        }
+      },
+      "FootnoteTextChar": {
+        "styleId": "FootnoteTextChar",
+        "type": "character",
+        "name": "Footnote Text Char",
+        "is_default_for_type": false,
+        "is_custom_style": true,
+        "basedOn": "DefaultParagraphFont",
+        "next": null,
+        "linkedStyle": "FootnoteText",
+        "uiPriority": "99",
+        "semiHidden": true,
+        "unhideWhenUsed": false,
+        "qFormat": false,
+        "autoRedefine": false,
+        "pPr": {},
+        "rPr": {
+          "fonts": {
+            "ascii": "Times New Roman",
+            "eastAsia": "Times New Roman",
+            "hAnsi": "Times New Roman",
+            "cs": "Angsana New"
+          },
+          "lang": {
+            "val": "en-GB"
+          }
+        },
+        "effective": {
+          "pPr": {},
+          "rPr": {
+            "fonts": {
+              "ascii": "Times New Roman",
+              "eastAsia": "Times New Roman",
+              "hAnsi": "Times New Roman",
+              "cs": "Angsana New"
+            },
+            "lang": {
+              "val": "en-GB"
+            }
+          }
+        }
+      },
+      "TableGridLight": {
+        "styleId": "TableGridLight",
+        "type": "table",
+        "name": "Grid Table Light",
+        "is_default_for_type": false,
+        "is_custom_style": false,
+        "basedOn": "TableNormal",
+        "next": null,
+        "linkedStyle": null,
+        "uiPriority": "40",
+        "semiHidden": false,
+        "unhideWhenUsed": false,
+        "qFormat": false,
+        "autoRedefine": false,
+        "pPr": {},
+        "rPr": {},
+        "tblPr": {
+          "borders": {
+            "top": {
+              "val": "single",
+              "sz": "4",
+              "space": "0",
+              "color": "BFBFBF",
+              "themeColor": "background1",
+              "themeShade": "BF"
+            },
+            "left": {
+              "val": "single",
+              "sz": "4",
+              "space": "0",
+              "color": "BFBFBF",
+              "themeColor": "background1",
+              "themeShade": "BF"
+            },
+            "bottom": {
+              "val": "single",
+              "sz": "4",
+              "space": "0",
+              "color": "BFBFBF",
+              "themeColor": "background1",
+              "themeShade": "BF"
+            },
+            "right": {
+              "val": "single",
+              "sz": "4",
+              "space": "0",
+              "color": "BFBFBF",
+              "themeColor": "background1",
+              "themeShade": "BF"
+            },
+            "insideH": {
+              "val": "single",
+              "sz": "4",
+              "space": "0",
+              "color": "BFBFBF",
+              "themeColor": "background1",
+              "themeShade": "BF"
+            },
+            "insideV": {
+              "val": "single",
+              "sz": "4",
+              "space": "0",
+              "color": "BFBFBF",
+              "themeColor": "background1",
+              "themeShade": "BF"
+            }
+          }
+        },
+        "effective": {
+          "pPr": {},
+          "rPr": {
+            "fonts": {
+              "ascii": "Calibri",
+              "eastAsia": "Calibri",
+              "hAnsi": "Calibri",
+              "cs": "Cordia New"
+            },
+            "lang": {
+              "val": "en-US",
+              "eastAsia": "en-US",
+              "bidi": "ar-SA"
+            }
+          }
+        }
+      },
+      "Title": {
+        "styleId": "Title",
+        "type": "paragraph",
+        "name": "Title",
+        "is_default_for_type": false,
+        "is_custom_style": false,
+        "basedOn": "Normal",
+        "next": "Normal",
+        "linkedStyle": "TitleChar",
+        "uiPriority": "10",
+        "semiHidden": false,
+        "unhideWhenUsed": false,
+        "qFormat": true,
+        "autoRedefine": false,
+        "pPr": {
+          "contextualSpacing": true
+        },
+        "rPr": {
+          "fonts": {
+            "asciiTheme": "majorHAnsi",
+            "eastAsiaTheme": "majorEastAsia",
+            "hAnsiTheme": "majorHAnsi",
+            "cstheme": "majorBidi"
+          },
+          "size_half_pt": "56",
+          "size_pt": 28.0,
+          "size_cs_half_pt": "56",
+          "char_spacing_twips": "-10",
+          "kern_half_pt": "28"
+        },
+        "effective": {
+          "pPr": {
+            "contextualSpacing": true
+          },
+          "rPr": {
+            "fonts": {
+              "ascii": "Times New Roman",
+              "eastAsia": "Times New Roman",
+              "hAnsi": "Times New Roman",
+              "cs": "Angsana New",
+              "asciiTheme": "majorHAnsi",
+              "eastAsiaTheme": "majorEastAsia",
+              "hAnsiTheme": "majorHAnsi",
+              "cstheme": "majorBidi"
+            },
+            "lang": {
+              "val": "en-GB"
+            },
+            "size_half_pt": "56",
+            "size_pt": 28.0,
+            "size_cs_half_pt": "56",
+            "char_spacing_twips": "-10",
+            "kern_half_pt": "28"
+          }
+        }
+      },
+      "TitleChar": {
+        "styleId": "TitleChar",
+        "type": "character",
+        "name": "Title Char",
+        "is_default_for_type": false,
+        "is_custom_style": true,
+        "basedOn": "DefaultParagraphFont",
+        "next": null,
+        "linkedStyle": "Title",
+        "uiPriority": "10",
+        "semiHidden": false,
+        "unhideWhenUsed": false,
+        "qFormat": false,
+        "autoRedefine": false,
+        "pPr": {},
+        "rPr": {
+          "fonts": {
+            "asciiTheme": "majorHAnsi",
+            "eastAsiaTheme": "majorEastAsia",
+            "hAnsiTheme": "majorHAnsi",
+            "cstheme": "majorBidi"
+          },
+          "size_half_pt": "56",
+          "size_pt": 28.0,
+          "size_cs_half_pt": "56",
+          "char_spacing_twips": "-10",
+          "kern_half_pt": "28",
+          "lang": {
+            "val": "en-GB"
+          }
+        },
+        "effective": {
+          "pPr": {},
+          "rPr": {
+            "fonts": {
+              "ascii": "Calibri",
+              "eastAsia": "Calibri",
+              "hAnsi": "Calibri",
+              "cs": "Cordia New",
+              "asciiTheme": "majorHAnsi",
+              "eastAsiaTheme": "majorEastAsia",
+              "hAnsiTheme": "majorHAnsi",
+              "cstheme": "majorBidi"
+            },
+            "lang": {
+              "val": "en-GB"
+            },
+            "size_half_pt": "56",
+            "size_pt": 28.0,
+            "size_cs_half_pt": "56",
+            "char_spacing_twips": "-10",
+            "kern_half_pt": "28"
+          }
+        }
+      }
+    }
+  },
+  "numbering": {
+    "confidence": "high_for_definitions / low_for_actual_use",
+    "verified_by": [
+      "word/numbering.xml full parse",
+      "cross-referenced against every paragraph's pPr/numPr in document.xml"
+    ],
+    "abstract_numbering_definitions": {
+      "0": {
+        "multiLevelType": "multilevel",
+        "levels": {
+          "0": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%1.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "720",
+                "hanging": "360"
+              },
+              "tabs": [
+                {
+                  "val": "num",
+                  "pos": "720",
+                  "leader": null
+                }
+              ]
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "1": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%2.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "1440",
+                "hanging": "360"
+              },
+              "tabs": [
+                {
+                  "val": "num",
+                  "pos": "1440",
+                  "leader": null
+                }
+              ]
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "2": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%3.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "2160",
+                "hanging": "360"
+              },
+              "tabs": [
+                {
+                  "val": "num",
+                  "pos": "2160",
+                  "leader": null
+                }
+              ]
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "3": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%4.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "2880",
+                "hanging": "360"
+              },
+              "tabs": [
+                {
+                  "val": "num",
+                  "pos": "2880",
+                  "leader": null
+                }
+              ]
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "4": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%5.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "3600",
+                "hanging": "360"
+              },
+              "tabs": [
+                {
+                  "val": "num",
+                  "pos": "3600",
+                  "leader": null
+                }
+              ]
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "5": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%6.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "4320",
+                "hanging": "360"
+              },
+              "tabs": [
+                {
+                  "val": "num",
+                  "pos": "4320",
+                  "leader": null
+                }
+              ]
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "6": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%7.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "5040",
+                "hanging": "360"
+              },
+              "tabs": [
+                {
+                  "val": "num",
+                  "pos": "5040",
+                  "leader": null
+                }
+              ]
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "7": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%8.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "5760",
+                "hanging": "360"
+              },
+              "tabs": [
+                {
+                  "val": "num",
+                  "pos": "5760",
+                  "leader": null
+                }
+              ]
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "8": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%9.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "6480",
+                "hanging": "360"
+              },
+              "tabs": [
+                {
+                  "val": "num",
+                  "pos": "6480",
+                  "leader": null
+                }
+              ]
+            },
+            "rPr_fonts": null,
+            "suff": null
+          }
+        }
+      },
+      "1": {
+        "multiLevelType": "hybridMultilevel",
+        "levels": {
+          "0": {
+            "start": "2",
+            "numFmt": "bullet",
+            "lvlText": "-",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "720",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": {
+              "ascii": "Times New Roman",
+              "eastAsia": "Times New Roman",
+              "hAnsi": "Times New Roman",
+              "cs": "Times New Roman"
+            },
+            "suff": null
+          },
+          "1": {
+            "start": "1",
+            "numFmt": "bullet",
+            "lvlText": "o",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "1440",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": {
+              "ascii": "Courier New",
+              "hAnsi": "Courier New",
+              "cs": "Courier New"
+            },
+            "suff": null
+          },
+          "2": {
+            "start": "1",
+            "numFmt": "bullet",
+            "lvlText": "",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "2160",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": {
+              "ascii": "Wingdings",
+              "hAnsi": "Wingdings"
+            },
+            "suff": null
+          },
+          "3": {
+            "start": "1",
+            "numFmt": "bullet",
+            "lvlText": "",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "2880",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": {
+              "ascii": "Symbol",
+              "hAnsi": "Symbol"
+            },
+            "suff": null
+          },
+          "4": {
+            "start": "1",
+            "numFmt": "bullet",
+            "lvlText": "o",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "3600",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": {
+              "ascii": "Courier New",
+              "hAnsi": "Courier New",
+              "cs": "Courier New"
+            },
+            "suff": null
+          },
+          "5": {
+            "start": "1",
+            "numFmt": "bullet",
+            "lvlText": "",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "4320",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": {
+              "ascii": "Wingdings",
+              "hAnsi": "Wingdings"
+            },
+            "suff": null
+          },
+          "6": {
+            "start": "1",
+            "numFmt": "bullet",
+            "lvlText": "",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "5040",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": {
+              "ascii": "Symbol",
+              "hAnsi": "Symbol"
+            },
+            "suff": null
+          },
+          "7": {
+            "start": "1",
+            "numFmt": "bullet",
+            "lvlText": "o",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "5760",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": {
+              "ascii": "Courier New",
+              "hAnsi": "Courier New",
+              "cs": "Courier New"
+            },
+            "suff": null
+          },
+          "8": {
+            "start": "1",
+            "numFmt": "bullet",
+            "lvlText": "",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "6480",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": {
+              "ascii": "Wingdings",
+              "hAnsi": "Wingdings"
+            },
+            "suff": null
+          }
+        }
+      },
+      "2": {
+        "multiLevelType": "multilevel",
+        "levels": {
+          "0": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%1.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "720",
+                "hanging": "360"
+              },
+              "tabs": [
+                {
+                  "val": "num",
+                  "pos": "720",
+                  "leader": null
+                }
+              ]
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "1": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%2.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "1440",
+                "hanging": "360"
+              },
+              "tabs": [
+                {
+                  "val": "num",
+                  "pos": "1440",
+                  "leader": null
+                }
+              ]
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "2": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%3.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "2160",
+                "hanging": "360"
+              },
+              "tabs": [
+                {
+                  "val": "num",
+                  "pos": "2160",
+                  "leader": null
+                }
+              ]
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "3": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%4.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "2880",
+                "hanging": "360"
+              },
+              "tabs": [
+                {
+                  "val": "num",
+                  "pos": "2880",
+                  "leader": null
+                }
+              ]
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "4": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%5.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "3600",
+                "hanging": "360"
+              },
+              "tabs": [
+                {
+                  "val": "num",
+                  "pos": "3600",
+                  "leader": null
+                }
+              ]
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "5": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%6.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "4320",
+                "hanging": "360"
+              },
+              "tabs": [
+                {
+                  "val": "num",
+                  "pos": "4320",
+                  "leader": null
+                }
+              ]
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "6": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%7.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "5040",
+                "hanging": "360"
+              },
+              "tabs": [
+                {
+                  "val": "num",
+                  "pos": "5040",
+                  "leader": null
+                }
+              ]
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "7": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%8.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "5760",
+                "hanging": "360"
+              },
+              "tabs": [
+                {
+                  "val": "num",
+                  "pos": "5760",
+                  "leader": null
+                }
+              ]
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "8": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%9.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "6480",
+                "hanging": "360"
+              },
+              "tabs": [
+                {
+                  "val": "num",
+                  "pos": "6480",
+                  "leader": null
+                }
+              ]
+            },
+            "rPr_fonts": null,
+            "suff": null
+          }
+        }
+      },
+      "3": {
+        "multiLevelType": "multilevel",
+        "levels": {
+          "0": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%1.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "456",
+                "hanging": "456"
+              }
+            },
+            "rPr_fonts": {},
+            "suff": null
+          },
+          "1": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%1.%2.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "720",
+                "hanging": "720"
+              }
+            },
+            "rPr_fonts": {
+              "ascii": "Times New Roman",
+              "hAnsi": "Times New Roman",
+              "cs": "Times New Roman"
+            },
+            "suff": null
+          },
+          "2": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%1.%2.%3.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "720",
+                "hanging": "720"
+              }
+            },
+            "rPr_fonts": {},
+            "suff": null
+          },
+          "3": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%1.%2.%3.%4.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "1080",
+                "hanging": "1080"
+              }
+            },
+            "rPr_fonts": {},
+            "suff": null
+          },
+          "4": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%1.%2.%3.%4.%5.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "1080",
+                "hanging": "1080"
+              }
+            },
+            "rPr_fonts": {},
+            "suff": null
+          },
+          "5": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%1.%2.%3.%4.%5.%6.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "1440",
+                "hanging": "1440"
+              }
+            },
+            "rPr_fonts": {},
+            "suff": null
+          },
+          "6": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%1.%2.%3.%4.%5.%6.%7.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "1440",
+                "hanging": "1440"
+              }
+            },
+            "rPr_fonts": {},
+            "suff": null
+          },
+          "7": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%1.%2.%3.%4.%5.%6.%7.%8.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "1800",
+                "hanging": "1800"
+              }
+            },
+            "rPr_fonts": {},
+            "suff": null
+          },
+          "8": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%1.%2.%3.%4.%5.%6.%7.%8.%9.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "1800",
+                "hanging": "1800"
+              }
+            },
+            "rPr_fonts": {},
+            "suff": null
+          }
+        }
+      },
+      "4": {
+        "multiLevelType": "hybridMultilevel",
+        "levels": {
+          "0": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%1.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "1080",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": {
+              "ascii": "Times New Roman",
+              "hAnsi": "Times New Roman",
+              "cs": "Times New Roman"
+            },
+            "suff": null
+          },
+          "1": {
+            "start": "1",
+            "numFmt": "lowerLetter",
+            "lvlText": "%2.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "1800",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "2": {
+            "start": "1",
+            "numFmt": "lowerRoman",
+            "lvlText": "%3.",
+            "lvlJc": "right",
+            "pPr": {
+              "indentation": {
+                "left": "2520",
+                "hanging": "180"
+              }
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "3": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%4.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "3240",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "4": {
+            "start": "1",
+            "numFmt": "lowerLetter",
+            "lvlText": "%5.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "3960",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "5": {
+            "start": "1",
+            "numFmt": "lowerRoman",
+            "lvlText": "%6.",
+            "lvlJc": "right",
+            "pPr": {
+              "indentation": {
+                "left": "4680",
+                "hanging": "180"
+              }
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "6": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%7.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "5400",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "7": {
+            "start": "1",
+            "numFmt": "lowerLetter",
+            "lvlText": "%8.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "6120",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "8": {
+            "start": "1",
+            "numFmt": "lowerRoman",
+            "lvlText": "%9.",
+            "lvlJc": "right",
+            "pPr": {
+              "indentation": {
+                "left": "6840",
+                "hanging": "180"
+              }
+            },
+            "rPr_fonts": null,
+            "suff": null
+          }
+        }
+      },
+      "5": {
+        "multiLevelType": "hybridMultilevel",
+        "levels": {
+          "0": {
+            "start": "2",
+            "numFmt": "bullet",
+            "lvlText": "-",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "720",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": {
+              "ascii": "Times New Roman",
+              "eastAsia": "Times New Roman",
+              "hAnsi": "Times New Roman",
+              "cs": "Times New Roman"
+            },
+            "suff": null
+          },
+          "1": {
+            "start": "1",
+            "numFmt": "bullet",
+            "lvlText": "o",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "1440",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": {
+              "ascii": "Courier New",
+              "hAnsi": "Courier New",
+              "cs": "Courier New"
+            },
+            "suff": null
+          },
+          "2": {
+            "start": "1",
+            "numFmt": "bullet",
+            "lvlText": "",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "2160",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": {
+              "ascii": "Wingdings",
+              "hAnsi": "Wingdings"
+            },
+            "suff": null
+          },
+          "3": {
+            "start": "1",
+            "numFmt": "bullet",
+            "lvlText": "",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "2880",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": {
+              "ascii": "Symbol",
+              "hAnsi": "Symbol"
+            },
+            "suff": null
+          },
+          "4": {
+            "start": "1",
+            "numFmt": "bullet",
+            "lvlText": "o",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "3600",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": {
+              "ascii": "Courier New",
+              "hAnsi": "Courier New",
+              "cs": "Courier New"
+            },
+            "suff": null
+          },
+          "5": {
+            "start": "1",
+            "numFmt": "bullet",
+            "lvlText": "",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "4320",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": {
+              "ascii": "Wingdings",
+              "hAnsi": "Wingdings"
+            },
+            "suff": null
+          },
+          "6": {
+            "start": "1",
+            "numFmt": "bullet",
+            "lvlText": "",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "5040",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": {
+              "ascii": "Symbol",
+              "hAnsi": "Symbol"
+            },
+            "suff": null
+          },
+          "7": {
+            "start": "1",
+            "numFmt": "bullet",
+            "lvlText": "o",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "5760",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": {
+              "ascii": "Courier New",
+              "hAnsi": "Courier New",
+              "cs": "Courier New"
+            },
+            "suff": null
+          },
+          "8": {
+            "start": "1",
+            "numFmt": "bullet",
+            "lvlText": "",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "6480",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": {
+              "ascii": "Wingdings",
+              "hAnsi": "Wingdings"
+            },
+            "suff": null
+          }
+        }
+      },
+      "6": {
+        "multiLevelType": "hybridMultilevel",
+        "levels": {
+          "0": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%1.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "720",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "1": {
+            "start": "1",
+            "numFmt": "lowerLetter",
+            "lvlText": "%2.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "1440",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "2": {
+            "start": "1",
+            "numFmt": "lowerRoman",
+            "lvlText": "%3.",
+            "lvlJc": "right",
+            "pPr": {
+              "indentation": {
+                "left": "2160",
+                "hanging": "180"
+              }
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "3": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%4.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "2880",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "4": {
+            "start": "1",
+            "numFmt": "lowerLetter",
+            "lvlText": "%5.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "3600",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "5": {
+            "start": "1",
+            "numFmt": "lowerRoman",
+            "lvlText": "%6.",
+            "lvlJc": "right",
+            "pPr": {
+              "indentation": {
+                "left": "4320",
+                "hanging": "180"
+              }
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "6": {
+            "start": "1",
+            "numFmt": "decimal",
+            "lvlText": "%7.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "5040",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "7": {
+            "start": "1",
+            "numFmt": "lowerLetter",
+            "lvlText": "%8.",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "5760",
+                "hanging": "360"
+              }
+            },
+            "rPr_fonts": null,
+            "suff": null
+          },
+          "8": {
+            "start": "1",
+            "numFmt": "lowerRoman",
+            "lvlText": "%9.",
+            "lvlJc": "right",
+            "pPr": {
+              "indentation": {
+                "left": "6480",
+                "hanging": "180"
+              }
+            },
+            "rPr_fonts": null,
+            "suff": null
+          }
+        }
+      },
+      "7": {
+        "multiLevelType": "multilevel",
+        "levels": {
+          "0": {
+            "start": "1",
+            "numFmt": "bullet",
+            "lvlText": "",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "720",
+                "hanging": "360"
+              },
+              "tabs": [
+                {
+                  "val": "num",
+                  "pos": "720",
+                  "leader": null
+                }
+              ]
+            },
+            "rPr_fonts": {
+              "ascii": "Symbol",
+              "hAnsi": "Symbol"
+            },
+            "suff": null
+          },
+          "1": {
+            "start": "1",
+            "numFmt": "bullet",
+            "lvlText": "o",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "1440",
+                "hanging": "360"
+              },
+              "tabs": [
+                {
+                  "val": "num",
+                  "pos": "1440",
+                  "leader": null
+                }
+              ]
+            },
+            "rPr_fonts": {
+              "ascii": "Courier New",
+              "hAnsi": "Courier New"
+            },
+            "suff": null
+          },
+          "2": {
+            "start": "1",
+            "numFmt": "bullet",
+            "lvlText": "",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "2160",
+                "hanging": "360"
+              },
+              "tabs": [
+                {
+                  "val": "num",
+                  "pos": "2160",
+                  "leader": null
+                }
+              ]
+            },
+            "rPr_fonts": {
+              "ascii": "Wingdings",
+              "hAnsi": "Wingdings"
+            },
+            "suff": null
+          },
+          "3": {
+            "start": "1",
+            "numFmt": "bullet",
+            "lvlText": "",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "2880",
+                "hanging": "360"
+              },
+              "tabs": [
+                {
+                  "val": "num",
+                  "pos": "2880",
+                  "leader": null
+                }
+              ]
+            },
+            "rPr_fonts": {
+              "ascii": "Wingdings",
+              "hAnsi": "Wingdings"
+            },
+            "suff": null
+          },
+          "4": {
+            "start": "1",
+            "numFmt": "bullet",
+            "lvlText": "",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "3600",
+                "hanging": "360"
+              },
+              "tabs": [
+                {
+                  "val": "num",
+                  "pos": "3600",
+                  "leader": null
+                }
+              ]
+            },
+            "rPr_fonts": {
+              "ascii": "Wingdings",
+              "hAnsi": "Wingdings"
+            },
+            "suff": null
+          },
+          "5": {
+            "start": "1",
+            "numFmt": "bullet",
+            "lvlText": "",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "4320",
+                "hanging": "360"
+              },
+              "tabs": [
+                {
+                  "val": "num",
+                  "pos": "4320",
+                  "leader": null
+                }
+              ]
+            },
+            "rPr_fonts": {
+              "ascii": "Wingdings",
+              "hAnsi": "Wingdings"
+            },
+            "suff": null
+          },
+          "6": {
+            "start": "1",
+            "numFmt": "bullet",
+            "lvlText": "",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "5040",
+                "hanging": "360"
+              },
+              "tabs": [
+                {
+                  "val": "num",
+                  "pos": "5040",
+                  "leader": null
+                }
+              ]
+            },
+            "rPr_fonts": {
+              "ascii": "Wingdings",
+              "hAnsi": "Wingdings"
+            },
+            "suff": null
+          },
+          "7": {
+            "start": "1",
+            "numFmt": "bullet",
+            "lvlText": "",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "5760",
+                "hanging": "360"
+              },
+              "tabs": [
+                {
+                  "val": "num",
+                  "pos": "5760",
+                  "leader": null
+                }
+              ]
+            },
+            "rPr_fonts": {
+              "ascii": "Wingdings",
+              "hAnsi": "Wingdings"
+            },
+            "suff": null
+          },
+          "8": {
+            "start": "1",
+            "numFmt": "bullet",
+            "lvlText": "",
+            "lvlJc": "left",
+            "pPr": {
+              "indentation": {
+                "left": "6480",
+                "hanging": "360"
+              },
+              "tabs": [
+                {
+                  "val": "num",
+                  "pos": "6480",
+                  "leader": null
+                }
+              ]
+            },
+            "rPr_fonts": {
+              "ascii": "Wingdings",
+              "hAnsi": "Wingdings"
+            },
+            "suff": null
+          }
+        }
+      }
+    },
+    "num_instance_to_abstract_map": {
+      "1": "4",
+      "2": "6",
+      "3": "3",
+      "4": "0",
+      "5": "7",
+      "6": "5",
+      "7": "1",
+      "8": "3",
+      "9": "2"
+    },
+    "linked_from_any_named_style": false,
+    "actually_used_in_body": {
+      "numId_7": "2 paragraphs (ListParagraph, ilvl=0, '-' bullet) -- see styles.roles.list_bullet"
+    },
+    "defined_but_zero_body_usage": [
+      "numId 1",
+      "numId 2",
+      "numId 3 (the academic 1./1.1./1.1.1. decimal outline)",
+      "numId 4",
+      "numId 5",
+      "numId 6",
+      "numId 8",
+      "numId 9"
+    ]
+  },
+  "footnotes_endnotes": {
+    "confidence": "high",
+    "verified_by": [
+      "word/footnotes.xml",
+      "word/endnotes.xml"
+    ],
+    "content": "Both parts contain only Word's mandatory boilerplate separator/continuationSeparator entries (id -1 and 0) -- no actual footnote or endnote content exists anywhere in the document, despite FootnoteReference/FootnoteText styles being defined.",
+    "footnote_numFmt_declared_in_settings": null,
+    "note": "footnotePr/endnotePr are absent from settings.xml, so numbering format falls back to Word's built-in defaults (decimal for footnotes, lowerRoman for endnotes) if either is ever used -- untested here."
+  },
+  "fields": {
+    "confidence": "high",
+    "verified_by": [
+      "raw regex scan of every <w:instrText> in document.xml (avoids a nested-fldChar parsing bug found in a first lxml-state-machine attempt -- see run_log.md)"
+    ],
+    "distinct_field_types_present": [
+      "TOC",
+      "PAGEREF",
+      "PAGE (in default header only)"
+    ],
+    "toc_field_instruction": " TOC \\o \"1-3\" \\h \\z \\u ",
+    "toc_field_meaning": "Auto-generated Table of Contents from outline levels 1-3 (matches Heading1/2/3 outlineLvl 0/1/2), hyperlinked, Word-default switches.",
+    "pageref_field_count": 25,
+    "not_present": [
+      "SEQ (no auto-numbered figure/table captions anywhere)",
+      "HYPERLINK field (internal/external links use <w:hyperlink> wrapper elements instead)",
+      "REF/cross-reference fields",
+      "mail-merge fields",
+      "macro-button fields"
+    ],
+    "staleness_warning": "TOC/PAGEREF are CACHED fields. Their currently-stored display text (e.g. page numbers) reflects whatever Word computed at last save/print, not necessarily the live content. Refreshing them needs a real Word engine -- officecli's own `refresh` command explicitly requires a Windows+Word backend, and no LibreOffice/soffice binary is installed in this analysis environment, so field currency could not be verified or refreshed here."
+  },
+  "structured_document_tags_content_controls": {
+    "confidence": "high",
+    "count": 0,
+    "note": "Zero content controls (rich-text/plain-text/date/dropdown placeholders) exist anywhere. This is NOT a fill-in-the-blank template with placeholder fields -- it is a complete, finished student report being reused as a formatting exemplar. A pouring pipeline has no SDT anchors to target; it must key off paragraph styles/structure instead."
+  },
+  "tracked_changes_and_comments": {
+    "confidence": "high",
+    "ins_elements": 0,
+    "del_elements": 0,
+    "comment_references": 0,
+    "note": "None of the three exist. The visible text is final, not a mid-review draft with unresolved tracked changes or comment threads."
+  },
+  "images": {
+    "confidence": "high",
+    "count": 6,
+    "anchored_floating_count": 0,
+    "all_inline_no_text_wrapping": true,
+    "dominant_width_cm": 16.0,
+    "note": "4 of 6 images are scaled to exactly 16.00cm wide, precisely matching the text column width (21.0cm page - 3.0cm left margin - 2.0cm right margin). This is a deliberate-looking 'full column width' convention for figures. The other 2 are narrower (13.14cm, 12.10cm), presumably native-aspect-ratio exceptions.",
+    "alt_text": "Only 1 of 6 images has any alt-text/description, and that text is Microsoft's own auto-generated disclaimer ('A diagram of a diagram... AI-generated content may be incorrect.') from Word's Automatic Alt Text accessibility feature -- i.e. it is a low-confidence machine caption, not authored description. The other 5 images have no accessibility text at all.",
+    "no_word_native_captions": "No SEQ field exists, so figures do not use Word's built-in Insert Caption mechanism. Where a caption-like line appears (e.g. 'Hình 2. Quy trình tiền xử lý dữ liệu'), it is plain Normal-styled text in a separate paragraph, not a linked/auto-numbered caption."
+  },
+  "body_content_shape": {
+    "confidence": "high",
+    "verified_by": [
+      "direct paragraph walk of document.xml",
+      "cross-checked 1:1 against officecli view ... outline --json (same 27 heading/title entries, same text, same order)"
+    ],
+    "total_paragraphs_incl_table_cells": 260,
+    "paragraphs_outside_tables": 137,
+    "heading_outline": [
+      {
+        "style": "Heading1",
+        "text": "Mục lục"
+      },
+      {
+        "style": "Heading1",
+        "text": ""
+      },
+      {
+        "style": "Heading1",
+        "text": "Tóm tắt"
+      },
+      {
+        "style": "Heading1",
+        "text": "Abstract"
+      },
+      {
+        "style": "Heading1",
+        "text": "1. Giới thiệu"
+      },
+      {
+        "style": "Heading1",
+        "text": "2. Cơ sở lý thuyết"
+      },
+      {
+        "style": "Heading2",
+        "text": "2.1. Nghiên cứu các hướng tiếp cận trong dự đoán suy thận cấp"
+      },
+      {
+        "style": "Heading2",
+        "text": "2.2. Hệ thống AI có thể giải thích được (Explainable AI – XAI)"
+      },
+      {
+        "style": "Heading2",
+        "text": "2.3. Đề xuất mô hình AXKI"
+      },
+      {
+        "style": "Heading1",
+        "text": "3. Phương pháp nghiên cứu"
+      },
+      {
+        "style": "Heading2",
+        "text": "3.1. Thiết kế nghiên cứu"
+      },
+      {
+        "style": "Heading2",
+        "text": "3.2. Phương pháp chọn mẫu và dữ liệu đầu vào"
+      },
+      {
+        "style": "Heading2",
+        "text": "3.3. Tiền xử lý dữ liệu "
+      },
+      {
+        "style": "Heading2",
+        "text": "3.4. Quy trình dự đoán "
+      },
+      {
+        "style": "Heading2",
+        "text": "3.5. Quy trình lựa chọn với XAI"
+      },
+      {
+        "style": "Heading2",
+        "text": "3.6. Quy trình quyết định lâm sàng "
+      },
+      {
+        "style": "Heading2",
+        "text": "3.7. Hướng tiếp cận trong tương lai "
+      },
+      {
+        "style": "Heading1",
+        "text": "4. Kết quả nghiên cứu"
+      },
+      {
+        "style": "Heading2",
+        "text": "4.1. Môi trường thực nghiệm"
+      },
+      {
+        "style": "Heading2",
+        "text": "4.2. Kết quả đánh giá mô hình"
+      },
+      {
+        "style": "Heading2",
+        "text": "4.3. Phân tích tính giải thích được "
+      },
+      {
+        "style": "Heading3",
+        "text": "4.3.1. Tham số quan trọng từ SHAP "
+      },
+      {
+        "style": "Heading3",
+        "text": "4.3.2. Ví dụ dự đoán cá nhân"
+      },
+      {
+        "style": "Heading2",
+        "text": "4.4. Kết quả và bàn luận "
+      },
+      {
+        "style": "Heading1",
+        "text": "5. Kết luận và khuyến nghị"
+      },
+      {
+        "style": "Heading1",
+        "text": "Tài liệu tham khảo"
+      },
+      {
+        "style": "Heading1",
+        "text": "Phụ lục 1"
+      }
+    ],
+    "language_and_topic": "Vietnamese-language student research report (National Economics University / NEU, Faculty of Data Science & AI) on an explainable-AI (XAI/SHAP) model ('AXKI') for predicting acute kidney injury risk. Structure: cover title+4 authors+1 advisor (contact emails) -> ToC -> Abstract (vi+en) -> Introduction -> Theoretical Basis -> Methodology -> Results -> Conclusion -> References -> Appendix (44-row feature dictionary table).",
+    "table_count": 2,
+    "hyperlink_count_w_hyperlink_elements": 30,
+    "bookmark_count": 71,
+    "bookmark_note": "All bookmarks are Word's auto-generated '_Toc...' ToC anchors; none are author-created cross-reference targets."
+  },
+  "provenance": {
+    "confidence": "medium (inference from metadata, not independently confirmed)",
+    "verified_by": [
+      "docProps/core.xml, app.xml, custom.xml",
+      "customXml/item1-4.xml",
+      "word/webextensions/*",
+      "word/_rels/document.xml.rels hyperlink targets"
+    ],
+    "base_template": "Normal.dotm (docProps/app.xml <Template>) -- this document was NOT built from a distinct organizational .dotx/.dotm template file; whatever house style it has was applied ad hoc, consistent with the heavy direct-formatting pattern found throughout.",
+    "authors_and_institution": "4 student co-authors + 1 PhD advisor, all @(st.)neu.edu.vn (National Economics University, Vietnam, Faculty/School of Data Science and AI) -- extracted from the mailto: hyperlink relationship targets and the cover-page text.",
+    "document_management_system": "customXml/item1.xml declares a SharePoint DocumentLibraryForm content type, and customXml/item4.xml carries a SharePoint content-type schema/GUID (0x010100D1FE27FC84885A4897DB19A90F2AC574) -- this document was stored/managed in a SharePoint (or OneDrive/SharePoint-backed) document library at some point.",
+    "office_addin_taskpane": "word/webextensions/webextension1.xml registers an Office task-pane add-in (store id WA200010725, OMEX/AppSource) carrying a custom property literally named 'claude.fileId' with a GUID value -- i.e. some Claude/Anthropic-integrated Word add-in previously attached to this exact file. This is unrelated to the document's own typographic content; flagged purely as a provenance fact for the human-readable contract.",
+    "bibliography_tooling": "customXml/item3.xml is a Word-native bibliography source list (APA 6th edition selected, zero sources currently recorded) -- the template is wired for Word's built-in citation manager if a pipeline needs to add citations, but none exist yet to learn a citation-formatting convention from.",
+    "metadata_inconsistencies": {
+      "lastPrinted_vs_created": "core.xml dcterms:created=2026-06-26, dcterms:modified=2026-06-30, but cp:lastPrinted=2014-06-24 -- an 12-year gap strongly suggests the 'created' timestamp does not reflect this document's true authoring origin (likely reset by a save-as/export/fixture-preparation step); do not trust 'created' as a real origin date.",
+      "cached_word_counts_are_stale": "app.xml reports Words=4699/Characters=26785 (cached at last save), but officecli's fresh recount reports Words=5654/Characters(total)=27385 -- cached docProps statistics do not match current content and should not be trusted.",
+      "revision_counter_vs_edit_history": "cp:revision=3 (low) but settings.xml rsids count = 355 distinct editing-session IDs (high) -- these two counters measure different things and are not contradictory per se, but both point away from 'a single clean draft'; this document has a long, multi-session edit history that the low revision counter alone would understate.",
+      "multi_locale_font_remnants": "styles.xml/theme still reference Thai (Cordia New, Angsana New), Japanese (MS Mincho), and Chinese (DengXian, themeFontLang eastAsia=zh-CN) fonts/locales even though no such script content was found in the body -- residue from Word's per-user default-font-injection across however many different Word installs/locales touched this file over its history."
+    },
+    "package_oddity": "Every file inside the zip is stored with Unix permission bits 0000 (unreadable until chmod'd) -- a benign artifact of whatever non-Unix zip writer produced the archive (standard for Word-authored .docx), not a content signal, but noted since it broke a naive `unzip` + direct `cat` workflow during this analysis."
+  },
+  "compatibility_and_settings": {
+    "confidence": "high",
+    "verified_by": [
+      "word/settings.xml"
+    ],
+    "compatibilityMode": "15 (Word 2013+ behavior)",
+    "default_tab_stop_twips": "720",
+    "auto_hyphenation": false,
+    "mirror_margins": false,
+    "bidi": false,
+    "document_protection_restricted_editing": false,
+    "track_changes_mode_flag": false,
+    "notable_compat_flags": [
+      "applyBreakingRules",
+      "compatibilityMode",
+      "overrideTableStyleFontSizeAndJustification",
+      "enableOpenTypeFeatures",
+      "doNotFlipMirrorIndents",
+      "differentiateMultirowTableHeaders",
+      "useWord2013TrackBottomHyphenation"
+    ]
+  },
+  "cross_tool_corroboration": {
+    "note": "Every headline numeric/structural finding above was independently reproduced by at least one of officecli 1.0.143 or pandoc 3.8, using their own OOXML parsers (neither shares code with the python/lxml script used for the primary extraction). See run_log.md for the full command list and raw outputs under outputs/measurements/.",
+    "agreements": [
+      "Paragraph/style usage counts match exactly once table-cell paragraphs are excluded (officecli 'stats' scope = non-table paragraphs only): Normal 83, TOC2 14, Heading2 14, Heading1 11, TOC1 9, TOC3 2, ListParagraph 2, Heading3 2.",
+      "27-entry heading outline matches officecli's outline view exactly, same text, same order, same levels.",
+      "Font-size dominance (13pt >> 12pt, with exactly one 18pt outlier) matches officecli's fontSizeUsage (13pt:592, 12pt:205, 18pt:1) precisely -- this independently confirms the single most important finding in this whole analysis (style-declared sizes are not what actually renders).",
+      "Image count (6), table count (2), equation count (0), empty-paragraph count (10), and consecutive-double-space count (1) all match between the two tools.",
+      "pandoc's native AST needed zero 'custom-style' Div/Span fallbacks for this document's actual content, confirming that only Word's own built-in style names (Normal/HeadingN/TOCn/ListParagraph) are exercised in the body -- the custom styles in styles.xml (Body, font81) are vestigial."
+    ],
+    "disagreements_or_gaps": [
+      "officecli's heuristic issue-checker flags the lack of first-line-indent on ~26 body paragraphs as a 'defect' (with a fix suggestion); this analysis treats the same measurement as the template's actual (if unconventional) house style rather than a bug -- a judgment call, not a factual disagreement.",
+      "This analysis's first-pass field-type scan (a hand-written fldChar begin/separate/end state machine) undercounted and mis-attributed the TOC field due to nested fldChar pairs (the TOC field's cached result region contains its own nested PAGEREF fields); the raw instrText regex scan used to produce the 'fields' section above is the corrected, authoritative source. Flagged here so the same bug is not silently repeated by a future pipeline that copies this analysis's method.",
+      "officecli's word/character counts (5654 words) and this analysis's run-count-based figures do not derive from the same unit of measurement (words vs. runs vs. paragraphs), so they are not directly comparable line-for-line -- only the specific figures explicitly cross-checked above should be treated as corroborated."
+    ]
+  },
+  "explicitly_unverified_or_out_of_reach_in_this_environment": [
+    "No visual rendering was performed (no LibreOffice/soffice binary found in PATH, and officecli's own screenshot/page-count/refresh features require a Windows+Word backend that is also unavailable here). Every claim about 'what this looks like' is a deduction from OOXML property values plus cross-tool corroboration, never a pixel-level confirmation.",
+    "TOC/PAGEREF field currency (whether cached page numbers still match the real pagination) could not be refreshed or verified.",
+    "Whether Times New Roman/Cambria/Calibri/Aptos*/Cordia New/Angsana New/MS Mincho/DengXian* are actually installed on any future rendering machine -- no fonts are embedded, so this is a portability risk, not a fact about this file.",
+    "Whether the de-DE / mistagged language runs cause any real spell-check/hyphenation problem in practice -- only the mistagging itself was confirmed, not its downstream effect.",
+    "The true authorship/composition history implied by the metadata inconsistencies (lastPrinted 2014 vs created 2026, 355 rsids vs revision=3) -- flagged as inconsistent, not resolved to a single authoritative timeline.",
+    "Whether the 'claude.fileId' webextension property reflects an interaction from this same analysis session's tooling family or an unrelated prior session -- not investigated further as it is outside the scope of a typographic-structure analysis."
+  ]
+}

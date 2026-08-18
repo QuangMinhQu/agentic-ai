@@ -1,0 +1,1415 @@
+{
+  "abstractNums": {
+    "0": {
+      "multiLevelType": "multilevel",
+      "levels": {
+        "0": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%1.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "720",
+              "hanging": "360"
+            },
+            "tabs": [
+              {
+                "val": "num",
+                "pos": "720",
+                "leader": null
+              }
+            ]
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "1": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%2.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "1440",
+              "hanging": "360"
+            },
+            "tabs": [
+              {
+                "val": "num",
+                "pos": "1440",
+                "leader": null
+              }
+            ]
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "2": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%3.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "2160",
+              "hanging": "360"
+            },
+            "tabs": [
+              {
+                "val": "num",
+                "pos": "2160",
+                "leader": null
+              }
+            ]
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "3": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%4.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "2880",
+              "hanging": "360"
+            },
+            "tabs": [
+              {
+                "val": "num",
+                "pos": "2880",
+                "leader": null
+              }
+            ]
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "4": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%5.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "3600",
+              "hanging": "360"
+            },
+            "tabs": [
+              {
+                "val": "num",
+                "pos": "3600",
+                "leader": null
+              }
+            ]
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "5": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%6.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "4320",
+              "hanging": "360"
+            },
+            "tabs": [
+              {
+                "val": "num",
+                "pos": "4320",
+                "leader": null
+              }
+            ]
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "6": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%7.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "5040",
+              "hanging": "360"
+            },
+            "tabs": [
+              {
+                "val": "num",
+                "pos": "5040",
+                "leader": null
+              }
+            ]
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "7": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%8.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "5760",
+              "hanging": "360"
+            },
+            "tabs": [
+              {
+                "val": "num",
+                "pos": "5760",
+                "leader": null
+              }
+            ]
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "8": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%9.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "6480",
+              "hanging": "360"
+            },
+            "tabs": [
+              {
+                "val": "num",
+                "pos": "6480",
+                "leader": null
+              }
+            ]
+          },
+          "rPr_fonts": null,
+          "suff": null
+        }
+      }
+    },
+    "1": {
+      "multiLevelType": "hybridMultilevel",
+      "levels": {
+        "0": {
+          "start": "2",
+          "numFmt": "bullet",
+          "lvlText": "-",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "720",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": {
+            "ascii": "Times New Roman",
+            "eastAsia": "Times New Roman",
+            "hAnsi": "Times New Roman",
+            "cs": "Times New Roman"
+          },
+          "suff": null
+        },
+        "1": {
+          "start": "1",
+          "numFmt": "bullet",
+          "lvlText": "o",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "1440",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": {
+            "ascii": "Courier New",
+            "hAnsi": "Courier New",
+            "cs": "Courier New"
+          },
+          "suff": null
+        },
+        "2": {
+          "start": "1",
+          "numFmt": "bullet",
+          "lvlText": "",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "2160",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": {
+            "ascii": "Wingdings",
+            "hAnsi": "Wingdings"
+          },
+          "suff": null
+        },
+        "3": {
+          "start": "1",
+          "numFmt": "bullet",
+          "lvlText": "",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "2880",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": {
+            "ascii": "Symbol",
+            "hAnsi": "Symbol"
+          },
+          "suff": null
+        },
+        "4": {
+          "start": "1",
+          "numFmt": "bullet",
+          "lvlText": "o",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "3600",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": {
+            "ascii": "Courier New",
+            "hAnsi": "Courier New",
+            "cs": "Courier New"
+          },
+          "suff": null
+        },
+        "5": {
+          "start": "1",
+          "numFmt": "bullet",
+          "lvlText": "",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "4320",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": {
+            "ascii": "Wingdings",
+            "hAnsi": "Wingdings"
+          },
+          "suff": null
+        },
+        "6": {
+          "start": "1",
+          "numFmt": "bullet",
+          "lvlText": "",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "5040",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": {
+            "ascii": "Symbol",
+            "hAnsi": "Symbol"
+          },
+          "suff": null
+        },
+        "7": {
+          "start": "1",
+          "numFmt": "bullet",
+          "lvlText": "o",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "5760",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": {
+            "ascii": "Courier New",
+            "hAnsi": "Courier New",
+            "cs": "Courier New"
+          },
+          "suff": null
+        },
+        "8": {
+          "start": "1",
+          "numFmt": "bullet",
+          "lvlText": "",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "6480",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": {
+            "ascii": "Wingdings",
+            "hAnsi": "Wingdings"
+          },
+          "suff": null
+        }
+      }
+    },
+    "2": {
+      "multiLevelType": "multilevel",
+      "levels": {
+        "0": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%1.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "720",
+              "hanging": "360"
+            },
+            "tabs": [
+              {
+                "val": "num",
+                "pos": "720",
+                "leader": null
+              }
+            ]
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "1": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%2.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "1440",
+              "hanging": "360"
+            },
+            "tabs": [
+              {
+                "val": "num",
+                "pos": "1440",
+                "leader": null
+              }
+            ]
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "2": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%3.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "2160",
+              "hanging": "360"
+            },
+            "tabs": [
+              {
+                "val": "num",
+                "pos": "2160",
+                "leader": null
+              }
+            ]
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "3": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%4.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "2880",
+              "hanging": "360"
+            },
+            "tabs": [
+              {
+                "val": "num",
+                "pos": "2880",
+                "leader": null
+              }
+            ]
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "4": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%5.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "3600",
+              "hanging": "360"
+            },
+            "tabs": [
+              {
+                "val": "num",
+                "pos": "3600",
+                "leader": null
+              }
+            ]
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "5": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%6.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "4320",
+              "hanging": "360"
+            },
+            "tabs": [
+              {
+                "val": "num",
+                "pos": "4320",
+                "leader": null
+              }
+            ]
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "6": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%7.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "5040",
+              "hanging": "360"
+            },
+            "tabs": [
+              {
+                "val": "num",
+                "pos": "5040",
+                "leader": null
+              }
+            ]
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "7": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%8.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "5760",
+              "hanging": "360"
+            },
+            "tabs": [
+              {
+                "val": "num",
+                "pos": "5760",
+                "leader": null
+              }
+            ]
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "8": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%9.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "6480",
+              "hanging": "360"
+            },
+            "tabs": [
+              {
+                "val": "num",
+                "pos": "6480",
+                "leader": null
+              }
+            ]
+          },
+          "rPr_fonts": null,
+          "suff": null
+        }
+      }
+    },
+    "3": {
+      "multiLevelType": "multilevel",
+      "levels": {
+        "0": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%1.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "456",
+              "hanging": "456"
+            }
+          },
+          "rPr_fonts": {},
+          "suff": null
+        },
+        "1": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%1.%2.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "720",
+              "hanging": "720"
+            }
+          },
+          "rPr_fonts": {
+            "ascii": "Times New Roman",
+            "hAnsi": "Times New Roman",
+            "cs": "Times New Roman"
+          },
+          "suff": null
+        },
+        "2": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%1.%2.%3.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "720",
+              "hanging": "720"
+            }
+          },
+          "rPr_fonts": {},
+          "suff": null
+        },
+        "3": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%1.%2.%3.%4.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "1080",
+              "hanging": "1080"
+            }
+          },
+          "rPr_fonts": {},
+          "suff": null
+        },
+        "4": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%1.%2.%3.%4.%5.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "1080",
+              "hanging": "1080"
+            }
+          },
+          "rPr_fonts": {},
+          "suff": null
+        },
+        "5": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%1.%2.%3.%4.%5.%6.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "1440",
+              "hanging": "1440"
+            }
+          },
+          "rPr_fonts": {},
+          "suff": null
+        },
+        "6": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%1.%2.%3.%4.%5.%6.%7.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "1440",
+              "hanging": "1440"
+            }
+          },
+          "rPr_fonts": {},
+          "suff": null
+        },
+        "7": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%1.%2.%3.%4.%5.%6.%7.%8.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "1800",
+              "hanging": "1800"
+            }
+          },
+          "rPr_fonts": {},
+          "suff": null
+        },
+        "8": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%1.%2.%3.%4.%5.%6.%7.%8.%9.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "1800",
+              "hanging": "1800"
+            }
+          },
+          "rPr_fonts": {},
+          "suff": null
+        }
+      }
+    },
+    "4": {
+      "multiLevelType": "hybridMultilevel",
+      "levels": {
+        "0": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%1.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "1080",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": {
+            "ascii": "Times New Roman",
+            "hAnsi": "Times New Roman",
+            "cs": "Times New Roman"
+          },
+          "suff": null
+        },
+        "1": {
+          "start": "1",
+          "numFmt": "lowerLetter",
+          "lvlText": "%2.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "1800",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "2": {
+          "start": "1",
+          "numFmt": "lowerRoman",
+          "lvlText": "%3.",
+          "lvlJc": "right",
+          "pPr": {
+            "indentation": {
+              "left": "2520",
+              "hanging": "180"
+            }
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "3": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%4.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "3240",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "4": {
+          "start": "1",
+          "numFmt": "lowerLetter",
+          "lvlText": "%5.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "3960",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "5": {
+          "start": "1",
+          "numFmt": "lowerRoman",
+          "lvlText": "%6.",
+          "lvlJc": "right",
+          "pPr": {
+            "indentation": {
+              "left": "4680",
+              "hanging": "180"
+            }
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "6": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%7.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "5400",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "7": {
+          "start": "1",
+          "numFmt": "lowerLetter",
+          "lvlText": "%8.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "6120",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "8": {
+          "start": "1",
+          "numFmt": "lowerRoman",
+          "lvlText": "%9.",
+          "lvlJc": "right",
+          "pPr": {
+            "indentation": {
+              "left": "6840",
+              "hanging": "180"
+            }
+          },
+          "rPr_fonts": null,
+          "suff": null
+        }
+      }
+    },
+    "5": {
+      "multiLevelType": "hybridMultilevel",
+      "levels": {
+        "0": {
+          "start": "2",
+          "numFmt": "bullet",
+          "lvlText": "-",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "720",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": {
+            "ascii": "Times New Roman",
+            "eastAsia": "Times New Roman",
+            "hAnsi": "Times New Roman",
+            "cs": "Times New Roman"
+          },
+          "suff": null
+        },
+        "1": {
+          "start": "1",
+          "numFmt": "bullet",
+          "lvlText": "o",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "1440",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": {
+            "ascii": "Courier New",
+            "hAnsi": "Courier New",
+            "cs": "Courier New"
+          },
+          "suff": null
+        },
+        "2": {
+          "start": "1",
+          "numFmt": "bullet",
+          "lvlText": "",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "2160",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": {
+            "ascii": "Wingdings",
+            "hAnsi": "Wingdings"
+          },
+          "suff": null
+        },
+        "3": {
+          "start": "1",
+          "numFmt": "bullet",
+          "lvlText": "",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "2880",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": {
+            "ascii": "Symbol",
+            "hAnsi": "Symbol"
+          },
+          "suff": null
+        },
+        "4": {
+          "start": "1",
+          "numFmt": "bullet",
+          "lvlText": "o",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "3600",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": {
+            "ascii": "Courier New",
+            "hAnsi": "Courier New",
+            "cs": "Courier New"
+          },
+          "suff": null
+        },
+        "5": {
+          "start": "1",
+          "numFmt": "bullet",
+          "lvlText": "",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "4320",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": {
+            "ascii": "Wingdings",
+            "hAnsi": "Wingdings"
+          },
+          "suff": null
+        },
+        "6": {
+          "start": "1",
+          "numFmt": "bullet",
+          "lvlText": "",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "5040",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": {
+            "ascii": "Symbol",
+            "hAnsi": "Symbol"
+          },
+          "suff": null
+        },
+        "7": {
+          "start": "1",
+          "numFmt": "bullet",
+          "lvlText": "o",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "5760",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": {
+            "ascii": "Courier New",
+            "hAnsi": "Courier New",
+            "cs": "Courier New"
+          },
+          "suff": null
+        },
+        "8": {
+          "start": "1",
+          "numFmt": "bullet",
+          "lvlText": "",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "6480",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": {
+            "ascii": "Wingdings",
+            "hAnsi": "Wingdings"
+          },
+          "suff": null
+        }
+      }
+    },
+    "6": {
+      "multiLevelType": "hybridMultilevel",
+      "levels": {
+        "0": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%1.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "720",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "1": {
+          "start": "1",
+          "numFmt": "lowerLetter",
+          "lvlText": "%2.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "1440",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "2": {
+          "start": "1",
+          "numFmt": "lowerRoman",
+          "lvlText": "%3.",
+          "lvlJc": "right",
+          "pPr": {
+            "indentation": {
+              "left": "2160",
+              "hanging": "180"
+            }
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "3": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%4.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "2880",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "4": {
+          "start": "1",
+          "numFmt": "lowerLetter",
+          "lvlText": "%5.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "3600",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "5": {
+          "start": "1",
+          "numFmt": "lowerRoman",
+          "lvlText": "%6.",
+          "lvlJc": "right",
+          "pPr": {
+            "indentation": {
+              "left": "4320",
+              "hanging": "180"
+            }
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "6": {
+          "start": "1",
+          "numFmt": "decimal",
+          "lvlText": "%7.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "5040",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "7": {
+          "start": "1",
+          "numFmt": "lowerLetter",
+          "lvlText": "%8.",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "5760",
+              "hanging": "360"
+            }
+          },
+          "rPr_fonts": null,
+          "suff": null
+        },
+        "8": {
+          "start": "1",
+          "numFmt": "lowerRoman",
+          "lvlText": "%9.",
+          "lvlJc": "right",
+          "pPr": {
+            "indentation": {
+              "left": "6480",
+              "hanging": "180"
+            }
+          },
+          "rPr_fonts": null,
+          "suff": null
+        }
+      }
+    },
+    "7": {
+      "multiLevelType": "multilevel",
+      "levels": {
+        "0": {
+          "start": "1",
+          "numFmt": "bullet",
+          "lvlText": "",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "720",
+              "hanging": "360"
+            },
+            "tabs": [
+              {
+                "val": "num",
+                "pos": "720",
+                "leader": null
+              }
+            ]
+          },
+          "rPr_fonts": {
+            "ascii": "Symbol",
+            "hAnsi": "Symbol"
+          },
+          "suff": null
+        },
+        "1": {
+          "start": "1",
+          "numFmt": "bullet",
+          "lvlText": "o",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "1440",
+              "hanging": "360"
+            },
+            "tabs": [
+              {
+                "val": "num",
+                "pos": "1440",
+                "leader": null
+              }
+            ]
+          },
+          "rPr_fonts": {
+            "ascii": "Courier New",
+            "hAnsi": "Courier New"
+          },
+          "suff": null
+        },
+        "2": {
+          "start": "1",
+          "numFmt": "bullet",
+          "lvlText": "",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "2160",
+              "hanging": "360"
+            },
+            "tabs": [
+              {
+                "val": "num",
+                "pos": "2160",
+                "leader": null
+              }
+            ]
+          },
+          "rPr_fonts": {
+            "ascii": "Wingdings",
+            "hAnsi": "Wingdings"
+          },
+          "suff": null
+        },
+        "3": {
+          "start": "1",
+          "numFmt": "bullet",
+          "lvlText": "",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "2880",
+              "hanging": "360"
+            },
+            "tabs": [
+              {
+                "val": "num",
+                "pos": "2880",
+                "leader": null
+              }
+            ]
+          },
+          "rPr_fonts": {
+            "ascii": "Wingdings",
+            "hAnsi": "Wingdings"
+          },
+          "suff": null
+        },
+        "4": {
+          "start": "1",
+          "numFmt": "bullet",
+          "lvlText": "",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "3600",
+              "hanging": "360"
+            },
+            "tabs": [
+              {
+                "val": "num",
+                "pos": "3600",
+                "leader": null
+              }
+            ]
+          },
+          "rPr_fonts": {
+            "ascii": "Wingdings",
+            "hAnsi": "Wingdings"
+          },
+          "suff": null
+        },
+        "5": {
+          "start": "1",
+          "numFmt": "bullet",
+          "lvlText": "",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "4320",
+              "hanging": "360"
+            },
+            "tabs": [
+              {
+                "val": "num",
+                "pos": "4320",
+                "leader": null
+              }
+            ]
+          },
+          "rPr_fonts": {
+            "ascii": "Wingdings",
+            "hAnsi": "Wingdings"
+          },
+          "suff": null
+        },
+        "6": {
+          "start": "1",
+          "numFmt": "bullet",
+          "lvlText": "",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "5040",
+              "hanging": "360"
+            },
+            "tabs": [
+              {
+                "val": "num",
+                "pos": "5040",
+                "leader": null
+              }
+            ]
+          },
+          "rPr_fonts": {
+            "ascii": "Wingdings",
+            "hAnsi": "Wingdings"
+          },
+          "suff": null
+        },
+        "7": {
+          "start": "1",
+          "numFmt": "bullet",
+          "lvlText": "",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "5760",
+              "hanging": "360"
+            },
+            "tabs": [
+              {
+                "val": "num",
+                "pos": "5760",
+                "leader": null
+              }
+            ]
+          },
+          "rPr_fonts": {
+            "ascii": "Wingdings",
+            "hAnsi": "Wingdings"
+          },
+          "suff": null
+        },
+        "8": {
+          "start": "1",
+          "numFmt": "bullet",
+          "lvlText": "",
+          "lvlJc": "left",
+          "pPr": {
+            "indentation": {
+              "left": "6480",
+              "hanging": "360"
+            },
+            "tabs": [
+              {
+                "val": "num",
+                "pos": "6480",
+                "leader": null
+              }
+            ]
+          },
+          "rPr_fonts": {
+            "ascii": "Wingdings",
+            "hAnsi": "Wingdings"
+          },
+          "suff": null
+        }
+      }
+    }
+  },
+  "nums": {
+    "1": {
+      "abstractNumId": "4",
+      "lvlOverrides": []
+    },
+    "2": {
+      "abstractNumId": "6",
+      "lvlOverrides": []
+    },
+    "3": {
+      "abstractNumId": "3",
+      "lvlOverrides": []
+    },
+    "4": {
+      "abstractNumId": "0",
+      "lvlOverrides": []
+    },
+    "5": {
+      "abstractNumId": "7",
+      "lvlOverrides": []
+    },
+    "6": {
+      "abstractNumId": "5",
+      "lvlOverrides": []
+    },
+    "7": {
+      "abstractNumId": "1",
+      "lvlOverrides": []
+    },
+    "8": {
+      "abstractNumId": "3",
+      "lvlOverrides": [
+        {
+          "ilvl": "0",
+          "startOverride": null
+        },
+        {
+          "ilvl": "1",
+          "startOverride": null
+        },
+        {
+          "ilvl": "2",
+          "startOverride": null
+        },
+        {
+          "ilvl": "3",
+          "startOverride": null
+        },
+        {
+          "ilvl": "4",
+          "startOverride": null
+        },
+        {
+          "ilvl": "5",
+          "startOverride": null
+        },
+        {
+          "ilvl": "6",
+          "startOverride": null
+        },
+        {
+          "ilvl": "7",
+          "startOverride": null
+        },
+        {
+          "ilvl": "8",
+          "startOverride": null
+        }
+      ]
+    },
+    "9": {
+      "abstractNumId": "2",
+      "lvlOverrides": []
+    }
+  }
+}

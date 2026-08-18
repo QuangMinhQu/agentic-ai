@@ -1,0 +1,23 @@
+Paragraphs: 137 | Words: 5654 | Total Characters: 27385
+
+Style Distribution:
+  Normal: 83
+  toc 2: 14
+  heading 2: 14
+  heading 1: 11
+  toc 1: 9
+  toc 3: 2
+  List Paragraph: 2
+  heading 3: 2
+
+Font Usage:
+  Times New Roman: 749
+  Calibri: 49
+
+Font Size Usage:
+  13pt: 592
+  12pt: 205
+  18pt: 1
+
+Empty Paragraphs: 10
+Consecutive Spaces: 1

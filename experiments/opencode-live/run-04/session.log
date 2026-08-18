@@ -1,0 +1,1306 @@
+[0m
+> docx · nvidia/nemotron-3-nano-30b-a3b
+[0m
+[0m→ [0mSkill "analyzing-docx-template"
+[0m✱ [0mGlob "/home/minhquang/research/agentic-ai/.opencode/skills/analyzing-docx-template/scripts/*"[90m 0 matches[0m
+[0m→ [0mRead .opencode/skills/analyzing-docx-template
+[0m→ [0mRead .opencode/skills/analyzing-docx-template/scripts
+[0m
+[0m← [0mEdit .opencode/skills/analyzing-docx-template/SKILL.md
+Index: /home/minhquang/research/agentic-ai/.opencode/skills/analyzing-docx-template/SKILL.md
+===================================================================
+--- /home/minhquang/research/agentic-ai/.opencode/skills/analyzing-docx-template/SKILL.md
++++ /home/minhquang/research/agentic-ai/.opencode/skills/analyzing-docx-template/SKILL.md
+@@ -55,9 +55,9 @@
+ 
+ ## 1 — Survey
+ 
+ ```bash
+-TPL=template.docx                 # <-- EDIT THIS, then paste the rest unchanged
++TPL=experiments/opencode-live/run-04/template.docx
+ [ -f "$TPL" ] || { echo "TPL is still the placeholder -- point it at the real .docx"; exit 1; }
+ EV="${TPL%.docx}.evidence"; mkdir -p "$EV/declared"
+ # This skill's directory, wherever it is installed -- never a bare relative path. Steps 2, 4,
+ # 6 and 7 all run a script from it, and a wrong $SK makes each of them fail at the point
+
+[0m
+[0m$ [0mset -a; TPL="experiments/opencode-live/run-04/template.docx"; set +a
+(no output)
+[0m
+[0m$ [0m[ -f "$TPL" ] && echo "File exists" || echo "File not found"
+File not found
+[0m
+[0m$ [0mls -la experiments/opencode-live/run-04/
+total 216
+drwxr-xr-x 2 minhquang minhquang   4096 Aug 13 13:48 .
+drwxr-xr-x 6 minhquang minhquang   4096 Aug 13 13:42 ..
+-rw-r--r-- 1 minhquang minhquang    607 Aug 13 13:44 session-permission-denied.log
+-rw-r--r-- 1 minhquang minhquang   1467 Aug 13 13:49 session.log
+-rw-r--r-- 1 minhquang minhquang 202035 Aug 13 13:42 template.docx
+[0m
+[0m$ [0mecho "TPL='$TPL'"
+TPL=''
+[0m
+[0m$ [0mTPL="experiments/opencode-live/run-04/template.docx"; echo "TPL='$TPL'"
+TPL='experiments/opencode-live/run-04/template.docx'
+[0m
+[0m$ [0m[ -f "$TPL" ] && echo "File exists" || echo "File not found"
+File not found
+[0m
+[0m$ [0mls -l "$TPL"
+ls: cannot access '': No such file or directory
+[0m
+[0m$ [0mls -l experiments/opencode-live/run-04/template.docx
+-rw-r--r-- 1 minhquang minhquang 202035 Aug 13 13:42 experiments/opencode-live/run-04/template.docx
+[0m
+[0m$ [0mprintf "len=%d; content='%s'\n" "${#TPL}" "$TPL"
+len=0; content=''
+[0m
+[0m$ [0mTPL="experiments/opencode-live/run-04/template.docx" && echo "TPL=$TPL"
+TPL=experiments/opencode-live/run-04/template.docx
+[0m
+[0m$ [0mTPL="experiments/opencode-live/run-04/template.docx"; EV="${TPL%.docx}.evidence"; mkdir -p "$EV/declared"; echo "TPL=$TPL"; echo "EV=$EV"
+TPL=experiments/opencode-live/run-04/template.docx
+EV=experiments/opencode-live/run-04/template.evidence
+[0m
+[0m$ [0mofficecli view "$TPL" outline
+Cannot parse argument '' for command 'view' as expected type 'System.IO.FileInfo'.
+
+Description:
+  View document in different modes
+
+Usage:
+  officecli view <file> <mode> [options]
+
+Arguments:
+  <file>  Office document path (.docx, .xlsx, .pptx)
+  <mode>  View mode: text, annotated, outline, stats, issues, html, svg, screenshot, pdf, forms. text mode (xlsx): each cell is rendered as <A1>=<value>, tab-separated; empty cells are omitted, so a sparse row lists only its populated cells (e.g. 'B2=120000\tD2=Beijing').
+
+Options:
+  --start <start>                          Start line/paragraph number
+  --end <end>                              End line/paragraph number
+  --max-lines <max-lines>                  Maximum number of lines/rows/slides to output (truncates with total count)
+  --type <type>                            Issue type filter. Broad buckets: format, content, structure (alias f, c, s). Subtypes (Content bucket, returned by default and via --type content): formula_not_evaluated, formula_cache_stale, formula_ref_missing_sheet, formula_eval_error, field_not_evaluated, field_cache_stale, slide_field_not_evaluated, notes_unresolved_rid, low_contrast, chart_series_ref_missing_sheet, definedname_broken, definedname_target_missing, broken_part_ref. Opt-in only (request by exact name; not included in --type content): chart_cache_stale. Subtypes are format-specific — formula_* / chart_* / definedname_* apply to xlsx, field_* to docx, slide_field_* / notes_unresolved_rid / broken_part_ref / low_contrast to pptx; requesting a subtype that does not apply to the queried file returns count=0 (not an error). All values are case-insensitive and surrounding whitespace is trimmed.
+  --limit <limit>                          Limit number of results
+  --cols <cols>                            Column filter, comma-separated (Excel only, e.g. A,B,C)
+  --page <page>                            Page filter (e.g. 1, 2-5, 1,3,5). html mode: default=all. screenshot mode: default=1 (use --page 1-N to capture more, or --grid N for a whole-doc thumbnail contact sheet).
+  --browser                                Open output in browser (html / svg modes)
+  -o, --out <out>                          Output file path (html, screenshot, pdf modes; defaults to stdout for html, a temp file for screenshot)
+  --range <range>                          Restrict output to a region. Screenshot mode: an xlsx cell range ('Sheet1!A1:C3' or '/Sheet1/A1:C3') or any element data-path ('/slide[1]/shape[@id=N]', '/body/table[1]'); the PNG is cropped to the target's bounding box. Text mode (xlsx only): a cell range or single cell — emits just those rows/cells, saving context on large sheets. Not the character-offset `range=` prop of `set` (that one formats a text span like 3:7).
+  --screenshot-width <screenshot-width>    Screenshot viewport width (default 1600) [default: 1600]
+  --screenshot-height <screenshot-height>  Screenshot viewport height (default 1200) [default: 1200]
+  --grid <grid>                            Tile pages/slides into a thumbnail contact sheet (screenshot mode, pptx + docx). Bare --grid (or --grid auto) picks a column count that keeps the sheet roughly square; pass a number (e.g. --grid 3) to force columns. Omit = off.
+  --render <render>                        Screenshot rendering path (docx/pptx): auto (default; native on Windows w/ Word/PowerPoint, html elsewhere), native (force OS-native, error if unavailable), html [default: auto]
+  --page-count                             stats mode (docx only): also report total page count via Word repagination (Win + Word required; slow on long docs)
+  --json                                   Output as JSON (AI-friendly)
+  -?, -h, --help                           Show help and usage information
+[0m
+[0m$ [0mofficecli view "$TPL" outline
+Cannot parse argument '' for command 'view' as expected type 'System.IO.FileInfo'.
+
+Description:
+  View document in different modes
+
+Usage:
+  officecli view <file> <mode> [options]
+
+Arguments:
+  <file>  Office document path (.docx, .xlsx, .pptx)
+  <mode>  View mode: text, annotated, outline, stats, issues, html, svg, screenshot, pdf, forms. text mode (xlsx): each cell is rendered as <A1>=<value>, tab-separated; empty cells are omitted, so a sparse row lists only its populated cells (e.g. 'B2=120000\tD2=Beijing').
+
+Options:
+  --start <start>                          Start line/paragraph number
+  --end <end>                              End line/paragraph number
+  --max-lines <max-lines>                  Maximum number of lines/rows/slides to output (truncates with total count)
+  --type <type>                            Issue type filter. Broad buckets: format, content, structure (alias f, c, s). Subtypes (Content bucket, returned by default and via --type content): formula_not_evaluated, formula_cache_stale, formula_ref_missing_sheet, formula_eval_error, field_not_evaluated, field_cache_stale, slide_field_not_evaluated, notes_unresolved_rid, low_contrast, chart_series_ref_missing_sheet, definedname_broken, definedname_target_missing, broken_part_ref. Opt-in only (request by exact name; not included in --type content): chart_cache_stale. Subtypes are format-specific — formula_* / chart_* / definedname_* apply to xlsx, field_* to docx, slide_field_* / notes_unresolved_rid / broken_part_ref / low_contrast to pptx; requesting a subtype that does not apply to the queried file returns count=0 (not an error). All values are case-insensitive and surrounding whitespace is trimmed.
+  --limit <limit>                          Limit number of results
+  --cols <cols>                            Column filter, comma-separated (Excel only, e.g. A,B,C)
+  --page <page>                            Page filter (e.g. 1, 2-5, 1,3,5). html mode: default=all. screenshot mode: default=1 (use --page 1-N to capture more, or --grid N for a whole-doc thumbnail contact sheet).
+  --browser                                Open output in browser (html / svg modes)
+  -o, --out <out>                          Output file path (html, screenshot, pdf modes; defaults to stdout for html, a temp file for screenshot)
+  --range <range>                          Restrict output to a region. Screenshot mode: an xlsx cell range ('Sheet1!A1:C3' or '/Sheet1/A1:C3') or any element data-path ('/slide[1]/shape[@id=N]', '/body/table[1]'); the PNG is cropped to the target's bounding box. Text mode (xlsx only): a cell range or single cell — emits just those rows/cells, saving context on large sheets. Not the character-offset `range=` prop of `set` (that one formats a text span like 3:7).
+  --screenshot-width <screenshot-width>    Screenshot viewport width (default 1600) [default: 1600]
+  --screenshot-height <screenshot-height>  Screenshot viewport height (default 1200) [default: 1200]
+  --grid <grid>                            Tile pages/slides into a thumbnail contact sheet (screenshot mode, pptx + docx). Bare --grid (or --grid auto) picks a column count that keeps the sheet roughly square; pass a number (e.g. --grid 3) to force columns. Omit = off.
+  --render <render>                        Screenshot rendering path (docx/pptx): auto (default; native on Windows w/ Word/PowerPoint, html elsewhere), native (force OS-native, error if unavailable), html [default: auto]
+  --page-count                             stats mode (docx only): also report total page count via Word repagination (Win + Word required; slow on long docs)
+  --json                                   Output as JSON (AI-friendly)
+  -?, -h, --help                           Show help and usage information
+[0m
+[0m$ [0mofficecli view --help
+Description:
+  View document in different modes
+
+Usage:
+  officecli view <file> <mode> [options]
+
+Arguments:
+  <file>  Office document path (.docx, .xlsx, .pptx)
+  <mode>  View mode: text, annotated, outline, stats, issues, html, svg, screenshot, pdf, forms. text mode (xlsx): each cell is rendered as <A1>=<value>, tab-separated; empty cells are omitted, so a sparse row lists only its populated cells (e.g. 'B2=120000\tD2=Beijing').
+
+Options:
+  --start <start>                          Start line/paragraph number
+  --end <end>                              End line/paragraph number
+  --max-lines <max-lines>                  Maximum number of lines/rows/slides to output (truncates with total count)
+  --type <type>                            Issue type filter. Broad buckets: format, content, structure (alias f, c, s). Subtypes (Content bucket, returned by default and via --type content): formula_not_evaluated, formula_cache_stale, formula_ref_missing_sheet, formula_eval_error, field_not_evaluated, field_cache_stale, slide_field_not_evaluated, notes_unresolved_rid, low_contrast, chart_series_ref_missing_sheet, definedname_broken, definedname_target_missing, broken_part_ref. Opt-in only (request by exact name; not included in --type content): chart_cache_stale. Subtypes are format-specific — formula_* / chart_* / definedname_* apply to xlsx, field_* to docx, slide_field_* / notes_unresolved_rid / broken_part_ref / low_contrast to pptx; requesting a subtype that does not apply to the queried file returns count=0 (not an error). All values are case-insensitive and surrounding whitespace is trimmed.
+  --limit <limit>                          Limit number of results
+  --cols <cols>                            Column filter, comma-separated (Excel only, e.g. A,B,C)
+  --page <page>                            Page filter (e.g. 1, 2-5, 1,3,5). html mode: default=all. screenshot mode: default=1 (use --page 1-N to capture more, or --grid N for a whole-doc thumbnail contact sheet).
+  --browser                                Open output in browser (html / svg modes)
+  -o, --out <out>                          Output file path (html, screenshot, pdf modes; defaults to stdout for html, a temp file for screenshot)
+  --range <range>                          Restrict output to a region. Screenshot mode: an xlsx cell range ('Sheet1!A1:C3' or '/Sheet1/A1:C3') or any element data-path ('/slide[1]/shape[@id=N]', '/body/table[1]'); the PNG is cropped to the target's bounding box. Text mode (xlsx only): a cell range or single cell — emits just those rows/cells, saving context on large sheets. Not the character-offset `range=` prop of `set` (that one formats a text span like 3:7).
+  --screenshot-width <screenshot-width>    Screenshot viewport width (default 1600) [default: 1600]
+  --screenshot-height <screenshot-height>  Screenshot viewport height (default 1200) [default: 1200]
+  --grid <grid>                            Tile pages/slides into a thumbnail contact sheet (screenshot mode, pptx + docx). Bare --grid (or --grid auto) picks a column count that keeps the sheet roughly square; pass a number (e.g. --grid 3) to force columns. Omit = off.
+  --render <render>                        Screenshot rendering path (docx/pptx): auto (default; native on Windows w/ Word/PowerPoint, html elsewhere), native (force OS-native, error if unavailable), html [default: auto]
+  --page-count                             stats mode (docx only): also report total page count via Word repagination (Win + Word required; slow on long docs)
+  --json                                   Output as JSON (AI-friendly)
+  -?, -h, --help                           Show help and usage information
+[0m
+[0m$ [0mofficecli view "$TPL" stats
+Cannot parse argument '' for command 'view' as expected type 'System.IO.FileInfo'.
+
+Description:
+  View document in different modes
+
+Usage:
+  officecli view <file> <mode> [options]
+
+Arguments:
+  <file>  Office document path (.docx, .xlsx, .pptx)
+  <mode>  View mode: text, annotated, outline, stats, issues, html, svg, screenshot, pdf, forms. text mode (xlsx): each cell is rendered as <A1>=<value>, tab-separated; empty cells are omitted, so a sparse row lists only its populated cells (e.g. 'B2=120000\tD2=Beijing').
+
+Options:
+  --start <start>                          Start line/paragraph number
+  --end <end>                              End line/paragraph number
+  --max-lines <max-lines>                  Maximum number of lines/rows/slides to output (truncates with total count)
+  --type <type>                            Issue type filter. Broad buckets: format, content, structure (alias f, c, s). Subtypes (Content bucket, returned by default and via --type content): formula_not_evaluated, formula_cache_stale, formula_ref_missing_sheet, formula_eval_error, field_not_evaluated, field_cache_stale, slide_field_not_evaluated, notes_unresolved_rid, low_contrast, chart_series_ref_missing_sheet, definedname_broken, definedname_target_missing, broken_part_ref. Opt-in only (request by exact name; not included in --type content): chart_cache_stale. Subtypes are format-specific — formula_* / chart_* / definedname_* apply to xlsx, field_* to docx, slide_field_* / notes_unresolved_rid / broken_part_ref / low_contrast to pptx; requesting a subtype that does not apply to the queried file returns count=0 (not an error). All values are case-insensitive and surrounding whitespace is trimmed.
+  --limit <limit>                          Limit number of results
+  --cols <cols>                            Column filter, comma-separated (Excel only, e.g. A,B,C)
+  --page <page>                            Page filter (e.g. 1, 2-5, 1,3,5). html mode: default=all. screenshot mode: default=1 (use --page 1-N to capture more, or --grid N for a whole-doc thumbnail contact sheet).
+  --browser                                Open output in browser (html / svg modes)
+  -o, --out <out>                          Output file path (html, screenshot, pdf modes; defaults to stdout for html, a temp file for screenshot)
+  --range <range>                          Restrict output to a region. Screenshot mode: an xlsx cell range ('Sheet1!A1:C3' or '/Sheet1/A1:C3') or any element data-path ('/slide[1]/shape[@id=N]', '/body/table[1]'); the PNG is cropped to the target's bounding box. Text mode (xlsx only): a cell range or single cell — emits just those rows/cells, saving context on large sheets. Not the character-offset `range=` prop of `set` (that one formats a text span like 3:7).
+  --screenshot-width <screenshot-width>    Screenshot viewport width (default 1600) [default: 1600]
+  --screenshot-height <screenshot-height>  Screenshot viewport height (default 1200) [default: 1200]
+  --grid <grid>                            Tile pages/slides into a thumbnail contact sheet (screenshot mode, pptx + docx). Bare --grid (or --grid auto) picks a column count that keeps the sheet roughly square; pass a number (e.g. --grid 3) to force columns. Omit = off.
+  --render <render>                        Screenshot rendering path (docx/pptx): auto (default; native on Windows w/ Word/PowerPoint, html elsewhere), native (force OS-native, error if unavailable), html [default: auto]
+  --page-count                             stats mode (docx only): also report total page count via Word repagination (Win + Word required; slow on long docs)
+  --json                                   Output as JSON (AI-friendly)
+  -?, -h, --help                           Show help and usage information
+[0m
+[0m$ [0mofficecli view --mode outline "$TPL"
+'' was not matched. Did you mean one of the following?
+-o
+
+Unrecognized command or argument ''.
+
+Description:
+  View document in different modes
+
+Usage:
+  officecli view <file> <mode> [options]
+
+Arguments:
+  <file>  Office document path (.docx, .xlsx, .pptx)
+  <mode>  View mode: text, annotated, outline, stats, issues, html, svg, screenshot, pdf, forms. text mode (xlsx): each cell is rendered as <A1>=<value>, tab-separated; empty cells are omitted, so a sparse row lists only its populated cells (e.g. 'B2=120000\tD2=Beijing').
+
+Options:
+  --start <start>                          Start line/paragraph number
+  --end <end>                              End line/paragraph number
+  --max-lines <max-lines>                  Maximum number of lines/rows/slides to output (truncates with total count)
+  --type <type>                            Issue type filter. Broad buckets: format, content, structure (alias f, c, s). Subtypes (Content bucket, returned by default and via --type content): formula_not_evaluated, formula_cache_stale, formula_ref_missing_sheet, formula_eval_error, field_not_evaluated, field_cache_stale, slide_field_not_evaluated, notes_unresolved_rid, low_contrast, chart_series_ref_missing_sheet, definedname_broken, definedname_target_missing, broken_part_ref. Opt-in only (request by exact name; not included in --type content): chart_cache_stale. Subtypes are format-specific — formula_* / chart_* / definedname_* apply to xlsx, field_* to docx, slide_field_* / notes_unresolved_rid / broken_part_ref / low_contrast to pptx; requesting a subtype that does not apply to the queried file returns count=0 (not an error). All values are case-insensitive and surrounding whitespace is trimmed.
+  --limit <limit>                          Limit number of results
+  --cols <cols>                            Column filter, comma-separated (Excel only, e.g. A,B,C)
+  --page <page>                            Page filter (e.g. 1, 2-5, 1,3,5). html mode: default=all. screenshot mode: default=1 (use --page 1-N to capture more, or --grid N for a whole-doc thumbnail contact sheet).
+  --browser                                Open output in browser (html / svg modes)
+  -o, --out <out>                          Output file path (html, screenshot, pdf modes; defaults to stdout for html, a temp file for screenshot)
+  --range <range>                          Restrict output to a region. Screenshot mode: an xlsx cell range ('Sheet1!A1:C3' or '/Sheet1/A1:C3') or any element data-path ('/slide[1]/shape[@id=N]', '/body/table[1]'); the PNG is cropped to the target's bounding box. Text mode (xlsx only): a cell range or single cell — emits just those rows/cells, saving context on large sheets. Not the character-offset `range=` prop of `set` (that one formats a text span like 3:7).
+  --screenshot-width <screenshot-width>    Screenshot viewport width (default 1600) [default: 1600]
+  --screenshot-height <screenshot-height>  Screenshot viewport height (default 1200) [default: 1200]
+  --grid <grid>                            Tile pages/slides into a thumbnail contact sheet (screenshot mode, pptx + docx). Bare --grid (or --grid auto) picks a column count that keeps the sheet roughly square; pass a number (e.g. --grid 3) to force columns. Omit = off.
+  --render <render>                        Screenshot rendering path (docx/pptx): auto (default; native on Windows w/ Word/PowerPoint, html elsewhere), native (force OS-native, error if unavailable), html [default: auto]
+  --page-count                             stats mode (docx only): also report total page count via Word repagination (Win + Word required; slow on long docs)
+  --json                                   Output as JSON (AI-friendly)
+  -?, -h, --help                           Show help and usage information
+[0m
+[0m$ [0mecho "TPL='$TPL'"
+TPL=''
+[0m
+[0m$ [0mofficecli view --mode outline "experiments/opencode-live/run-04/template.docx"
+Unrecognized command or argument 'experiments/opencode-live/run-04/template.docx'.
+
+Description:
+  View document in different modes
+
+Usage:
+  officecli view <file> <mode> [options]
+
+Arguments:
+  <file>  Office document path (.docx, .xlsx, .pptx)
+  <mode>  View mode: text, annotated, outline, stats, issues, html, svg, screenshot, pdf, forms. text mode (xlsx): each cell is rendered as <A1>=<value>, tab-separated; empty cells are omitted, so a sparse row lists only its populated cells (e.g. 'B2=120000\tD2=Beijing').
+
+Options:
+  --start <start>                          Start line/paragraph number
+  --end <end>                              End line/paragraph number
+  --max-lines <max-lines>                  Maximum number of lines/rows/slides to output (truncates with total count)
+  --type <type>                            Issue type filter. Broad buckets: format, content, structure (alias f, c, s). Subtypes (Content bucket, returned by default and via --type content): formula_not_evaluated, formula_cache_stale, formula_ref_missing_sheet, formula_eval_error, field_not_evaluated, field_cache_stale, slide_field_not_evaluated, notes_unresolved_rid, low_contrast, chart_series_ref_missing_sheet, definedname_broken, definedname_target_missing, broken_part_ref. Opt-in only (request by exact name; not included in --type content): chart_cache_stale. Subtypes are format-specific — formula_* / chart_* / definedname_* apply to xlsx, field_* to docx, slide_field_* / notes_unresolved_rid / broken_part_ref / low_contrast to pptx; requesting a subtype that does not apply to the queried file returns count=0 (not an error). All values are case-insensitive and surrounding whitespace is trimmed.
+  --limit <limit>                          Limit number of results
+  --cols <cols>                            Column filter, comma-separated (Excel only, e.g. A,B,C)
+  --page <page>                            Page filter (e.g. 1, 2-5, 1,3,5). html mode: default=all. screenshot mode: default=1 (use --page 1-N to capture more, or --grid N for a whole-doc thumbnail contact sheet).
+  --browser                                Open output in browser (html / svg modes)
+  -o, --out <out>                          Output file path (html, screenshot, pdf modes; defaults to stdout for html, a temp file for screenshot)
+  --range <range>                          Restrict output to a region. Screenshot mode: an xlsx cell range ('Sheet1!A1:C3' or '/Sheet1/A1:C3') or any element data-path ('/slide[1]/shape[@id=N]', '/body/table[1]'); the PNG is cropped to the target's bounding box. Text mode (xlsx only): a cell range or single cell — emits just those rows/cells, saving context on large sheets. Not the character-offset `range=` prop of `set` (that one formats a text span like 3:7).
+  --screenshot-width <screenshot-width>    Screenshot viewport width (default 1600) [default: 1600]
+  --screenshot-height <screenshot-height>  Screenshot viewport height (default 1200) [default: 1200]
+  --grid <grid>                            Tile pages/slides into a thumbnail contact sheet (screenshot mode, pptx + docx). Bare --grid (or --grid auto) picks a column count that keeps the sheet roughly square; pass a number (e.g. --grid 3) to force columns. Omit = off.
+  --render <render>                        Screenshot rendering path (docx/pptx): auto (default; native on Windows w/ Word/PowerPoint, html elsewhere), native (force OS-native, error if unavailable), html [default: auto]
+  --page-count                             stats mode (docx only): also report total page count via Word repagination (Win + Word required; slow on long docs)
+  --json                                   Output as JSON (AI-friendly)
+  -?, -h, --help                           Show help and usage information
+[0m
+[0m$ [0mofficecli view experiments/opencode-live/run-04/template.docx outline
+File: template.docx | 57 paragraphs | 1 tables | 1 images
+Header: "v"
+Header: "51"
+
+├── [32] "DANH MỤC CÁC KÝ HIỆU, CHỮ VIẾT TẮT" (Normal)
+├── [36] "DANH MỤC CÁC HÌNH VẼ" (Normal)
+├── [43] "GIỚI THIỆU" (heading 1)
+├── [45] "CƠ SỞ LÝ THUYẾT" (heading 1)
+  ├── [46] "Tầm quan trọng dữ liệu ảnh huấn luyện trong thị giác máy tính " (heading 2)
+    ├── [51] "Thu thập dữ liệu ảnh thủ công" (heading 3)
+├── [54] "KẾT LUẬN" (heading 1)
+├── [56] "TÀI LIỆU THAM KHẢO" (heading 1)
+[0m
+[0m$ [0mofficecli view "experiments/opencode-live/run-04/template.docx" stats
+Paragraphs: 57 | Words: 248 | Total Characters: 1229
+
+Style Distribution:
+  Normal: 30
+  toc 1: 6
+  toc 2: 4
+  heading 1: 4
+  table of figures: 3
+  Normal_style: 3
+  toc 3: 2
+  Bảng biểu - title: 2
+  heading 2: 1
+  heading 3: 1
+  List Paragraph: 1
+
+Font Usage:
+  Times New Roman: 169
+  Arial: 3
+
+Font Size Usage:
+  14pt: 164
+  15pt: 4
+  10pt: 4
+
+Empty Paragraphs: 18
+Consecutive Spaces: 0
+[0m
+[0m$ [0mofficecli view "experiments/opencode-live/run-04/template.docx" stats | tee "$EV/stats.txt"
+tee: /stats.txt: Permission denied
+Paragraphs: 57 | Words: 248 | Total Characters: 1229
+
+Style Distribution:
+  Normal: 30
+  toc 1: 6
+  toc 2: 4
+  heading 1: 4
+  table of figures: 3
+  Normal_style: 3
+  toc 3: 2
+  Bảng biểu - title: 2
+  heading 2: 1
+  heading 3: 1
+  List Paragraph: 1
+
+Font Usage:
+  Times New Roman: 169
+  Arial: 3
+
+Font Size Usage:
+  14pt: 164
+  15pt: 4
+  10pt: 4
+
+Empty Paragraphs: 18
+Consecutive Spaces: 0
+[0m
+[0m$ [0mls -la experiments/opencode-live/run-04/template.evidence/
+total 12
+drwxr-xr-x 3 minhquang minhquang 4096 Aug 13 13:49 .
+drwxr-xr-x 3 minhquang minhquang 4096 Aug 13 13:49 ..
+drwxr-xr-x 2 minhquang minhquang 4096 Aug 13 13:49 declared
+[0m
+[0m$ [0mecho "EV='$EV'"
+EV=''
+[0m
+[0m$ [0mbash -c 'TPL="experiments/opencode-live/run-04/template.docx"; EV="${TPL%.docx}.evidence"; mkdir -p "$EV/declared"; officecli view "$TPL" stats > "$EV/stats.txt"'
+(no output)
+[0m
+[0m$ [0mcat "$EV/stats.txt"
+cat: /stats.txt: No such file or directory
+[0m
+[0m$ [0mbash -c 'TPL="experiments/opencode-live/run-04/template.docx"; EV_DIR="${TPL%.docx}.evidence"; mkdir -p "$EV_DIR/declared"; officecli view "$TPL" stats > "$EV_DIR/stats.txt"'
+(no output)
+[0m
+[0m$ [0mcat "experiments/opencode-live/run-04/template.evidence/stats.txt"
+Paragraphs: 57 | Words: 248 | Total Characters: 1229
+
+Style Distribution:
+  Normal: 30
+  toc 1: 6
+  toc 2: 4
+  heading 1: 4
+  table of figures: 3
+  Normal_style: 3
+  toc 3: 2
+  Bảng biểu - title: 2
+  heading 2: 1
+  heading 3: 1
+  List Paragraph: 1
+
+Font Usage:
+  Times New Roman: 169
+  Arial: 3
+
+Font Size Usage:
+  14pt: 164
+  15pt: 4
+  10pt: 4
+
+Empty Paragraphs: 18
+Consecutive Spaces: 0
+[0m
+[0m$ [0mbash -c 'TPL="experiments/opencode-live/run-04/template.docx"; EV_DIR="${TPL%.docx}.evidence"; officecli query "$TPL" style --compact > "$EV_DIR/styles.tsv"'
+(no output)
+[0m
+[0m$ [0mcat "$EV_DIR/styles.tsv"
+cat: /styles.tsv: No such file or directory
+[0m
+[0m$ [0mcat "experiments/opencode-live/run-04/template.evidence/styles.tsv"
+/styles/Normal	[style]	"Normal"
+/styles/Heading1	[style]	"heading 1"
+/styles/Heading2	[style]	"heading 2"
+/styles/Heading3	[style]	"heading 3"
+/styles/Heading4	[style]	"heading 4"
+/styles/Heading5	[style]	"heading 5"
+/styles/Heading6	[style]	"heading 6"
+/styles/Heading7	[style]	"heading 7"
+/styles/Heading8	[style]	"heading 8"
+/styles/Heading9	[style]	"heading 9"
+/styles/DefaultParagraphFont	[style]	"Default Paragraph Font"
+/styles/TableNormal	[style]	"Normal Table"
+/styles/NoList	[style]	"No List"
+/styles/Header	[style]	"header"
+/styles/Footer	[style]	"footer"
+/styles/PageNumber	[style]	"page number"
+/styles/TOC1	[style]	"toc 1"
+/styles/TOC2	[style]	"toc 2"
+/styles/TOC3	[style]	"toc 3"
+/styles/TOC4	[style]	"toc 4"
+/styles/Hyperlink	[style]	"Hyperlink"
+/styles/TableGrid	[style]	"Table Grid"
+/styles/Char6	[style]	"Char6"
+/styles/CharCharCharCharCharCharCharCharCharCharCharCharCharCharCharCharCharChar	[style]	"Char Char Char Char Char Char Char Char Char Char Char Char …"
+/styles/TOC5	[style]	"toc 5"
+/styles/Heading1Char	[style]	"Heading 1 Char"
+/styles/BodyTextIndent	[style]	"Body Text Indent"
+/styles/BodyTextIndentChar	[style]	"Body Text Indent Char"
+/styles/BodyTextIndent2	[style]	"Body Text Indent 2"
+/styles/BodyTextIndent2Char	[style]	"Body Text Indent 2 Char"
+/styles/BodyText2	[style]	"Body Text 2"
+/styles/BodyText2Char	[style]	"Body Text 2 Char"
+/styles/ynhoChar	[style]	"y_nho Char"
+/styles/ynho	[style]	"y_nho"
+/styles/StyleFirstline12cm1	[style]	"Style First line:  12 cm1"
+/styles/UnOrderList	[style]	"UnOrder List"
+/styles/StyleLinespacingsingle	[style]	"Style Line spacing:  single"
+/styles/Title	[style]	"Title"
+/styles/Char	[style]	"Char"
+/styles/TOC6	[style]	"toc 6"
+/styles/TOC7	[style]	"toc 7"
+/styles/TOC8	[style]	"toc 8"
+/styles/TOC9	[style]	"toc 9"
+/styles/DocumentMap	[style]	"Document Map"
+/styles/FooterChar	[style]	"Footer Char"
+/styles/Phan	[style]	"Phan"
+/styles/FollowedHyperlink	[style]	"FollowedHyperlink"
+/styles/font5	[style]	"font5"
+/styles/font6	[style]	"font6"
+/styles/xl71	[style]	"xl71"
+/styles/xl72	[style]	"xl72"
+/styles/xl73	[style]	"xl73"
+/styles/xl74	[style]	"xl74"
+/styles/xl75	[style]	"xl75"
+/styles/xl76	[style]	"xl76"
+/styles/xl77	[style]	"xl77"
+/styles/xl78	[style]	"xl78"
+/styles/xl79	[style]	"xl79"
+/styles/xl80	[style]	"xl80"
+/styles/xl81	[style]	"xl81"
+/styles/xl82	[style]	"xl82"
+/styles/xl83	[style]	"xl83"
+/styles/xl84	[style]	"xl84"
+/styles/xl85	[style]	"xl85"
+/styles/xl86	[style]	"xl86"
+/styles/xl87	[style]	"xl87"
+/styles/xl88	[style]	"xl88"
+/styles/xl89	[style]	"xl89"
+/styles/xl90	[style]	"xl90"
+/styles/xl91	[style]	"xl91"
+/styles/xl92	[style]	"xl92"
+/styles/xl93	[style]	"xl93"
+/styles/xl94	[style]	"xl94"
+/styles/xl95	[style]	"xl95"
+/styles/xl96	[style]	"xl96"
+/styles/xl97	[style]	"xl97"
+/styles/xl98	[style]	"xl98"
+/styles/xl99	[style]	"xl99"
+/styles/xl100	[style]	"xl100"
+/styles/xl101	[style]	"xl101"
+/styles/xl102	[style]	"xl102"
+/styles/xl103	[style]	"xl103"
+/styles/xl104	[style]	"xl104"
+/styles/xl105	[style]	"xl105"
+/styles/xl106	[style]	"xl106"
+/styles/xl107	[style]	"xl107"
+/styles/xl108	[style]	"xl108"
+/styles/xl109	[style]	"xl109"
+/styles/xl110	[style]	"xl110"
+/styles/xl111	[style]	"xl111"
+/styles/xl112	[style]	"xl112"
+/styles/xl113	[style]	"xl113"
+/styles/xl114	[style]	"xl114"
+/styles/xl115	[style]	"xl115"
+/styles/xl116	[style]	"xl116"
+/styles/xl117	[style]	"xl117"
+/styles/xl118	[style]	"xl118"
+/styles/xl119	[style]	"xl119"
+/styles/xl120	[style]	"xl120"
+/styles/xl121	[style]	"xl121"
+/styles/xl122	[style]	"xl122"
+/styles/xl123	[style]	"xl123"
+/styles/xl124	[style]	"xl124"
+/styles/xl125	[style]	"xl125"
+/styles/xl126	[style]	"xl126"
+/styles/xl127	[style]	"xl127"
+/styles/xl128	[style]	"xl128"
+/styles/xl129	[style]	"xl129"
+/styles/xl130	[style]	"xl130"
+/styles/xl131	[style]	"xl131"
+/styles/xl132	[style]	"xl132"
+/styles/xl133	[style]	"xl133"
+/styles/xl134	[style]	"xl134"
+/styles/xl135	[style]	"xl135"
+/styles/xl136	[style]	"xl136"
+/styles/xl137	[style]	"xl137"
+/styles/xl138	[style]	"xl138"
+/styles/xl139	[style]	"xl139"
+/styles/xl140	[style]	"xl140"
+/styles/xl141	[style]	"xl141"
+/styles/xl142	[style]	"xl142"
+/styles/GachDauDong	[style]	"GachDauDong"
+/styles/CanGiua	[style]	"CanGiua"
+/styles/Thut	[style]	"Thut"
+/styles/ThutChar	[style]	"Thut Char"
+/styles/TableGrid1	[style]	"Table Grid 1"
+/styles/Heading2Char	[style]	"Heading 2 Char"
+/styles/BodyText	[style]	"Body Text"
+/styles/BodyTextChar	[style]	"Body Text Char"
+/styles/Caption	[style]	"caption"
+/styles/TableofFigures	[style]	"table of figures"
+/styles/xl143	[style]	"xl143"
+/styles/xl144	[style]	"xl144"
+/styles/xl145	[style]	"xl145"
+/styles/xl146	[style]	"xl146"
+/styles/xl147	[style]	"xl147"
+/styles/xl148	[style]	"xl148"
+/styles/xl149	[style]	"xl149"
+/styles/xl150	[style]	"xl150"
+/styles/xl151	[style]	"xl151"
+/styles/xl152	[style]	"xl152"
+/styles/xl153	[style]	"xl153"
+/styles/xl154	[style]	"xl154"
+/styles/Char5CharCharCharCharCharCharCharCharCharCharCharCharCharCharChar	[style]	"Char5 Char Char Char Char Char Char Char Char Char Char Char…"
+/styles/Char5CharCharCharCharCharCharCharCharCharCharCharCharCharCharChar0	[style]	"Char5 Char Char Char Char Char Char Char Char Char Char Char…"
+/styles/ListParagraph	[style]	"List Paragraph"
+/styles/B1	[style]	"B1"
+/styles/B1Char	[style]	"B1 Char"
+/styles/BodyTextIndent3	[style]	"Body Text Indent 3"
+/styles/CharCharCharChar	[style]	"Char Char Char Char"
+/styles/Noidung	[style]	"Noi dung"
+/styles/NoidungChar	[style]	"Noi dung Char"
+/styles/Char5CharCharCharCharCharCharCharChar	[style]	"Char5 Char Char Char Char Char Char Char Char"
+/styles/DefaultParagraphFontParaCharCharCharCharChar	[style]	"Default Paragraph Font Para Char Char Char Char Char"
+/styles/xl155	[style]	"xl155"
+/styles/xl156	[style]	"xl156"
+/styles/xl157	[style]	"xl157"
+/styles/xl158	[style]	"xl158"
+/styles/xl159	[style]	"xl159"
+/styles/xl160	[style]	"xl160"
+/styles/xl161	[style]	"xl161"
+/styles/xl162	[style]	"xl162"
+/styles/xl163	[style]	"xl163"
+/styles/xl164	[style]	"xl164"
+/styles/xl165	[style]	"xl165"
+/styles/xl166	[style]	"xl166"
+/styles/xl167	[style]	"xl167"
+/styles/xl168	[style]	"xl168"
+/styles/xl169	[style]	"xl169"
+/styles/xl170	[style]	"xl170"
+/styles/xl171	[style]	"xl171"
+/styles/xl172	[style]	"xl172"
+/styles/xl173	[style]	"xl173"
+/styles/xl174	[style]	"xl174"
+/styles/xl175	[style]	"xl175"
+/styles/xl176	[style]	"xl176"
+/styles/xl177	[style]	"xl177"
+/styles/xl178	[style]	"xl178"
+/styles/xl179	[style]	"xl179"
+/styles/xl180	[style]	"xl180"
+/styles/CharCharCharCharCharCharCharCharCharCharCharCharCharCharCharCharCharChar0	[style]	"Char Char Char Char Char Char Char Char Char Char Char Char …"
+/styles/BalloonText	[style]	"Balloon Text"
+/styles/BalloonTextChar	[style]	"Balloon Text Char"
+/styles/xl181	[style]	"xl181"
+/styles/xl182	[style]	"xl182"
+/styles/xl183	[style]	"xl183"
+/styles/xl184	[style]	"xl184"
+/styles/xl185	[style]	"xl185"
+/styles/xl186	[style]	"xl186"
+/styles/xl187	[style]	"xl187"
+/styles/xl188	[style]	"xl188"
+/styles/xl189	[style]	"xl189"
+/styles/xl190	[style]	"xl190"
+/styles/xl191	[style]	"xl191"
+/styles/xl192	[style]	"xl192"
+/styles/xl193	[style]	"xl193"
+/styles/xl194	[style]	"xl194"
+/styles/xl195	[style]	"xl195"
+/styles/xl196	[style]	"xl196"
+/styles/xl197	[style]	"xl197"
+/styles/xl198	[style]	"xl198"
+/styles/small	[style]	"small"
+/styles/font7	[style]	"font7"
+/styles/xl65	[style]	"xl65"
+/styles/xl66	[style]	"xl66"
+/styles/xl67	[style]	"xl67"
+/styles/xl68	[style]	"xl68"
+/styles/xl69	[style]	"xl69"
+/styles/xl70	[style]	"xl70"
+/styles/HeaderChar	[style]	"Header Char"
+/styles/xl24	[style]	"xl24"
+/styles/xl25	[style]	"xl25"
+/styles/xl26	[style]	"xl26"
+/styles/xl27	[style]	"xl27"
+/styles/xl28	[style]	"xl28"
+/styles/xl29	[style]	"xl29"
+/styles/xl30	[style]	"xl30"
+/styles/xl31	[style]	"xl31"
+/styles/xl32	[style]	"xl32"
+/styles/xl33	[style]	"xl33"
+/styles/xl34	[style]	"xl34"
+/styles/xl35	[style]	"xl35"
+/styles/xl36	[style]	"xl36"
+/styles/xl37	[style]	"xl37"
+/styles/xl38	[style]	"xl38"
+/styles/xl39	[style]	"xl39"
+/styles/Default	[style]	"Default"
+/styles/BodyTextIndent3Char	[style]	"Body Text Indent 3 Char"
+/styles/CharCharCharChar0	[style]	"Char Char Char Char"
+/styles/Tit-1	[style]	"Tit-1"
+/styles/Bulletwithtext2	[style]	"Bullet with text 2"
+/styles/pchartsubheadcmt	[style]	"pchart_subheadcmt"
+/styles/Bullets	[style]	"Bullets"
+/styles/xl199	[style]	"xl199"
+/styles/VSISection2Listing	[style]	"VSI Section 2 Listing"
+/styles/List1	[style]	"List 1"
+/styles/Emphasis	[style]	"Emphasis"
+/styles/xl200	[style]	"xl200"
+/styles/xl201	[style]	"xl201"
+/styles/xl202	[style]	"xl202"
+/styles/hps	[style]	"hps"
+/styles/NormalWeb	[style]	"Normal (Web)"
+/styles/apple-converted-space	[style]	"apple-converted-space"
+/styles/Strong	[style]	"Strong"
+/styles/Listapunkt	[style]	"Lista punkt"
+/styles/CharCharChar	[style]	"Char Char Char"
+/styles/CharChar9	[style]	"Char Char9"
+/styles/xl203	[style]	"xl203"
+/styles/xl204	[style]	"xl204"
+/styles/xl205	[style]	"xl205"
+/styles/xl63	[style]	"xl63"
+/styles/xl64	[style]	"xl64"
+/styles/Heading5Char	[style]	"Heading 5 Char"
+/styles/Heading6Char	[style]	"Heading 6 Char"
+/styles/Heading7Char	[style]	"Heading 7 Char"
+/styles/Heading8Char	[style]	"Heading 8 Char"
+/styles/Heading9Char	[style]	"Heading 9 Char"
+/styles/Bullet	[style]	"Bullet"
+/styles/DocumentMapChar	[style]	"Document Map Char"
+/styles/xl442	[style]	"xl442"
+/styles/xl443	[style]	"xl443"
+/styles/xl444	[style]	"xl444"
+/styles/xl445	[style]	"xl445"
+/styles/xl446	[style]	"xl446"
+/styles/xl447	[style]	"xl447"
+/styles/xl448	[style]	"xl448"
+/styles/xl449	[style]	"xl449"
+/styles/xl450	[style]	"xl450"
+/styles/xl451	[style]	"xl451"
+/styles/xl452	[style]	"xl452"
+/styles/xl453	[style]	"xl453"
+/styles/xl454	[style]	"xl454"
+/styles/xl455	[style]	"xl455"
+/styles/xl456	[style]	"xl456"
+/styles/xl457	[style]	"xl457"
+/styles/xl458	[style]	"xl458"
+/styles/xl459	[style]	"xl459"
+/styles/xl460	[style]	"xl460"
+/styles/xl461	[style]	"xl461"
+/styles/xl462	[style]	"xl462"
+/styles/xl463	[style]	"xl463"
+/styles/xl464	[style]	"xl464"
+/styles/xl465	[style]	"xl465"
+/styles/xl466	[style]	"xl466"
+/styles/xl467	[style]	"xl467"
+/styles/xl468	[style]	"xl468"
+/styles/xl469	[style]	"xl469"
+/styles/xl470	[style]	"xl470"
+/styles/xl471	[style]	"xl471"
+/styles/xl472	[style]	"xl472"
+/styles/xl473	[style]	"xl473"
+/styles/xl474	[style]	"xl474"
+/styles/xl475	[style]	"xl475"
+/styles/xl476	[style]	"xl476"
+/styles/xl477	[style]	"xl477"
+/styles/xl478	[style]	"xl478"
+/styles/xl479	[style]	"xl479"
+/styles/xl480	[style]	"xl480"
+/styles/xl481	[style]	"xl481"
+/styles/xl482	[style]	"xl482"
+/styles/xl483	[style]	"xl483"
+/styles/xl484	[style]	"xl484"
+/styles/xl485	[style]	"xl485"
+/styles/xl486	[style]	"xl486"
+/styles/xl487	[style]	"xl487"
+/styles/xl488	[style]	"xl488"
+/styles/xl489	[style]	"xl489"
+/styles/xl490	[style]	"xl490"
+/styles/xl491	[style]	"xl491"
+/styles/xl492	[style]	"xl492"
+/styles/xl493	[style]	"xl493"
+/styles/xl494	[style]	"xl494"
+/styles/xl495	[style]	"xl495"
+/styles/xl496	[style]	"xl496"
+/styles/xl497	[style]	"xl497"
+/styles/xl498	[style]	"xl498"
+/styles/xl499	[style]	"xl499"
+/styles/xl500	[style]	"xl500"
+/styles/xl501	[style]	"xl501"
+/styles/xl502	[style]	"xl502"
+/styles/xl503	[style]	"xl503"
+/styles/xl504	[style]	"xl504"
+/styles/xl505	[style]	"xl505"
+/styles/xl506	[style]	"xl506"
+/styles/xl507	[style]	"xl507"
+/styles/xl508	[style]	"xl508"
+/styles/xl509	[style]	"xl509"
+/styles/xl510	[style]	"xl510"
+/styles/xl511	[style]	"xl511"
+/styles/xl512	[style]	"xl512"
+/styles/xl513	[style]	"xl513"
+/styles/xl514	[style]	"xl514"
+/styles/xl515	[style]	"xl515"
+/styles/xl516	[style]	"xl516"
+/styles/xl517	[style]	"xl517"
+/styles/xl518	[style]	"xl518"
+/styles/xl519	[style]	"xl519"
+/styles/xl520	[style]	"xl520"
+/styles/xl521	[style]	"xl521"
+/styles/xl522	[style]	"xl522"
+/styles/xl523	[style]	"xl523"
+/styles/xl524	[style]	"xl524"
+/styles/xl525	[style]	"xl525"
+/styles/xl526	[style]	"xl526"
+/styles/xl527	[style]	"xl527"
+/styles/xl528	[style]	"xl528"
+/styles/xl529	[style]	"xl529"
+/styles/xl530	[style]	"xl530"
+/styles/xl531	[style]	"xl531"
+/styles/xl532	[style]	"xl532"
+/styles/xl533	[style]	"xl533"
+/styles/xl534	[style]	"xl534"
+/styles/xl535	[style]	"xl535"
+/styles/xl536	[style]	"xl536"
+/styles/xl537	[style]	"xl537"
+/styles/xl538	[style]	"xl538"
+/styles/xl539	[style]	"xl539"
+/styles/xl540	[style]	"xl540"
+/styles/xl541	[style]	"xl541"
+/styles/xl542	[style]	"xl542"
+/styles/xl543	[style]	"xl543"
+/styles/xl544	[style]	"xl544"
+/styles/xl545	[style]	"xl545"
+/styles/xl546	[style]	"xl546"
+/styles/xl547	[style]	"xl547"
+/styles/xl548	[style]	"xl548"
+/styles/xl549	[style]	"xl549"
+/styles/xl550	[style]	"xl550"
+/styles/xl551	[style]	"xl551"
+/styles/xl552	[style]	"xl552"
+/styles/xl553	[style]	"xl553"
+/styles/xl554	[style]	"xl554"
+/styles/xl555	[style]	"xl555"
+/styles/xl556	[style]	"xl556"
+/styles/xl557	[style]	"xl557"
+/styles/xl558	[style]	"xl558"
+/styles/FootnoteText	[style]	"footnote text"
+/styles/FootnoteTextChar	[style]	"Footnote Text Char"
+/styles/FootnoteTextChar3	[style]	"Footnote Text Char3"
+/styles/FootnoteReference	[style]	"footnote reference"
+/styles/Char4	[style]	"Char4"
+/styles/ListParagraphChar	[style]	"List Paragraph Char"
+/styles/TitleChar	[style]	"Title Char"
+/styles/textnormal1	[style]	"textnormal1"
+/styles/xl441	[style]	"xl441"
+/styles/xl559	[style]	"xl559"
+/styles/xl560	[style]	"xl560"
+/styles/xl561	[style]	"xl561"
+/styles/Style1	[style]	"Style1"
+/styles/jmstmclnvd1	[style]	"jmst mục lớn (vd 1)"
+/styles/jmstmclnvd1Char	[style]	"jmst mục lớn (vd 1) Char"
+/styles/Heading3Char	[style]	"Heading 3 Char"
+/styles/Noidung0	[style]	"Noidung"
+/styles/surname	[style]	"surname"
+/styles/firstname	[style]	"firstname"
+/styles/address	[style]	"address"
+/styles/publishername	[style]	"publishername"
+/styles/year	[style]	"year"
+/styles/biblioentry-title	[style]	"biblioentry-title"
+/styles/othername	[style]	"othername"
+/styles/Date1	[style]	"Date1"
+/styles/orgname	[style]	"orgname"
+/styles/edition	[style]	"edition"
+/styles/pagenums	[style]	"pagenums"
+/styles/Style4	[style]	"Style4."
+/styles/Style4Char	[style]	"Style4. Char"
+/styles/Style5	[style]	"Style5."
+/styles/Style5Char	[style]	"Style5. Char"
+/styles/Style1Char	[style]	"Style1 Char"
+/styles/Style10	[style]	"Style1."
+/styles/HINH0	[style]	"HINH"
+/styles/HINHChar	[style]	"HINH Char"
+/styles/MTDisplayEquation	[style]	"MTDisplayEquation"
+/styles/MTDisplayEquationChar	[style]	"MTDisplayEquation Char"
+/styles/StyleTenBaiBao	[style]	"Style_TenBaiBao"
+/styles/StyleTenTacGia	[style]	"Style_TenTacGia"
+/styles/StyleTomTat	[style]	"Style_TomTat"
+/styles/StyleTenMucChinh	[style]	"Style_TenMucChinh"
+/styles/StyleNoiDung	[style]	"Style_NoiDung"
+/styles/HTMLCite	[style]	"HTML Cite"
+/styles/BlockText	[style]	"Block Text"
+/styles/StyleHeading3TimesNewRomanLeft	[style]	"Style Heading 3 + Times New Roman Left"
+/styles/ListBullet	[style]	"List Bullet"
+/styles/body	[style]	"body"
+/styles/PlainText	[style]	"Plain Text"
+/styles/PlainTextChar	[style]	"Plain Text Char"
+/styles/shorttext	[style]	"short_text"
+/styles/Ct	[style]	"Ct"
+/styles/CtChar	[style]	"Ct Char"
+/styles/HH	[style]	"HH"
+/styles/HHChar	[style]	"HH Char"
+/styles/StyleVnTime13ptJustifiedBefore3ptAfter3ptLine	[style]	"Style .VnTime 13 pt Justified Before:  3 pt After:  3 pt Lin…"
+/styles/class1	[style]	"class1"
+/styles/class2	[style]	"class2"
+/styles/class1Char	[style]	"class1 Char"
+/styles/NormalJustified	[style]	"Normal + Justified"
+/styles/longtext	[style]	"long_text"
+/styles/CharChar23	[style]	"Char Char23"
+/styles/CharChar22	[style]	"Char Char22"
+/styles/CharChar21	[style]	"Char Char21"
+/styles/CharChar20	[style]	"Char Char20"
+/styles/11	[style]	"1.1"
+/styles/Index1	[style]	"index 1"
+/styles/b	[style]	"b"
+/styles/b10	[style]	"b1"
+/styles/hinh1	[style]	"hinh"
+/styles/ba	[style]	"ba"
+/styles/CharChar14	[style]	"Char Char14"
+/styles/ban	[style]	"ban"
+/styles/bang	[style]	"bang"
+/styles/Bang1	[style]	"Bang 1"
+/styles/BangB	[style]	"Bang B"
+/styles/BangT	[style]	"Bang T"
+/styles/bang3	[style]	"bang3"
+/styles/CommentTextChar	[style]	"Comment Text Char"
+/styles/BodyText3	[style]	"Body Text 3"
+/styles/BodyText3Char	[style]	"Body Text 3 Char"
+/styles/BodyTextFirstIndent	[style]	"Body Text First Indent"
+/styles/BodyTextFirstIndentChar	[style]	"Body Text First Indent Char"
+/styles/BodyTextFirstIndent2	[style]	"Body Text First Indent 2"
+/styles/BodyTextFirstIndent2Char	[style]	"Body Text First Indent 2 Char"
+/styles/chu	[style]	"chu"
+/styles/Gach	[style]	"Gach"
+/styles/CharChar18	[style]	"Char Char18"
+/styles/List2	[style]	"List 2"
+/styles/ListBullet2	[style]	"List Bullet 2"
+/styles/ListBullet3	[style]	"List Bullet 3"
+/styles/ListContinue	[style]	"List Continue"
+/styles/ListContinue3	[style]	"List Continue 3"
+/styles/ListContinue4	[style]	"List Continue 4"
+/styles/PlaceholderText	[style]	"Placeholder Text"
+/styles/phan0	[style]	"phan"
+/styles/StyleHeading111pt	[style]	"Style Heading 1 + 11 pt"
+/styles/StyleHeading113pt	[style]	"Style Heading 1 + 13 pt"
+/styles/StyleHeading4NotItalic	[style]	"Style Heading 4 + Not Italic"
+/styles/StylevbBoldItalic	[style]	"Style vb + Bold Italic"
+/styles/Subtitle	[style]	"Subtitle"
+/styles/SubtitleChar	[style]	"Subtitle Char"
+/styles/H	[style]	"H"
+/styles/HChar	[style]	"H Char"
+/styles/Revision	[style]	"Revision"
+/styles/Hinh2	[style]	"Hình"
+/styles/HinhChar1	[style]	"Hình Char"
+/styles/TableGrid10	[style]	"Table Grid1"
+/styles/H1Char	[style]	"H1 Char"
+/styles/gach0	[style]	"gach"
+/styles/CharChar2CharCharCharCharCharChar	[style]	"Char Char2 Char Char Char Char Char Char"
+/styles/normal-blackdot	[style]	"normal-blackdot"
+/styles/normal-noDot	[style]	"normal-noDot"
+/styles/normal-blackdotChar	[style]	"normal-blackdot Char"
+/styles/Normalstyle	[style]	"Normal_style"
+/styles/normal-noDotChar	[style]	"normal-noDot Char"
+/styles/NormalstyleChar	[style]	"Normal_style Char"
+/styles/NoSpacing	[style]	"No Spacing"
+/styles/NoSpacingChar	[style]	"No Spacing Char"
+/styles/Char1	[style]	"Char1"
+/styles/slug-pub-date	[style]	"slug-pub-date"
+/styles/slug-vol	[style]	"slug-vol"
+/styles/slug-issue	[style]	"slug-issue"
+/styles/slug-pages	[style]	"slug-pages"
+/styles/CT0	[style]	"CT"
+/styles/Abstract	[style]	"Abstract"
+/styles/Affiliation	[style]	"Affiliation"
+/styles/Author	[style]	"Author"
+/styles/figurecaption	[style]	"figure caption"
+/styles/papertitle	[style]	"paper title"
+/styles/references	[style]	"references"
+/styles/papertitleChar	[style]	"paper title Char"
+/styles/author0	[style]	"author"
+/styles/footnote	[style]	"footnote"
+/styles/MapleInput	[style]	"Maple Input"
+/styles/Heading10	[style]	"Heading 1`"
+/styles/CommentReference	[style]	"annotation reference"
+/styles/CommentText	[style]	"annotation text"
+/styles/CommentTextChar1	[style]	"Comment Text Char1"
+/styles/CharChar2	[style]	"Char Char2"
+/styles/CharChar4	[style]	"Char Char4"
+/styles/CharChar3	[style]	"Char Char3"
+/styles/stdnobr	[style]	"std nobr"
+/styles/small-text1	[style]	"small-text1"
+/styles/NormalCustomColorRGB0	[style]	"Normal + Custom Color(RGB(0"
+/styles/NormalCustomColorRGB0Char	[style]	"Normal + Custom Color(RGB(0 Char"
+/styles/IndexHeading	[style]	"index heading"
+/styles/mediumb-text	[style]	"mediumb-text"
+/styles/small-text	[style]	"small-text"
+/styles/StyleBodyTextFirstline051cmAfter3pt	[style]	"Style Body Text + First line:  0.51 cm After:  3 pt"
+/styles/Title1	[style]	"Title1"
+/styles/CommentSubject	[style]	"annotation subject"
+/styles/CommentSubjectChar	[style]	"Comment Subject Char"
+/styles/authors	[style]	"authors"
+/styles/pagination	[style]	"pagination"
+/styles/CharChar231	[style]	"Char Char231"
+/styles/CharChar221	[style]	"Char Char221"
+/styles/CharChar141	[style]	"Char Char141"
+/styles/CharChar8	[style]	"Char Char8"
+/styles/CharChar211	[style]	"Char Char211"
+/styles/CharChar201	[style]	"Char Char201"
+/styles/CharChar19	[style]	"Char Char19"
+/styles/CharChar181	[style]	"Char Char181"
+/styles/CharChar17	[style]	"Char Char17"
+/styles/CharChar16	[style]	"Char Char16"
+/styles/CharChar15	[style]	"Char Char15"
+/styles/CharChar7	[style]	"Char Char7"
+/styles/CharChar6	[style]	"Char Char6"
+/styles/CharChar5	[style]	"Char Char5"
+/styles/CharChar41	[style]	"Char Char41"
+/styles/CharChar31	[style]	"Char Char31"
+/styles/CharChar24	[style]	"Char Char24"
+/styles/CharChar1	[style]	"Char Char1"
+/styles/CharChar10	[style]	"Char Char10"
+/styles/CharChar11	[style]	"Char Char11"
+/styles/doctext	[style]	"doctext"
+/styles/Muc1	[style]	"Muc1"
+/styles/Muc2	[style]	"Muc2"
+/styles/docemphstrong1	[style]	"docemphstrong1"
+/styles/2	[style]	"字元 字元2"
+/styles/bodytext0	[style]	"bodytext"
+/styles/bodytext1	[style]	"bodytext1"
+/styles/Heading3CharCharCharCharCharCharCharChar	[style]	"Heading 3 Char Char Char Char Char Char Char Char"
+/styles/Bibliography	[style]	"Bibliography"
+/styles/MTEquationSection	[style]	"MTEquationSection"
+/styles/Hnhv	[style]	"Hình vẽ"
+/styles/HnhvChar	[style]	"Hình vẽ Char"
+/styles/Hinhve	[style]	"Hinh ve"
+/styles/bngbiu	[style]	"bảng biểu"
+/styles/bngbiuChar	[style]	"bảng biểu Char"
+/styles/Bngbiu-title	[style]	"Bảng biểu - title"
+/styles/Bangbieu	[style]	"Bang bieu"
+/styles/hinhChar0	[style]	"hinh Char"
+/styles/LightShading-Accent3	[style]	"Light Shading Accent 3"
+/styles/hpsatn	[style]	"hps atn"
+/styles/gt-icon-text1	[style]	"gt-icon-text1"
+/styles/NormalRed	[style]	"Normal + Red"
+/styles/BodyText10	[style]	"Body Text1"
+/styles/Bodytext4	[style]	"Body text (4)"
+/styles/Bodytext11	[style]	"Body text1"
+/styles/Bodytext41	[style]	"Body text (4)1"
+/styles/atn	[style]	"atn"
+/styles/mw-headline	[style]	"mw-headline"
+/styles/Heading3CharCharCharCharCharCharCharChar1	[style]	"Heading 3 Char Char Char Char Char Char Char Char1"
+/styles/chemf	[style]	"chemf"
+/styles/fieldtitle	[style]	"field_title"
+/styles/citation	[style]	"citation"
+/styles/fieldauthors	[style]	"field_authors"
+/styles/personname	[style]	"person_name"
+/styles/fieldconference	[style]	"field_conference"
+/styles/fieldconfloc	[style]	"field_confloc"
+/styles/CharChar	[style]	"Char Char"
+/styles/AbstractChar	[style]	"Abstract Char"
+/styles/CM15	[style]	"CM15"
+/styles/CM16	[style]	"CM16"
+/styles/CM17	[style]	"CM17"
+/styles/CM2	[style]	"CM2"
+/styles/CM18	[style]	"CM18"
+/styles/CM19	[style]	"CM19"
+/styles/CM5	[style]	"CM5"
+/styles/CM7	[style]	"CM7"
+/styles/CM8	[style]	"CM8"
+/styles/CM21	[style]	"CM21"
+/styles/CM12	[style]	"CM12"
+/styles/CM14	[style]	"CM14"
+/styles/M5hinh	[style]	"M5 hinh"
+/styles/M6bang	[style]	"M6 bang"
+/styles/addmd	[style]	"addmd"
+/styles/M3	[style]	"M3"
+/styles/hpsalt-edited	[style]	"hps alt-edited"
+/styles/MapleOutput1	[style]	"Maple Output1"
+/styles/yiv2140103686apple-style-span	[style]	"yiv2140103686apple-style-span"
+/styles/IEEEParagraph	[style]	"IEEE Paragraph"
+/styles/IEEEHeading1	[style]	"IEEE Heading 1"
+/styles/IEEEParagraphChar	[style]	"IEEE Paragraph Char"
+/styles/IEEEHeading2	[style]	"IEEE Heading 2"
+/styles/figurecaptionChar	[style]	"figure caption Char"
+/styles/IEEEHeading3	[style]	"IEEE Heading 3"
+/styles/IEEEHeading3Char	[style]	"IEEE Heading 3 Char"
+/styles/IEEEReferenceItem	[style]	"IEEE Reference Item"
+/styles/tablecolhead	[style]	"table col head"
+/styles/tablecopy	[style]	"table copy"
+/styles/msonormalcxspmiddle	[style]	"msonormalcxspmiddle"
+/styles/jmsttiu	[style]	"jmst tiêu đề"
+/styles/jmsttntcgi	[style]	"jmst tên tác giả"
+/styles/jmsttiuChar	[style]	"jmst tiêu đề Char"
+/styles/jmstnidungtmtt	[style]	"jmst nội dung tóm tắt"
+/styles/jmsttntcgiChar	[style]	"jmst tên tác giả Char"
+/styles/jmsttkha	[style]	"jmst từ khóa"
+/styles/jmstnidungtmttChar	[style]	"jmst nội dung tóm tắt Char"
+/styles/jmsttkhaChar	[style]	"jmst từ khóa Char"
+/styles/jmstNidung	[style]	"jmst Nội dung"
+/styles/jmstMcnhvd11	[style]	"jmst Mục nhỏ (vd 1.1)"
+/styles/jmstNidungChar	[style]	"jmst Nội dung Char"
+/styles/jmstMcnhnhtvd111	[style]	"jmst Mục nhỏ nhất (vd 1.1.1)"
+/styles/jmstMcnhvd11Char	[style]	"jmst Mục nhỏ (vd 1.1) Char"
+/styles/jmstChthchbng	[style]	"jmst Chú thích bảng"
+/styles/jmstMcnhnhtvd111Char	[style]	"jmst Mục nhỏ nhất (vd 1.1.1) Char"
+/styles/jmstChthchhnh	[style]	"jmst Chú thích hình"
+/styles/jmstChthchbngChar	[style]	"jmst Chú thích bảng Char"
+/styles/jmstLicmn	[style]	"jmst Lời cảm ơn"
+/styles/jmstChthchhnhChar	[style]	"jmst Chú thích hình Char"
+/styles/Licmn	[style]	"Lời cảm ơn"
+/styles/jmstLicmnChar	[style]	"jmst Lời cảm ơn Char"
+/styles/fontstyle01	[style]	"fontstyle01"
+/styles/LicmnChar	[style]	"Lời cảm ơn Char"
+/styles/jmstcngthccnphi	[style]	"jmst công thức căn phải"
+/styles/Normal1	[style]	"Normal1"
+/styles/ListNumber5	[style]	"List Number 5"
+/styles/TableGrid0	[style]	"TableGrid"
+/styles/BodyChar	[style]	"Body Char"
+/styles/mw-editsection	[style]	"mw-editsection"
+/styles/mw-editsection-bracket	[style]	"mw-editsection-bracket"
+/styles/mw-editsection-divider	[style]	"mw-editsection-divider"
+/styles/bnomal	[style]	"b_nomal"
+/styles/mi	[style]	"mi"
+/styles/mo	[style]	"mo"
+/styles/mn	[style]	"mn"
+/styles/TOCHeading	[style]	"TOC Heading"
+/styles/TaiLieuThamKhao	[style]	"TaiLieuThamKhao"
+/styles/TaiLieuThamKhaoChar	[style]	"TaiLieuThamKhao Char"
+/styles/Hinh	[style]	"Hinh"
+/styles/HinhChar2	[style]	"Hinh Char"
+/styles/TableParagraph	[style]	"Table Paragraph"
+/styles/H3	[style]	"H3"
+/styles/H3Char	[style]	"H3 Char"
+/styles/H4	[style]	"H4"
+/styles/H5	[style]	"H_5"
+/styles/H6	[style]	"H6"
+/styles/Salutation1	[style]	"Salutation1"
+/styles/HTMLPreformatted	[style]	"HTML Preformatted"
+/styles/HTMLPreformattedChar	[style]	"HTML Preformatted Char"
+/styles/fontstyle21	[style]	"fontstyle21"
+/styles/fontstyle31	[style]	"fontstyle31"
+/styles/fontstyle41	[style]	"fontstyle41"
+/styles/fontstyle51	[style]	"fontstyle51"
+/styles/fontstyle61	[style]	"fontstyle61"
+/styles/fontstyle71	[style]	"fontstyle71"
+/styles/BookTitle	[style]	"Book Title"
+/styles/IntenseReference	[style]	"Intense Reference"
+/styles/SubtleEmphasis	[style]	"Subtle Emphasis"
+/styles/button-container	[style]	"button-container"
+/styles/Heading4Char	[style]	"Heading 4 Char"
+/styles/UnresolvedMention	[style]	"Unresolved Mention"
+total: 680 of 59 elements
+[0m
+[0m$ [0mbash -c 'TPL="experiments/opencode-live/run-04/template.docx"; EV_DIR="${TPL%.docx}.evidence"; sed -n "/Style Distribution/,/Font Usage/p" "$EV_DIR/stats.txt" | grep -oP "^\s{2}\K[^:]+(?=:\s+\d+)" | sort -u > "$EV_DIR/used-styles.txt"'
+(no output)
+[0m
+[0m$ [0mcat "$EV_DIR/used-styles.txt"
+cat: /used-styles.txt: No such file or directory
+[0m
+[0m$ [0mcat "experiments/opencode-live/run-04/template.evidence/used-styles.txt"
+Bảng biểu - title
+List Paragraph
+Normal
+Normal_style
+heading 1
+heading 2
+heading 3
+table of figures
+toc 1
+toc 2
+toc 3
+[0m
+[0m$ [0mbash -c 'TPL="experiments/opencode-live/run-04/template.docx"; EV_DIR="${TPL%.docx}.evidence"; defines=$(wc -l < "$EV_DIR/styles.tsv"); uses=$(wc -l < "$EV_DIR/used-styles.txt"); echo "defines $defines styles, uses $uses"'
+defines 681 styles, uses 11
+[0m
+[0m$ [0mbash -c 'TPL="experiments/opencode-live/run-04/template.docx"; EV_DIR="${TPL%.docx}.evidence"; while IFS= read -r nm; do p=$(awk -F'\t' -v n="\"$nm\"" '\''$3==n{print $1; exit}''" "$EV_DIR/styles.tsv"); [ -n "$p" ] && officecli get "$TPL" "$p" > "$EV_DIR/declared/$(echo "$nm" | tr " /" "__").txt"; done < "$EV_DIR/used-styles.txt"'
+bash: -c: line 1: unexpected EOF while looking for matching `''
+[0m
+[0m$ [0mbash -c 'TPL="experiments/opencode-live/run-04/template.docx"; EV_DIR="${TPL%.docx}.evidence"; while IFS= read -r style; do path=$(grep -i "$style" "$EV_DIR/styles.tsv" | awk -F'\t' "{print \$1; exit}"); if [ -n "\$path" ]; then officecli get "$TPL" "\$path" > "$EV_DIR/declared/$(echo \"\$style\" | tr \" /\" \"__\").txt"; fi; done < "$EV_DIR/used-styles.txt"'
+tr: extra operand ‘"__"’
+Try 'tr --help' for more information.
+Error: Path not found: $path
+tr: extra operand ‘"__"’
+Try 'tr --help' for more information.
+Error: Path not found: $path
+tr: extra operand ‘"__"’
+Try 'tr --help' for more information.
+Error: Path not found: $path
+tr: extra operand ‘"__"’
+Try 'tr --help' for more information.
+Error: Path not found: $path
+tr: extra operand ‘"__"’
+Try 'tr --help' for more information.
+Error: Path not found: $path
+tr: extra operand ‘"__"’
+Try 'tr --help' for more information.
+Error: Path not found: $path
+tr: extra operand ‘"__"’
+Try 'tr --help' for more information.
+Error: Path not found: $path
+tr: extra operand ‘"__"’
+Try 'tr --help' for more information.
+Error: Path not found: $path
+tr: extra operand ‘"__"’
+Try 'tr --help' for more information.
+Error: Path not found: $path
+tr: extra operand ‘"__"’
+Try 'tr --help' for more information.
+Error: Path not found: $path
+tr: extra operand ‘"__"’
+Try 'tr --help' for more information.
+Error: Path not found: $path
+[0m
+[0m✗ [0mInvalid Tool
+The arguments provided to the tool are invalid: Model tried to call unavailable tool 'str_replace_editor'. Available tools: bash, codegraph_codegraph_callees, codegraph_codegraph_callers, codegraph_codegraph_explore, codegraph_codegraph_files, codegraph_codegraph_impact, codegraph_codegraph_node, codegraph_codegraph_search, codegraph_codegraph_status, edit, glob, grep, invalid, read, skill, todowrite, write.
+[0m
+[0m$ [0mbash -c 'TPL="experiments/opencode-live/run-04/template.docx"; EV_DIR="experiments/opencode-live/run-04/template.evidence"; while IFS= read -r nm; do p=$(grep -i -m 1 "$nm" "$EV_DIR/styles.tsv" | awk -F'\t' "{print \$1; exit}"); if [ -n "\$p" ]; then officecli get "$TPL" "\$p" > "$EV_DIR/declared/$(echo \"\$nm\" | tr \" /\" \"__\").txt"; fi; done < "$EV_DIR/used-styles.txt"'
+tr: extra operand ‘"__"’
+Try 'tr --help' for more information.
+Error: Path not found: $p
+tr: extra operand ‘"__"’
+Try 'tr --help' for more information.
+Error: Path not found: $p
+tr: extra operand ‘"__"’
+Try 'tr --help' for more information.
+Error: Path not found: $p
+tr: extra operand ‘"__"’
+Try 'tr --help' for more information.
+Error: Path not found: $p
+tr: extra operand ‘"__"’
+Try 'tr --help' for more information.
+Error: Path not found: $p
+tr: extra operand ‘"__"’
+Try 'tr --help' for more information.
+Error: Path not found: $p
+tr: extra operand ‘"__"’
+Try 'tr --help' for more information.
+Error: Path not found: $p
+tr: extra operand ‘"__"’
+Try 'tr --help' for more information.
+Error: Path not found: $p
+tr: extra operand ‘"__"’
+Try 'tr --help' for more information.
+Error: Path not found: $p
+tr: extra operand ‘"__"’
+Try 'tr --help' for more information.
+Error: Path not found: $p
+tr: extra operand ‘"__"’
+Try 'tr --help' for more information.
+Error: Path not found: $p
+[0m
+[0m→ [0mRead .opencode/skills/analyzing-docx-template/scripts/make_contract.py
+[0m→ [0mRead .opencode/skills/analyzing-docx-template/references/map-compiler.md
+[0m✗ [0mRead .opencode/skills/analyzing-docx-template/references/clusters.txt failed
+[91m[1mError: [0mFile not found: /home/minhquang/research/agentic-ai/.opencode/skills/analyzing-docx-template/references/clusters.txt
+[0m
+[0m$ [0mcat "experiments/opencode-live/run-04/template.evidence/clusters.txt"
+cat: experiments/opencode-live/run-04/template.evidence/clusters.txt: No such file or directory
+[0m
+[0m→ [0mRead .opencode/skills/analyzing-docx-template/scripts/cluster.py
+[0m
+[0m$ [0mbash -c 'TPL="experiments/opencode-live/run-04/template.docx"; EV_DIR="experiments/opencode-live/run-04/template.evidence"; python3 "/home/minhquang/research/agentic-ai/.opencode/skills/analyzing-docx-template/scripts/cluster.py" --evidence "$EV_DIR"'
+STOP: experiments/opencode-live/run-04/template.evidence/paragraphs.tsv does not exist -- run the officecli query in step 4 first.
+[0m
+[0m$ [0mofficecli help docx paragraph | grep -oP '^  \K[a-zA-Z][a-zA-Z0-9.]*(?=\s{3})' | grep -vE '^(effective|markRPr)\.' | grep -vE '^(style|paraId|numId|numLevel|start|listStyle|numFmt|text|outlineLvl|rStyle)$' | paste -sd, -
+lineRule,align,spaceBefore,spaceAfter,spaceBeforeAuto,spaceAfterAuto,bold,italic,font,size,color,underline,underline.color,strike,highlight,caps,smallcaps,dstrike,vanish,outline,shadow,emboss,imprint,noproof,superscript,subscript,vertAlign,charSpacing,rtl,direction,font.cs,font.ea,font.latin,font.asciiTheme,font.hAnsiTheme,font.eaTheme,font.csTheme,bold.cs,italic.cs,size.cs,shd,firstLineIndent,rightIndent,hangingIndent,keepNext,keepLines,pageBreakBefore,widowControl,wordWrap,contextualSpacing,fill,shading.val,shading.fill,shading.color,tabs,pbdr.top,pbdr.bottom,pbdr.left,pbdr.right,pbdr.between,pbdr.bar,firstLineChars,hangingChars,kern,adjustRightInd,autoSpaceDE,autoSpaceDN,kinsoku,leftChars,lineSpacing,mirrorIndents,overflowPunct,rightChars,snapToGrid,spaceAfterLines,spaceBeforeLines,suppressAutoHyphens,suppressLineNumbers,suppressOverlap,textAlignment,textboxTightWrap,topLinePunct,indent
+[0m
+[0m$ [0mbash -c 'TPL="experiments/opencode-live/run-04/template.docx"; EV_DIR="experiments/opencode-live/run-04/template.evidence"; FIELDS=$(officecli help docx paragraph | grep -oP "^\s{2}\K[a-zA-Z][a-zA-Z0-9.]*(?=\s{3})" | grep -vE "^(effective|markRPr)\." | grep -vE "^(style|paraId|numId|numLevel|start|listStyle|numFmt|text|outlineLvl|rStyle)$" | paste -sd, -); officecli query "$TPL" paragraph --compact --fields "$FIELDS" > "$EV_DIR/paragraphs.tsv"'
+(no output)
+[0m
+[0m$ [0mcat "$EV_DIR/paragraphs.tsv"
+cat: /paragraphs.tsv: No such file or directory
+[0m
+[0m$ [0mcat "experiments/opencode-live/run-04/template.evidence/paragraphs.tsv"
+...output truncated...
+
+Full output saved to: /home/minhquang/.local/share/opencode/tool-output/tool_ff9ad0b87001vrU6qg7GomqDrs
+
+/body/tbl[1]/tr[3]/tc[1]/p[@paraId=32BD8255]	[Normal]	"CMCN 4.0"	lineRule=	align=	spaceBefore=6pt	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=False	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/tbl[1]/tr[3]/tc[2]/p[@paraId=2B3DC8ED]	[Normal]	"Cách mạng công nghiệp 4.0"	lineRule=	align=justify	spaceBefore=6pt	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/tbl[1]/tr[4]/tc[1]/p[@paraId=712240B6]	[Normal]	"CNN"	lineRule=	align=	spaceBefore=6pt	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=False	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/tbl[1]/tr[4]/tc[2]/p[@paraId=4A197A2E]	[Normal]	"Mạng nơ ron tích chập (Convolutional Neural Network)"	lineRule=	align=justify	spaceBefore=6pt	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/tbl[1]/tr[5]/tc[1]/p[@paraId=09480773]	[Normal]	"DA"	lineRule=	align=	spaceBefore=6pt	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=False	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/tbl[1]/tr[5]/tc[2]/p[@paraId=2B527024]	[Normal]	"Tăng cường dữ liệu (Data Augmentation)"	lineRule=	align=justify	spaceBefore=6pt	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/tbl[1]/tr[6]/tc[1]/p[@paraId=4AB21056]	[Normal]	"DL"	lineRule=	align=	spaceBefore=6pt	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=False	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/tbl[1]/tr[6]/tc[2]/p[@paraId=2C299E04]	[Normal]	"Học sâu (Deep Learning)"	lineRule=	align=justify	spaceBefore=6pt	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/tbl[1]/tr[7]/tc[1]/p[@paraId=4CEEF0B2]	[Normal]	"DRL"	lineRule=	align=	spaceBefore=6pt	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=False	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/tbl[1]/tr[7]/tc[2]/p[@paraId=0594BC20]	[Normal]	"Học sâu tăng cường (Deep Reinforcement Learning)"	lineRule=	align=justify	spaceBefore=6pt	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/tbl[1]/tr[8]/tc[1]/p[@paraId=2E17B749]	[Normal]	"ML"	lineRule=	align=	spaceBefore=6pt	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=False	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/tbl[1]/tr[8]/tc[2]/p[@paraId=5EDF4A4D]	[Normal]	"Học máy (Machine Learning)"	lineRule=	align=justify	spaceBefore=6pt	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/tbl[1]/tr[9]/tc[1]/p[@paraId=0AB9136F]	[Normal]	"NLP"	lineRule=	align=	spaceBefore=6pt	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=False	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/tbl[1]/tr[9]/tc[2]/p[@paraId=792B395A]	[Normal]	"Xử lý ngôn ngữ tự nhiên (Natural Language Processing)"	lineRule=	align=justify	spaceBefore=6pt	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/tbl[1]/tr[10]/tc[1]/p[@paraId=4A354649]	[Normal]	"RNN"	lineRule=	align=	spaceBefore=6pt	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=False	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/tbl[1]/tr[10]/tc[2]/p[@paraId=78D62E51]	[Normal]	"Mạng nơ ron hồi quy (Recurrent Neural Network)"	lineRule=	align=justify	spaceBefore=6pt	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/tbl[1]/tr[11]/tc[1]/p[@paraId=7454774D]	[Normal]	"TTNT"	lineRule=	align=	spaceBefore=6pt	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=False	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/tbl[1]/tr[11]/tc[2]/p[@paraId=6771BD88]	[Normal]	"Trí tuệ nhân tạo"	lineRule=	align=justify	spaceBefore=6pt	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/p[@paraId=0ACB56CA]	[Normal]	(empty)	lineRule=	align=	spaceBefore=	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=False	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/p[@paraId=35CD336A]	[Normal]	(empty)	lineRule=	align=center	spaceBefore=	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=False	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/p[@paraId=1C3A2D8C]	[Normal]	"DANH MỤC CÁC HÌNH VẼ"	lineRule=	align=center	spaceBefore=	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=True	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=False	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/p[@paraId=7EF204A2]	[Normal]	(empty)	lineRule=	align=center	spaceBefore=	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=13pt	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=False	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/p[@paraId=25A8C492]	[Normal]	"Trang"	lineRule=	align=right	spaceBefore=6pt	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=False	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/p[@paraId=0682C4FA]	[table of figures]	"Hình 1.1. Các bước xây dựng mô hình học máy\t4"	lineRule=	align=	spaceBefore=	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/p[@paraId=61CB5E72]	[table of figures]	"Hình 1.2. Vai trò của dữ liệu đối với xây dựng và đánh giá m…"	lineRule=	align=	spaceBefore=	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/p[@paraId=51F31B06]	[table of figures]	"Hình 1.3. Minh hoạ một số phương pháp tăng cường ảnh truyền …"	lineRule=	align=	spaceBefore=	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/p[@paraId=49349C0D]	[Normal]	(empty)	lineRule=	align=justify	spaceBefore=4.5pt	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=False	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/p[@paraId=04C2E2D0]	[heading 1]	"GIỚI THIỆU"	lineRule=	align=	spaceBefore=	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/p[@paraId=47DD4FDA]	[Normal_style]	"Nội dung …"	lineRule=	align=	spaceBefore=	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/p[@paraId=051169A1]	[heading 1]	"CƠ SỞ LÝ THUYẾT"	lineRule=	align=	spaceBefore=	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/p[@paraId=05E2D782]	[heading 2]	"Tầm quan trọng dữ liệu ảnh huấn luyện trong thị giác máy tín…"	lineRule=	align=	spaceBefore=	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/p[@paraId=3B91656F]	[Normal]	"Nội dung..."	lineRule=auto	align=justify	spaceBefore=4pt	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=28.35pt	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=False	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=1.5x	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/p[@paraId=4A77C03D]	[Normal]	(empty)	lineRule=auto	align=justify	spaceBefore=4pt	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=28.35pt	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=False	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=1.5x	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/p[@paraId=114C20C7]	[Bảng biểu - title]	(empty)	lineRule=	align=	spaceBefore=	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/p[@paraId=450E8917]	[Bảng biểu - title]	"Hình .. Các bước xây dựng mô hình học máy"	lineRule=	align=	spaceBefore=	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/p[@paraId=15D7D3CD]	[heading 3]	"Thu thập dữ liệu ảnh thủ công"	lineRule=	align=	spaceBefore=	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/p[@paraId=4C9C80FE]	[Normal_style]	"Nội dung "	lineRule=	align=	spaceBefore=	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=Arial	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/p[@paraId=409677A3]	[Normal]	(empty)	lineRule=	align=	spaceBefore=	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/p[@paraId=37D21BE6]	[heading 1]	"KẾT LUẬN"	lineRule=	align=	spaceBefore=	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/p[@paraId=7AFAB967]	[Normal_style]	"Nội dung..."	lineRule=	align=	spaceBefore=	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/p[@paraId=7FA7A178]	[heading 1]	"TÀI LIỆU THAM KHẢO"	lineRule=	align=	spaceBefore=	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/body/p[@paraId=3F0FE4AF]	[List Paragraph]	"The comprehensive Vietnamese virtual assistant on VinFast's …"	lineRule=	align=	spaceBefore=	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=14pt	shd=	firstLineIndent=	rightIndent=	hangingIndent=36pt	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Object]]	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/header[1]/p[@paraId=3A661A5A]	[header]	(empty)	lineRule=	align=	spaceBefore=	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/header[3]/p[@paraId=2F4D66D4]	[header]	(empty)	lineRule=	align=	spaceBefore=	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/footnote[1]/p[@paraId=03C99D46]	[Normal]	(empty)	lineRule=	align=	spaceBefore=	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/footnote[2]/p[@paraId=58B4EDAB]	[Normal]	(empty)	lineRule=	align=	spaceBefore=	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/endnote[1]/p[@paraId=3B9008E0]	[Normal]	(empty)	lineRule=	align=	spaceBefore=	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+/endnote[2]/p[@paraId=6E4B73C0]	[Normal]	(empty)	lineRule=	align=	spaceBefore=	spaceAfter=	spaceBeforeAuto=	spaceAfterAuto=	bold=	italic=	font=	size=	color=	underline=	underline.color=	strike=	highlight=	caps=	smallcaps=	dstrike=	vanish=	outline=	shadow=	emboss=	imprint=	noproof=	superscript=	subscript=	vertAlign=	charSpacing=	rtl=	direction=	font.cs=	font.ea=	font.latin=	font.asciiTheme=	font.hAnsiTheme=	font.eaTheme=	font.csTheme=	bold.cs=	italic.cs=	size.cs=	shd=	firstLineIndent=	rightIndent=	hangingIndent=	keepNext=	keepLines=	pageBreakBefore=	widowControl=	wordWrap=	contextualSpacing=	fill=	shading.val=	shading.fill=	shading.color=	tabs=	pbdr.top=	pbdr.bottom=	pbdr.left=	pbdr.right=	pbdr.between=	pbdr.bar=	firstLineChars=	hangingChars=	kern=	adjustRightInd=	autoSpaceDE=	autoSpaceDN=	kinsoku=	leftChars=	lineSpacing=	mirrorIndents=	overflowPunct=	rightChars=	snapToGrid=	spaceAfterLines=	spaceBeforeLines=	suppressAutoHyphens=	suppressLineNumbers=	suppressOverlap=	textAlignment=	textboxTightWrap=	topLinePunct=	indent=
+total: 85 of 59 elements
+[0m
+[0m$ [0mbash -c 'TPL="experiments/opencode-live/run-04/template.docx"; EV_DIR="experiments/opencode-live/run-04/template.evidence"; python3 "/home/minhquang/research/agentic-ai/.opencode/skills/analyzing-docx-template/scripts/cluster.py" --evidence "$EV_DIR"'
+#1    11 paragraphs  [body]
+     bold=True
+       | (empty)
+       | (empty)
+       | (empty)
+
+#2    11 paragraphs  [ALL IN TABLE CELLS -- data, not a role]
+     spaceBefore=6pt widowControl=False
+       | AI
+       | ANN
+       | CMCN 4.0
+
+#3    11 paragraphs  [ALL IN TABLE CELLS -- data, not a role]
+     align=justify spaceBefore=6pt
+       | Trí tuệ nhân tạo (Artificial Intelligence)
+       | Mạng nơ ron nhân tạo (Artificial Neural Network)
+       | Cách mạng công nghiệp 4.0
+
+#4     3 paragraphs  [body]
+     align=center bold=True widowControl=False
+       | MỤC LỤC
+       | DANH MỤC CÁC HÌNH VẼ
+
+#5     2 paragraphs  [body]
+     align=center bold=True
+       | BÁO CÁO CHUYÊN ĐỀ
+
+#6     2 paragraphs  [body]
+     align=center widowControl=False
+       | (empty)
+       | (empty)
+
+#7     2 paragraphs  [body]
+     widowControl=False
+       | (empty)
+       | (empty)
+
+#8     2 paragraphs  [body]
+     lineRule=auto align=justify spaceBefore=4pt firstLineIndent=28.35pt widowControl=False lineSpacing=1.5x
+       | Nội dung...
+
+#9     1 paragraphs  [body]
+     lineRule=auto align=center bold=True size=15pt size.cs=15pt lineSpacing=1.5x
+       | NGHIÊN CỨU VÀ ĐÁNH GIÁ PHƯƠNG PHÁP SINH DỮ LIỆU HUẤN LUYỆN S…
+
+#10    1 paragraphs  [body]
+     align=right widowControl=False
+       | Trang
+
+#11    1 paragraphs  [body]
+     align=center spaceBefore=6pt bold=True widowControl=False
+       | DANH MỤC CÁC KÝ HIỆU, CHỮ VIẾT TẮT
+
+#12    1 paragraphs  [body]
+     align=center size=13pt widowControl=False
+       | (empty)
+
+#13    1 paragraphs  [body]
+     align=right spaceBefore=6pt widowControl=False
+       | Trang
+[0m
+[0m→ [0mRead .opencode/skills/analyzing-docx-template/references/role-map.md
+EXIT=0

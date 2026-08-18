@@ -1,0 +1,14 @@
+Paragraphs: 30 | Words: 445 | Total Characters: 2406
+
+Style Distribution:
+  Normal: 30
+
+Font Usage:
+  Times New Roman: 66
+
+Font Size Usage:
+  14pt: 65
+  15pt: 1
+
+Empty Paragraphs: 5
+Consecutive Spaces: 0

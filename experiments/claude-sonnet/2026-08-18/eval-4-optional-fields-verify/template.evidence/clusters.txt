@@ -1,0 +1,133 @@
+#1  (c413)   43 paragraphs  [ALL IN TABLE CELLS -- data, not a role]
+     lineRule=atLeast align=justify size=13pt color=#1F1F1F font.cs=Times New Roman size.cs=13pt lineSpacing=1.3pt
+       | Tuổi của bệnh nhân
+       | Giới tính
+       | Chiều cao (cm)
+
+#2  (a58c)   43 paragraphs  [ALL IN TABLE CELLS -- data, not a role]
+     lineRule=atLeast align=justify size=13pt color=#444746 font.cs=Times New Roman size.cs=13pt lineSpacing=1.3pt
+       | age
+       | sex
+       | height
+
+#3  (75ac)   20 paragraphs  [body]
+     lineRule=atLeast align=justify spaceBefore=6pt spaceAfter=6pt size=13pt color=#000000 font.cs=Times New Roman size.cs=13pt lineSpacing=1.3pt
+       | Dựa trên tổng hợp lý thuyết và các nghiên cứu trước, nhóm đề…
+       | Trong nghiên cứu này, chúng tôi đề xuất AXKI, một framework …
+       | Hệ thống AXKI sử dụng dữ liệu từ VitalDB [9], một bộ dữ liệu…
+
+#4  (4d43)   19 paragraphs  [18 of 19 in table cells]
+     lineRule=atLeast align=justify size=13pt color=#000000 font.cs=Times New Roman size.cs=13pt lineSpacing=1.3pt
+       | (empty)
+       | 0.869142
+       | 0.343325
+
+#5  (f79e)    8 paragraphs  [body]
+     lineRule=auto align=justify spaceBefore=6pt spaceAfter=6pt size=13pt font.cs=Times New Roman font.ea=Calibri size.cs=13pt hangingIndent=28.1pt lineSpacing=1.3x indent=28.1pt
+       | [1] Kidney Disease: Improving Global Outcomes (KDIGO) Acute …
+       | [2] Hoste, E. A., Kellum, J. A., Katz, N. M., Rosner, M. H.,…
+       | [3] Rewa, O., & Bagshaw, S. M. (2014), Acute kidney injury-e…
+
+#6  (2300)    6 paragraphs  [body]
+     lineRule=atLeast align=center italic=True size=13pt font.cs=Times New Roman italic.cs=True size.cs=13pt lineSpacing=1.3pt
+       | Khoa Khoa học dữ liệu và Trí tuệ nhân tạo, Trường Công nghệ,…
+       | Khoa Khoa học dữ liệu và Trí tuệ nhân tạo, Trường Công nghệ,…
+       | Khoa Khoa học dữ liệu và Trí tuệ nhân tạo, Trường Công nghệ,…
+
+#7  (573d)    6 paragraphs  [ALL IN TABLE CELLS -- data, not a role]
+     lineRule=atLeast align=justify bold=True size=13pt color=#000000 font.cs=Times New Roman bold.cs=True size.cs=13pt lineSpacing=1.3pt
+       | ROC-AUC
+       | AUPRC
+       | Precision
+
+#8  (407a)    6 paragraphs  [ALL IN TABLE CELLS -- data, not a role]
+     lineRule=atLeast align=justify bold=True size=13pt color=#FF0000 font.cs=Times New Roman bold.cs=True size.cs=13pt lineSpacing=1.3pt
+       | 0.832105
+       | 0.353052
+       | 0.5
+
+#9  (fa6a)    4 paragraphs  [body]
+     lineRule=atLeast align=center size=13pt font.cs=Times New Roman size.cs=13pt lineSpacing=1.3pt
+       | Nguyễn Hồ Nhật Minh: 11247321@st.neu.edu.vn
+       | Nguyễn Thúy Quỳnh: 11247346@st.neu.edu.vn
+       | Lê Đức Minh: 11247320@st.neu.edu.vn
+
+#10 (7bfe)    4 paragraphs  [body]
+     lineRule=atLeast align=justify spaceBefore=6pt spaceAfter=6pt size=13pt color=#000000 font.cs=Times New Roman bold.cs=True size.cs=13pt lineSpacing=1.3pt
+       | Trong bối cảnh y học hiện đại, những tiến bộ vượt bậc về côn…
+       | Mặc dù nhu cầu chẩn đoán sớm là vô cùng cấp thiết, việc tiên…
+       | Trong nghiên cứu này, chúng tôi đề xuất khung mô hình AXKI -…
+
+#11 (fa9a)    4 paragraphs  [body]
+     lineRule=auto align=justify spaceBefore=6pt spaceAfter=6pt size=13pt color=#000000 font.cs=Times New Roman size.cs=13pt hangingIndent=28.1pt lineSpacing=1.3x indent=28.1pt
+       | [5] Koyner, J. L., Carey, K. A., Edelson, D. P., & Churpek, …
+       | [6] Tomasev, N., Glorot, X., Rae, J. W., Zielinski, M., Askh…
+       | [7] Amann, J., Blasimme, A., Vayena, E., Frey, D., & Madai, …
+
+#12 (0156)    3 paragraphs  [body]
+     lineRule=atLeast align=center bold=True size=13pt caps=True font.cs=Times New Roman bold.cs=True size.cs=13pt lineSpacing=1.3pt
+       | AXKI: Hệ thống chấm điểm AI có thể giải thích được 
+       | để đánh giá rủi ro tổn thương thận cấp tính
+       | to assess the risk of acute kidney injury
+
+#13 (ae7f)    3 paragraphs  [body]
+     lineRule=atLeast align=center spaceBefore=18pt italic=True size=13pt color=#000000 font.cs=Times New Roman size.cs=13pt lineSpacing=1.3pt
+       | Hình 1. Sơ đồ khái quát phương pháp AXKI: (0) Nhập vital sig…
+       |  Hình 2. Quy trình tiền xử lý dữ liệu
+       | Hình 3. Giao diện Hệ thống Hỗ trợ Quyết định AXKI. Hệ thống …
+
+#14 (5073)    3 paragraphs  [body]
+     lineRule=atLeast align=justify spaceBefore=6pt italic=True size=13pt color=#000000 font.cs=Times New Roman size.cs=13pt lineSpacing=1.3pt
+       | Suy thận cấp là biến chứng nặng và phổ biến sau phẫu thuật, …
+       | Acute Kidney Injury is a serious and popular postoperation c…
+
+#15 (664c)    2 paragraphs  [body]
+     lineRule=atLeast align=center spaceBefore=6pt italic=True size=13pt font.cs=Times New Roman size.cs=13pt rightIndent=26pt lineSpacing=1.3pt
+       | Hình 6. Biểu đồ SHAP với những tham số quan trọng
+       | trong mô hình Hồi quy Logistic
+
+#20 (2623)    2 paragraphs  [body]
+     lineRule=atLeast align=justify spaceBefore=6pt spaceAfter=6pt size=13pt font.cs=Times New Roman size.cs=13pt lineSpacing=1.3pt
+       | Căn cứ theo những nghiên cứu đã được phát triển trước đó, nh…
+       | Tuy nhiên, một hạn chế đáng kể của các mô hình Học máy truyề…
+
+#23 (33b4)    1 paragraphs  [body]
+     lineRule=atLeast align=center italic=True size=13pt font.cs=Times New Roman size.cs=13pt lineSpacing=1.3pt
+       | Bảng 1. Kết quả đánh giá hiệu năng dự đoán của các mô hình
+
+#24 (d659)    1 paragraphs  [body]
+     lineRule=atLeast align=center italic=True size=13pt font.cs=Times New Roman size.cs=13pt rightIndent=25.9pt lineSpacing=1.3pt
+       | trong mô hình XGB
+
+#25 (9c81)    1 paragraphs  [body]
+     lineRule=atLeast align=center size=13pt color=#000000 font.cs=Times New Roman size.cs=13pt lineSpacing=1.3pt
+       | Nguyễn Quang Minh: 11247324@st.neu.edu.vn
+
+#27 (04fe)    1 paragraphs  [body]
+     lineRule=atLeast align=center spaceBefore=18pt bold=True size=13pt caps=True font.cs=Times New Roman bold.cs=True size.cs=13pt lineSpacing=1.3pt
+       | AXKI: An explainable AI scoring system 
+
+#28 (e41a)    1 paragraphs  [body]
+     lineRule=atLeast align=center spaceBefore=18pt italic=True size=13pt font.cs=Times New Roman size.cs=13pt rightIndent=25.9pt lineSpacing=1.3pt
+       | Hình 5. Biểu đồ SHAP với những tham số quan trọng nhất
+
+#29 (2e44)    1 paragraphs  [body]
+     lineRule=atLeast align=center spaceBefore=18pt italic=True size=13pt font.cs=Times New Roman size.cs=13pt rightIndent=26pt lineSpacing=1.3pt
+       | Hình 4. Đường cong ROC của các mô hình
+
+#33 (c349)    1 paragraphs  [body]
+     lineRule=atLeast align=justify spaceBefore=12pt bold=True size=13pt font.cs=Times New Roman bold.cs=True size.cs=13pt lineSpacing=1.3pt
+       | Keywords: Acute Kidney Ịnjury, Explainable AI (XAI), Machine…
+
+#34 (c502)    1 paragraphs  [body]
+     lineRule=atLeast align=justify spaceBefore=12pt spaceAfter=6pt bold=True size=13pt font.cs=Times New Roman bold.cs=True size.cs=13pt lineSpacing=1.3pt
+       | Từ khoá: AI có khả năng diễn giải (XAI), Dấu hiệu sinh tồn…
+
+#36 (0047)    1 paragraphs  [body]
+     lineRule=atLeast align=justify spaceBefore=6pt spaceAfter=6pt size=13pt font.cs=Times New Roman size.cs=13pt rightIndent=26pt lineSpacing=1.3pt
+       | Mặc dù đã cân bằng hai lớp, tuy nhiên với Precision, chỉ số …
+
+#38 (aa60)    1 paragraphs  [body]
+     size=13pt font.cs=Times New Roman font.ea=Calibri
+       |  [13]Hazem Koozi, Jonas Engström, Hans Friberg and Attila Fr…
+

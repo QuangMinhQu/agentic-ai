@@ -1,0 +1,137 @@
+{
+  "roles": [
+    {
+      "cluster": 12,
+      "id": "title",
+      "style": "Tpl Title",
+      "as": "para",
+      "match": { "block": "Header", "level": 1, "index": 1 },
+      "why": "cluster #12, 3 paragraphs, bold+caps+centered 13pt -- 'AXKI: Hệ thống chấm điểm AI...'. The template's title is NOT a heading (absent from its own outline), so the first level-1 header is demoted to a paragraph to keep it out of the TOC and the section numbering, matching the template."
+    },
+    {
+      "cluster": 27,
+      "id": "titleEn",
+      "style": "Tpl Title En",
+      "as": "para",
+      "required": false,
+      "match": { "block": "Header", "level": 1, "index": 2 },
+      "why": "cluster #27, 1 paragraph, bold+caps+centered 13pt with spaceBefore 18pt -- 'AXKI: An explainable AI scoring system'. Once role 'title' has claimed the first level-1 header, index 2 in the remaining Header/level-1 pool is the next one in document order, which content.md places right before its 'Abstract' heading, mirroring the template's second direct-formatted title line."
+    },
+    {
+      "cluster": 9,
+      "id": "author",
+      "style": "Tpl Author",
+      "match": { "block": "Para", "pattern": ":%s*%S+@%S+" },
+      "why": "clusters #9 (4 paragraphs) and #25 (1 paragraph), centered 13pt -- 'Nguyễn Hồ Nhật Minh: 11247321@st.neu.edu.vn'. Matched structurally on the shape 'label: email@domain', not on any name."
+    },
+    {
+      "cluster": 6,
+      "id": "affiliation1",
+      "style": "Tpl Affiliation",
+      "match": { "block": "Para", "after": "title", "index": 1, "pattern": "^[^:]+$" },
+      "why": "cluster #6, 6 paragraphs, italic centered 13pt -- 'Khoa Khoa học dữ liệu và Trí tuệ nhân tạo, Trường Công nghệ, ...'. Affiliation lines carry no colon (author lines do, 'Name: email'), so the shape selector is 'no colon anywhere in the paragraph'. Split into affiliation1..4, each index=1 against its own progressively-reduced pool, to stay bounded to the front matter -- an unbounded single role would eventually re-claim a colon-less body paragraph deep in the document."
+    },
+    {
+      "cluster": 6,
+      "id": "affiliation2",
+      "style": "Tpl Affiliation",
+      "required": false,
+      "match": { "block": "Para", "after": "title", "index": 1, "pattern": "^[^:]+$" },
+      "why": "cluster #6, same shape as affiliation1 -- 'index' is Nth among blocks this role would claim and no earlier role has taken, so index 1 here means the next colon-less paragraph after affiliation1 has already claimed the first one."
+    },
+    {
+      "cluster": 6,
+      "id": "affiliation3",
+      "style": "Tpl Affiliation",
+      "required": false,
+      "match": { "block": "Para", "after": "title", "index": 1, "pattern": "^[^:]+$" },
+      "why": "cluster #6, same shape as affiliation1 -- index 1 against the pool already reduced by affiliation1 and affiliation2's claims picks the third occurrence in document order."
+    },
+    {
+      "cluster": 6,
+      "id": "affiliation4",
+      "style": "Tpl Affiliation",
+      "required": false,
+      "match": { "block": "Para", "after": "title", "index": 1, "pattern": "^[^:]+$" },
+      "why": "cluster #6, same shape as affiliation1 -- index 1 against the pool already reduced by affiliation1-3's claims picks the fourth occurrence in document order."
+    },
+    {
+      "cluster": 34,
+      "id": "keywordsVi",
+      "style": "Tpl Keywords",
+      "required": false,
+      "match": { "block": "Para", "pattern": "^Từ khoá:%s" },
+      "why": "cluster #34, 1 paragraph, bold spaceBefore 12pt -- 'Từ khoá: AI có khả năng diễn giải (XAI), ...'. Both the template and content.md open this line with the same label convention, so it is a structural landmark, not a copied sentence."
+    },
+    {
+      "cluster": 33,
+      "id": "keywordsEn",
+      "style": "Tpl Keywords En",
+      "required": false,
+      "match": { "block": "Para", "pattern": "^Keywords:%s" },
+      "why": "cluster #33, 1 paragraph, bold spaceBefore 12pt -- 'Keywords: Acute Kidney Injury, ...'. Same label-convention reasoning as keywordsVi."
+    },
+    {
+      "cluster": 13,
+      "id": "figureCaption",
+      "style": "Tpl Figure Caption",
+      "required": false,
+      "match": { "block": "Para", "pattern": "^%[Hình %d" },
+      "why": "cluster #13 (plus #15/#28/#29, continuation lines), italic centered 13pt spaceBefore 18pt -- 'Hình 1. Sơ đồ khái quát phương pháp AXKI...'. content.md has no real Word figures, only bracketed caption lines like '[Hình 1. ...]', so the selector keys on that bracket+digit shape."
+    },
+    {
+      "cluster": 23,
+      "id": "tableCaption",
+      "style": "Tpl Table Caption",
+      "required": false,
+      "match": { "block": "Para", "pattern": "^%[Bảng %d" },
+      "why": "cluster #23 (plus #24, a continuation line), italic centered 13pt -- 'Bảng 1. Kết quả đánh giá hiệu năng dự đoán của các mô hình'. content.md wraps its table caption the same bracketed way as the figure captions."
+    },
+    {
+      "cluster": 5,
+      "id": "reference",
+      "style": "Tpl Reference",
+      "match": { "block": "Para", "section": "^Tài liệu tham khảo" },
+      "why": "cluster #5 (8 paragraphs) and #11 (4 paragraphs, same shape), hangingIndent 28.1pt, indent 28.1pt, size 13pt -- '[1] Kidney Disease: Improving Global Outcomes...'. 'section' is exempt from the sample-text rule; both the template and content.md use the same section heading text 'Tài liệu tham khảo'."
+    },
+    {
+      "cluster": 3,
+      "id": "body",
+      "style": "Tpl Body",
+      "match": { "block": "Para" },
+      "why": "cluster #3, 20 paragraphs (the largest non-table body cluster) -- justified, spaceBefore/spaceAfter 6pt, size 13pt. Fallback role, listed last with no pattern/section/index, catching every remaining paragraph (abstract text, section bodies, list items) that no earlier, more specific role claimed."
+    }
+  ],
+
+  "restyle": [
+    { "style": "heading 1",
+      "why": "declares size=18pt with no weight; style-overrides.json shows 9/11 of its own paragraphs actually set 13pt bold, align justify -- the 18pt is a leftover, not the template's real heading look." },
+    { "style": "heading 2",
+      "why": "declares size=13pt (truthful) but no weight or slant; style-overrides.json shows 14/14 paragraphs bold, 11/14 italic, 11/14 justify -- an omission, not a contradiction, but the same flattening if left unrepaired." },
+    { "style": "heading 3",
+      "why": "declares size=13pt bold=true (truthful) but no slant; style-overrides.json shows 2/2 paragraphs italic, 2/2 justify -- both of its only two uses add italic that the style never declares." },
+    { "style": "List Paragraph",
+      "why": "declares no size or alignment; style-overrides.json shows 2/2 of its own paragraphs set 13pt, align justify -- an omission that otherwise leaves markdown bullet items at the build's 11pt default instead of the template's own 13pt body size." }
+  ],
+
+  "skipped": [
+    { "cluster": 1, "why": "ALL IN TABLE CELLS -- table header row data, not typography" },
+    { "cluster": 2, "why": "ALL IN TABLE CELLS -- table data, not typography" },
+    { "cluster": 4, "why": "18 of 19 paragraphs are in table cells -- table data" },
+    { "cluster": 7, "why": "ALL IN TABLE CELLS -- table header row data" },
+    { "cluster": 8, "why": "ALL IN TABLE CELLS -- table data (red-highlighted results)" },
+    { "cluster": 10, "why": "bold.cs=True only (complex-script run property), invisible on Latin/Vietnamese text -- same visible shape as cluster #3, covered by the 'body' fallback role" },
+    { "cluster": 11, "why": "second half of the reference list, same shape as cluster #5 -- covered by the 'reference' role's section selector, no separate pick needed" },
+    { "cluster": 14, "why": "italic VN/EN sentence pair under the title with no counterpart section in content.md; if similar text appears it falls to the 'body' fallback" },
+    { "cluster": 15, "why": "continuation line of a wrapped figure caption -- covered by 'figureCaption' matching the caption's first bracketed line; content.md keeps each caption on one line" },
+    { "cluster": 20, "why": "same shape as cluster #3 (justified body text) -- covered by the 'body' fallback role" },
+    { "cluster": 24, "why": "continuation line of the table caption -- covered by 'tableCaption' matching the first bracketed line" },
+    { "cluster": 25, "why": "5th author line, same shape as cluster #9 -- covered by the 'author' role's email pattern, no separate pick needed" },
+    { "cluster": 28, "why": "continuation/second figure caption ('Hình 5...') -- covered by 'figureCaption'" },
+    { "cluster": 29, "why": "another figure caption ('Hình 4...') -- covered by 'figureCaption'" },
+    { "cluster": 36, "why": "single body paragraph, same shape as cluster #3 -- covered by the 'body' fallback role" },
+    { "cluster": 38, "why": "single footnote-like paragraph with a bracketed numeric marker, no counterpart in content.md; covered by 'body' fallback if similar text appears" }
+  ],
+
+  "note": "DIRECT-FORMATTED: the title, author/affiliation block, keywords, figure/table captions and reference list all sit on Normal and carry their look in direct paragraph/run formatting, not in named styles; heading 1/2/3 are real heading styles but two of the three under-declare (contradiction on heading 1, omissions on heading 2/3), repaired via restyle[]."
+}

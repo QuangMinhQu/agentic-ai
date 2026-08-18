@@ -1,0 +1,2 @@
+STOP: role 'tpl-section-title' declares selector key(s) align, bold that this build does not implement.
+  -> known keys are after, block, index, level, pattern, section. Silently ignoring one turns a restricted selector into a greedy one, which no gate can see.

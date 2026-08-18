@@ -1,0 +1,38 @@
+direction: down
+
+classes: {
+  primary: {
+    style.fill: "#DCEAF7"
+    style.stroke: "#2F3B45"
+    style.border-radius: 8
+    style.font-size: 18
+    style.bold: true
+  }
+  secondary: {
+    style.fill: "#E5F1DD"
+    style.stroke: "#2F3B45"
+    style.border-radius: 8
+    style.font-size: 15
+  }
+  neutral: {
+    style.fill: "#EEF1F4"
+    style.stroke: "#4A4A4A"
+    style.border-radius: 6
+    style.font-size: 14
+  }
+}
+
+root: Thành phần trung tâm {
+  class: primary
+}
+
+a: Nhóm A {
+  class: secondary
+}
+
+b: Nhóm B {
+  class: secondary
+}
+
+root -> a
+root -> b

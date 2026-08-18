@@ -1,0 +1,56 @@
+BLOCKS 63
+CLAIM reference 51 Para [1] Krizhevsky, A., Sutskever, I., & Hinton, G. E. (2012). I
+CLAIM reference 52 Para [2] Zhai, X., Kolesnikov, A., Houlsby, N., & Beyer, L. (2022
+CLAIM reference 53 Para [3] Lin, T.-Y., Goyal, P., Girshick, R., He, K., & Dollar, P
+CLAIM reference 54 Para [4] Ganin, Y., & Lempitsky, V. (2015). Unsupervised Domain A
+CLAIM reference 55 Para [5] Esteva, A., Kuprel, B., Novoa, R. A., Ko, J., Swetter, S
+CLAIM reference 56 Para [6] Bergmann, P., Fauser, M., Sattlegger, D., & Steger, C. (
+CLAIM reference 57 Para [7] Cordts, M., Omran, M., Ramos, S., Rehfeld, T., Enzweiler
+CLAIM reference 58 Para [8] Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin
+CLAIM reference 59 Para [9] Zhang, H., Cisse, M., Dauphin, Y. N., & Lopez-Paz, D. (2
+CLAIM reference 60 Para [10] Wang, H., et al. (2025). SLMQuant: Quantization for Sma
+CLAIM reference 61 Para [11] OECD. (2024). OECD Due Diligence Guidance for Responsib
+CLAIM reference 62 Para [12] Boston Consulting Group & MIT Sloan Management Review. 
+CLAIM reference 63 Para [13] Zylos Research. (2025). Small Language Model Market For
+ROLE reference -> Tpl Reference : 13 block(s)
+CLAIM figure-caption 5 Para [Hình 1.1. Các bước xây dựng mô hình học máy trong thị giác 
+ROLE figure-caption -> Tpl Figure Caption : 1 block(s) (optional)
+CLAIM body-text 3 Para Thị giác máy tính (Computer Vision) là lĩnh vực nghiên cứu n
+CLAIM body-text 4 Para Các mô hình học sâu (Deep Learning) cho thị giác máy tính, đ
+CLAIM body-text 6 Para Chất lượng dữ liệu ảnh không chỉ được đo bằng số lượng mà cò
+CLAIM body-text 8 Para Xây dựng tập dữ liệu ảnh huấn luyện chất lượng cao phải đối 
+CLAIM body-text 9 Para Ô nhiễm nhãn (label noise) là thách thức thứ hai, xuất hiện 
+CLAIM body-text 10 Para Sự dịch chuyển phân phối (distribution shift) hay còn gọi là
+CLAIM body-text 11 Para Thách thức về chi phí và tốc độ thu thập dữ liệu cũng đóng v
+CLAIM body-text 13 Para Thị giác máy tính với nền tảng dữ liệu ảnh chất lượng cao đa
+CLAIM body-text 14 Para Sản xuất công nghiệp và kiểm soát chất lượng tự động là lĩnh
+CLAIM body-text 15 Para Phương tiện tự lái và hệ thống hỗ trợ lái xe nâng cao (Advan
+CLAIM body-text 16 Para Nông nghiệp thông minh và giám sát môi trường là lĩnh vực ứn
+CLAIM body-text 18 Para Trước sự phát triển của các phương pháp sinh tổng hợp dựa tr
+CLAIM body-text 20 Para Thu thập dữ liệu ảnh thủ công là phương pháp xây dựng tập dữ
+CLAIM body-text 21 Para Quy trình chú thích (annotation pipeline) là yếu tố quyết đị
+CLAIM body-text 22 Para Chi phí và thời gian là rào cản lớn nhất của phương pháp thu
+CLAIM body-text 24 Para Tăng cường dữ liệu ảnh (data augmentation) là nhóm kỹ thuật 
+CLAIM body-text 25 Para Các kỹ thuật tăng cường hình học bao gồm lật ảnh theo chiều 
+CLAIM body-text 26 Para AutoAugment và các biến thể như RandAugment, TrivialAugment 
+CLAIM body-text 29 Para Mục này tập trung phân tích một trong những xu hướng kiến tr
+CLAIM body-text 30 Para Small Language Model được định nghĩa là các mô hình ngôn ngữ
+CLAIM body-text 31 Para Các dòng mô hình Small Language Model tiên tiến nhất năm 202
+CLAIM body-text 32 Para Benchmark Smol AI WorldCup do HuggingFace tổ chức đã cung cấ
+CLAIM body-text 33 Para Để đạt được hiệu suất cao trên thiết bị biên, các nhà nghiên
+CLAIM body-text 34 Para Quantization hay lượng tử hóa là kỹ thuật chuyển đổi trọng s
+CLAIM body-text 35 Para Pruning hay tỉa mạch loại bỏ các kết nối hoặc neuron ít đóng
+CLAIM body-text 36 Para Các công cụ triển khai hiện đại đóng vai trò then chốt trong
+CLAIM body-text 37 Para Case study thực tế minh họa rõ nét hiệu quả của Edge AI tron
+CLAIM body-text 38 Para Thị trường Small Language Model đang trải qua giai đoạn tăng
+CLAIM body-text 39 Para Thách thức lớn nhất vẫn nằm ở việc cân bằng giữa kích thước 
+CLAIM body-text 41 Para Mục này khám phá hai khía cạnh bổ sung cho nhau trong hệ sin
+CLAIM body-text 42 Para Retrieval-Augmented Generation hay tăng cường sinh văn bản t
+CLAIM body-text 43 Para Các cải tiến mới nhất của RAG vượt xa mô hình cơ bản ban đầu
+CLAIM body-text 44 Para On-device RAG mở rộng khả năng của mô hình ra ngoài môi trườ
+CLAIM body-text 45 Para Trách nhiệm trí tuệ nhân tạo và quản trị (Responsible AI and
+CLAIM body-text 46 Para OECD đã ban hành OECD Due Diligence Guidance for Responsible
+CLAIM body-text 47 Para Thực tiễn doanh nghiệp cho thấy khoảng cách đáng kể giữa cam
+CLAIM body-text 48 Para Hallucination vẫn là thách thức tồn đọng mặc dù RAG đã giảm 
+CLAIM body-text 49 Para Tương lai của RAG hướng đến sự tích hợp sâu hơn với các thàn
+ROLE body-text -> Tpl Body Text : 38 block(s)

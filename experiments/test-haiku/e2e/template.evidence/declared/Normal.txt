@@ -1,0 +1,1 @@
+/styles/Normal (style) "Normal" id=Normal name=Normal type=paragraph default=true customStyle=false qFormat=true font.ascii=Times New Roman font.ea=Times New Roman font.hAnsi=Times New Roman font.cs=Angsana New size=12pt lang.latin=en-GB

@@ -1,0 +1,80 @@
+{
+  "Times New Roman": {
+    "family": "roman",
+    "pitch": "variable",
+    "charset": "00",
+    "embedded_parts": []
+  },
+  "Courier New": {
+    "family": "modern",
+    "pitch": "fixed",
+    "charset": "00",
+    "embedded_parts": []
+  },
+  "Wingdings": {
+    "family": "auto",
+    "pitch": "variable",
+    "charset": "02",
+    "embedded_parts": []
+  },
+  "Symbol": {
+    "family": "roman",
+    "pitch": "variable",
+    "charset": "02",
+    "embedded_parts": []
+  },
+  "Calibri": {
+    "family": "swiss",
+    "pitch": "variable",
+    "charset": "00",
+    "embedded_parts": []
+  },
+  "Cordia New": {
+    "family": "swiss",
+    "pitch": "variable",
+    "charset": "DE",
+    "embedded_parts": []
+  },
+  "Angsana New": {
+    "family": "roman",
+    "pitch": "variable",
+    "charset": "DE",
+    "embedded_parts": []
+  },
+  "Aptos Display": {
+    "family": "swiss",
+    "pitch": "variable",
+    "charset": "00",
+    "embedded_parts": []
+  },
+  "DengXian Light": {
+    "family": "auto",
+    "pitch": "variable",
+    "charset": "86",
+    "embedded_parts": []
+  },
+  "Cambria": {
+    "family": "roman",
+    "pitch": "variable",
+    "charset": "00",
+    "embedded_parts": []
+  },
+  "MS Mincho": {
+    "family": "modern",
+    "pitch": "fixed",
+    "charset": "80",
+    "embedded_parts": []
+  },
+  "Aptos": {
+    "family": "swiss",
+    "pitch": "variable",
+    "charset": "00",
+    "embedded_parts": []
+  },
+  "DengXian": {
+    "family": "auto",
+    "pitch": "variable",
+    "charset": "86",
+    "embedded_parts": []
+  }
+}

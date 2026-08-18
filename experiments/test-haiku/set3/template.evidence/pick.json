@@ -1,0 +1,350 @@
+{
+  "_": [
+    "Step 5 for template.docx (experiments/test-haiku/set3) -- a Springer Nature 'how to use",
+    "this Word template' instructions manual, used here as a template for an unrelated",
+    "biomedical-imaging book chapter (noidung.md). Body uses only Normal/heading 1/heading 2;",
+    "the manual's whole identity -- title, author line, affiliations, Abstract/Keywords",
+    "callouts, references -- lives in direct formatting on Normal (VERDICT TRUTHFUL+ROLES).",
+    "",
+    "A content .md is present, so selectors were checked against it at compile time; most",
+    "are still keyed on shape (header position, digit+uppercase, a fixed label, a section)",
+    "rather than on the manual's own sentences, because the manual's own words never recur",
+    "in a real chapter.",
+    "",
+    "63 of the template's 70 real-text clusters are single- or few-instance sentences from",
+    "the manual's own worked walkthrough of the Word ribbon (\"Delete Format:\", \"Open Word\",",
+    "\"Insert Link\", etc.) or duplicate samples of a shape already covered by a role (more",
+    "figure captions, a 4th affiliation line, a 2nd reference shape). None of those describe",
+    "a role a book chapter needs; each is accounted for in `skipped` with its own reason."
+  ],
+  "roles": [
+    {
+      "cluster": 43,
+      "id": "title",
+      "style": "Tpl Title",
+      "as": "para",
+      "match": {
+        "block": "Header",
+        "level": 1,
+        "index": 1
+      },
+      "why": "cluster #43, 1 paragraph, 16pt bold left-aligned on Normal (\"Instructions for Using the Springer Nature Word Template\"): the template keeps its own title off the heading-1 style entirely, so the role demotes the document's first level-1 heading to a plain paragraph carrying this look, leaving every later `#` heading on the real `heading 1` style."
+    },
+    {
+      "cluster": 41,
+      "id": "authors",
+      "style": "Tpl Authors",
+      "match": {
+        "block": "Para",
+        "after": "title",
+        "index": 1
+      },
+      "why": "cluster #41, 1 paragraph, bold left-aligned spaceAfter=11.4pt (\"Author Name1, Author Name2, Author Name3, Author Name4\"): the template's own worked example of the author-name line. Selector takes the first paragraph after the title, wherever the title lands."
+    },
+    {
+      "cluster": 13,
+      "id": "affiliation",
+      "style": "Tpl Affiliation",
+      "match": {
+        "block": "Para",
+        "pattern": "^%d"
+      },
+      "why": "cluster #13, 3 paragraphs, 8.5pt indent=12.4pt (\"1Department, Institution, City, Country\"): affiliation lines are the only paragraphs in this document family that open with a digit -- `%u` was tried first but is an ASCII-only Lua class and this corpus carries non-ASCII text elsewhere (en dashes, alpha/beta symbols), so the selector keys on the leading digit alone."
+    },
+    {
+      "cluster": 77,
+      "id": "abstract",
+      "style": "Tpl Abstract",
+      "match": {
+        "block": "Para",
+        "pattern": "^Abstract%s"
+      },
+      "why": "cluster #77, 1 paragraph, bold spaceAfter=24.1pt (\"Abstract This user manual provides instructions...\"): the template's own run-in Abstract callout is entirely bold, not just the label; `Abstract` is a fixed structural label of the genre, like the worked example's own \"Keywords\"."
+    },
+    {
+      "cluster": 73,
+      "id": "keywords",
+      "style": "Tpl Keywords",
+      "match": {
+        "block": "Para",
+        "pattern": "^Keywords%s"
+      },
+      "why": "cluster #73, 1 paragraph, bold spaceAfter=20.15pt (\"Keywords Manual, Instructions, User Guide, Word Template, Springer...\"): the template's own run-in Keywords callout, same bold-whole-paragraph convention as Abstract."
+    },
+    {
+      "cluster": 1,
+      "id": "reference",
+      "style": "Tpl Reference",
+      "match": {
+        "block": "Para",
+        "section": "^References"
+      },
+      "why": "cluster #1, 17 paragraphs, 8.5pt hangingIndent=17.65pt indent=16.95pt lineSpacing=1.0458x (\"Aaron M (1999) The future of genomics...\"): the template's own References section is set with a hanging indent; every paragraph under the content's own References heading gets it."
+    },
+    {
+      "cluster": 6,
+      "id": "table-caption",
+      "style": "Tpl Caption",
+      "match": {
+        "block": "Para",
+        "pattern": "^Table %d"
+      },
+      "why": "cluster #6, 6 paragraphs, bold 8.5pt rightIndent=1.65pt (\"Fig. 3 Screenshot showing...\"): the template's caption convention for numbered figures, reused here for a numbered table caption (\"Table 1 ...\") -- the template itself never writes a \"Table N\" caption line (grep confirms 0 in its round-trip), so this selector is answered only by real content, which the compiler's own table treats as a legitimate structural quadrant."
+    }
+  ],
+  "skipped": [
+    {
+      "cluster": 2,
+      "why": "template-only instructional text (\"Delete Format: If you have applied some styling that you wis\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 3,
+      "why": "a second reference-list shape (11 paragraphs) alongside cluster #1 -- same section, same size/lineSpacing, missing only the hanging indent; the reference role (cluster #1) already covers the References section structurally via `section: \"^References\"`, so this variant needs no role of its own"
+    },
+    {
+      "cluster": 4,
+      "why": "template-only instructional text (\"Open Word\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 7,
+      "why": "template-only instructional text (\"This document is designed to help authors prepare their manu\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 8,
+      "why": "template-only instructional text (\"Figure Link: To cite a figure in your text, use the “Figure\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 14,
+      "why": "template-only instructional text (\"Inline equations: These appear naturally within the text flo\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 15,
+      "why": "template-only instructional text (\"Numbered heading: Use this to insert headings with sequentia\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 16,
+      "why": "template-only instructional text (\"Chapter Note This is an optional element which can be used t\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 17,
+      "why": "template-only instructional text (\"Author Name Author names are required in edited works. Pleas\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 18,
+      "why": "template-only instructional text (\"For each element, a short explanation is also available in t\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 21,
+      "why": "template-only instructional text (\"Block Quote A block quote is a long quotation that is visual\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 22,
+      "why": "template-only instructional text (\"Appendix An appendix is a supplementary section at the end o\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 23,
+      "why": "template-only instructional text (\"Style 1 To apply Style 1, select the entire paragraph and ch\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 24,
+      "why": "template-only instructional text (\"Show Chapter Table of Contents: This option generates an ove\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 25,
+      "why": "template-only instructional text (\"Affiliation For each chapter (co-)author, at least one corre\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 26,
+      "why": "another single-instance figure caption (\"Fig. 8 ...\"), same bold/8.5pt shape as cluster #6 which the table-caption geometry was measured from; a duplicate sample, not a distinct role"
+    },
+    {
+      "cluster": 27,
+      "why": "template-only instructional text (\"The features of the various elements available in these sect\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 28,
+      "why": "template-only instructional text (\"In order to insert new text in a specific style, position th\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 29,
+      "why": "template-only instructional text (\"The Chapter Back Matter section contains options to style re\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 35,
+      "why": "template-only instructional text (\"Style 3\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 42,
+      "why": "the manual's own Python code sample (\"def find_largest...\") -- carries font.cs/ea/latin=Courier New, which invariant 2 forbids a role style from declaring, and its rightIndent=172.35pt is an artefact of the narrow box this one line sits in, not a code-block geometry safe to reuse; a CodeBlock in real content falls back to the body style, which is a known, reported loss (see build WARN unrecognised block kind CodeBlock)"
+    },
+    {
+      "cluster": 50,
+      "why": "describes what a \"Motto\" element is; body text of the manual's own walkthrough, right-aligned and specific to this template's own front page -- no role a chapter's content needs"
+    },
+    {
+      "cluster": 51,
+      "why": "a table-footnote line (\"aSample table footnote\"), same 8.5pt reference-like geometry as the References clusters but a one-off inside the demo table's footnote area, not a section any real content is guaranteed to carry"
+    },
+    {
+      "cluster": 52,
+      "why": "a wrapped continuation line of a reference entry (\"Med 78:74-80. ...\"), an artefact of how this one paragraph happened to break in the template, not a distinct role"
+    },
+    {
+      "cluster": 53,
+      "why": "template-only instructional text (\"Table Link: To cite a table in your text, use the “Table Lin\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 54,
+      "why": "template-only instructional text (\"This is a sample chapter note. This is an optional feature w\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 55,
+      "why": "template-only instructional text (\"Acknowledgments In the Acknowledgments section, you can expr\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 56,
+      "why": "template-only instructional text (\"Important This example demonstrates how to add an “Important\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 57,
+      "why": "another single-instance figure caption (\"Fig. 6 ...\"), same bold/8.5pt shape as cluster #6"
+    },
+    {
+      "cluster": 58,
+      "why": "template-only instructional text (\"It is typically formatted with a larger indent on both the l\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 59,
+      "why": "a fourth affiliation line (\"4Department, ...\"), same shape as cluster #13 which the affiliation role was measured from -- the affiliation role's `^%d+%u` selector already reaches any number of these"
+    },
+    {
+      "cluster": 60,
+      "why": "template-only instructional text (\"Overview This example demonstrates how to add an “Overview”\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 61,
+      "why": "another single-instance figure caption (\"Fig. 1 ...\"), same bold/8.5pt shape as cluster #6"
+    },
+    {
+      "cluster": 62,
+      "why": "another single-instance figure caption (\"Fig. 2 ...\"), same bold/8.5pt shape as cluster #6"
+    },
+    {
+      "cluster": 63,
+      "why": "template-only instructional text (\"Heading This menu offers two options for managing heading st\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 64,
+      "why": "template-only instructional text (\"To add a new table, click the “Insert Table” option. This wi\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 65,
+      "why": "template-only instructional text (\"Legal This example demonstrates how to add a “Legal” element\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 66,
+      "why": "template-only instructional text (\"4, and Heading 5. The levels must be used as a hierarchy, wh\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 67,
+      "why": "template-only instructional text (\"The section “Chapter Body” contains all the elements necessa\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 68,
+      "why": "template-only instructional text (\"Computer Code Source code can be written in any programming\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 69,
+      "why": "template-only instructional text (\"Show Chapter Index: This option generates a list of index te\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 70,
+      "why": "template-only instructional text (\"Ethics Approval If your chapter includes primary studies wit\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 71,
+      "why": "template-only instructional text (\"In edited works, a declaration of competing interests is req\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 72,
+      "why": "template-only instructional text (\"Both functions allow you to check your input. Please delete\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 74,
+      "why": "template-only instructional text (\"If you want to style existing text, mark the relevant conten\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 75,
+      "why": "template-only instructional text (\"The Word template has been designed as a tool to help Spring\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 76,
+      "why": "template-only instructional text (\"Keywords Keywords may be required. If you are unsure, please\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 78,
+      "why": "template-only instructional text (\"√𝑎\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 79,
+      "why": "template-only instructional text (\"Extras\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 80,
+      "why": "template-only instructional text (\"Chapter Cross-References To reference a specific chapter wit\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 81,
+      "why": "template-only instructional text (\"– Sublist: To create a sublist within a list, simply place y\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 82,
+      "why": "template-only instructional text (\"Definition This example demonstrates how to add a “Definitio\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 83,
+      "why": "template-only instructional text (\"Style 2 To apply Style 2, select the entire paragraph and ch\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 84,
+      "why": "template-only instructional text (\"Insert Link To insert a citation, use the “Insert Link” opti\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 85,
+      "why": "template-only instructional text (\"List This menu offers three options to customize the appeara\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 86,
+      "why": "template-only instructional text (\"Open Word and in the File menu, click on Options. Click on T\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 87,
+      "why": "template-only instructional text (\"Example This example demonstrates how to add an “Example” el\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 88,
+      "why": "template-only instructional text (\"• \\tUnordered List: An unordered list is an unnumbered list,\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 89,
+      "why": "template-only instructional text (\"Equation Equations can be presented in two ways: inline in r\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 90,
+      "why": "template-only instructional text (\"Question This example demonstrates how to add a “Question” e\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 91,
+      "why": "template-only instructional text (\"The “Styling” tab is divided into five sections:\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 92,
+      "why": "template-only instructional text (\"1. Ordered List: An ordered list is a numbered list, which d\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    },
+    {
+      "cluster": 93,
+      "why": "template-only instructional text (\"Warning This example demonstrates how to add a “Warning” ele\"): part of the manual's own walkthrough of the Word ribbon / options, or a worked example of another optional element; no role a real chapter's content needs"
+    }
+  ],
+  "note": "The manual's typographic identity -- title, author line, numbered affiliations, bold run-in Abstract/Keywords callouts, and a hanging-indent reference list -- lives entirely in direct formatting on Normal (VERDICT TRUTHFUL+ROLES: 169 paragraphs on Normal carry real text). Only 'heading 1' and 'heading 2' are real, truthful named styles; every other look this map reproduces had to be measured off Normal paragraphs, one cluster at a time."
+}

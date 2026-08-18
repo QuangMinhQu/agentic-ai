@@ -1,0 +1,16 @@
+legal font vocabulary, measured from the template: Arial, Calibri, Cambria Math, Courier New, Segoe UI Symbol, Times New Roman
+style                    present?  declared fonts                           verdict
+Default Paragraph Font   yes       -                                        clean
+Heading 1 Char           yes       ascii=Times ea=Times hAnsi=Times cs=Time POISONED ascii=Times ea=Times hAnsi=Times cs=Times
+Heading 2 Char           yes       ascii=Times ea=Times hAnsi=Times cs=Time POISONED ascii=Times ea=Times hAnsi=Times cs=Times
+Normal                   yes       ascii=Times ea=Times hAnsi=Times cs=Time POISONED ascii=Times ea=Times hAnsi=Times cs=Times
+heading 1                yes       ascii=Times ea=Times hAnsi=Times cs=Time POISONED ascii=Times ea=Times hAnsi=Times cs=Times
+heading 2                yes       ascii=Times ea=Times hAnsi=Times cs=Time POISONED ascii=Times ea=Times hAnsi=Times cs=Times
+TableGrid                yes       -                                        clean
+
+POISONED: 5 style(s)
+  Heading 1 Char [ascii=Times ea=Times hAnsi=Times cs=Times] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary
+  Heading 2 Char [ascii=Times ea=Times hAnsi=Times cs=Times] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary
+  Normal [ascii=Times ea=Times hAnsi=Times cs=Times] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary
+  heading 1 [ascii=Times ea=Times hAnsi=Times cs=Times] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary
+  heading 2 [ascii=Times ea=Times hAnsi=Times cs=Times] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary

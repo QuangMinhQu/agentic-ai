@@ -1,0 +1,65 @@
+{
+  "map": "map.candidate.json",
+  "body_sha": "4856aee9e7a39a84",
+  "tool_sha": "21711b8bc044e4ec",
+  "content_corpus": "/home/minhquang/research/agentic-ai/experiments/claude-sonnet/2026-08-18/eval-4-optional-fields-verify/content.md",
+  "warn": [
+    "restyle 'heading 1' -> align=justify bold=True bold.cs=True font.cs=Times New Roman lineRule=atLeast lineSpacing=1.3pt size=13pt size.cs=13pt spaceAfter=10pt spaceBefore=10pt (its declaration is contradicted by 8/11 align, 9/11 bold, 6/11 bold.cs, 9/11 font.cs, 8/11 lineRule, 8/11 lineSpacing, 9/11 size, 7/11 size.cs, 6/11 spaceAfter, 6/11 spaceBefore)",
+    "restyle 'heading 2' -> align=justify bold=True color=#000000 font.cs=Times New Roman font.latin=Times New Roman italic=True italic.cs=True lineRule=atLeast lineSpacing=1.3pt spaceAfter=2pt (its declaration is contradicted by 11/14 align, 14/14 bold, 10/14 color, 14/14 font.cs, 14/14 font.latin, 11/14 italic, 11/14 italic.cs, 11/14 lineRule, 11/14 lineSpacing, 11/14 spaceAfter)",
+    "restyle 'heading 3' -> align=justify font.latin=Times New Roman italic=True lineRule=atLeast lineSpacing=1.3pt spaceAfter=2pt spaceBefore=2pt (its declaration is contradicted by 2/2 align, 2/2 font.latin, 2/2 italic, 2/2 lineRule, 2/2 lineSpacing, 2/2 spaceAfter, 2/2 spaceBefore)",
+    "restyle 'List Paragraph' -> align=justify color=#000000 font.latin=Times New Roman lineRule=atLeast lineSpacing=1.3pt numLevel=0 size=13pt size.cs=13pt spaceAfter=6pt spaceBefore=6pt (its declaration is contradicted by 2/2 align, 2/2 color, 2/2 font.latin, 2/2 lineRule, 2/2 lineSpacing, 2/2 numId, 2/2 numLevel, 2/2 size, 2/2 size.cs, 2/2 spaceAfter, 2/2 spaceBefore)",
+    "role 'author' selector ':%s*%S+@%S+' answers the TEMPLATE (5 block(s)) and real content never (0). The map bridges FUTURE content to the template; a selector copied out of the template matches nothing else. This role is `required: false`, so it is not a REJECT -- but confirm the content really lacks the section rather than the selector missing it, and say which in the report.\n    -> if the selector is wrong: key on structural shape, or use `section:`.",
+    "cluster #3 is skipped but differs from every role you wrote: 2 propert(ies) from the nearest (#5) -- hangingIndent, indent. Colour-only and export-noise differences are already ignored here, so this is a look the map styles nowhere. Confirm the skip reason still holds.",
+    "cluster #10 is skipped but differs from every role you wrote: 2 propert(ies) from the nearest (#5) -- hangingIndent, indent. Colour-only and export-noise differences are already ignored here, so this is a look the map styles nowhere. Confirm the skip reason still holds.",
+    "cluster #12 is skipped but differs from every role you wrote: 2 propert(ies) from the nearest (#9) -- bold, caps. Colour-only and export-noise differences are already ignored here, so this is a look the map styles nowhere. Confirm the skip reason still holds.",
+    "cluster #13 is skipped but differs from every role you wrote: 2 propert(ies) from the nearest (#9) -- italic, spaceBefore. Colour-only and export-noise differences are already ignored here, so this is a look the map styles nowhere. Confirm the skip reason still holds.",
+    "cluster #14 is skipped but differs from every role you wrote: 4 propert(ies) from the nearest (#9) -- align, italic, spaceBefore. Colour-only and export-noise differences are already ignored here, so this is a look the map styles nowhere. Confirm the skip reason still holds.",
+    "cluster #15 is skipped but differs from every role you wrote: 3 propert(ies) from the nearest (#9) -- italic, rightIndent, spaceBefore. Colour-only and export-noise differences are already ignored here, so this is a look the map styles nowhere. Confirm the skip reason still holds.",
+    "cluster #20 is skipped but differs from every role you wrote: 2 propert(ies) from the nearest (#5) -- hangingIndent, indent. Colour-only and export-noise differences are already ignored here, so this is a look the map styles nowhere. Confirm the skip reason still holds.",
+    "cluster #24 is skipped but differs from every role you wrote: 2 propert(ies) from the nearest (#9) -- italic, rightIndent. Colour-only and export-noise differences are already ignored here, so this is a look the map styles nowhere. Confirm the skip reason still holds.",
+    "cluster #27 is skipped but differs from every role you wrote: 3 propert(ies) from the nearest (#9) -- bold, caps, spaceBefore. Colour-only and export-noise differences are already ignored here, so this is a look the map styles nowhere. Confirm the skip reason still holds.",
+    "cluster #28 is skipped but differs from every role you wrote: 3 propert(ies) from the nearest (#9) -- italic, rightIndent, spaceBefore. Colour-only and export-noise differences are already ignored here, so this is a look the map styles nowhere. Confirm the skip reason still holds.",
+    "cluster #29 is skipped but differs from every role you wrote: 3 propert(ies) from the nearest (#9) -- italic, rightIndent, spaceBefore. Colour-only and export-noise differences are already ignored here, so this is a look the map styles nowhere. Confirm the skip reason still holds.",
+    "cluster #33 is skipped but differs from every role you wrote: 4 propert(ies) from the nearest (#9) -- align, bold, spaceBefore. Colour-only and export-noise differences are already ignored here, so this is a look the map styles nowhere. Confirm the skip reason still holds.",
+    "cluster #34 is skipped but differs from every role you wrote: 5 propert(ies) from the nearest (#9) -- align, bold, spaceAfter, spaceBefore. Colour-only and export-noise differences are already ignored here, so this is a look the map styles nowhere. Confirm the skip reason still holds.",
+    "cluster #36 is skipped but differs from every role you wrote: 3 propert(ies) from the nearest (#5) -- hangingIndent, indent, rightIndent. Colour-only and export-noise differences are already ignored here, so this is a look the map styles nowhere. Confirm the skip reason still holds."
+  ],
+  "roles": [
+    {
+      "id": "author",
+      "style": "Tpl Author",
+      "why": "clusters #9 (4 paragraphs) and #25 (1 paragraph -- identical geometry, split into its own cluster only because it carries an explicit color=#000000 where #9's black is inherited): centered, non-bold, non-italic, 13pt Times New Roman lines of the shape 'Name: email@domain', e.g. 'Nguyễn Hồ Nhật Minh: 11247321@st.neu.edu.vn'. The selector keys on the email shape itself (colon, a run of non-space characters, '@', another run of non-space characters) -- role-map.md's own worked example for exactly this pattern -- never on an author's name. required:false: this template's front-matter author/email line is not part of every document family this template must serve (this task's own content.md is a chapter body with no front matter at all), so its absence is an ordinary omission, not a dead selector -- confirmed by the content-backed recompile below (template=5 blocks, content=0).",
+      "fallback": false,
+      "selects_own_cluster": true,
+      "template": {
+        "n": 5,
+        "types": {
+          "Para": 5
+        }
+      },
+      "content": {
+        "n": 0,
+        "types": {}
+      }
+    },
+    {
+      "id": "reference",
+      "style": "Tpl Reference",
+      "why": "clusters #5 (8 paragraphs), #11 (4 paragraphs) and #38 (1 paragraph, same section, thinner property record): every paragraph under the 'Tài liệu tham khảo' (References) heading, e.g. '[1] Kidney Disease: Improving Global Outcomes (KDIGO) Acute...'. hangingIndent=28.1pt / indent=28.1pt with lineRule=auto and lineSpacing=1.3x is a hanging-indent reference list. `section:` is exempt from the copied-template-text ban (role-map.md: 'if what you mean is a section name, that is what section: is for') -- 'Tài liệu tham khảo' is this document's own References heading, a genre landmark rather than sample text.",
+      "fallback": false,
+      "selects_own_cluster": true,
+      "template": {
+        "n": 13,
+        "types": {
+          "Para": 13
+        }
+      },
+      "content": {
+        "n": 13,
+        "types": {
+          "Para": 13
+        }
+      }
+    }
+  ]
+}

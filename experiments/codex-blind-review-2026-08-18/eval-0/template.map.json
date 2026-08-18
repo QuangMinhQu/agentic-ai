@@ -1,0 +1,66 @@
+{
+  "template": "template.docx",
+  "generated": "2026-08-18",
+  "verdict": "DIRECT-FORMATTED",
+  "definitions_truthful": false,
+  "map_required": true,
+  "note": "Template giữ phần lớn dáng thân bài trong direct formatting; các thành phần bìa và danh mục không có trong content nên được hoãn thay vì nhận nhầm chương đầu.",
+  "styles": [
+    {
+      "id": "TplBodyText",
+      "name": "Tpl Body Text",
+      "basedOn": "Normal",
+      "lineRule": "auto",
+      "align": "justify",
+      "spaceBefore": "4pt",
+      "firstLineIndent": "28.35pt",
+      "widowControl": "False",
+      "lineSpacing": "1.5x",
+      "measured": "cluster #7, 2 paragraphs: lineRule=auto align=justify spaceBefore=4pt firstLineIndent=28.35pt widowControl=False lineSpacing=1.5x"
+    },
+    {
+      "id": "Heading1",
+      "name": "heading 1",
+      "exists": true,
+      "measured": "style-overrides: 4 paragraph(s) on 'heading 1', majority values",
+      "numId": "0",
+      "numLevel": "0"
+    }
+  ],
+  "roles": [
+    {
+      "id": "body-text",
+      "style": "Tpl Body Text",
+      "match": {
+        "block": "Para"
+      },
+      "required": true,
+      "why": "cluster #7, 2 đoạn 13pt-equivalent, căn đều, thụt đầu dòng 28.35pt và giãn dòng 1.5x; dùng làm hình học thân bài cho các Para chưa được vai trò cụ thể nhận"
+    }
+  ],
+  "compiled": {
+    "tool": "map-compiler v4",
+    "at": "2026-08-18",
+    "tool_sha": "21711b8bc044e4ec",
+    "template_sha": "3f758c8dde1764e3",
+    "inputs_sha": "ef3353cb19f6ccbc",
+    "body_sha": "083575ac1b1087c7",
+    "geom": [
+      "lineRule",
+      "align",
+      "spaceBefore",
+      "firstLineIndent",
+      "widowControl",
+      "lineSpacing",
+      "numId",
+      "numLevel"
+    ],
+    "bool": [],
+    "cluster_alias": {
+      "smallcaps": "smallCaps",
+      "shd": "shading"
+    },
+    "waived": {},
+    "verified_against_content": true
+  }
+}

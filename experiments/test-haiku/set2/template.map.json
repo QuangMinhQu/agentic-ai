@@ -1,0 +1,54 @@
+{
+  "template": "template.docx",
+  "generated": "2026-08-17",
+  "verdict": "TRUTHFUL+ROLES",
+  "definitions_truthful": true,
+  "map_required": true,
+  "note": "Vietnamese thesis/report template. Chapter headings truthfully use the named heading 1/2/3 styles (verdict: truthful), so they resolve through the build's default style map with no role needed. The chapter body text -- justified, 1.5x line spacing, 1cm first-line indent, 4pt space-before -- sits on Normal as direct formatting (cluster #7), so it needs a role or every paragraph flattens to plain Normal. Everything else the survey clustered is cover-page / TOC / list-of-figures / list-of-abbreviations furniture that this content.md, a set of chapter sections only, has no counterpart for.",
+  "styles": [
+    {
+      "id": "TplBody",
+      "name": "Tpl Body",
+      "basedOn": "Normal",
+      "lineRule": "auto",
+      "align": "justify",
+      "spaceBefore": "4pt",
+      "firstLineIndent": "28.35pt",
+      "widowControl": "False",
+      "lineSpacing": "1.5x",
+      "measured": "cluster #7, 2 paragraphs: lineRule=auto align=justify spaceBefore=4pt firstLineIndent=28.35pt widowControl=False lineSpacing=1.5x"
+    }
+  ],
+  "roles": [
+    {
+      "id": "body",
+      "style": "Tpl Body",
+      "match": {
+        "block": "Para"
+      },
+      "why": "cluster #7 (fp ba0b), 2 paragraphs: lineRule=auto align=justify spaceBefore=4pt firstLineIndent=28.35pt widowControl=False lineSpacing=1.5x -- direct formatting on Normal that carries this template's actual chapter-prose look (justified, 1.5x spacing, 1cm first-line indent). No pattern/section/index, so it is the sole fallback role and takes every Para block the (auto-resolved) heading styles do not claim -- which is all of this content's body prose, including the reference-list paragraphs under TÀI LIỆU THAM KHẢO, since the template defines no separate reference style"
+    }
+  ],
+  "compiled": {
+    "tool": "map-compiler v3",
+    "at": "2026-08-17",
+    "tool_sha": "99b37f992e1e193d",
+    "inputs_sha": "505ca015df1f6e01",
+    "body_sha": "b3555a7b1d53c4e3",
+    "geom": [
+      "lineRule",
+      "align",
+      "spaceBefore",
+      "firstLineIndent",
+      "widowControl",
+      "lineSpacing"
+    ],
+    "bool": [],
+    "cluster_alias": {
+      "smallcaps": "smallCaps",
+      "shd": "shading"
+    },
+    "waived": {},
+    "verified_against_content": true
+  }
+}

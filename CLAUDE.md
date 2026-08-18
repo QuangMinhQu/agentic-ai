@@ -12,64 +12,102 @@ assurance: draft          # raise to submission only right before a real deadlin
 AUTO_PROCEED: true        # do not stop at gates; keep going unattended
 human checkpoint: false
 language: en              # ALL artifacts (reports, wiki, LaTeX, JSON) in English
-reviewer: perplexity      # default gate = manual_review; Gemini = unattended lane
+reviewer: codex           # default gate = codex; Perplexity = human gate; Gemini = fallback
 ```
 
-`AUTO_PROCEED: true` and `reviewer: perplexity` are in tension by design: a manual
-review blocks on a human. The routing block below resolves it — single reviews go
-to Perplexity, multi-round unattended loops go to Gemini.
+`reviewer: codex` is compatible with `AUTO_PROCEED: true`: codex runs
+non-interactively and never blocks on a human. Perplexity does block, so it is
+now reserved for judgements that need a view from outside this repo.
 
 Conversational explanation to the user is in **Vietnamese**; every file written to
 disk is in **English**. Never mix the two inside an artifact.
 
+## Reviewer Routing — CODEX IS INSTALLED (supersedes the ARIS block below)
+
+Written 2026-08-18, deliberately **outside** the `ARIS:REVIEWER-ROUTING` markers
+so `install_aris.sh` cannot overwrite it. Where this section and the block below
+disagree, **this section wins**.
+
+**`codex` is installed and is the default reviewer.** It arrived with the
+`openai.chatgpt` VS Code extension; the binary lives inside the extension
+directory, so `~/.local/bin/codex` is a shim that resolves it by glob (extension
+updates change the version suffix). Verified working 2026-08-18: resolved model
+`gpt-5.6-terra`, `model_reasoning_effort = high`, and it read this file's own
+contents back correctly.
+
+Two entry points, both real:
+
+| Entry point | When |
+|---|---|
+| `mcp__codex__*` — registered at user scope (`claude mcp add codex -- codex mcp-server`) | Preferred, whenever the tools are present in the session. Skill instructions naming `mcp__codex__codex` / `codex-reply` now resolve for real — do **not** redirect them. |
+| `codex-advise new \| reply \| review` via Bash | When the MCP tools are not loaded. MCP tools only appear at session start, so a codex registered mid-session is Bash-only until restart. |
+
+`codex-advise` keeps one thread per working directory under
+`~/.local/state/codex-advise/`. `new` opens a thread, `reply` continues it,
+`review` wraps `codex review` (`--uncommitted`, `--base <branch>`). Pass `-` as
+the prompt to read from stdin — the safe way to send anything with quotes or
+newlines. Underneath it is `codex exec` / `codex exec resume <session-id>`;
+note that flags go **before** the `resume` subcommand, or as `-c key=value`.
+
+### Which lane
+
+| Situation | Lane |
+|---|---|
+| **Any review of things in this repo** — code, plans, experiment logs, build outputs, a one-off gate | **codex** — the default. It reads the tree itself. |
+| Judgement needing a view from **outside** the repo — literature, venue, novelty, prior art — or a second opinion on a codex verdict | **Perplexity** (`mcp__manual_review__review`); warn the user it blocks |
+| User passes `— reviewer: gemini`, or asks for speed over rigour | Gemini |
+| codex unavailable (extension removed, auth expired, call fails) | Gemini, and say so out loud |
+| `difficulty: nightmare` | Now **available** on the codex lane — it can browse the repo. Do not downgrade automatically. |
+
+### Passing artifacts to the reviewer
+
+**codex opens files itself.** Give it absolute paths and a review objective;
+inlining whole files at it is wasted context. Sandbox defaults to `read-only`,
+so it cannot modify the working tree.
+
+**Perplexity and Gemini cannot.** For those two lanes only, the inline-verbatim
+rule in the ARIS block below still applies in full.
+
+### What did NOT change
+
+Reviewer independence, tracing to `.aris/traces/`, reporting the reviewer that
+**actually** judged with its resolved model id, never substituting a Claude
+subagent for a reviewer, and **verifying findings before applying them** — all
+still binding, on every lane including codex. Codex reads real code so it
+fabricates less about this repo, but it fabricates citations and venues like any
+other model.
+
 <!-- ARIS:REVIEWER-ROUTING:BEGIN -->
 ## Reviewer Routing — BINDING OVERRIDE
 
-**`mcp__codex__codex` is NOT installed on this machine and never will be.** Any
-skill instruction that says to call `mcp__codex__codex`, `mcp__codex__codex-reply`,
-or `codex exec` is redirected by this block. It overrides the reviewer backend
-section of every SKILL.md; everything else in the SKILL.md still governs.
+> **STALE as of 2026-08-18.** This block was generated when codex was absent. Its
+> claim that codex "is NOT installed and never will be" is false — see the
+> section immediately above, which supersedes it. Everything here about Perplexity
+> and Gemini mechanics, tracing, and finding-verification still governs those two
+> lanes.
 
 **Default reviewer = Perplexity Pro via `manual_review`.** Gemini is the
 unattended lane and the fallback, not the default. Executor = Claude (this
 session); the reviewer is always a different model family, so either lane is a
 valid `review_independence: cross-model`.
 
-### Which lane
-
-| Situation | Lane |
-|---|---|
-| **Any single review** — `/research-review`, `/experiment-audit`, `/proof-checker`, `/rebuttal`, `/idea-creator`, `/paper-claim-audit`, `/citation-audit`, a one-off gate | **Perplexity** (`mcp__manual_review__review`) — the default |
-| User passes `— reviewer: gemini`, or asks for speed over rigour | Gemini |
-| **`/auto-review-loop` or any loop that will run more than one round** | **Gemini** — see "Unattended lane" below |
-| Perplexity unavailable: user says skip, no response, or the call times out | Gemini, and say so out loud |
-| `codex exec` / `difficulty: nightmare` | NOT AVAILABLE — neither reviewer can browse the repo. Downgrade to `difficulty: hard` and say so in the report. |
-
-Codex call-shape translation, once a lane is chosen:
-
-| SKILL.md says | Perplexity lane | Gemini lane |
-|---|---|---|
-| `mcp__codex__codex` (new thread) | `mcp__manual_review__review` | `mcp__gemini_review__review_start` → poll `review_status` |
-| `mcp__codex__codex-reply` (same thread) | `mcp__manual_review__review_reply` with the saved `threadId` | `mcp__gemini_review__review_reply_start` → poll `review_status` |
-| short prompt, fast turnaround | same call; there is no sync shortcut | `mcp__gemini_review__review` / `review_reply` (sync) is fine |
-
 ### Unattended lane
 
 A manual review blocks until a human pastes an answer. That is incompatible with
 `AUTO_PROCEED: true` running unwatched, so:
 
-- **Multi-round loops go to Gemini.** Before starting one, state in a single
-  sentence that this run is on the Gemini lane and why.
+- **Multi-round loops that cannot use codex go to Gemini.** Before starting one,
+  state in a single sentence which lane this run is on and why.
 - If the user is present and explicitly wants Perplexity for every round, honour
   it — but tell them each round will stop for them.
 - **Never let the lane silently differ from what is reported.** The report body
   and the run JSON must name the reviewer that actually judged, plus its resolved
   model id. Writing "Perplexity" for a run Gemini graded is a fabricated gate.
 
-### Passing artifacts to the reviewer
+### Passing artifacts to the Perplexity and Gemini lanes
 
-**Neither reviewer can open files on disk** — the Gemini bridge is API-based and
-Perplexity is a browser on another machine. Reviewer independence
+**Neither of those two can open files on disk** — the Gemini bridge is API-based
+and Perplexity is a browser on another machine. Reviewer independence
 (`skills/shared-references/reviewer-independence.md`) holds in full for both, so:
 
 - Inline the **complete, verbatim** text of every artifact the reviewer must
@@ -84,11 +122,15 @@ Perplexity is a browser on another machine. Reviewer independence
   `aris-manual-review save` and have the user attach the file instead of pasting.
 - Still pass role, review objective, venue constraints and structural metadata
   as usual.
-- `model_reasoning_effort` / `config` are Codex-only knobs — drop them; neither
-  lane honours them. Do not report a reasoning tier you did not actually set.
+- `model_reasoning_effort` / `config` are Codex-only knobs — drop them on these
+  two lanes; neither honours them. On the codex lane they are real: pass them
+  with `-c`, and do not report a reasoning tier you did not actually set.
 
 ### Failure handling
 
+- **codex lane** — auth expired → `codex login`; installation looks broken →
+  `codex doctor`; shim reports no extension found → the `openai.chatgpt`
+  extension was removed or renamed. Fall back to Gemini and say so.
 - **Perplexity lane** — no response, user says skip, or the call times out →
   fall back to Gemini, announce the switch, and record the real reviewer. Do not
   re-fire the manual call in a loop.
@@ -96,8 +138,8 @@ Perplexity is a browser on another machine. Reviewer independence
   offer the Perplexity lane. Bridge down or key missing → tell the user to run
   `aris-reviewer-key`. Emit `BLOCKED` / `ERROR` per
   `shared-references/assurance-contract.md`.
-- Both lanes down → stop and report `REVIEW_UNAVAILABLE`. Do not proceed as if
-  a gate had passed.
+- All three lanes down → stop and report `REVIEW_UNAVAILABLE`. Do not proceed as
+  if a gate had passed.
 - **Never substitute a Claude subagent for the reviewer and call it review.**
   Claude judging Claude is same-family: if it is the only option left, label the
   run `review_independence: same-family` + `acceptance_status: provisional` and
@@ -117,13 +159,13 @@ arXiv ID offered as a refutation.
 <!-- ARIS:REVIEWER-ROUTING:END -->
 
 <!-- ARIS:MANUAL-REVIEW:BEGIN -->
-## Manual Review — Perplexity Pro (THE DEFAULT REVIEWER)
+## Manual Review — Perplexity Pro (the human gate, no longer the default)
+
+> **Header stale as of 2026-08-18:** codex is the default reviewer now. Reach
+> this lane by asking for it, or when the judgement needs a view from outside
+> the repo. The mechanics below are all still correct.
 
 The `manual_review` MCP is registered on this machine (browser mode, port 17900).
-**This is the default lane for every review**; see the routing block above for the
-two exceptions (multi-round loops, and explicit `— reviewer: gemini`). No flag is
-needed to reach it — `— reviewer: manual` is now a no-op that confirms the
-default, not a switch.
 
 Call `mcp__manual_review__review` (new thread) / `mcp__manual_review__review_reply`
 (same `threadId`). **The call blocks until the human pastes the answer back —
@@ -194,11 +236,32 @@ remote server: none
 `IDEA_REPORT.md` · `EXPERIMENT_PLAN.md` · `EXPERIMENT_LOG.md` · `NARRATIVE_REPORT.md`
 at project root; `paper/` for LaTeX; `research-wiki/` for accumulated knowledge;
 `.aris/traces/` for reviewer transcripts. Full contract: `/home/minhquang/auto-claude-code-research-in-sleep/AGENT_GUIDE.md`.
-<!-- ARIS:BEGIN -->
-## ARIS Skill Scope
-ARIS skills installed in this project: 63 entries.
-Manifest: `.aris/installed-skills.txt` (lists every skill ARIS installed and its upstream target).
-For ARIS workflows, prefer the project-local skills under `.claude/skills/` over global skills.
-Do not modify or delete files inside any skill that is a symlink (symlinks point into `/home/minhquang/auto-claude-code-research-in-sleep`).
-Update with: `bash /home/minhquang/auto-claude-code-research-in-sleep/tools/install_aris.sh`  (re-runnable; reconciles new/removed skills).
-<!-- ARIS:END -->
+## ARIS Skill Scope — UNINSTALLED
+
+**As of 2026-08-17 no ARIS skill is installed in this project.** All 63 symlinks
+under `.claude/skills/` were removed at the user's request. The only skills left
+there are this project's own: `analyzing-docx-template` and
+`building-docx-from-template`.
+
+So: do not invoke `/research-review`, `/experiment-audit`, `/idea-creator`,
+`/research-wiki`, `/paper-writing`, or any other ARIS slash command — they no
+longer resolve. If a task genuinely needs one, say it is uninstalled and ask
+before reinstalling; do not silently substitute built-in tools and report the
+result as if a skill had run.
+
+Nothing in the ARIS repo was deleted — only the links into it. The manifest of
+what used to be installed is still at `.aris/installed-skills.txt`, and the whole
+set can be restored with:
+
+```
+cd /home/minhquang/auto-claude-code-research-in-sleep && git pull
+cd /home/minhquang/research/agentic-ai
+bash /home/minhquang/auto-claude-code-research-in-sleep/tools/install_aris.sh
+```
+
+That installer rewrites this section, so re-running it undoes this note too.
+
+The reviewer routing above still applies — `codex`, `manual_review` and
+`gemini_review` are MCP servers, independent of the skills, and remain available.
+`codex` is additionally reachable as a plain CLI via `codex-advise`, which needs
+no skill and no MCP.

@@ -1,0 +1,4 @@
+footer                   -                              truthful
+style=                   -                              truthful
+
+TRUTHFUL+ROLES   truthful=True  map_required=True (23 paragraphs on Normal carry real text)

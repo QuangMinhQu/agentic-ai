@@ -1,0 +1,30 @@
+{
+  "success": true,
+  "data": {
+    "paragraphs": 137,
+    "words": 5654,
+    "totalCharacters": 27385,
+    "emptyParagraphs": 10,
+    "consecutiveSpaces": 1,
+    "oleObjects": 0,
+    "styleDistribution": {
+      "Normal": 83,
+      "toc 2": 14,
+      "heading 2": 14,
+      "heading 1": 11,
+      "toc 1": 9,
+      "toc 3": 2,
+      "List Paragraph": 2,
+      "heading 3": 2
+    },
+    "fontUsage": {
+      "Times New Roman": 749,
+      "Calibri": 49
+    },
+    "fontSizeUsage": {
+      "13pt": 592,
+      "12pt": 205,
+      "18pt": 1
+    }
+  }
+}

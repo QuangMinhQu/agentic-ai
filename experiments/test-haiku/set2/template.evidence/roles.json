@@ -1,0 +1,28 @@
+{
+  "map": "map.candidate.json",
+  "body_sha": "b3555a7b1d53c4e3",
+  "tool_sha": "99b37f992e1e193d",
+  "content_corpus": "/home/minhquang/research/agentic-ai/experiments/test-haiku/set2/noidung.md",
+  "warn": [],
+  "roles": [
+    {
+      "id": "body",
+      "style": "Tpl Body",
+      "why": "cluster #7 (fp ba0b), 2 paragraphs: lineRule=auto align=justify spaceBefore=4pt firstLineIndent=28.35pt widowControl=False lineSpacing=1.5x -- direct formatting on Normal that carries this template's actual chapter-prose look (justified, 1.5x spacing, 1cm first-line indent). No pattern/section/index, so it is the sole fallback role and takes every Para block the (auto-resolved) heading styles do not claim -- which is all of this content's body prose, including the reference-list paragraphs under TÀI LIỆU THAM KHẢO, since the template defines no separate reference style",
+      "fallback": true,
+      "selects_own_cluster": false,
+      "template": {
+        "n": 28,
+        "types": {
+          "Para": 28
+        }
+      },
+      "content": {
+        "n": 65,
+        "types": {
+          "Para": 65
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "template": "template.docx",
+  "generated": "2026-08-17",
+  "verdict": "DIRECT-FORMATTED",
+  "definitions_truthful": false,
+  "map_required": true,
+  "note": "DIRECT-FORMATTED, map_required=True (verdict.json): 2863 of the template's real-text paragraphs sit on Normal and carry their whole look -- title, chapter/section openers, article headings, numbered/lettered clauses and the letterhead -- as direct run/paragraph formatting, never as a named style. The map recreates the handful of shapes this content .md actually needs from the template's own measured clusters.",
+  "styles": [
+    {
+      "id": "TplTitle",
+      "name": "Tpl Title",
+      "basedOn": "Normal",
+      "align": "center",
+      "bold": true,
+      "size": "10pt",
+      "color": "#000000;themeColor=text1",
+      "bold.cs": true,
+      "size.cs": "10pt",
+      "measured": "cluster #15, 60 paragraphs: align=center bold=True size=10pt color=#000000;themeColor=text1 font.cs=Arial font.ea=Times New Roman font.latin=Arial bold.cs=True size.cs=10pt"
+    },
+    {
+      "id": "TplDateline",
+      "name": "Tpl Dateline",
+      "basedOn": "Normal",
+      "align": "center",
+      "italic": true,
+      "size": "10pt",
+      "color": "#000000;themeColor=text1",
+      "italic.cs": true,
+      "size.cs": "10pt",
+      "shading.val": "clear",
+      "shading.fill": "#FFFFFF",
+      "shading.color": "auto",
+      "measured": "cluster #19, 42 paragraphs: align=center italic=True size=10pt color=#000000;themeColor=text1 font.cs=Arial font.ea=Times New Roman font.latin=Arial italic.cs=True size.cs=10pt shading.val=clear shading.fill=#FFFFFF shading.color=auto"
+    },
+    {
+      "id": "TplHeading",
+      "name": "Tpl Heading",
+      "basedOn": "Normal",
+      "align": "center",
+      "bold": true,
+      "size": "10pt",
+      "color": "#000000;themeColor=text1",
+      "bold.cs": true,
+      "size.cs": "10pt",
+      "shading.val": "clear",
+      "shading.fill": "#FFFFFF",
+      "shading.color": "auto",
+      "measured": "cluster #6, 128 paragraphs: align=center bold=True size=10pt color=#000000;themeColor=text1 font.cs=Arial font.ea=Times New Roman font.latin=Arial bold.cs=True size.cs=10pt shading.val=clear shading.fill=#FFFFFF shading.color=auto"
+    },
+    {
+      "id": "TplAppendixTitle",
+      "name": "Tpl AppendixTitle",
+      "basedOn": "Normal",
+      "align": "center",
+      "bold": true,
+      "size": "10pt",
+      "color": "#000000;themeColor=text1",
+      "bold.cs": true,
+      "size.cs": "10pt",
+      "shading.val": "clear",
+      "shading.fill": "#FFFFFF",
+      "shading.color": "auto",
+      "pbdr.bottom": "single",
+      "measured": "cluster #60, 2 paragraphs: align=center bold=True size=10pt color=#000000;themeColor=text1 font.cs=Arial font.ea=Times New Roman font.latin=Arial bold.cs=True size.cs=10pt shading.val=clear shading.fill=#FFFFFF shading.color=auto pbdr.bottom=single"
+    },
+    {
+      "id": "TplArticle",
+      "name": "Tpl Article",
+      "basedOn": "Normal",
+      "align": "justify",
+      "spaceAfter": "6pt",
+      "bold": true,
+      "size": "10pt",
+      "color": "#000000;themeColor=text1",
+      "bold.cs": true,
+      "size.cs": "10pt",
+      "firstLineIndent": "36pt",
+      "shading.val": "clear",
+      "shading.fill": "#FFFFFF",
+      "shading.color": "auto",
+      "measured": "cluster #7, 105 paragraphs: align=justify spaceAfter=6pt bold=True size=10pt color=#000000;themeColor=text1 font.cs=Arial font.ea=Times New Roman font.latin=Arial bold.cs=True size.cs=10pt firstLineIndent=36pt shading.val=clear shading.fill=#FFFFFF shading.color=auto"
+    },
+    {
+      "id": "TplBody",
+      "name": "Tpl Body",
+      "basedOn": "Normal",
+      "align": "justify",
+      "spaceAfter": "6pt",
+      "size": "10pt",
+      "color": "#000000;themeColor=text1",
+      "size.cs": "10pt",
+      "firstLineIndent": "36pt",
+      "shading.val": "clear",
+      "shading.fill": "#FFFFFF",
+      "shading.color": "auto",
+      "measured": "cluster #1, 1234 paragraphs: align=justify spaceAfter=6pt size=10pt color=#000000;themeColor=text1 font.cs=Arial font.ea=Times New Roman font.latin=Arial size.cs=10pt firstLineIndent=36pt shading.val=clear shading.fill=#FFFFFF shading.color=auto"
+    }
+  ],
+  "roles": [
+    {
+      "id": "title",
+      "style": "Tpl Title",
+      "match": {
+        "block": "Header",
+        "level": 1,
+        "index": 1
+      },
+      "required": true,
+      "why": "cluster #15, 60 paragraphs, centred bold 10pt -- the decree's own cover title ('NGHỊ ĐỊNH', 'Quy định chi tiết một số điều...') sits on this exact record; the document's single H1 is the decree title line."
+    },
+    {
+      "id": "subtitle",
+      "style": "Tpl Title",
+      "match": {
+        "block": "Para",
+        "after": "title",
+        "index": 1
+      },
+      "required": false,
+      "why": "the paragraph immediately after the H1 title is the decree's descriptive subtitle, printed in the same centred-bold cluster #15 look -- 'Quy định chi tiết một số điều...' is itself one of cluster #15's own sample lines. Optional: a content file may state only the title."
+    },
+    {
+      "id": "authority",
+      "style": "Tpl Title",
+      "match": {
+        "block": "Para",
+        "pattern": "^CHÍNH PHỦ"
+      },
+      "required": false,
+      "why": "the issuing-body masthead line ('CHÍNH PHỦ') measures align=center bold=True size=10pt in the template's own letterhead table (/body/tbl[1]/tr[1]/tc[1]/p[1]), the identical record cluster #15 carries. Optional: front-matter masthead may be omitted."
+    },
+    {
+      "id": "socialistHeader",
+      "style": "Tpl Title",
+      "match": {
+        "block": "Para",
+        "pattern": "^CỘNG HÒA"
+      },
+      "required": false,
+      "why": "the 'CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM' / 'Độc lập - Tự do - Hạnh phúc' masthead pair measures align=center bold=True size=10pt in the template's letterhead table (/body/tbl[1]/tr[1]/tc[2]/p[1]), matching cluster #15's centred-bold record. Optional: front-matter masthead may be omitted."
+    },
+    {
+      "id": "dateline",
+      "style": "Tpl Dateline",
+      "match": {
+        "block": "Para",
+        "pattern": "^Hà Nội, ngày"
+      },
+      "required": false,
+      "why": "cluster #19, 42 paragraphs, centred italic 10pt. The template's own dateline paragraph (/body/tbl[1]/tr[1]/tc[2]/p[2], 'Hà Nội, ngày 30 tháng 12 năm 2024') measures align=center italic=True size=10pt, the identical shape cluster #19 carries (its shading fields are export noise, not a different look). Optional: front-matter masthead may be omitted."
+    },
+    {
+      "id": "chapterHeading",
+      "style": "Tpl Heading",
+      "match": {
+        "block": "Header",
+        "pattern": "^CHƯƠNG "
+      },
+      "required": true,
+      "why": "cluster #6, 128 paragraphs, centred bold 10pt -- chapter openers 'Chương I' / 'NHỮNG QUY ĐỊNH CHUNG'. Matched by prefix rather than level because CHƯƠNG is always the content's top-level H2, one per chapter."
+    },
+    {
+      "id": "sectionHeading",
+      "style": "Tpl Heading",
+      "match": {
+        "block": "Header",
+        "pattern": "^Mục %d"
+      },
+      "required": false,
+      "why": "template paragraphs literally reading 'Mục 1', 'Mục 2', 'Mục 3' (e.g. /body/p[132], /body/p[347]) measure align=center bold=True size=10pt -- the same record as cluster #6 -- so Mục sub-section openers share the chapter-heading look. Optional: not every chapter has Mục subdivisions."
+    },
+    {
+      "id": "referencesHeading",
+      "style": "Tpl Heading",
+      "match": {
+        "block": "Header",
+        "pattern": "^TÀI LIỆU"
+      },
+      "required": false,
+      "why": "cluster #6's centred-bold shape is the template's only top-level section-title record; 'TÀI LIỆU THAM KHẢO' is a level-2 section title with no dedicated template equivalent, so it takes the same look. Optional: a content file may carry no bibliography."
+    },
+    {
+      "id": "appendixTopHeading",
+      "style": "Tpl Heading",
+      "match": {
+        "block": "Header",
+        "pattern": "^PHỤ LỤC"
+      },
+      "required": false,
+      "why": "cluster #6's centred-bold shape, reused for the level-2 'PHỤ LỤC' section title (all-caps), the same shape the template gives every other section opener. Optional: a content file may carry no appendix."
+    },
+    {
+      "id": "appendixSubHeading",
+      "style": "Tpl AppendixTitle",
+      "match": {
+        "block": "Header",
+        "pattern": "^Phụ lục "
+      },
+      "required": false,
+      "why": "cluster #60, 2 paragraphs, centred bold with a bottom border ('Phụ lục I', 'Phụ lục II') -- matches the mixed-case appendix sub-heading shape 'Phụ lục A.' Optional: a content file may carry no appendix."
+    },
+    {
+      "id": "articleHeading",
+      "style": "Tpl Article",
+      "match": {
+        "block": "Header",
+        "pattern": "^Điều %d"
+      },
+      "required": true,
+      "why": "cluster #7, 105 paragraphs, justified bold 10pt with a 36pt first-line indent -- article openers 'Điều 1. Phạm vi điều chỉnh', 'Điều 2. Đối tượng áp dụng'. Matched by the 'Điều <digit>' shape at any header level, since the content nests Điều under Chương directly in some chapters and under Mục in others."
+    },
+    {
+      "id": "clauseNumbered",
+      "style": "Tpl Body",
+      "match": {
+        "block": "Header",
+        "pattern": "^%d+%."
+      },
+      "required": true,
+      "why": "cluster #1, 1234 paragraphs, justified 10pt with a 36pt first-line indent -- the template's own numbered clauses ('1. Nghị định này quy định...', '5. Việc sử dụng vật liệu...') sit on this exact look, never on a bold heading style; the content's numbered khoản items get the same treatment."
+    },
+    {
+      "id": "clauseLettered",
+      "style": "Tpl Body",
+      "match": {
+        "block": "Header",
+        "pattern": "^.%)"
+      },
+      "required": false,
+      "why": "same cluster #1 body look; the template's lettered điểm items ('a) Phân loại dự án...', 'đ) Thẩm định công nghệ...') are body text with a leading letter marker, not a heading. Matched with a wildcard-plus-close-paren shape (`.%)`, not the ASCII-only %a class) precisely so the accented lead letters this content also uses ('đ)') are covered too. Optional: not every article has lettered sub-items."
+    },
+    {
+      "id": "body",
+      "style": "Tpl Body",
+      "match": {
+        "block": "Para"
+      },
+      "required": true,
+      "why": "the fallback: cluster #1's justified, 36pt-first-line-indent body look, for every remaining paragraph -- ordinary article/clause body text, appendix list items, table-of-content lead-ins and the reference-list entries. Goes last; claims whatever no role above it took."
+    }
+  ],
+  "blockStyles": {
+    "Table": "TableGrid"
+  },
+  "compiled": {
+    "tool": "map-compiler v3",
+    "at": "2026-08-17",
+    "tool_sha": "85628ebd1441c0f0",
+    "inputs_sha": "259a23e2ac0b9a13",
+    "body_sha": "9958fa514e36889f",
+    "geom": [
+      "align",
+      "size",
+      "color",
+      "size.cs",
+      "shading.val",
+      "shading.fill",
+      "shading.color",
+      "pbdr.bottom",
+      "spaceAfter",
+      "firstLineIndent"
+    ],
+    "bool": [
+      "bold",
+      "bold.cs",
+      "italic",
+      "italic.cs"
+    ],
+    "cluster_alias": {
+      "smallcaps": "smallCaps",
+      "shd": "shading"
+    },
+    "waived": {
+      "font.cs": "invariants 2 -- a role style never names a typeface",
+      "font.ea": "invariants 2 -- a role style never names a typeface",
+      "font.latin": "invariants 2 -- a role style never names a typeface"
+    },
+    "verified_against_content": true
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "template": "style_format_template.docx",
+  "generated": "2026-08-03",
+  "verdict": "DIRECT-FORMATTED",
+  "note": "TODO: one sentence on where this template keeps its look.",
+  "styles": [
+    {
+      "id": "TplTitle",
+      "name": "Tpl Title",
+      "basedOn": "Normal",
+      "align": "center",
+      "bold": true,
+      "size": "13pt",
+      "measured": "cluster #12, 3 paragraphs: lineRule=atLeast align=center bold=True size=13pt font.cs=Times New Roman bold.cs=True size.cs=13pt lineSpacing=1.3pt"
+    },
+    {
+      "id": "TplAuthor",
+      "name": "Tpl Author",
+      "basedOn": "Normal",
+      "align": "center",
+      "size": "13pt",
+      "measured": "cluster #9, 4 paragraphs: lineRule=atLeast align=center size=13pt font.cs=Times New Roman size.cs=13pt lineSpacing=1.3pt"
+    },
+    {
+      "id": "TplAffiliation",
+      "name": "Tpl Affiliation",
+      "basedOn": "Normal",
+      "align": "center",
+      "italic": true,
+      "size": "13pt",
+      "measured": "cluster #6, 6 paragraphs: lineRule=atLeast align=center italic=True size=13pt font.cs=Times New Roman italic.cs=True size.cs=13pt lineSpacing=1.3pt"
+    },
+    {
+      "id": "TplReference",
+      "name": "Tpl Reference",
+      "basedOn": "Normal",
+      "align": "justify",
+      "spaceBefore": "6pt",
+      "spaceAfter": "6pt",
+      "size": "13pt",
+      "hangingIndent": "28.1pt",
+      "indent": "28.1pt",
+      "measured": "cluster #5, 8 paragraphs: lineRule=auto align=justify spaceBefore=6pt spaceAfter=6pt size=13pt font.cs=Times New Roman font.ea=Calibri size.cs=13pt hangingIndent=28.1pt lineSpacing=1.3x indent=28.1pt"
+    }
+  ],
+  "roles": [
+    {
+      "id": "title",
+      "style": "Tpl Title",
+      "match": {
+        "block": "Header",
+        "level": 1,
+        "index": 1
+      },
+      "as": "para",
+      "why": "the paper title is a centred bold Normal paragraph, NOT heading 1. This template uses real heading 1 for numbered sections, so leaving the title a Header would print it as section 1 and shift every section by one"
+    },
+    {
+      "id": "author",
+      "style": "Tpl Author",
+      "match": {
+        "block": "Para",
+        "pattern": ":%s*%S+@%S+"
+      },
+      "why": "author lines are 'Name: email'; anchored on that shape, never on a person's name"
+    },
+    {
+      "id": "affiliation",
+      "style": "Tpl Affiliation",
+      "match": {
+        "block": "Para",
+        "pattern": "^Khoa "
+      },
+      "why": "centred italic department line under each author. Institution-specific but stable for this template; revisit if reused outside NEU"
+    },
+    {
+      "id": "reference",
+      "style": "Tpl Reference",
+      "match": {
+        "block": "Para",
+        "section": "^Tài liệu tham khảo"
+      },
+      "why": "every paragraph under the references heading; the 28.1pt hanging indent is what makes them read as a list. Clusters #5 and #11 are the same role, split only by colour/font noise from the Google Docs export"
+    }
+  ]
+}

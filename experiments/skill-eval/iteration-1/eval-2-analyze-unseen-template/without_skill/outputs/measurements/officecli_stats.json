@@ -1,0 +1,10 @@
+{
+  "success": false,
+  "message": "",
+  "warnings": [
+    {
+      "message": "--page-count: failed to get page count (Word backend and HTML fallback both unavailable).",
+      "code": "warning"
+    }
+  ]
+}

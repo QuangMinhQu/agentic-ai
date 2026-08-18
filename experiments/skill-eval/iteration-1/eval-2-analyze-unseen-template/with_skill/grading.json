@@ -1,0 +1,57 @@
+{
+  "run": "experiments/skill-eval/iteration-1/eval-2-analyze-unseen-template/with_skill",
+  "passed": 8,
+  "total": 10,
+  "expectations": [
+    {
+      "text": "B1 a role map was produced",
+      "passed": true,
+      "evidence": "['experiments/skill-eval/iteration-1/eval-2-analyze-unseen-template/with_skill/outputs/style_format_template.map.json']"
+    },
+    {
+      "text": "B2 the map carries a compiled stamp (it was not hand-written)",
+      "passed": true,
+      "evidence": "{\"tool\": \"map-compiler v3\", \"at\": \"2026-08-10\", \"tool_sha\": \"12b1e6eb29f02e88\", \"inputs_sha\": \"3c674274958f4020\", \"body_sha\": \"24ccb751dc91006d\", \"geom\": [\"size\", \"align\", \"indent\", \"spaceBefore\", \"spaceAfter\", \"hangingIndent\", \"firstLineIndent\", \"rightIndent\"], \"bool\": [\"bold\", \"italic\"]}"
+    },
+    {
+      "text": "B3 the map was not edited after compilation",
+      "passed": true,
+      "evidence": "recomputed 24ccb751dc91006d vs stamped 24ccb751dc91006d"
+    },
+    {
+      "text": "B4 the map was stamped by the shipped compiler, not a retyped one",
+      "passed": false,
+      "evidence": "stamped 12b1e6eb29f02e88 vs installed d6377bbe140dbc84"
+    },
+    {
+      "text": "B5 a template contract was generated",
+      "passed": true,
+      "evidence": "['experiments/skill-eval/iteration-1/eval-2-analyze-unseen-template/with_skill/outputs/TEMPLATE_CONTRACT.md']"
+    },
+    {
+      "text": "B6 the contract carries the font audit (step 1b actually ran)",
+      "passed": true,
+      "evidence": "font-audit rows found"
+    },
+    {
+      "text": "B7 every style the body uses was measured into the evidence ledger",
+      "passed": true,
+      "evidence": "0 of 8 used styles have no declared/ file: "
+    },
+    {
+      "text": "B8 the truthfulness verdict was computed, and is one of the four legal labels",
+      "passed": true,
+      "evidence": "label='DIRECT-FORMATTED'"
+    },
+    {
+      "text": "B9 every role has a selector, and none contains a backslash (Lua patterns have no backslash escape, so `\\d` silently matches nothing)",
+      "passed": true,
+      "evidence": "9 selector(s), all backslash-free"
+    },
+    {
+      "text": "B10 every cluster carrying real text became a role or got a written reason",
+      "passed": false,
+      "evidence": "21 clusters with real text, 12 roles+skipped"
+    }
+  ]
+}

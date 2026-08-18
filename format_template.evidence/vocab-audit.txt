@@ -1,0 +1,9 @@
+legal font vocabulary, measured from the template: Times New Roman
+style                    present?  declared fonts                           verdict
+Default Paragraph Font   yes       -                                        clean
+Hyperlink                yes       -                                        clean
+Normal                   yes       -                                        clean
+List Paragraph           yes       -                                        clean
+Table Grid               yes       -                                        clean
+
+POISONED: 0 style(s)

@@ -1,0 +1,15 @@
+{
+  "style=": {
+    "paragraphs": 1,
+    "props": {
+      "bold": {
+        "value": "True",
+        "n": 1
+      },
+      "align": {
+        "value": "center",
+        "n": 1
+      }
+    }
+  }
+}

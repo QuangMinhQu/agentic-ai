@@ -1,0 +1,14 @@
+1	11	0	0	bold=True
+2	11	11	0	spaceBefore=6pt widowControl=False
+3	11	11	0	align=justify spaceBefore=6pt
+4	3	0	2	align=center bold=True widowControl=False
+5	2	0	1	align=center bold=True
+6	2	0	0	align=center widowControl=False
+7	2	0	0	widowControl=False
+8	2	0	1	lineRule=auto align=justify spaceBefore=4pt firstLineIndent=28.35pt widowControl=False lineSpacing=1.5x
+9	1	0	1	lineRule=auto align=center bold=True size=15pt size.cs=15pt lineSpacing=1.5x
+10	1	0	1	align=right widowControl=False
+11	1	0	1	align=center spaceBefore=6pt bold=True widowControl=False
+12	1	0	0	align=center size=13pt widowControl=False
+13	1	0	1	align=right spaceBefore=6pt widowControl=False
+14	1	0	0	align=justify spaceBefore=4.5pt widowControl=False

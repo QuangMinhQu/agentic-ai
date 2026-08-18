@@ -1,0 +1,96 @@
+{
+  "template": "test_format_template.docx",
+  "generated": "2026-08-03",
+  "verdict": "DIRECT-FORMATTED",
+  "note": "Template uses direct formatting overrides on Normal style for title page and body text. Heading styles are standard. Body text uses Normal_style custom style with justified alignment and firstLineIndent.",
+  "styles": [
+    {
+      "id": "Normal",
+      "name": "Normal",
+      "basedOn": "Normal",
+      "size": "14pt"
+    },
+    {
+      "id": "Normalstyle",
+      "name": "Normal_style",
+      "basedOn": "Normal",
+      "align": "both",
+      "spaceBefore": "4pt",
+      "firstLineIndent": "28.35pt",
+      "measured": "Normal_style custom style, 3 paragraphs: justified, firstLineIndent=28.35pt, spaceBefore=4pt, 14pt"
+    },
+    {
+      "id": "Bngbiu-title",
+      "name": "Bảng biểu - title",
+      "basedOn": "Normal",
+      "italic": true,
+      "align": "center",
+      "spaceBefore": "3pt",
+      "spaceAfter": "3pt",
+      "size.cs": "11pt",
+      "measured": "Bảng biểu - title custom style, 2 paragraphs: italic, centered, spaceBefore=3pt spaceAfter=3pt"
+    },
+    {
+      "id": "ListParagraph",
+      "name": "List Paragraph",
+      "basedOn": "Normal",
+      "measured": "List Paragraph style, 1 paragraph: reference entry with Arial font"
+    }
+  ],
+  "roles": [
+    {
+      "id": "title-main",
+      "style": "Normal",
+      "match": {
+        "block": "Para",
+        "pattern": "^BÁO CÁO CHUYÊN ĐỀ"
+      },
+      "why": "Main title on title page, bold center on Normal style"
+    },
+    {
+      "id": "title-subtitle",
+      "style": "Normal",
+      "match": {
+        "block": "Para",
+        "pattern": "^NGHIÊN CỨU VÀ ĐÁNH GIÁ"
+      },
+      "why": "Subtitle on title page, bold center 15pt on Normal style"
+    },
+    {
+      "id": "section-header",
+      "style": "Normal",
+      "match": {
+        "block": "Para",
+        "pattern": "^DANH MỤC CÁC"
+      },
+      "why": "Section headers like DANH MỤC CÁC KÝ HIỆU, bold center spaceBefore=6pt"
+    },
+    {
+      "id": "body-text",
+      "style": "Normal_style",
+      "match": {
+        "block": "Para",
+        "pattern": "^Nội dung"
+      },
+      "why": "Body text paragraphs, justified with firstLineIndent, on Normal_style custom style"
+    },
+    {
+      "id": "caption",
+      "style": "Bảng biểu - title",
+      "match": {
+        "block": "Para",
+        "pattern": "^Hình \\d"
+      },
+      "why": "Figure captions, italic centered, on Bảng biểu - title custom style"
+    },
+    {
+      "id": "reference",
+      "style": "List Paragraph",
+      "match": {
+        "block": "Para",
+        "section": "^TÀI LIỆU THAM KHẢO"
+      },
+      "why": "Reference list entries under TÀI LIỆU THAM KHẢO heading, on List Paragraph style with Arial font"
+    }
+  ]
+}

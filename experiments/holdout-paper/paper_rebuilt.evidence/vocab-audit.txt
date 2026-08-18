@@ -1,0 +1,59 @@
+legal font vocabulary, measured from the template: Book Antiqua
+style                    present?  declared fonts                           verdict
+Body Text                yes       -                                        clean
+Body Text Char           yes       -                                        clean
+Default Paragraph Font   yes       -                                        clean
+Heading 1 Char           yes       asciiTheme->Calibri hAnsiTheme->Calibri  POISONED asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri
+Heading 2 Char           yes       asciiTheme->Calibri hAnsiTheme->Calibri  POISONED asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri
+Heading 3 Char           yes       asciiTheme->Calibri hAnsiTheme->Calibri  POISONED asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri
+Heading 4 Char           yes       asciiTheme->Calibri hAnsiTheme->Calibri  POISONED asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri
+Heading 5 Char           yes       asciiTheme->Calibri hAnsiTheme->Calibri  POISONED asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri
+Heading 6 Char           yes       asciiTheme->Calibri hAnsiTheme->Calibri  POISONED asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri
+Heading 7 Char           yes       asciiTheme->Calibri hAnsiTheme->Calibri  POISONED asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri
+Heading 8 Char           yes       asciiTheme->Calibri hAnsiTheme->Calibri  POISONED asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri
+Heading 9 Char           yes       asciiTheme->Calibri hAnsiTheme->Calibri  POISONED asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri
+Normal                   yes       ascii=Book ea=Book hAnsi=Book            POISONED ascii=Book ea=Book hAnsi=Book
+Subtitle                 yes       asciiTheme->Calibri hAnsiTheme->Calibri  POISONED asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri
+Subtitle Char            yes       asciiTheme->Calibri hAnsiTheme->Calibri  POISONED asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri
+TOC Heading              yes       -                                        clean
+Title                    yes       ascii=Book hAnsi=Book asciiTheme->Calibr POISONED ascii=Book hAnsi=Book asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri
+Title Char               yes       asciiTheme->Calibri hAnsiTheme->Calibri  POISONED asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri
+heading 1                yes       ascii=Book hAnsi=Book asciiTheme->Calibr POISONED ascii=Book hAnsi=Book asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri
+heading 2                yes       ascii=Book hAnsi=Book asciiTheme->Calibr POISONED ascii=Book hAnsi=Book asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri
+heading 3                yes       asciiTheme->Calibri hAnsiTheme->Calibri  POISONED asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri
+heading 4                yes       asciiTheme->Calibri hAnsiTheme->Calibri  POISONED asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri
+heading 5                yes       asciiTheme->Calibri hAnsiTheme->Calibri  POISONED asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri
+heading 6                yes       asciiTheme->Calibri hAnsiTheme->Calibri  POISONED asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri
+heading 7                yes       asciiTheme->Calibri hAnsiTheme->Calibri  POISONED asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri
+heading 8                yes       asciiTheme->Calibri hAnsiTheme->Calibri  POISONED asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri
+heading 9                yes       asciiTheme->Calibri hAnsiTheme->Calibri  POISONED asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri
+Quote                    yes       -                                        clean
+List Paragraph           yes       -                                        clean
+Table Grid               yes       -                                        clean
+
+POISONED: 23 style(s)
+  Heading 1 Char [asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary
+  Heading 2 Char [asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary
+  Heading 3 Char [asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary
+  Heading 4 Char [asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary
+  Heading 5 Char [asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary
+  Heading 6 Char [asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary
+  Heading 7 Char [asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary
+  Heading 8 Char [asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary
+  Heading 9 Char [asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary
+  Normal [ascii=Book ea=Book hAnsi=Book] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary
+  Subtitle [asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary
+  Subtitle Char [asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary
+  Title [ascii=Book hAnsi=Book asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary
+  Title Char [asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary
+  heading 1 [ascii=Book hAnsi=Book asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary
+  heading 2 [ascii=Book hAnsi=Book asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary
+  heading 3 [asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary
+  heading 4 [asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary
+  heading 5 [asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary
+  heading 6 [asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary
+  heading 7 [asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary
+  heading 8 [asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary
+  heading 9 [asciiTheme->Calibri=Calibri hAnsiTheme->Calibri=Calibri] -- any content the build puts on this style picks the font up, and the delivery gate will reject it as a font outside the template's vocabulary
+THEME-UNRESOLVED: Heading 1 Char eaTheme->?, Heading 1 Char csTheme->?, Heading 2 Char eaTheme->?, Heading 2 Char csTheme->?, Heading 3 Char eaTheme->?, Heading 3 Char csTheme->?, Heading 4 Char eaTheme->?, Heading 4 Char csTheme->?, Heading 5 Char eaTheme->?, Heading 5 Char csTheme->?, Heading 6 Char eaTheme->?, Heading 6 Char csTheme->?, Heading 7 Char eaTheme->?, Heading 7 Char csTheme->?, Heading 8 Char eaTheme->?, Heading 8 Char csTheme->?, Heading 9 Char eaTheme->?, Heading 9 Char csTheme->?, Subtitle eaTheme->?, Subtitle csTheme->?, Subtitle Char eaTheme->?, Subtitle Char csTheme->?, Title eaTheme->?, Title csTheme->?, Title Char eaTheme->?, Title Char csTheme->?, heading 1 eaTheme->?, heading 1 csTheme->?, heading 2 eaTheme->?, heading 2 csTheme->?, heading 3 eaTheme->?, heading 3 csTheme->?, heading 4 eaTheme->?, heading 4 csTheme->?, heading 5 eaTheme->?, heading 5 csTheme->?, heading 6 eaTheme->?, heading 6 csTheme->?, heading 7 eaTheme->?, heading 7 csTheme->?, heading 8 eaTheme->?, heading 8 csTheme->?, heading 9 eaTheme->?, heading 9 csTheme->?
+  the theme part declares no typeface for these slots; Word falls back at render time and this audit cannot see where.

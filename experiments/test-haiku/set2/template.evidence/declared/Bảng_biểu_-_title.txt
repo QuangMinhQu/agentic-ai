@@ -1,0 +1,1 @@
+/styles/Bngbiu-title (style) "Bảng biểu - title" id=Bngbiu-title name=Bảng biểu - title type=paragraph basedOn=Normal basedOn.path=/styles/Normal customStyle=true qFormat=true size.cs=11pt italic=true align=center spaceBefore=3pt spaceAfter=3pt lineSpacing=1.2x lineRule=auto

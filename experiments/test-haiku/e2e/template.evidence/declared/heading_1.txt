@@ -1,0 +1,1 @@
+/styles/Heading1 (style) "heading 1" id=Heading1 name=heading 1 type=paragraph basedOn=Normal basedOn.path=/styles/Normal next=Normal linked=Heading1Char customStyle=false qFormat=true size=18pt spaceAfter=6pt outlineLvl=0 keepNext=true

@@ -1,0 +1,21 @@
+Paragraphs: 98 | Words: 691 | Total Characters: 4784
+
+Style Distribution:
+  Normal: 81
+  heading 2: 9
+  heading 1: 7
+  Title: 1
+
+Font Usage:
+  Book Antiqua: 127
+
+Font Size Usage:
+  10pt: 77
+  9pt: 30
+  12pt: 9
+  14pt: 7
+  11.5pt: 3
+  16.5pt: 1
+
+Empty Paragraphs: 3
+Consecutive Spaces: 0

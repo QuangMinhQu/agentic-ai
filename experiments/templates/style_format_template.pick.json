@@ -1,0 +1,208 @@
+{
+  "_": [
+    "Step 5 for style_format_template.docx -- a Vietnamese/English academic paper (the AXKI",
+    "acute-kidney-injury paper) used here as a template. Its whole typographic identity is",
+    "direct run formatting on Normal, so every role below is load-bearing.",
+    "",
+    "Rewritten 2026-08-11. The map that shipped before had four roles for 21 clusters carrying",
+    "real text, no `skipped` accounting, and an `author` selector the matcher could not honour",
+    "(`:%s*%S+@%S+` -- valid Lua, but the Python port had no negated classes). See",
+    "DOCX_OFFICECLI_MIGRATION.md T5.",
+    "",
+    "Selectors key on shape that a FUTURE paper of this family would also have: an email after",
+    "a colon, a bracketed reference number, a `Hình N.` / `Bảng N.` caption opener. The one",
+    "literal is `^Khoa `, which is the Vietnamese word for a university faculty and opens every",
+    "affiliation line in this document family -- a landmark, not a string copied off the cover."
+  ],
+  "roles": [
+    {
+      "id": "title",
+      "style": "Tpl Title",
+      "cluster": 12,
+      "match": {
+        "block": "Header",
+        "level": 1,
+        "index": 1
+      },
+      "why": "the paper title: centred bold 13pt on Normal, NOT on a heading style, so it stays out of the numbered outline (cluster #12). In real content it arrives as the document's first level-1 heading, which is what the selector keys on",
+      "fingerprint": "0156"
+    },
+    {
+      "id": "author",
+      "style": "Tpl Author",
+      "cluster": 9,
+      "match": {
+        "block": "Para",
+        "pattern": ":%s*%S+@%S+"
+      },
+      "why": "author lines are `Name: email`, centred 13pt (cluster #9). Anchored on the email shape rather than on any name, so it survives a change of authors",
+      "fingerprint": "fa6a"
+    },
+    {
+      "id": "affiliation",
+      "style": "Tpl Affiliation",
+      "cluster": 6,
+      "match": {
+        "block": "Para",
+        "pattern": "^Khoa "
+      },
+      "why": "the centred italic department line under each author (cluster #6). `Khoa` is the Vietnamese for a university faculty and opens every affiliation in this document family; it is a landmark of the family, not a string copied from this template's cover",
+      "fingerprint": "2300"
+    },
+    {
+      "id": "keywords-vi",
+      "style": "Tpl Keywords",
+      "cluster": 34,
+      "match": {
+        "block": "Para",
+        "pattern": "^Từ khoá"
+      },
+      "why": "the Vietnamese keyword line, justified bold with 12pt before (cluster #34). A fixed label of the genre, like `Abstract`",
+      "fingerprint": "c502"
+    },
+    {
+      "id": "keywords-en",
+      "style": "Tpl Keywords",
+      "match": {
+        "block": "Para",
+        "pattern": "^Keywords"
+      },
+      "why": "the English keyword line, same role and same style as keywords-vi, which measures cluster #25. It carries no `cluster` of its own because two measurements of one style is exactly the ambiguity the map removes -- the two lines differ in language, not in typography"
+    },
+    {
+      "id": "figure-caption",
+      "style": "Tpl Figure Caption",
+      "cluster": 13,
+      "match": {
+        "block": "Para",
+        "pattern": "^%[?Hình %d"
+      },
+      "why": "figure captions, centred italic with 18pt before (cluster #13). `%[?` because the template writes them bare (`Hình 1. ...`) while content files of this family write them as bracketed placeholders (`[Hình 1. ...]`); one selector answers both corpora",
+      "fingerprint": "ae7f"
+    },
+    {
+      "id": "table-caption",
+      "style": "Tpl Table Caption",
+      "cluster": 23,
+      "match": {
+        "block": "Para",
+        "pattern": "^%[?Bảng %d"
+      },
+      "why": "table captions, centred italic (cluster #23). Its own style rather than the figure caption's, because the measurement says they differ: figure captions carry spaceBefore=18pt and table captions carry none. Two looks, two styles",
+      "fingerprint": "33b4"
+    },
+    {
+      "id": "reference",
+      "style": "Tpl Reference",
+      "cluster": 5,
+      "match": {
+        "block": "Para",
+        "pattern": "^%[%d"
+      },
+      "why": "bibliography entries: a bracketed number opens each one, with a 28.1pt hanging indent (cluster #5). `%[%d` cannot collide with the caption roles, which require a letter after the bracket",
+      "fingerprint": "f79e"
+    },
+    {
+      "id": "body-text",
+      "style": "Tpl Body",
+      "cluster": 3,
+      "match": {
+        "block": "Para"
+      },
+      "why": "the paper's prose: justified 13pt with 6pt before and after (cluster #3, the largest body cluster at 20 paragraphs). The fallback role, last in file order, so it takes every paragraph the roles above it left",
+      "fingerprint": "75ac"
+    }
+  ],
+  "skipped": [
+    {
+      "cluster": 2,
+      "why": "the English column of the variable-description table -- all 43 paragraphs are inside table cells. Data, not typography"
+    },
+    {
+      "cluster": 1,
+      "why": "the Vietnamese column of the same table, also entirely in cells. Identical to cluster #1 except for `color=#444746` vs `#1F1F1F`, which is Google-Docs export noise rather than two roles"
+    },
+    {
+      "cluster": 4,
+      "why": "the numeric results table -- 18 of 19 paragraphs in cells, the remaining one empty"
+    },
+    {
+      "cluster": 7,
+      "why": "bold justified paragraphs entirely inside table cells -- the results table's header row, not a document role"
+    },
+    {
+      "cluster": 8,
+      "why": "the same table header in red (`color=#FF0000`), also entirely in cells"
+    },
+    {
+      "cluster": 10,
+      "why": "body prose that differs from cluster #3 only by `bold.cs=True`, a complex-script bold flag no Latin or Vietnamese run renders. Export noise; body-text covers these paragraphs"
+    },
+    {
+      "cluster": 11,
+      "why": "reference entries that differ from cluster #5 only by carrying `color=#000000` explicitly where #5 inherits it. The reference role covers them"
+    },
+    {
+      "cluster": 14,
+      "why": "the abstract paragraphs, justified italic. Left to body-text on purpose: in a content file the abstract is prose under an `Abstract` heading, and giving it a role would key on the heading rather than on the paragraph, which `section:` does better once a content file actually needs it"
+    },
+    {
+      "cluster": 20,
+      "why": "body prose identical to cluster #3 minus the explicit colour. Same export noise as cluster #10"
+    },
+    {
+      "cluster": 15,
+      "why": "centred italic lines carrying `rightIndent=26pt` -- figure captions sitting inside the template's right-indented block. The figure-caption role's geometry is cluster #14's; copying this variant would fork one role over an indent the caption does not own"
+    },
+    {
+      "cluster": 25,
+      "why": "one centred line identical to the author cluster #9 but carrying an explicit `color=#000000`. The author role covers it"
+    },
+    {
+      "cluster": 27,
+      "why": "the English title, the same centred bold ALL-CAPS as cluster #12 with 18pt before. The title role claims the document's first level-1 heading; a second title line is a translation of the first, and giving it its own role would style the same thing twice"
+    },
+    {
+      "cluster": 33,
+      "why": "the English keyword line's cluster. keywords-en already reaches it -- it is measured from cluster #25 because the two are the same typography, and this cluster exists only because one of them carries `spaceAfter` and the other does not"
+    },
+    {
+      "cluster": 36,
+      "why": "one body paragraph inside the right-indented block (`rightIndent=26pt`). body-text covers it; the indent belongs to the block, not to a role"
+    },
+    {
+      "cluster": 29,
+      "why": "a figure caption inside the right-indented block -- cluster #14's geometry plus `rightIndent=26pt`. Same reason as cluster #21"
+    },
+    {
+      "cluster": 28,
+      "why": "the same indented figure caption one twip narrower (`rightIndent=25.9pt`). Hand-formatting, not a second role"
+    },
+    {
+      "cluster": 24,
+      "why": "a table caption inside the right-indented block -- cluster #29's geometry plus `rightIndent=25.9pt`. The table-caption role covers it"
+    },
+    {
+      "cluster": 38,
+      "why": "a paragraph that sets no paragraph geometry at all, only a size and the export's font hints. Nothing here defines a role"
+    }
+  ],
+  "restyle": [
+    {
+      "style": "heading 1",
+      "why": "declares size=18pt while 9 of its own 11 paragraphs set 13pt and 9 set bold; the 18pt is a leftover the template's author overrode on every real heading, so a document built on the declaration comes out 38% larger than the template"
+    },
+    {
+      "style": "heading 2",
+      "why": "declares neither weight nor slant while 14/14 of its paragraphs are bold and 11/14 italic -- an omission rather than a contradiction, and it flattens every second-level heading just the same"
+    },
+    {
+      "style": "heading 3",
+      "why": "declares no slant while 2/2 of its paragraphs set italic"
+    },
+    {
+      "style": "List Paragraph",
+      "why": "declares size=11pt while 2/2 of its paragraphs set 13pt, the template's real body size"
+    }
+  ]
+}

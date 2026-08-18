@@ -1,0 +1,68 @@
+{
+  "roles": [
+    {
+      "cluster": 5,
+      "id": "reference",
+      "style": "Tpl Reference",
+      "required": true,
+      "match": {"block": "Para", "section": "^Tài liệu tham khảo"},
+      "why": "cluster #5, 8 đoạn tài liệu tham khảo 13pt với hanging indent 28.1pt và giãn dòng 1.3x"
+    },
+    {
+      "cluster": 13,
+      "id": "figure-caption",
+      "style": "Tpl Figure Caption",
+      "required": false,
+      "match": {"block": "Para", "pattern": "^%[Hình %d"},
+      "why": "cluster #13, 3 chú thích hình 13pt nghiêng, căn giữa, cách trước 18pt"
+    },
+    {
+      "cluster": 3,
+      "id": "body-text",
+      "style": "Tpl Body Text",
+      "required": true,
+      "match": {"block": "Para"},
+      "why": "cluster #3, 20 đoạn thân bài 13pt, căn đều, cách trước/sau 6pt, giãn dòng 1.3"
+    }
+  ],
+  "restyle": [
+    {
+      "style": "heading 1",
+      "why": "heading 1 khai báo 18pt nhưng 9/11 đoạn trong template ghi đè thành 13pt đậm"
+    },
+    {
+      "style": "heading 2",
+      "why": "14/14 heading 2 ghi đè màu khai báo; đa số còn dùng Times New Roman đậm nghiêng và khoảng cách riêng"
+    },
+    {
+      "style": "heading 3",
+      "why": "2/2 heading 3 ghi đè khoảng cách và font Latin của định nghĩa"
+    }
+  ],
+  "skipped": [
+    {"cluster": 1, "why": "toàn bộ trong ô bảng; dữ liệu bảng, không phải vai trò"},
+    {"cluster": 2, "why": "toàn bộ trong ô bảng; dữ liệu bảng, không phải vai trò"},
+    {"cluster": 4, "why": "18/19 đoạn nằm trong ô bảng; biến thể còn lại không đủ thành vai trò tái sử dụng"},
+    {"cluster": 6, "why": "dòng cơ quan tác giả thuộc tiền văn bản nhưng content không có; selector vị trí sẽ nhận nhầm thân bài"},
+    {"cluster": 7, "why": "toàn bộ trong ô bảng; nhãn metric, không phải vai trò"},
+    {"cluster": 8, "why": "toàn bộ trong ô bảng; giá trị metric màu đỏ, không phải vai trò"},
+    {"cluster": 9, "why": "dòng tác giả thuộc tiền văn bản nhưng content không có; không có selector an toàn"},
+    {"cluster": 10, "why": "biến thể thân bài đậm; inline emphasis của markdown phải giữ ở cấp run"},
+    {"cluster": 11, "why": "biến thể tài liệu tham khảo cùng vai trò cluster #5"},
+    {"cluster": 12, "why": "tiêu đề bài báo thuộc tiền văn bản nhưng content bắt đầu bằng chương; Header đầu sẽ nhận nhầm chương"},
+    {"cluster": 14, "why": "đoạn tóm tắt song ngữ không xuất hiện trong content"},
+    {"cluster": 15, "why": "biến thể chú thích hình nhiều dòng; cùng vai trò cluster #13"},
+    {"cluster": 20, "why": "biến thể thân bài không mang nghĩa cấu trúc riêng; vai trò body-text bao phủ"},
+    {"cluster": 23, "why": "chú thích bảng không xuất hiện trong content"},
+    {"cluster": 24, "why": "dòng tiếp theo của chú thích hình, không phải vai trò độc lập"},
+    {"cluster": 25, "why": "dòng tác giả thuộc tiền văn bản nhưng content không có"},
+    {"cluster": 27, "why": "tiêu đề tiếng Anh thuộc tiền văn bản nhưng content không có"},
+    {"cluster": 28, "why": "biến thể chú thích hình; cùng vai trò cluster #13"},
+    {"cluster": 29, "why": "biến thể chú thích hình; cùng vai trò cluster #13"},
+    {"cluster": 33, "why": "dòng Keywords không xuất hiện trong content"},
+    {"cluster": 34, "why": "dòng Từ khóa không xuất hiện trong content"},
+    {"cluster": 36, "why": "biến thể thân bài có right indent cục bộ, không phải vai trò tái sử dụng"},
+    {"cluster": 38, "why": "một tham chiếu dị biệt; vai trò reference dùng hình học đại diện cluster #5"}
+  ],
+  "note": "Template giữ font và hình học bài báo chủ yếu trong direct formatting; content chỉ có chương và tài liệu tham khảo, không có tiền văn bản tác giả/tóm tắt."
+}

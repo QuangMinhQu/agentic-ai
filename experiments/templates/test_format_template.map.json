@@ -1,96 +1,137 @@
 {
   "template": "test_format_template.docx",
-  "generated": "2026-08-03",
+  "generated": "2026-08-18",
   "verdict": "DIRECT-FORMATTED",
-  "note": "Template uses direct formatting overrides on Normal style for title page and body text. Heading styles are standard. Body text uses Normal_style custom style with justified alignment and firstLineIndent.",
+  "definitions_truthful": false,
+  "map_required": true,
+  "note": "TODO: one sentence on where this template keeps its look.",
   "styles": [
     {
-      "id": "Normal",
-      "name": "Normal",
+      "id": "TplCoverTitle",
+      "name": "Tpl Cover Title",
       "basedOn": "Normal",
-      "size": "14pt"
+      "align": "center",
+      "bold": true,
+      "measured": "cluster #5, 2 paragraphs: align=center bold=True"
     },
     {
-      "id": "Normalstyle",
-      "name": "Normal_style",
+      "id": "TplCoverSubtitle",
+      "name": "Tpl Cover Subtitle",
       "basedOn": "Normal",
-      "align": "both",
+      "lineRule": "auto",
+      "align": "center",
+      "bold": true,
+      "size": "15pt",
+      "size.cs": "15pt",
+      "lineSpacing": "1.5x",
+      "measured": "cluster #14, 1 paragraphs: lineRule=auto align=center bold=True size=15pt size.cs=15pt lineSpacing=1.5x"
+    },
+    {
+      "id": "TplFrontmatterHeader",
+      "name": "Tpl Frontmatter Header",
+      "basedOn": "Normal",
+      "align": "center",
+      "bold": true,
+      "widowControl": "False",
+      "measured": "cluster #4, 3 paragraphs: align=center bold=True widowControl=False"
+    },
+    {
+      "id": "TplBody",
+      "name": "Tpl Body",
+      "basedOn": "Normal",
+      "lineRule": "auto",
+      "align": "justify",
       "spaceBefore": "4pt",
       "firstLineIndent": "28.35pt",
-      "measured": "Normal_style custom style, 3 paragraphs: justified, firstLineIndent=28.35pt, spaceBefore=4pt, 14pt"
+      "widowControl": "False",
+      "lineSpacing": "1.5x",
+      "measured": "cluster #7, 2 paragraphs: lineRule=auto align=justify spaceBefore=4pt firstLineIndent=28.35pt widowControl=False lineSpacing=1.5x"
     },
     {
-      "id": "Bngbiu-title",
-      "name": "Bảng biểu - title",
-      "basedOn": "Normal",
-      "italic": true,
-      "align": "center",
-      "spaceBefore": "3pt",
-      "spaceAfter": "3pt",
-      "size.cs": "11pt",
-      "measured": "Bảng biểu - title custom style, 2 paragraphs: italic, centered, spaceBefore=3pt spaceAfter=3pt"
-    },
-    {
-      "id": "ListParagraph",
-      "name": "List Paragraph",
-      "basedOn": "Normal",
-      "measured": "List Paragraph style, 1 paragraph: reference entry with Arial font"
+      "id": "Heading1",
+      "name": "heading 1",
+      "exists": true,
+      "measured": "style-overrides: 4 paragraph(s) on 'heading 1', majority values",
+      "numId": "0",
+      "numLevel": "0"
     }
   ],
   "roles": [
     {
-      "id": "title-main",
-      "style": "Normal",
+      "id": "cover-title",
+      "style": "Tpl Cover Title",
       "match": {
         "block": "Para",
-        "pattern": "^BÁO CÁO CHUYÊN ĐỀ"
+        "pattern": "^BÁO CÁO"
       },
-      "why": "Main title on title page, bold center on Normal style"
+      "required": false,
+      "why": "the report's cover title: centred bold on Normal, not a heading (cluster #5). Optional because a chapter body carries no cover page; the selector is a landmark of this report FAMILY, which is what `required: false` exists to express"
     },
     {
-      "id": "title-subtitle",
-      "style": "Normal",
+      "id": "cover-subtitle",
+      "style": "Tpl Cover Subtitle",
       "match": {
         "block": "Para",
-        "pattern": "^NGHIÊN CỨU VÀ ĐÁNH GIÁ"
+        "pattern": "^NGHIÊN CỨU"
       },
-      "why": "Subtitle on title page, bold center 15pt on Normal style"
+      "required": false,
+      "why": "the cover subtitle, 15pt centred bold at 1.5 line spacing (cluster #14). Same optionality as cover-title"
     },
     {
-      "id": "section-header",
-      "style": "Normal",
+      "id": "frontmatter-header",
+      "style": "Tpl Frontmatter Header",
       "match": {
         "block": "Para",
-        "pattern": "^DANH MỤC CÁC"
+        "pattern": "^[MDT][ỤAA]"
       },
-      "why": "Section headers like DANH MỤC CÁC KÝ HIỆU, bold center spaceBefore=6pt"
-    },
-    {
-      "id": "body-text",
-      "style": "Normal_style",
-      "match": {
-        "block": "Para",
-        "pattern": "^Nội dung"
-      },
-      "why": "Body text paragraphs, justified with firstLineIndent, on Normal_style custom style"
+      "required": false,
+      "why": "the unnumbered front-matter headings -- MỤC LỤC, DANH MỤC CÁC HÌNH VẼ, DANH MỤC CÁC KÝ HIỆU -- centred bold on Normal rather than on a heading style, so they stay out of the numbered outline (cluster #4)"
     },
     {
       "id": "caption",
       "style": "Bảng biểu - title",
       "match": {
         "block": "Para",
-        "pattern": "^Hình \\d"
+        "pattern": "^%["
       },
-      "why": "Figure captions, italic centered, on Bảng biểu - title custom style"
+      "why": "figure and table captions arrive as bracketed placeholders -- `[Hình 1.1. ...]`, `[Bảng 2. ...]`. Keyed on the bracket, which is shape, not on the word, which is language. Reuses the template's own caption style so no geometry is copied"
     },
     {
-      "id": "reference",
-      "style": "List Paragraph",
+      "id": "body-text",
+      "style": "Tpl Body",
       "match": {
-        "block": "Para",
-        "section": "^TÀI LIỆU THAM KHẢO"
+        "block": "Para"
       },
-      "why": "Reference list entries under TÀI LIỆU THAM KHẢO heading, on List Paragraph style with Arial font"
+      "why": "the template's real typographic identity for prose: justified, 28.35pt first-line indent, 1.5 line spacing, 4pt before (cluster #7). The fallback role, last in file order, so it takes every paragraph the roles above it left. Without it every body paragraph in the delivered document loses the indent and the leading, which is the flattening this map exists to prevent"
     }
-  ]
+  ],
+  "compiled": {
+    "tool": "map-compiler v4",
+    "at": "2026-08-18",
+    "tool_sha": "21711b8bc044e4ec",
+    "template_sha": "3f758c8dde1764e3",
+    "inputs_sha": "7dabf257ed761f8e",
+    "body_sha": "d4c719e6ede7ccf8",
+    "geom": [
+      "align",
+      "lineRule",
+      "size",
+      "size.cs",
+      "lineSpacing",
+      "widowControl",
+      "spaceBefore",
+      "firstLineIndent",
+      "numId",
+      "numLevel"
+    ],
+    "bool": [
+      "bold"
+    ],
+    "cluster_alias": {
+      "smallcaps": "smallCaps",
+      "shd": "shading"
+    },
+    "waived": {},
+    "verified_against_content": true
+  }
 }

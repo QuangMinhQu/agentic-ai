@@ -1,0 +1,4 @@
+heading 1                bold=true                      truthful
+heading 2                bold=true italic=true          truthful
+
+TRUTHFUL+ROLES   truthful=True  map_required=True (169 paragraphs on Normal carry real text)

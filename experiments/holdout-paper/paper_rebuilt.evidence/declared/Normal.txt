@@ -1,0 +1,1 @@
+/styles/Normal (style) "Normal" id=Normal name=Normal type=paragraph default=true customStyle=false qFormat=true font.ascii=Book Antiqua font.ea=Book Antiqua font.hAnsi=Book Antiqua size=10pt spaceAfter=0pt lineSpacing=1x lineRule=auto

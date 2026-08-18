@@ -1,0 +1,130 @@
+{
+  "template": "template.docx",
+  "generated": "2026-08-13",
+  "verdict": "TRUTHFUL+ROLES",
+  "definitions_truthful": true,
+  "map_required": true,
+  "note": "the template's look lives in direct formatting on the cover; named styles are truthful",
+  "styles": [
+    {
+      "id": "TplTitle",
+      "name": "Tpl Title",
+      "basedOn": "Normal",
+      "align": "center",
+      "bold": true,
+      "measured": "cluster #5, 2 paragraphs: align=center bold=True"
+    },
+    {
+      "id": "TplSection",
+      "name": "Tpl Section",
+      "basedOn": "Normal",
+      "align": "center",
+      "bold": true,
+      "measured": "cluster #4, 3 paragraphs: align=center bold=True widowControl=False"
+    },
+    {
+      "id": "TplTOC",
+      "name": "Tpl TOC",
+      "basedOn": "Normal",
+      "align": "center",
+      "spaceBefore": "6pt",
+      "bold": true,
+      "measured": "cluster #11, 1 paragraphs: align=center spaceBefore=6pt bold=True widowControl=False"
+    },
+    {
+      "id": "TplResearch",
+      "name": "Tpl Research",
+      "basedOn": "Normal",
+      "align": "center",
+      "bold": true,
+      "size": "15pt",
+      "measured": "cluster #9, 1 paragraphs: lineRule=auto align=center bold=True size=15pt size.cs=15pt lineSpacing=1.5x"
+    },
+    {
+      "id": "TplContent",
+      "name": "Tpl Content",
+      "basedOn": "Normal",
+      "align": "justify",
+      "spaceBefore": "4pt",
+      "firstLineIndent": "28.35pt",
+      "measured": "cluster #8, 2 paragraphs: lineRule=auto align=justify spaceBefore=4pt firstLineIndent=28.35pt widowControl=False lineSpacing=1.5x"
+    }
+  ],
+  "roles": [
+    {
+      "id": "title",
+      "style": "Tpl Title",
+      "match": {
+        "block": "Header",
+        "level": 1,
+        "index": 1
+      },
+      "as": "para",
+      "why": "cluster #5, 2 paragraphs, 15pt bold centred -- the cover title, which sits on Normal"
+    },
+    {
+      "id": "section",
+      "style": "Tpl Section",
+      "match": {
+        "block": "Header",
+        "level": 2,
+        "index": 1
+      },
+      "as": "para",
+      "why": "cluster #4, 3 paragraphs, align=center bold=True -- section headings 'MỤC LỤC' and 'DANH MỤC CÁC HÌNH VẼ'"
+    },
+    {
+      "id": "toc",
+      "style": "Tpl TOC",
+      "match": {
+        "block": "Header",
+        "level": 1,
+        "index": 3
+      },
+      "as": "para",
+      "why": "cluster #11, 1 paragraph, align=center spaceBefore=6pt bold=True -- TOC heading 'DANH MỤC CÁC KÝ HIỆU, CHỮ VIẾT TẮT'"
+    },
+    {
+      "id": "research",
+      "style": "Tpl Research",
+      "match": {
+        "block": "Header",
+        "level": 1,
+        "index": 2
+      },
+      "as": "para",
+      "why": "cluster #9, 1 paragraph, 15pt bold centred -- major heading 'NGHIÊN CỨU VÀ ĐÁNH GIÁ PHƯƠNG PHÁP SINH DỮ LIỆU HUẤN LUYỆN S…'"
+    },
+    {
+      "id": "content",
+      "style": "Tpl Content",
+      "match": {
+        "block": "Para",
+        "pattern": "^Nội dung"
+      },
+      "as": "para",
+      "why": "cluster #8, 2 paragraphs, lineRule=auto align=justify spaceBefore=4pt firstLineIndent=28.35pt -- content section 'Nội dung...'"
+    }
+  ],
+  "compiled": {
+    "tool": "map-compiler v3",
+    "at": "2026-08-13",
+    "tool_sha": "b7ea148f3c7cc2a6",
+    "inputs_sha": "758b0b7246c2a6fe",
+    "body_sha": "0e27d0e7d0891d85",
+    "geom": [
+      "size",
+      "align",
+      "indent",
+      "spaceBefore",
+      "spaceAfter",
+      "hangingIndent",
+      "firstLineIndent",
+      "rightIndent"
+    ],
+    "bool": [
+      "bold",
+      "italic"
+    ]
+  }
+}

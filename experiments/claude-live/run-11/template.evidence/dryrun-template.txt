@@ -1,0 +1,31 @@
+BLOCKS 37
+CLAIM main_title 1 Para BÁO CÁO CHUYÊN ĐỀ
+ROLE main_title -> MainTitle : 1 block(s)
+CLAIM body 2 Para NGHIÊN CỨU VÀ ĐÁNH GIÁ PHƯƠNG PHÁP SINH DỮ LIỆU HUẤN LUYỆN S
+CLAIM body 3 Para ****
+CLAIM body 4 Para MỤC LỤC
+CLAIM body 5 Para Trang
+CLAIM body 6 Para DANH MỤC CÁC KÝ HIỆU, CHỮ VIẾT TẮT [iii](#_Toc229985275)
+CLAIM body 7 Para DANH MỤC CÁC HÌNH VẼ [iv](#_Toc229985276)
+CLAIM body 8 Para GIỚI THIỆU [1](#giới-thiệu)
+CLAIM body 9 Para CHƯƠNG 1. CƠ SỞ LÝ THUYẾT [4](#cơ-sở-lý-thuyết)
+CLAIM body 10 Para 1.1. Tầm quan trọng dữ liệu ảnh huấn luyện trong thị giác má
+CLAIM body 11 Para 1.2. Các thách thức phổ biến liên quan đến dữ liệu [5](#_Toc
+CLAIM body 12 Para 1.3. Các lĩnh vực ứng dụng chính [9](#_Toc229985281)
+CLAIM body 13 Para 1.4. Các phương pháp sinh dữ liệu ảnh truyền thống [11](#_To
+CLAIM body 14 Para 1.4.1. Thu thập dữ liệu ảnh thủ công [11](#thu-thập-dữ-liệu-
+CLAIM body 15 Para 1.4.2. Tăng cường dữ liệu ảnh [12](#_Toc229985284)
+CLAIM body 16 Para KẾT LUẬN [15](#kết-luận)
+CLAIM body 17 Para TÀI LIỆU THAM KHẢO [15](#tài-liệu-tham-khảo)
+CLAIM body 18 Para DANH MỤC CÁC KÝ HIỆU, CHỮ VIẾT TẮT
+CLAIM body 20 Para DANH MỤC CÁC HÌNH VẼ
+CLAIM body 21 Para Trang
+CLAIM body 22 Para Hình 1.1. Các bước xây dựng mô hình học máy [4](#_Toc2299852
+CLAIM body 23 Para Hình 1.2. Vai trò của dữ liệu đối với xây dựng và đánh giá m
+CLAIM body 24 Para Hình 1.3. Minh hoạ một số phương pháp tăng cường ảnh truyền 
+CLAIM body 26 Para Nội dung …
+CLAIM body 29 Para Nội dung...
+CLAIM body 31 Para Hình .. Các bước xây dựng mô hình học máy
+CLAIM body 33 Para Nội dung
+CLAIM body 35 Para Nội dung...
+ROLE body -> Body : 27 block(s)

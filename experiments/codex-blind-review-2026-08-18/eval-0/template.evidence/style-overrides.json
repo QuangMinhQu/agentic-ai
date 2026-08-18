@@ -1,0 +1,62 @@
+{
+  "List Paragraph": {
+    "paragraphs": 1,
+    "props": {
+      "hangingIndent": {
+        "value": "36pt",
+        "n": 1
+      },
+      "numId": {
+        "value": "9",
+        "n": 1
+      },
+      "numLevel": {
+        "value": "0",
+        "n": 1
+      },
+      "size.cs": {
+        "value": "14pt",
+        "n": 1
+      }
+    }
+  },
+  "heading 1": {
+    "paragraphs": 4,
+    "props": {
+      "numId": {
+        "value": "0",
+        "n": 3
+      },
+      "numLevel": {
+        "value": "0",
+        "n": 4
+      }
+    }
+  },
+  "heading 2": {
+    "paragraphs": 1,
+    "props": {
+      "numId": {
+        "value": "1",
+        "n": 1
+      },
+      "numLevel": {
+        "value": "1",
+        "n": 1
+      }
+    }
+  },
+  "heading 3": {
+    "paragraphs": 1,
+    "props": {
+      "numId": {
+        "value": "1",
+        "n": 1
+      },
+      "numLevel": {
+        "value": "2",
+        "n": 1
+      }
+    }
+  }
+}

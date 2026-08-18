@@ -1,0 +1,10 @@
+{
+  "status": "ok",
+  "problems": [],
+  "clustering": {
+    "real_text_clusters": 21,
+    "singletons": 10,
+    "singleton_ratio": 0.4762,
+    "status": "ok"
+  }
+}

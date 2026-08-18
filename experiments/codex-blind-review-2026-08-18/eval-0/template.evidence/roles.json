@@ -1,0 +1,36 @@
+{
+  "map": "map.candidate.json",
+  "body_sha": "083575ac1b1087c7",
+  "tool_sha": "21711b8bc044e4ec",
+  "content_corpus": "/home/minhquang/research/agentic-ai/experiments/codex-blind-review-2026-08-18/eval-0/content.md",
+  "warn": [
+    "restyle 'heading 1' -> numId=0 numLevel=0 (its declaration is contradicted by 3/4 numId, 4/4 numLevel)",
+    "cluster #4 is skipped but differs from every role you wrote: 5 propert(ies) from the nearest (#7) -- align, bold, firstLineIndent, spaceBefore. Colour-only and export-noise differences are already ignored here, so this is a look the map styles nowhere. Confirm the skip reason still holds.",
+    "cluster #5 is skipped but differs from every role you wrote: 6 propert(ies) from the nearest (#7) -- align, bold, firstLineIndent, spaceBefore, widowControl. Colour-only and export-noise differences are already ignored here, so this is a look the map styles nowhere. Confirm the skip reason still holds.",
+    "cluster #10 is skipped but differs from every role you wrote: 6 propert(ies) from the nearest (#7) -- align, bold, firstLineIndent, spaceBefore. Colour-only and export-noise differences are already ignored here, so this is a look the map styles nowhere. Confirm the skip reason still holds.",
+    "cluster #12 is skipped but differs from every role you wrote: 5 propert(ies) from the nearest (#7) -- align, firstLineIndent, spaceBefore. Colour-only and export-noise differences are already ignored here, so this is a look the map styles nowhere. Confirm the skip reason still holds.",
+    "cluster #13 is skipped but differs from every role you wrote: 4 propert(ies) from the nearest (#7) -- align, firstLineIndent, spaceBefore. Colour-only and export-noise differences are already ignored here, so this is a look the map styles nowhere. Confirm the skip reason still holds.",
+    "cluster #14 is skipped but differs from every role you wrote: 7 propert(ies) from the nearest (#7) -- align, bold, firstLineIndent, size, spaceBefore. Colour-only and export-noise differences are already ignored here, so this is a look the map styles nowhere. Confirm the skip reason still holds."
+  ],
+  "roles": [
+    {
+      "id": "body-text",
+      "style": "Tpl Body Text",
+      "why": "cluster #7, 2 đoạn 13pt-equivalent, căn đều, thụt đầu dòng 28.35pt và giãn dòng 1.5x; dùng làm hình học thân bài cho các Para chưa được vai trò cụ thể nhận",
+      "fallback": true,
+      "selects_own_cluster": true,
+      "template": {
+        "n": 28,
+        "types": {
+          "Para": 28
+        }
+      },
+      "content": {
+        "n": 85,
+        "types": {
+          "Para": 85
+        }
+      }
+    }
+  ]
+}

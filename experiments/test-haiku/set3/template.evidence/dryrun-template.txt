@@ -1,0 +1,50 @@
+BLOCKS 157
+CLAIM title 13 Header Introduction
+ROLE title -> Tpl Title : 1 block(s)
+CLAIM authors 14 Para This document is designed to help authors prepare their manu
+ROLE authors -> Tpl Authors : 1 block(s)
+CLAIM affiliation 4 Para 1Department, Institution, City, Country
+CLAIM affiliation 5 Para 2Department, Institution, City, Country
+CLAIM affiliation 6 Para 3Department, Institution, City, Country
+CLAIM affiliation 7 Para 4Department, Institution, City, Country
+CLAIM affiliation 56 Para 4, and Heading 5. The levels must be used as a hierarchy, wh
+CLAIM affiliation 76 Para 1. Ordered List: An ordered list is a numbered list, which d
+ROLE affiliation -> Tpl Affiliation : 6 block(s)
+CLAIM abstract 11 Para Abstract This user manual provides instructions on how to us
+CLAIM abstract 47 Para Abstract Chapter abstracts are strongly encouraged. They wil
+ROLE abstract -> Tpl Abstract : 2 block(s)
+CLAIM keywords 12 Para Keywords Manual, Instructions, User Guide, Word Template, Sp
+CLAIM keywords 48 Para Keywords Keywords may be required. If you are unsure, please
+ROLE keywords -> Tpl Keywords : 2 block(s)
+CLAIM reference 128 Para Aaron M (1999) The future of genomics. In: Williams H (ed) P
+CLAIM reference 129 Para Adorno TW (1966) Negative Dialektik. Suhrkamp, Frankfurt. En
+CLAIM reference 130 Para Babichev SA, Ries J, Lvovsky AI (2002) Quantum scissors: tel
+CLAIM reference 131 Para Brown B, Aaron M (2001) The politics of nature. In: Smith J 
+CLAIM reference 132 Para Chung S-T, Morris RL (1978) Isolation and characterization o
+CLAIM reference 133 Para Doe J (1999a) Title of subordinate document. In: The diction
+CLAIM reference 134 Para Doe J (1999b) Title of preprint. http://www.uni-heidelberg.d
+CLAIM reference 135 Para Doe J (1999c) Trivial HTTP, RFC2169. ftp://ftp.isi.edu/in-no
+CLAIM reference 136 Para Doe J (2000) Title of supplementary material. http://www.pri
+CLAIM reference 137 Para International Anatomical Nomenclature Committee (1966) Nomin
+CLAIM reference 138 Para ISSN International Centre (2006) The ISSN register. http://w
+CLAIM reference 139 Para Major M et al (2007) Recent developments. In: Jones W (ed) S
+CLAIM reference 140 Para Marikhin VY, Myasnikova LP (1977) Nadmolekulyarnaya struktur
+CLAIM reference 141 Para Mod Genomics J (1998) Rodent genes. Mod Genomics J 14(6):126
+CLAIM reference 142 Para Norman LO (1998) Lightning rods. US Patent 4,379,752, 9 Sept
+CLAIM reference 143 Para Ozkaya G et al (2018) Three-dimensional motion capture data 
+CLAIM reference 144 Para Saito Y, Hyuga H (2007) Rate equation approaches to amplific
+CLAIM reference 145 Para Saunders DS (1976) The biological clock of insects. Sci Am 2
+CLAIM reference 146 Para Schmidt H (1989) Testing results. In: Hutzinger O (ed) Handb
+CLAIM reference 147 Para Slifka MK, Whitton JL (2000) Clinical implications of dysreg
+CLAIM reference 149 Para Med 78:74–80. https://doi.org/10.1007/s001090000086
+CLAIM reference 150 Para Smith SE (1976) Neuromuscular blocking drugs in man. In: Zai
+CLAIM reference 151 Para Smith J (ed) (1998) Rodent genes. Mod Genomics J 14(6):126–2
+CLAIM reference 152 Para Smith J, Brown B (eds) (2001) The demise of modern genomics.
+CLAIM reference 153 Para Smith J, Jones M Jr, Houghton L et al (1999) Future of healt
+CLAIM reference 154 Para South J, Blass B (2001) The future of modern genomics. Black
+CLAIM reference 155 Para Trent JW (1975) Experimental acute renal failure. Dissertati
+CLAIM reference 156 Para Wolf GH, Lehman P-F (1976) Atlas der Anatomie, vol 4/3, 4th 
+CLAIM reference 157 Para Zowghi D et al (1996) A framework for reasoning about requir
+ROLE reference -> Tpl Reference : 29 block(s)
+CLAIM table-caption 99 Para Table 1 Sample table counting some elements of a manuscript
+ROLE table-caption -> Tpl Caption : 1 block(s)

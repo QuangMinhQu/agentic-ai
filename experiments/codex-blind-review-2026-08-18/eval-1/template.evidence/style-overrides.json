@@ -1,0 +1,44 @@
+{
+  "heading 1": {
+    "paragraphs": 4,
+    "props": {
+      "indent": {
+        "value": "8.65pt",
+        "n": 3
+      },
+      "hangingIndent": {
+        "value": "9.35pt",
+        "n": 3
+      },
+      "numId": {
+        "value": "7",
+        "n": 3
+      },
+      "numLevel": {
+        "value": "0",
+        "n": 4
+      }
+    }
+  },
+  "heading 2": {
+    "paragraphs": 5,
+    "props": {
+      "indent": {
+        "value": "17.65pt",
+        "n": 5
+      },
+      "hangingIndent": {
+        "value": "18.35pt",
+        "n": 5
+      },
+      "numId": {
+        "value": "7",
+        "n": 5
+      },
+      "numLevel": {
+        "value": "1",
+        "n": 5
+      }
+    }
+  }
+}

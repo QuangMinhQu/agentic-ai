@@ -7,7 +7,20 @@
 # Machine-local symlinks into the ARIS repo — regenerate with install_aris.sh.
 # The manifest that drives that install (.aris/installed-skills.txt) IS tracked.
 .aris/tools
-.claude/skills/
+# `/*` and not `/`: git cannot re-include anything below an excluded DIRECTORY, so excluding
+# the directory itself would make the two negations under it dead lines.
+.claude/skills/*
+
+# …except this project's own two skills, which are real files and not symlinks — they ARE
+# the product this repo exists to build. They moved here from .opencode/skills/ on
+# 2026-08-17 and landed inside a rule written for the 63 ARIS symlinks, so for the length of
+# that migration the entire deliverable was untracked while the eval manifest still pointed
+# at the old, already-deleted location.
+!.claude/skills/analyzing-docx-template/
+!.claude/skills/building-docx-from-template/
+
+# Machine-local Claude Code permission grants. .claude/agents/ IS tracked.
+.claude/settings.local.json
 
 # OpenCode runtime (nested .opencode/.gitignore says the same; repeated here so
 # a fresh clone is covered before that file exists)
@@ -45,3 +58,43 @@ wandb/
 # Regenerable docx-pipeline build products (.docx / contact-sheet .png).
 # Inputs live in experiments/templates and experiments/content and ARE tracked.
 experiments/output/
+
+# --- Regenerable artefacts of a recorded run ---------------------------------
+# The rule below: a run's *inputs* (noidung.md, the map, the contract) and its
+# *unique products* (ketqua.docx / out.docx, ops.json, logs, gates.txt, the
+# evidence .tsv/.txt ledger) stay tracked, because a live-model run cannot be
+# replayed. Anything that is a deterministic function of a file already in the
+# repo is ignored. Sizes measured 2026-08-16 on 57 MB of untracked files.
+
+# Page renders of a .docx that is itself tracked or reproducible (~26 MB).
+# The build.log / gates.txt beside them in *.build/ stay tracked.
+*.contact.png
+overview_grid.png
+**/*.build/page_*.png
+**/*.build/pages/
+/ket_p*.png
+/tpl_p*.png
+
+# Pandoc round-trip probes inside a *.evidence/ ledger — survey.py rebuilds
+# both from the template (~8 MB). The .tsv/.txt/.json ledger stays tracked.
+**/*.evidence/rt.docx
+**/*.evidence/pandoc-ref.docx
+
+# Per-run copies of a template. Verified byte-identical by md5 (2026-08-16) to
+# experiments/templates/*.docx, which ARE tracked (~12 MB of duplication).
+experiments/claude-live/*/template.docx
+experiments/opencode-live/*/template.docx
+experiments/test-haiku/*/template.docx
+experiments/skill-eval/**/outputs/*_format_template.docx
+
+# Throwaway probes and compiler-bump recompiles; nothing here is cited.
+experiments/scratch/
+
+# Isolated workspaces the regression harnesses stage their fixtures into. Every
+# byte in here is rebuilt by scripts/run_evals.py from tracked inputs; the
+# harnesses' own outputs (evals/expectations.json, any --json summary) are not
+# in this directory and DO stay tracked.
+experiments/skill-eval/.work/
+
+# Evidence ledger written when a script was run from the repo root by mistake.
+/template.evidence/

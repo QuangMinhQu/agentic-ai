@@ -1,0 +1,27 @@
+Paragraphs: 95 | Words: 692 | Total Characters: 4805
+
+Style Distribution:
+  Normal: 78
+  heading 2: 9
+  heading 1: 7
+  Title: 1
+
+Font Usage:
+  Book Antiqua: 116
+  Bookman Old Style: 4
+  Eras Medium ITC: 3
+  Times New Roman: 2
+  Lucida Sans: 2
+  Century: 1
+
+Font Size Usage:
+  10pt: 50
+  11pt: 35
+  9pt: 31
+  12pt: 7
+  11.5pt: 3
+  16.5pt: 1
+  14pt: 1
+
+Empty Paragraphs: 0
+Consecutive Spaces: 0

@@ -1,0 +1,29 @@
+{
+  "roles": [
+    {
+      "cluster": 7,
+      "id": "body-text",
+      "style": "Tpl Body Text",
+      "required": true,
+      "match": {"block": "Para"},
+      "why": "cluster #7, 2 đoạn 13pt-equivalent, căn đều, thụt đầu dòng 28.35pt và giãn dòng 1.5x; dùng làm hình học thân bài cho các Para chưa được vai trò cụ thể nhận"
+    }
+  ],
+  "restyle": [
+    {
+      "style": "heading 1",
+      "why": "style heading 1 khai báo numId=1 nhưng 4/4 đoạn mẫu ghi đè cấu trúc đánh số; cần lấy lại giá trị đa số đã đo từ template"
+    }
+  ],
+  "skipped": [
+    {"cluster": 1, "why": "toàn bộ nằm trong ô bảng; đây là dữ liệu bảng ký hiệu, không phải vai trò typography"},
+    {"cluster": 3, "why": "toàn bộ nằm trong ô bảng; đây là dữ liệu viết tắt, không phải vai trò typography"},
+    {"cluster": 4, "why": "các tiêu đề Mục lục/Danh mục nằm ở phần tiền văn bản mà content không có; selector hình dạng sẽ tranh chấp với heading chương"},
+    {"cluster": 5, "why": "nhãn bìa Báo cáo chuyên đề không có trong content; selector vị trí sẽ nhận nhầm heading chương đầu"},
+    {"cluster": 10, "why": "tiêu đề danh mục ký hiệu không có trong content; không có selector hình dạng an toàn"},
+    {"cluster": 12, "why": "nhãn cột Trang của danh mục tự động, không phải typography thân bài"},
+    {"cluster": 13, "why": "nhãn cột Trang của danh mục tự động, không phải typography thân bài"},
+    {"cluster": 14, "why": "tiêu đề bìa không có trong content; selector Header cấp 1 đầu tiên sẽ nhận nhầm CHƯƠNG 1"}
+  ],
+  "note": "Template giữ phần lớn dáng thân bài trong direct formatting; các thành phần bìa và danh mục không có trong content nên được hoãn thay vì nhận nhầm chương đầu."
+}

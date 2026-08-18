@@ -1,0 +1,11 @@
+File: template.docx | 179 paragraphs | 1 tables | 12 images
+
+├── [11] "Introduction " (heading 1)
+├── [14] "Getting Started " (heading 1)
+├── [24] "Elements in the “Styling” Tab " (heading 1)
+  ├── [36] "Styling " (heading 2)
+  ├── [42] "Chapter Header " (heading 2)
+  ├── [60] "Chapter Body " (heading 2)
+  ├── [125] "Chapter Back Matter " (heading 2)
+  ├── [141] "Extras " (heading 2)
+├── [150] "References " (heading 1)

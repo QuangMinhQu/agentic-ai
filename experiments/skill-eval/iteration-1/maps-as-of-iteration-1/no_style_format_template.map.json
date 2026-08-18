@@ -1,0 +1,31 @@
+{
+  "template": "no_style_format_template.docx",
+  "generated": "2026-08-02",
+  "verdict": "STYLE-POOR",
+  "note": "170 of 179 paragraphs sit on Normal and carry their look in direct run formatting. Style names below are synthesized by analyzing-docx-template from measured clusters; the role selectors are what building-docx-from-template executes.",
+
+  "styles": [
+    { "id": "TplTitle",       "name": "Tpl Title",       "size": "16pt",  "bold": true,  "basedOn": "Normal", "measured": "1 paragraph, 16pt bold" },
+    { "id": "TplAuthors",     "name": "Tpl Authors",     "size": "10pt",  "bold": true,  "basedOn": "Normal", "measured": "39 paragraphs, 10pt bold" },
+    { "id": "TplAffiliation", "name": "Tpl Affiliation", "size": "8.5pt",                "basedOn": "Normal", "measured": "38 paragraphs, 8.5pt" },
+    { "id": "TplReference",   "name": "Tpl Reference",   "size": "8.5pt",                "basedOn": "Normal", "measured": "same 8.5pt cluster, distinguished by position" }
+  ],
+
+  "roles": [
+    { "id": "title",       "style": "Tpl Title",       "as": "para",
+      "match": { "block": "Header", "level": 1, "index": 1 },
+      "why": "in this template the chapter title is Normal 16pt bold, NOT a heading. Left as a Header it inherits Heading1's numPr and prints as section 1, shifting every real section by one." },
+
+    { "id": "authors",     "style": "Tpl Authors",
+      "match": { "block": "Para", "after": "title", "index": 1 },
+      "why": "first paragraph after the title" },
+
+    { "id": "affiliation", "style": "Tpl Affiliation",
+      "match": { "block": "Para", "pattern": "^%d+%u" },
+      "why": "affiliation lines open with a superscript index immediately followed by an uppercase word" },
+
+    { "id": "reference",   "style": "Tpl Reference",
+      "match": { "block": "Para", "section": "^References" },
+      "why": "every paragraph under the References heading" }
+  ]
+}

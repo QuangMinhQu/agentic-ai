@@ -1,0 +1,29 @@
+legal font vocabulary, measured from the template:  Times New Roman, Calibri
+pandoc emits             present?  declared fonts                           verdict
+Default Paragraph Font   yes       -                                        clean
+Heading 1 Char           yes       ascii=Times ea=Times hAnsi=Times cs=Angs POISONED ascii=Times ea=Times hAnsi=Times cs=Angsana
+Heading 2 Char           yes       asciiTheme->Aptos Display=Aptos Display  POISONED asciiTheme->Aptos Display=Aptos Display hAnsiTheme->Aptos Display=Aptos Display
+Heading 3 Char           yes       ascii=Cambria ea=Times hAnsi=Cambria cs= POISONED ascii=Cambria ea=Times hAnsi=Cambria cs=Times
+Heading 4 Char           yes       asciiTheme->Aptos Display=Aptos Display  POISONED asciiTheme->Aptos Display=Aptos Display hAnsiTheme->Aptos Display=Aptos Display
+Hyperlink                yes       -                                        clean
+Normal                   yes       ascii=Times ea=Times hAnsi=Times cs=Angs POISONED ascii=Times ea=Times hAnsi=Times cs=Angsana
+Title                    yes       asciiTheme->Aptos Display=Aptos Display  POISONED asciiTheme->Aptos Display=Aptos Display hAnsiTheme->Aptos Display=Aptos Display
+Title Char               yes       asciiTheme->Aptos Display=Aptos Display  POISONED asciiTheme->Aptos Display=Aptos Display hAnsiTheme->Aptos Display=Aptos Display
+heading 1                yes       -                                        clean
+heading 2                yes       asciiTheme->Aptos Display=Aptos Display  POISONED asciiTheme->Aptos Display=Aptos Display hAnsiTheme->Aptos Display=Aptos Display
+heading 3                yes       ascii=Cambria hAnsi=Cambria cs=Times     POISONED ascii=Cambria hAnsi=Cambria cs=Times
+heading 4                yes       asciiTheme->Aptos Display=Aptos Display  POISONED asciiTheme->Aptos Display=Aptos Display hAnsiTheme->Aptos Display=Aptos Display
+
+POISONED: 10 style(s)
+  Heading 1 Char [ascii=Times ea=Times hAnsi=Times cs=Angsana] -- PREP must normalise these slots, or the font reaches every block pandoc puts on that style
+  Heading 2 Char [asciiTheme->Aptos Display=Aptos Display hAnsiTheme->Aptos Display=Aptos Display] -- PREP must normalise these slots, or the font reaches every block pandoc puts on that style
+  Heading 3 Char [ascii=Cambria ea=Times hAnsi=Cambria cs=Times] -- PREP must normalise these slots, or the font reaches every block pandoc puts on that style
+  Heading 4 Char [asciiTheme->Aptos Display=Aptos Display hAnsiTheme->Aptos Display=Aptos Display] -- PREP must normalise these slots, or the font reaches every block pandoc puts on that style
+  Normal [ascii=Times ea=Times hAnsi=Times cs=Angsana] -- PREP must normalise these slots, or the font reaches every block pandoc puts on that style
+  Title [asciiTheme->Aptos Display=Aptos Display hAnsiTheme->Aptos Display=Aptos Display] -- PREP must normalise these slots, or the font reaches every block pandoc puts on that style
+  Title Char [asciiTheme->Aptos Display=Aptos Display hAnsiTheme->Aptos Display=Aptos Display] -- PREP must normalise these slots, or the font reaches every block pandoc puts on that style
+  heading 2 [asciiTheme->Aptos Display=Aptos Display hAnsiTheme->Aptos Display=Aptos Display] -- PREP must normalise these slots, or the font reaches every block pandoc puts on that style
+  heading 3 [ascii=Cambria hAnsi=Cambria cs=Times] -- PREP must normalise these slots, or the font reaches every block pandoc puts on that style
+  heading 4 [asciiTheme->Aptos Display=Aptos Display hAnsiTheme->Aptos Display=Aptos Display] -- PREP must normalise these slots, or the font reaches every block pandoc puts on that style
+THEME-UNRESOLVED: Heading 2 Char eaTheme->?, Heading 2 Char csTheme->?, Heading 4 Char eaTheme->?, Heading 4 Char csTheme->?, Title eaTheme->?, Title csTheme->?, Title Char eaTheme->?, Title Char csTheme->?, heading 2 eaTheme->?, heading 2 csTheme->?, heading 4 eaTheme->?, heading 4 csTheme->?
+  the theme part declares no typeface for these slots; Word falls back at render time and this audit cannot see where.

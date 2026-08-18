@@ -1,0 +1,235 @@
+{
+  "_": [
+    "Step 5 for no_style_format_template.docx -- Springer Nature's Word chapter template,",
+    "shipped as an INSTRUCTION MANUAL: a real chapter front matter (title, authors,",
+    "affiliations, note, motto, abstract, keywords, references) wrapped around ninety-odd",
+    "paragraphs of prose explaining how to use the template.",
+    "",
+    "That shape is why the skip list below is grouped. 70 clusters carry real text and 59 of",
+    "them are the manual's own instructions -- most of them a single paragraph with its own",
+    "ad-hoc rightIndent, because the document was formatted by hand, paragraph by paragraph,",
+    "and has no style system below the front matter. Fifty-nine copies of one sentence would",
+    "be noise pretending to be an audit; a group names every cluster it covers and states the",
+    "one reason that is true of all of them.",
+    "",
+    "Rewritten 2026-08-11. The map that shipped before was hand-written: four roles, no skip",
+    "accounting, `authors` measured from the manual's bold run-in labels rather than from the",
+    "author line, and a `%d+%u` selector. See DOCX_OFFICECLI_MIGRATION.md T5."
+  ],
+  "roles": [
+    {
+      "id": "title",
+      "style": "Tpl Title",
+      "cluster": 43,
+      "match": {
+        "block": "Header",
+        "level": 1,
+        "index": 1
+      },
+      "why": "the chapter title: 16pt bold with 18.6pt after, on Normal rather than on a heading style (cluster #43). Real content supplies it as the document's first level-1 heading, which is what the selector keys on; the template carries it as a paragraph, so this role is verified against content rather than against the template",
+      "fingerprint": "9919"
+    },
+    {
+      "id": "authors",
+      "style": "Tpl Authors",
+      "cluster": 41,
+      "match": {
+        "block": "Para",
+        "pattern": "%d,%s",
+        "index": 1
+      },
+      "why": "the author line -- `Author Name1, Author Name2, ...` in the template, `Nguyen Thi Lan1, Tran Minh Duc2, ...` in content (cluster #41). Keyed on the superscript affiliation marker followed by a comma, which is the shape of an author list in this genre, and bounded to the first such paragraph so a `Table 1, ...` sentence later in the body cannot take it",
+      "fingerprint": "2057"
+    },
+    {
+      "id": "affiliation",
+      "style": "Tpl Affiliation",
+      "cluster": 13,
+      "match": {
+        "block": "Para",
+        "after": "authors",
+        "pattern": "^%d"
+      },
+      "why": "the numbered affiliation lines under the author list (cluster #13). `after: authors` scopes them to the front matter and `^%d` to the superscript index that opens each one -- ASCII-safe, unlike the letter classes, and independent of which institution is named",
+      "fingerprint": "faff"
+    },
+    {
+      "id": "chapter-note",
+      "style": "Tpl Chapter Note",
+      "cluster": 54,
+      "required": false,
+      "match": {
+        "block": "Para",
+        "after": "affiliation",
+        "index": 1
+      },
+      "why": "Springer's optional chapter note -- a dedication or an equal-authorship statement -- the first paragraph after the affiliation block (cluster #54). Optional because the element is optional in the template's own words",
+      "fingerprint": "0df5"
+    },
+    {
+      "id": "motto",
+      "style": "Tpl Motto",
+      "cluster": 50,
+      "required": false,
+      "match": {
+        "block": "Para",
+        "after": "affiliation",
+        "index": 1
+      },
+      "why": "Springer's optional motto, the paragraph after the chapter note (cluster #50). Also `index: 1` after the affiliations, because `index` counts the Nth block this role would claim that no EARLIER role already took -- chapter-note runs first and takes the one above it",
+      "fingerprint": "5a0f"
+    },
+    {
+      "id": "abstract",
+      "style": "Tpl Abstract",
+      "cluster": 77,
+      "match": {
+        "block": "Para",
+        "pattern": "^Abstract"
+      },
+      "why": "the abstract paragraph, which opens with its own run-in label in this genre (cluster #77). A label of the genre, not a string unique to this template",
+      "fingerprint": "f244"
+    },
+    {
+      "id": "keywords",
+      "style": "Tpl Keywords",
+      "cluster": 73,
+      "match": {
+        "block": "Para",
+        "pattern": "^Keywords"
+      },
+      "why": "the keyword line, same run-in-label shape as the abstract (cluster #73)",
+      "fingerprint": "fdb1"
+    },
+    {
+      "id": "figure-caption",
+      "style": "Tpl Figure Caption",
+      "cluster": 6,
+      "required": false,
+      "match": {
+        "block": "Para",
+        "pattern": "^Fig%.? %d"
+      },
+      "why": "figure captions, bold 8.5pt (cluster #6). `Fig. N` is Springer's own caption convention. Optional because a chapter with no figures legitimately has none -- and the content corpus used here is one of those",
+      "fingerprint": "9496"
+    },
+    {
+      "id": "reference",
+      "style": "Tpl Reference",
+      "cluster": 1,
+      "match": {
+        "block": "Para",
+        "section": "^References"
+      },
+      "why": "bibliography entries: 8.5pt with a 17.65pt hanging indent (cluster #1). Scoped by `section:` rather than by a pattern, because a reference entry has no reliable opening shape in author-year style -- the heading above it is the landmark",
+      "fingerprint": "4733"
+    },
+    {
+      "id": "body-text",
+      "style": "Tpl Body",
+      "cluster": 7,
+      "match": {
+        "block": "Para"
+      },
+      "why": "chapter prose (cluster #7, the template's largest body cluster at 6 paragraphs). The fallback role, last in file order, so it takes every paragraph the roles above it left",
+      "fingerprint": "c897"
+    }
+  ],
+  "skipped": [
+    {
+      "cluster": 3,
+      "why": "bibliography entries that differ from cluster #1 only by having no hanging indent -- the URL-bearing entries, which the template's own author let wrap flush. The reference role claims them by section; copying this variant would fork one role in two over a wrap"
+    },
+    {
+      "cluster": 26,
+      "why": "one figure caption (`Fig. 8 An option to choose a numbered style...`) that lost the bold of cluster #7. figure-caption claims it by pattern; the missing bold is a defect in the template's own caption, not a second role"
+    },
+    {
+      "cluster": 76,
+      "why": "a second `Keywords` paragraph -- the manual's instruction ABOUT keywords (`Keywords may be required. If you are unsure...`), not a keyword line. The keywords role takes the first one; this is instruction prose that happens to start with the same word"
+    },
+    {
+      "clusters": [
+        2,
+        4,
+        7,
+        8,
+        9,
+        11,
+        12,
+        20,
+        18,
+        17,
+        16,
+        15,
+        23,
+        19,
+        21,
+        14,
+        22,
+        59,
+        75,
+        86,
+        61,
+        91,
+        79,
+        27,
+        28,
+        74,
+        38,
+        62,
+        46,
+        30,
+        25,
+        67,
+        39,
+        63,
+        66,
+        34,
+        83,
+        35,
+        33,
+        87,
+        82,
+        93,
+        60,
+        56,
+        90,
+        65,
+        85,
+        92,
+        88,
+        81,
+        58,
+        68,
+        42,
+        89,
+        49,
+        78,
+        64,
+        36,
+        57,
+        51,
+        32,
+        84,
+        53,
+        80,
+        44,
+        47,
+        29,
+        71,
+        55,
+        70,
+        37,
+        45,
+        48,
+        31,
+        24,
+        69,
+        72,
+        52
+      ],
+      "why": "the instruction manual's own prose -- `Delete Format: If you have applied some styling...`, `Open Word and in the File menu...`, `Style 1 To apply Style 1, select the entire paragraph...`. Springer ships this template as a worked example that explains itself, so most of its body is documentation rather than chapter content. Each of these clusters is one or two paragraphs carrying its own ad-hoc rightIndent or spaceAfter, which is what hand-formatting a long Word document produces: they are not a role system, and a chapter built from this template must not inherit any of them. Cluster #6 is kept as body-text because it is the plainest of them and is what an ordinary paragraph of this template looks like"
+    }
+  ]
+}

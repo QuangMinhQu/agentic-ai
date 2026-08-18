@@ -1,0 +1,1 @@
+/styles/Heading1 (style) "heading 1" id=Heading1 name=heading 1 type=paragraph basedOn=Normal basedOn.path=/styles/Normal next=Normal customStyle=false font.ascii=Book Antiqua font.ea=Book Antiqua font.hAnsi=Book Antiqua font.cs=Book Antiqua size=12pt size.cs=12pt bold=true bold.cs=true hangingIndent=20.15pt leftIndent=64.9pt

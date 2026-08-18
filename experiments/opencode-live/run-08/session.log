@@ -1,0 +1,422 @@
+[0m
+> docx · nvidia/nemotron-3-nano-30b-a3b
+[0m
+[0m→ [0mRead .opencode/skills/analyzing-docx-template
+[0m→ [0mRead .opencode/skills/analyzing-docx-template/scripts
+[0m→ [0mRead .opencode/skills/analyzing-docx-template/SKILL.md
+[0m✗ [0mRead experiments/opencode-live/run-08/template.docx failed
+[91m[1mError: [0mCannot read binary file: /home/minhquang/research/agentic-ai/experiments/opencode-live/run-08/template.docx
+[0m
+[0m$ [0mpython3 /home/minhquang/research/agentic-ai/.opencode/skills/analyzing-docx-template/scripts/survey.py --tpl /home/minhquang/research/agentic-ai/experiments/opencode-live/run-08/template.docx
+SURVEY tpl=/home/minhquang/research/agentic-ai/experiments/opencode-live/run-08/template.docx evidence=/home/minhquang/research/agentic-ai/experiments/opencode-live/run-08/template.evidence
+SURVEY defines 681 style(s), body uses 11, declared/ holds 11
+OUTLINE File: template.docx | 57 paragraphs | 1 tables | 1 images
+Header: "v"
+Header: "51"
+
+├── [32] "DANH MỤC CÁC KÝ HIỆU, CHỮ VIẾT TẮT" (Normal)
+├── [36] "DANH MỤC CÁC HÌNH VẼ" (Normal)
+├── [43] "GIỚI THIỆU" (heading 1)
+├── [45] "CƠ SỞ LÝ THUYẾT" (heading 1)
+  ├── [46] "Tầm quan trọng dữ liệu ảnh huấn luyện trong thị giác máy tính " (heading 2)
+    ├── [51] "Thu thập dữ liệu ảnh thủ công" (heading 3)
+├── [54] "KẾT LUẬN" (heading 1)
+├── [56] "TÀI LIỆU THAM KHẢO" (heading 1)
+VOCAB  legal font vocabulary, measured from the template: Arial, Times New Roman
+VOCAB  POISONED: 4 style(s)
+VOCAB  THEME-UNRESOLVED: TOC Heading eaTheme->?, TOC Heading csTheme->?, TableGrid eaTheme->?, TableGrid csTheme->?
+VOCAB  full table -> /home/minhquang/research/agentic-ai/experiments/opencode-live/run-08/template.evidence/vocab-audit.txt (step 7 pastes it into the contract)
+VERDICT TRUTHFUL+ROLES   truthful=True  map_required=True (8 paragraphs on Normal carry real text)
+VERDICT per-style report -> /home/minhquang/research/agentic-ai/experiments/opencode-live/run-08/template.evidence/verdict-report.txt
+LENSB  custom-style(s) pandoc can see: Hyperlink×16, toc 1×6, toc 2×4, table of figures×3, Normal_style×3, toc 3×2, B\7843ng bi\7875u - title×2, List Paragraph×1
+LENSB  no heading/toc/custom-style count changed; the rest of /home/minhquang/research/agentic-ai/experiments/opencode-live/run-08/template.evidence/census.diff is pandoc renaming body text and dropping empty paragraphs, which lens B always does
+ROLES  83 field(s) measured from the schema, 86 paragraph(s)
+#1    11 paragraphs  [body]
+     bold=True
+       | (empty)
+       | (empty)
+       | (empty)
+
+#2    11 paragraphs  [ALL IN TABLE CELLS -- data, not a role]
+     spaceBefore=6pt widowControl=False
+       | AI
+       | ANN
+       | CMCN 4.0
+
+#3    11 paragraphs  [ALL IN TABLE CELLS -- data, not a role]
+     align=justify spaceBefore=6pt
+       | Trí tuệ nhân tạo (Artificial Intelligence)
+       | Mạng nơ ron nhân tạo (Artificial Neural Network)
+       | Cách mạng công nghiệp 4.0
+
+#4     3 paragraphs  [body]
+     align=center bold=True widowControl=False
+       | MỤC LỤC
+       | DANH MỤC CÁC HÌNH VẼ
+
+#5     2 paragraphs  [body]
+     align=center bold=True
+       | BÁO CÁO CHUYÊN ĐỀ
+
+#6     2 paragraphs  [body]
+     align=center widowControl=False
+       | (empty)
+       | (empty)
+
+#7     2 paragraphs  [body]
+     widowControl=False
+       | (empty)
+       | (empty)
+
+#8     2 paragraphs  [body]
+     lineRule=auto align=justify spaceBefore=4pt firstLineIndent=28.35pt widowControl=False lineSpacing=1.5x
+       | Nội dung...
+
+#9     1 paragraphs  [body]
+     lineRule=auto align=center bold=True size=15pt size.cs=15pt lineSpacing=1.5x
+       | NGHIÊN CỨU VÀ ĐÁNH GIÁ PHƯƠNG PHÁP SINH DỮ LIỆU HUẤN LUYỆN S…
+
+#10    1 paragraphs  [body]
+     align=right widowControl=False
+       | Trang
+
+#11    1 paragraphs  [body]
+     align=center spaceBefore=6pt bold=True widowControl=False
+       | DANH MỤC CÁC KÝ HIỆU, CHỮ VIẾT TẮT
+
+#12    1 paragraphs  [body]
+     align=center size=13pt widowControl=False
+       | (empty)
+
+#13    1 paragraphs  [body]
+     align=right spaceBefore=6pt widowControl=False
+       | Trang
+SURVEY OK steps 1, 1b, 2, 3 and 4 all measured into /home/minhquang/research/agentic-ai/experiments/opencode-live/run-08/template.evidence
+NEXT   step 5 is yours and it is the only file you write by hand: name the clusters above in /home/minhquang/research/agentic-ai/experiments/opencode-live/run-08/template.evidence/pick.json. Read references/role-map.md first -- its three rules (never a font, never the template's own sample text, Lua patterns not regex) are enforced by step 6, which REJECTS rather than warns.
+       Every cluster sample printed above is the TEMPLATE's own text. A selector copied from one is REJECTED at step 6 unless a content .md answers it too, because one corpus cannot tell a landmark from a copied string. With no content .md in the task, key on structural shape -- block type, level, index, section, after -- not on words.
+       Then run step 6 (add --content <content.md> if the task has one):
+       python3 /home/minhquang/research/agentic-ai/.opencode/skills/analyzing-docx-template/scripts/compile_map.py --tpl /home/minhquang/research/agentic-ai/experiments/opencode-live/run-08/template.docx
+[0m
+[0m→ [0mRead .opencode/skills/analyzing-docx-template/references/role-map.md
+[0m→ [0mRead .opencode/skills/analyzing-docx-template/references/map-compiler.md
+[0m
+[0m$ [0mofficecli list styles "/home/minhquang/research/agentic-ai/experiments/opencode-live/run-08/template.docx"
+'list' was not matched. Did you mean one of the following?
+close
+view
+get
+set
+'styles' was not matched. Did you mean one of the following?
+skills
+
+Required command was not provided.
+Unrecognized command or argument 'list'.
+Unrecognized command or argument 'styles'.
+Unrecognized command or argument '/home/minhquang/research/agentic-ai/experiments/opencode-live/run-08/template.docx'.
+
+Description:
+  officecli: AI-friendly CLI for Office documents (.docx, .xlsx, .pptx)
+  
+  Run 'officecli help' for the schema-driven capability reference (formats, elements, properties).
+  See the Commands section below for the full list of subcommands.
+
+Usage:
+  officecli [command] [options]
+
+Options:
+  --json          Output as JSON (AI-friendly)
+  -?, -h, --help  Show help and usage information
+  --version       Show version information
+
+Commands:
+  open <file>                                Start a resident process to keep the document in memory for faster subsequent commands
+  close <file>                               Flush in-memory changes to disk and stop the resident (releases the file). Use 'save' instead to flush but keep the resident warm. Either is needed before a non-officecli program reads the file; a live resident also auto-flushes shortly after going idle (adaptive 2-10s; see OFFICECLI_RESIDENT_FLUSH: each|auto|<seconds>|off).
+  watch <file>                               Start a live preview server that refreshes when officecli modifies the document (external edits are not detected). Subcommands (mark/unmark/marks/goto) operate on the running preview.
+  unwatch <file>                             Stop the watch preview server for the document
+  view <file> <mode>                         View document in different modes
+  get <file> <path>                          Get a document node by path [default: /]
+  query <file> <selector>                    Query document elements with CSS-like selectors
+  set <file> <path>                          Modify a document node's properties
+  add <file> <parent>                        Add a new element to the document
+  remove <file> <path>                       Remove an element from the document
+  move <file> <path>                         Move an element to a new position or parent
+  swap <file> <path1> <path2>                Swap two elements in the document
+  refresh <file>                             Recalculate derived field values (TOC page numbers, PAGE/NUMPAGES, cross-references). Word + Windows required for .docx.
+  raw <file> <part>                          View raw XML of a document part [default: /document]
+  raw-set <file> <part>                      Modify raw XML in a document part (universal fallback for any OpenXML operation)
+  add-part <file> <parent>                   Create a new document part and return its relationship ID for use with raw-set
+  validate <file>                            Validate document against OpenXML schema
+  save <file>                                Flush in-memory changes to disk, keeping the resident running. Run before a non-officecli program reads the file (officecli's own reads always see edits; a direct disk reader sees the pre-edit file until a flush). A live resident also auto-flushes shortly after going idle (adaptive 2-10s; see OFFICECLI_RESIDENT_FLUSH: each|auto|<seconds>|off). No-op if no resident is active.
+  batch <file>                               Execute multiple commands from a JSON array in a single pass. Standalone, this is one open/save cycle; through a live resident the items apply in memory and the disk write is deferred to save/close/idle-autosave — adaptive 2-10s after going idle, or before the batch returns under OFFICECLI_RESIDENT_FLUSH=each (officecli's own reads still see the changes immediately).
+  
+                                             Each array item is an OBJECT whose "command" is the bare verb (add/set/remove/move/swap/get/query/...); the verb's arguments are SIBLING fields, not a CLI string inside "command". Common fields: "parent" (add target), "path" (set/remove/get target), "selector" (query filter; "path" is accepted as an alias), "type" (element type for add), "props" (a key->value map of --prop values), "to"/"after"/"before" (move), "path2" (swap's second path).
+  
+                                             Pass the array via --commands, or as the same JSON on stdin / --input <file>. Example:
+                                             [
+                                               {"command":"add","parent":"/slide[1]","type":"shape","props":{"text":"Hi","x":"1cm","y":"2cm"}},
+                                               {"command":"set","path":"/slide[1]/shape[1]","props":{"bold":"true"}},
+                                               {"command":"remove","path":"/slide[2]/shape[3]"}
+                                             ]
+  
+                                             Text values follow the same rules as --prop on a single command: \n starts a new paragraph, \v is a line break within one. A .docx dump taken before that split encoded line breaks as \n; replay one by putting {"command":"meta","dumpVersion":1} first and its \n are read as line breaks again.
+  dump <file> <path>                         Serialize a document subtree into a replayable batch script (round-trip mechanism) [default: /]
+  import <file> <parent-path> <source-file>  Import CSV/TSV data into an Excel sheet
+  create <file>                              Create a blank Office document
+  merge <template> <output>                  Merge template with JSON data, replacing {{key}} placeholders
+  plugins                                    Manage and inspect installed plugins
+  mcp                                        Start the MCP stdio server, or register/unregister officecli with an MCP client. Run 'officecli help mcp' for full usage.
+  skills                                     Install agent skill definitions (Claude Code, Cursor, Copilot, ...). Run 'officecli help skills' for full usage.
+  install                                    One-step setup: install binary + skills + MCP for detected agents. Run 'officecli help install' for full usage.
+  help <format> <verb-or-element> <element>  Show schema-driven capability reference for officecli.
+[0m
+[0m$ [0mofficecli dump "/home/minhquang/research/agentic-ai/experiments/opencode-live/run-08/template.docx" "/"
+...output truncated...
+
+Full output saved to: /home/minhquang/.local/share/opencode/tool-output/tool_ffb51a1bd001C5LLXYHtioEcPI
+
+u002Behi3OjFWHAiCp7wug1txhzKKfxKkt3\u002BaONSVTWs3rxWBrkpgjNN0vzKbAC/6TOuRFIzTdL8ym9y35HNOzobi3qx4CW8JW2a6wvBlV6niJpkG7wy/MqMQbvpA1z0yTnG\u002BX\u002B7qFgbjwUmZ2a1LON5vntEBagvADBFltOeMDhpcSNasNjKdh8jDuXB5gGeagHQQksarD6AHZCfdGnn/Qgzin7BMVPJzUyc\u002Bn\u002B6Y3nNebUokrPbK0nAAFMsozBPblJr1uKF1AMqo6vWoElCCL75xqT/UU/vOFX/t5WLzdhqLNSsST/KG5gbwZtJW\u002BcROY33mOYzk/OcT9py5aBSTUL/yE9oL1EtCO6lSLiCTOD5MFTy\u002BGjsLgGakdwpu4AbISCDeCJUZ2PqTfCQWRFJ\u002BsJBBvBE1sShi\u002BPNqufqIxLE3knaSYSUR/DPhWq4H0ByNcTRpjrcIbmUgg8CIbveOqmG4iqn3g1hyJqPuFN44vtOQkgB0BOHJzU\u002B8JAeoA0NxFVfvBrDznn9onMh8BDMRCRe1xm0o02pTrN0JhJJN5JhvIoVR0vA0sPlG7OuUw3EOIbgzgGcxR1N04PDr90mv9WQ3\u002BBxk5ifeHU7a/5Q3H3iz/AHTGZxP2h8NxMO0kHpPVIda03IyG/wDyW/t5ePyeRGJWkFVBwBAMY5hpBuhmNT1UTmU5UFIt71mqcDeRfP8AxFTJ/Wk9sUK1Mq4GdUXUG9JyRMY/aJgSc3JqYWXOvHF4YSRTdkQnhMZ\u002BxnKMxP8AsM5H/eW4Welm3hT6A8SZ7bWpVBIFMMvim00T5GHcuDzDdQrABjhIlsCe81m4B1Mrh7S65zn1uE4p\u002BwSrdVCBXXYQV/EJbs6nTOcAwCibDVQ5OfT/AHTG85rwXqNTrxUy1hKt2sr/ANxLdnDN/QBGzhTqXoxF1\u002BadRlbNdbjq\u002BJGlsz6pYLSB1a21ahOFX/t5WLzdoIIjXVB6eoMtAZV18BNhKmG5KgGvgRKxUMbyNse/M\u002BI/mZjOT1zpxP2mCNcwAGs/3EtJzOF2uPfq8Q2xgLzestBCcIRmLTZR5fDScLW6EnEstZemNebdm9TBq/GQfDf\u002BU23U8noKca6mxvVjsB4GWvMptrzbs7pGDVvQbTefVobycnLo/cZOas5qfeY4QNRVS2wg\u002BktjClhuBPWMC5UpqN\u002BaDtJyc1PvOZOYv3nMnPP7ROZMDTmTA05Nf7nJya/3Olh8rEsxCY/\u002B05qfecHhA1Zov2ES0nM4Xa4QSRmm70GTmL95xM5i/ecTMZnE/aYJxP2mCcl8nJfy8fk8iYk/YJyP\u002B4mJP2CcynGuouSUY7ATtBlvzKTa827PEtZa2BvqWhupVFKOeEteYXAvK3OGlf3le7PqnaZzcjgDWELbGDek9oOtDDmgnrHDUqBKXjXe2064L/d1A13ES03Mnwuu0X7Qwlr95aqvgpg/9hORLUKbgq5GFgNjCW5Gqls2jTGIzlHyMO5cHmsRfwOgxP1OnXNIEE3jbq9BKxqhCAHyEgwknifLxeeScpN3kVyxa7w\u002BmvhlJu8zhpsSOF\u002BkxAPA\u002BUxu4X/KYfkGN3D5nH59vNNqed4AcOLK5APA6Ltm8L9UYfx3/aMjEHiISTkJB4iEk8T5OHcuDc\u002BLdPDdeHdOPc\u002BHcuDc\u002BLdPDdeHdOPc\u002BHcuDc\u002BLdPDdeHdOPc\u002BHcuDc\u002BLdPDdeHdOPc\u002BHcuDc\u002BLdPDdeHdOPc\u002BHcuDc\u002BLdPDdeHdOPc\u002BHcuDc\u002BLdPDdeHdOPc\u002BHcuDc\u002BLdPDdeHdOPc\u002BHcuDc\u002BLdPDdeHdOPc\u002BHcuDc\u002BLdPDdeHdOPc\u002BHcuDc\u002BLdPDdeHdOPc\u002BHcuDc\u002BLzx8kPI4brw7px7nw7lwbnxbp4brw7px7nw7lwbnxbp4brw7px7nw7lwbnxbp4brw7px7nw7lwbnxbp4brw7px7nw7lwbnxbp4brw7px7nw7lwbnxbp4brw7px7nw7lwbnxbp4brw7px7nw7lwbnxbp4brw7px7nw7lwbnxbp4brw7px7nw7lwfIIQoG2bR8ti3Tw3Xh3Tj\u002BW2mIcwgG/5DDuXB54IpCKAFScflsW6eG68O6cfy3GKCDTEBNI\u002Bvn4dy4POF1IQAACYDOPy2LdPDdeHdOP5bjMCwAgiAmkdnnYdy4PNF1IbYAABkwGcflsW6eG68O6cfy3GctcgBBF0F9I7PNw7lweYLqQguAF2UXkoZZahH0lkqdJZKnSWSp0lkqdJZKnSWSp0lkqdJZKnSWSp0lkqdJZKnSWSp0lkqdJZKnSWSp0lkqdJZKnSWSp0lkqdJZKnSWSp0lJkOd65KbESi0otKLSi0otKLSi0otKLSi0otKLSi0otKLSi0otKLSi0otKLSi0otKLSi0otKLSi0otKLSi0otKLSi0otKLSi0otKZAuyUmaWZ\u002Bksz9JZn6SzP0lmfpLM/SWZ\u002Bksz9JZn6SzP0lmfpLM/SWZ\u002Bksz9JZn6SzP0lmfpLM/SWZ\u002Bksz9JZn6SzP0lmfpLM/SWZ\u002Bksz9JZn6SzP0lmfpLM/SWZ\u002Bksz9JZn6SzP0lmfpLM/SWZ\u002Bksz9JSZclMkZsotKLSi0otKLSi0otKLSi0otKLSi0otKLSi0otKLSi0otKLSi0otKLSi0otKLSi0otKLSi0otKLSi0otKLSi0otKLSkwGSkzkP6Sx1OksdTpLHU6Sx1OksdTpLHU6Sx1OksdTpLHU6Sx1OksdTpLHU6Sx1OksdTpLHU6Sx1OksdTpLHU6Sx1OksdTpLHU6SyVOkFxCDKL1IugvpHzMO5cHli6kIAFHDQESJEiRIkSJEiRIkSJEiRIkSJEiRIkSJEiRIkSJEiRIkSJEiRIkSJEiRIkSJEiRIkSJEiRIkSJEiRIkSJEiRIkSJEiRIkSJEiRIkSJEiRIkSJEiRIkSJEiRIkSJEiRIkSJEiRIkSJEiRIkSJEiRIkSJEiRIkSJEiRIkSJEiRIkSJEiRIkSJEiRIkSJEiRIkSJEiRIkSJBoAFTxgJpHy8O5cHlAikIAAOH/GoBB4wE0j5WHcuDyRdSEAAA/wCNwCCIL6R2eTh3Lg8gXUhAAAP\u002BOQCCLoL6R8jDuXBpi9b9cI1LrAm3/jnbCCCuwwXLnatPDuXB5BJQnWIQTdrA/wCOSAbrwDGIpg6h5GHcuDyTenqIQeI/43IBu1AxrqfoPJw7lweUb0MP1H/Ggh\u002BghuTysO5cHlm9DtEI1i8iDKdQErJ1ldOsrp1ldOsrp1ldOsrp1ldOsrp1ldOsrp1ldOsrp1ldOsrp1ldOsrp1ldOsrp1ldOsrp1ldOscH6HI46yovWVF6yovWVF6yovWVF6yovWVF6yovWVF6yovWVF6yovWVF6yovWVF6yovWVF6yovWVF6yovWVF6yovWVF6yovWVF6yovWVF6yovWVF6yovWVF6yovWVF6yovWVF6yovWVF6xwf55HA\u002BplZOsrJ1lZOsrJ1lZOsrJ1lZOsrJ1lZOsrJ1lZOsrJ1lZOsrJ1lZOsrJ1lZOsrJ1lZOsrJ1lZOsrJ1lZOsrJ1lZOsrJ1lZOsrJ1lZOsrJ1lZOsrJ1lZOsrJ1lZOsrJ1lZOsrJ1lQH6HI4H85UXrKi9ZUXrKi9ZUXrKi9ZUXrKi9ZUXrKi9ZUXrKi9ZUXrKi9ZUXrKi9ZUXrKi9ZUXrKi9ZUXrKi9ZUXrKi9ZUXrKi9ZUXrKi9ZUXrKi9ZUXrKi9ZUXrKi9ZUXrKi9ZUXrKi9Y465HC/UyundK6d0rp3SundK6d0rp3SundK6d0rp3SundK6d0rp3SundK6d0rp3SundK6d0rp3SundK6d0rp3SundDqyiEXjYI1yDy8O5cHmElDtEIvIvIgyYDHMqGVDKhlQyoZUMqGVDKhlQyoZUMqGVDKhlQyoZUMqGVDKhhv8WQxo0aNGjRo0aNGjRo0aNGjRo0aNGjRo0aNGjRo0aNGjRo0PpkMcxzHMcxzHMcxzHMcxzHMcxzHMcxzHMcxzHMcxzHMcxzHMcxzHMcxzHMcxzHMcxzGyH0jRo0aNGjRo0aNGjRo0aNGjRo0aNGjRo0aNGjRo0aNGjRo2RrvHKhlQyoZUMqGVDKhlQyoZUMqGVDKhlQyoZUMqGVDKhlQyoY5mAZBCLwLwISKY2DzMO5cHmkmmTrEIJ9QMmAzj8ti3Tw3Xh3Tj\u002BW4zlrkIBu1AxiKYOoebh3Lg843p6iEHiJgM4/LYt08N14d04/luMwLCAbtQhup\u002Bg87DuXB55vQxh4knH5bFunhuvDunH8txjDVTENyefh3Lg\u002BQfUwuPy\u002BLdPDdeHdOP5d9QAA\u002BQw7lwbnxbp4brw7px7nw7l2bn9Wyeu59hGT8I3ONu6dgByfhJO5xqKbl\u002BoMFxB3KNpguuUX5BrGvcwg15PUbYNh3KNpg1gZBBuYazk2lekGoHUdyi8kgQePcwueIem40MF7nboDXFO41MHi0Bc4iHcaGC9zoC5op3Gpg1\u002BmgPGNkpkjiNx02JP5QAvuimLop6wHrAesB6wHrAesB6wHrAesB6wHrAesB6wHrAesB6wHrAesB6wHrAesB6wHrAesB6wHrAesB6wHrAesB6wHrAesQ3xALtIa\u002BAgMBgMBgMBgMBgMBgMBgMBgMBgMBgMBgMBgMBgMBgMBgMBgMBgMBi6SgxDAYDAYDAYDAYDAYDAYDAYDAYDAYDAYDAYDAYDAYDAYDAYDAYDFPWINIAxTAYDAYDAYDAYDAYDAYDAYDAYDAYDAYDAYDAYDAYDAYDAYDAYDAYukgIO2Ic6A9YD1gPWA9YD1gPWA9YD1gPWA9YD1gPWA9YD1gPWA9YD1gPWA9YD1gPWA9YD1gPWA9YD1gPWA9YD1gPWA9YD1iHrKY/8A31//xABAEQABAwICBQkIAgEEAgIDAQABAAIDBBEFEhATMTRRICEzQEFSU3FyFBUiMDKBgpFQYUIjNUNiJGBjcFRzgKH/2gAIAQIBAT8A/wDvOKnfKCQQvYpeIT6SRrS4kL2KXiF7FLxC9kkz5bi9rr2KXiEaOUDaE1pc4AJzS0kHkNaXX/oX5LzZrinSzxwDVQ6wgkWvawWE1FS\u002BmbrIjls46wuv2qnJyc/H/wBjpG/6PmShI7U5ATmLy1Si0bW/2ApW3YeciwvzKmYcjXlxJITellPAAJjXT5nF5AvYAJ12QuubkN2qNjtW8jaeYJ8Zc6Mnt5itY25BYMqaDlFmjzKcxrXOdYczQbdlymPzNku0Xy9iLSywAbsF7ohjA8gA84si4BjHZRmN05rSHWHOWhyeAI2jtPOrSxv4tKLCwCKJmVg4JjcrQP8A2OnFoWeSZBlmc8nm7Aped0Q/7XUgLmOAPOQmNysa3gFFzmQ8XFCKZl2seA0lVBtA7nTruawAcwCaXMFrdoI818IJcGG//wDiJGVudpuEXc/0c2WxCBDQ4NYfiFrlfC4Bzmm/9HaiXEOGW1yiHFrW22XTcxkYcuwAFSOzPJGzs/8AZszu8Vnf3j\u002B1md3is7\u002B8f2s7\u002B8f2szu8Vnf3j\u002B0XOO1x0XKueKueKueKueKueKueKueKueP/APOdxxVxxVxxVxxVxxVxxVxxVxxVxxVxxVxxVxxVxxVxxVxxVxxVxx5NirFWKsVYqxVirFWKsVYqxVirFWKseTccQsw4hZhxCzDiFmHELMOIWYcQsw4hZhxCzDiFmHELMOIWYcQsw4hZhxCzDiFmHEcm6urq6urq6urq6urq6urq/wDEucGgkqpr5HuIYbNRkedris7u8Vnd3is7u8Vnd3is7u8Vnd3is7u8Vnd3is7u8Vnd3is7u8Vnd3is7u8Vnd3is7u8UJHjY4qlr3tcGyG7UCCAQqSldUPtsaNpUVJBEAAwLIzuhZGd0LIzuhZGd0LIzuhZGd0LIzuhZGd0LIzuhZGd0LIzuhZGd0LIzuhZGd0LIzuhZGd0KWkglBDmBVdK6nfba07CiQ0EnYFXYrI95ZEcrR2oyyk3L3ftayTvu/a1knfd\u002B1rJO\u002B79rWSd937Wsk77v2tZJ33ftayTvu/a1knfd\u002B1rJO\u002B79rWSd937Wsk77v2tZJ33ftayTvu/a1knfd\u002B1rJO\u002B79oSyDY937VFissTw2Q5mJjmvaHNNwVNKIm3KfPI887lmdxKzO4lZncSszuJWZ3ErM7iVmdxKzO4lZncSszuJWZ3ErM7iVmdxKzO4lZncSszuJTJpGG4cVBOJR/Y6mephYi8tg8zbqlA8vp237FhjA2maePU8SYHUzj2hYrIY6N5HbzdUwaQvpbE/SbKscTLbgOp0zssrf4YLFOhb6uqYbu/3KoN0i6nX7rIsa3T8h1TA93f6lVdMepwdKzz63zK4Vwub5AWKdC31fIAJ2C6joqiTYwpmEVB2kIYNL3kcGm7HJ\u002BGVLf8bp8MjPqYRysN3f7lUG6Rcp8jGC7nAKTE6duy7k7Fn/4xBHE6jg1DFKjutTcWP\u002BUSjxGnfYElp/tNe1wuCDyq/dZFjW6fkOXFR1E30RlMweT/AJJGhNwmmG2RxXuuj4uTsJpjskcE/B3/APHKD5qaiqYfqjNuI5eB7u/1Kq6Y8oAnYE2mld2WQox2vXssXEr2WLiUaRnY9OpJBssU5jm7RyoOlZ59Zvy78oLFOhb6uU1jnkBouVTYQ99jIoaGCIczAg1o2DkWCfBE8WLQqnCI33LOYqopJoD8TebjyMN3f7lUG6Rch8jI25nOACqMTcbiIWHFPe95u5xPLjlliN2PIVPiYNmyix4prmuAINxyK/dZFjW6fkOTTUM1QeYWbxKgoaaCxy53cSsx5QcVNR00\u002B1uV3EKqoJqfntmZxHJwPd3\u002BpVXTHkAEqOlJ538ya1jPpbyzY7RdSUrXc7DY8E5jmGxHIg6Vnn1cn5d\u002BQFinQt9XJpqWSodZo5uKpKCKBo5uf5UkTJAQ4Kuwssu\u002BMc3BEEaMN3f7lUG6RaamqZTsudvYFPUSTuu883YPl01XJTni3goZ2TMDmnTX7rIsa3T8hyKLDQQJJtnY1XAAAFgOz5QPYRccFW4a0gyQDzaiCDY6cD3d/qVV0x0sY57gAooWxji75bmteLOCmhdGeI46YOlZ59WJ\u002BaDpCxToW\u002BrkUtK\u002BokAA5u0qmpmQMAA\u002BYQCLFYlh22SMaMN3f7lUG6RaKmobBGXHb2BSyPleXuNyrq4VwrhXCuFcK4VwrhXGinnfBIHN2doUMrJmB7Tor91kWNbp\u002BQ04dQiwmlHpCJv8wEgrEKEPaZohzj6hpwPd3\u002BpVXTHQ1pcQAo4xE2w29p\u002BaQHAg7FNEY3f12aIOlZ59VPzTyAsU6Fvq0xRuke1o2lUVK2CIC3OnzuDiAAvaH8AvaH8AvaH8AvaH8AvaH8AvaH8AvaH8AvaH8AvaH8AvaH8AhUP4BBOaHAgrE6PUvL2j4SsN3f7lUG6RJ7gxpcdgCqZ3Tylx2dg0H5bduihqTBIAT8DkDdV\u002B6yLGt0/IaMOpNfLmd9DecongLAIC5AWoZxK1DOJWoZxK1DOJWoZxK1DOJWoZxK1DOJWoZxK1DOJWoZxKljDQCEDZYlSap\u002BsYPgdowPd3\u002BpVXTHRTxZG5jtOhoFllHBZRwWUcFlHBZRwWUcFlHBZRwWUcFlHBZRw0PYJGlpTmlriCoOlZ5/wR2cgLFOhb6tOEUn/K4aJPrd5/MGwaKqFs0TmkKjjMTHMPY4qg3SJYpUbImnz0nTR0Tqi7icrBtK9kw1xyNnOZVVK\u002Bmkyu2dhVHROqLuJysG1yFLhjjkbOc3FVVK\u002Bmfldzg7Dpbt04dUa2LKT8TVX7rIsa3T8gmtLnADaSoIRBAyMbbXdob9TfP5k/0jz0SRNmifG7tHN5qRhje5p2grA93f6lVdMVTx538\u002BwI6G7B8w6KqO4Dx91B0rPPqh5FO0OzXF7BZT4KynwVOwCNpy2PLOzSEFinQt9WiGMySsbxKp4xHE1o4aJPrd5/MGwaZWZXlUJDaNh4AqaQyyvee06SoIXzyBjBzlOjw\u002Bks2QGSTtVVXQupxFAwsF\u002BfRUnW4bA920GymJjwuEN5sx59EeIU7oI2TxF7mr2ejrGnUHJIP8Sntcxxa4WITdumil1VQ3geYqv3WRY1un5BYVCJKjMRzMF0Tc6G/U3z5JIAuU\u002Bvp2XGa696QcCm4lTniFHNHKLscDpn\u002BkeenF4csrZAOZ4WB7u/1Kq6YqnZliHE6W7BoyFZDxCyHiFkPELIeIWQ8Qsh4hFhtpOggOBae1RDLO0cD1im/wA/JXj771dnfepraltidqurq6ujoOzSNGKdC31aMJizz34aZPrd5/MGwaahvMCtZkwxv9i3IKw20dPUzD6gLBOcXEknnOmX/aYvUqr/AG2m0UlNTsp4nviLy828lUsFHXN1R4GyxZgFQ1w/yaCm7eRO/Ph5dxaFjW6fkFhceSlLu1ztLfqb58mWMSMc0nan4XKD8LgUcOqe6m4bUHgFSUfs9yXXJ0z/AEjz04jHrKN3FhusD3d/qVQM1RbyWyw4DS3YNB53JzWsF3PACZkeLseD5LV/2tX/AGtX/a1f9obHaTpe21S08epnkskcy9lr5P6XtEn9J8r3gA6WQlzc2YALUf8AyNXs5Ox4RFiQjs5OKdC31aMFZ8DnaZPrd5/MGwaZRdhUzv8AwqZvEnkBpc4ADnJVoaClfG85nyD6eRL/ALTF6l7N7RQQNzhtuKZhcbHB0lQwtHOQCpsUe1\u002BWCzWDmCMznyiSQ5je5VUxldFroj8TBztTdvIjdmwx44LGd0/IKnbkpoB/10t\u002BpvnyHyMjF3GwT8TiBs1pKjxKFxs4Fqa4OFwbjkz/AEjz0vbmhlbxYVgotBJ604Xq0dLdg0f5hY3rcsdr5O1YLrde618lufkFDY7SdMo\u002BOE/31M8lrS42AWpl7qMUgFy3kR9APhvzrL/8KjHxdHZP\u002Bp3mjs5OKdC31aMIFqcaZPrd5/MGwaXfSVN0FOP6PIwxgdWNv2XKq5HSVErj3uRL/tMXqQgbNQU4dKGWXu6H/wDNCGGU997avZacf6Oou3JfOsOOStLAbtNwp2hlRIB3jyINwqPNYxuo9YQFmRj/AKjS36m\u002BekmwJTzJW1BaDZgUVJBGLZAVNQwyNNm2KpJX085heebkz/SPPS3t8isH6Ob1lDeneXIbsGj/ADCc1rhZwBCZGxgs1oA0EoFdiGx2k6X/APH6upnk03SIllz/AKjlzaqSziebt5EcjNVlLiFmj8VybJG031hKcbuJR2cnFOhb6tGEH/xxpk\u002Bt3n8wbBpd9J8lMP8ARpz/AEeRSTaioY/svzrEKRweZoxmjdz83Il/2mL1LVQSUFOJZMgTaCjkOWOqu7sU0UkMhY8EEIV1Vq9WJDZUUHsrH1M3MbfCE55fI5x7STyINwqPNYxuo9YQN2Rn/qNLfqb56ZyRDJ5LCgMsh7b6cQ5qqIjahsHlyJ/pHnpb2\u002BRWD9HN6yhvTvLkN2DR/mNBKB03VuZ2k6X/APH6upnkseWG4XtD\u002BATp3lpHNyjoOzk4p0LfVowZ94iNMn1u8/mDYNMhswqZv/hUzuBPIKoZHihqTe9hzDkS/wC0xepVX\u002B3UvmU1xaQQbEKJ\u002BtggeYhI48zjwVW1kFd/p7AQVjDnayIXNi29k3byI22wx54rGd0/IKndnpoD/wBdLfqb56XDM0jionmiqXNePhKa9jwC1wIUk0cbSXOCiDqyrz2\u002BFvJn\u002Bkeel5ywyu4MKwU3gk9acbVaOluwaDzOCLgVcK4Vxp2o6DplPxwj\u002B\u002Bsgq4VxwXNwXNwVxwVwjoOzSNGKdC31aMGlyyubpk\u002Bt3n8wbBpnNmLV58Lb/QvyCsMlZeSF5\u002BGQWVTSSwPILSR2FauSxdkNhom/2mL1Kq/26l8zoZJVwCzS9oKoqSSaUSyXDAbklYhUCeoJb9I5gm7eROzV4eW8GhY1un5BYXJnpS3tY7S36m\u002BfInp4522cPIo0FQw/6cnMm4dM8gyyKKJkTQ1oU9U6OQNDCR2qmqXSkhzSDpn\u002BkeenEJNXRu4vNlge7v8AUqg5ai/kttjxGluwaCWlXYrsV2K7NHPs0HboOmR16lg4dUPyAUeSdmkILFOhb6tFJLqp2OTHZmA6JPrd5/MGwaZ3XdbgqIB1GwHtBUsZilew9h0lA2UWKTsaGvAeBxUOJxzF0UrGtY4W5l7qZmzCobq1iFREWRwQ/QztVLLDPT\u002BzTOykG7XKPDoYXCSWoaWjgpcXOsIbE0sGy6qMQqJ25bhreA0N26aKLW1DB2DnKr91kWNbp\u002BQWFTZKjITzPFkRY6G/U3z\u002BRYcFYcNM/wBI89AWLzZpWxg8zAsD3d/qVV0xUD88Q4jS3YOW1yuEXcNJ0EhoJ4BRHNO08T1y6vyTs5AWKdC31acKqtZEGk840SfW7z\u002BYNg0SPDGElQza7O7/ALFUG6RLE6fZK0eek8jM7idJJPaeQ3bpw6n1cWYj4nKv3WRY1un5BNcWuDhtBUEwngZINtrO0N\u002Bpvn8yf6R56JJWwxPkd2Dm81I8yPc47SVge7v9SqumKp5Mj\u002BfYUdDdg\u002BYdFVJYBg\u002B6g6Vnn1U6Lq6urq6urq6urq6J0DQFinQt9WmkqDBMHdnaoZWysDgVI12d3Mdqyu7pWV3dKyu7pWV3dKyu7pWV3dKyu7pWV3dKyu7pWV3dKDXcChsGjFqyw1bTzlYbu/3KoN0iT2h7S07CqmB0EpadnYdGVZVlWVZVlWVZVlWVZUBbRQ0xnkBP0NQFgq/dZFjW6fkNGHVeolyu\u002Bh3MUR\u002BkDZa5/Fa5/Fa5/Fa5/Fa5/Fa5/Fa5/Fa5/Fa5/Fa5/Fa5/FOe521AXWJ1Ylfq2H4G6MD3d/qVV0x0U8uduU7RoDrBZ1nWdZ1nWdZ1nWdZ1n0PeGNLinuL3ElQdKzz6sR80DSFinQt9XIw2uMLgx5\u002BEpjmvAIPza\u002BubAwgH4lI90jy5x5ysN3f7lUG6RaKmmbURkHb2FSRvieWOFiPm08D53hrdnaVDEyFgY0aK/dZFjW6fkNOHVwIEMp9JRBHzACViFcIwYYjzn6jpwPd3\u002BpVXTHQxxY4EKOQStuNvaPmkhoJOxTSmR39aIOlZ59XI\u002BXbkBYp0LfVyaDEnREMeeZRyskaC0/KJsq3EWQtIabuUsr5Xlzjow3d/uVQbpFpqaVlQ2x5ndhU8EkDrPHkfl01JJUHmFm9pUMDIWBrRpr91kWNbp\u002BQ5FFiQAEU2zscrcwINxx\u002BUB27BxVbiTWgxwnzciSTc6cD3d/qVV0x0se5jgQVFM2UcHfLc5rBdxU0zpDwHDTB0rPPrNuXblBYp0LfVyqatmgIsbjgqbE4ZQATYprmu2HlzVUMQu5wVXizn3bH\u002B05xcSSbnThu7/cqg3SLkPjZI2z2ghVGGOF3RG44J7HsNnNI5ccUspsxhKp8MAIdKb/0mta0AAWHIr91kWNbp\u002BQ5NNXTU5sDdvAqCupp\u002B3I7gVlPKDSVNWU0G12Z3AKqxCao5r5WcBycD3d/qVV0x5AJCjqiOZ4umuY/6Xcs2AuTZSVTW8zBc8U97nm5PIg6Vnn1vmVgrBc3yAsU6Fvq5YJCirqiLY\u002B6ixpw\u002BtqZjEB2oYpTd8I4tTDtUmNMH0tJU2KzvuBzJ8j3m7nE8nDd3\u002B5VBukXKfGx4s5oKkwyB303anYS8fTICjhdT2FqGF1HaWpmEu/ylUeG0zNoLvNNY1os0Acqv3WRY1un5DlxVlRD9MhtwTMZf/yRByGLUx2xuC96UX/dHFqUbGOKfjDv8IgPNTV1TNzOkNuA5eB7u/1Kq6Y8oEjYU2plb23QrB2sXtUXAr2qH\u002B0atnYxOq5DsACc9ztp5UHSs8/4YLFOhb6uqYbu/wByqDdIup1\u002B6yLGt0/IdUwPd3\u002BpVXTHqcHSs8/4YLFOhb6uqYbu/wByqDdIup1\u002B6yLGt0/IdUwPd3\u002BpVXTHqcHSs8/4YLFOhb6uqYbu/wByqDdIup1\u002B6yLGt0/IdUwPd3\u002BpVXTHqcHSs8/4YLFOhb6uqYbu/wByqDdIup1\u002B6yLGt0/IdUwPd3\u002BpVXTHqcHSs8/4YLFOhb6uqYbu/wByqDdIup1\u002B6yLGt0/IdUwPd3\u002BpVXTHqcHSs8/4YLFOhb6uWATsHKII2jl4bu/3KoN0i5ZcBtIHzK/dZFjW6fkOqYHu7/Uqrpj1ODpWefWObhotpAQVkNFuQFinQt9XIidG115GZhbZeyeKNkMcvs/19mZOuaVxbG0Mz8x7VBA9rWnVtDjzi7rO\u002By1E000jbWeOchPopmsLvhNtoBuQgLkI0k2saywJIuD2WQhkDZJGuFoztBTGiovLJzMY2x4kqAAzxgi4Lgp6cmWdzQMrHc4Cc0zMc9rGsYzkYbu/3KoN0i0VL3Mp5XNNiGkhU02enjc94zFvOqWqdqqiSVxIY8/pGoYINdz5ct1UVLRDGWucC8XFm3KpXRTSEue572bA8WIRxKn57B5IJBAChmjmYHsNwp3vFdStDiGkG4Uc7JJJWNvdhsU6tiAm5nf6ZAcnzxsh1pPw2BVVOw6tuse24uWsHxKmqGGBxMhdkve4sV7zp7A2fbjbYmua9oc03BFxor91kWNbp\u002BQ5M0dFTxU5dSl5ewEkOIUtNTTUz56YFuT62FUlFIAHlkTi5vwNc5MpJ5ah8WUB4uSNidhdS1jnfCcouWg3IVLS6/D5crG59YLOPYFUUM1OwPdlLT2tNwo43yPaxjbuOwL3TVXABYT2gO5wqeOVjK1mrjdlbZxPZ5Kjo3nLK5sZafpDnWuVVRyxzPbIwNdwGzkYHu7/AFKq6Y8iGLWvt2dqL6UHLqyRxumRlz3GM2A7SbKoa8Oa5wFrAAg3VRfM27Wj4RsUVOHxucTz9nOoYriZtgSBzJ9PIxubmI7bFPDtTF8I/ojaUIjky6tuzj8SZA9\u002Baw2J9PIxubmI/rkQdKzz6x2LsK7DoKCCGjgrc6OkLFOhb6uTPuVN5lNIFAL\u002BKpBrXNkjiY8EDnLrWUUjn1U5NgRGRzHgqAnPNc7YygCTYbSU0hsQpjJ/qFu3h/Sp2Ew1MHMHkiwK1LoaKcOIzEjmVP08XrCEgbXytP0vOUqrAhjZA09uZ3Iw3d/uVQbpForN1m9JVLQ00lPG9zOct4lU0ZdR1jGjnzGwT6uM0GpAdnDQCLbLKSaSOKjAdkYWDM\u002B17KlOavJDy8av6iLXWGgZJzb/AJCsM6Ob/wDaVUf7hSeRTJm0tXU60EB5BabKitM\u002Btu0gPOwqESSSR0rvpieS7\u002BwNinDoayR7pHMa8CzgLqJrHR1crZHuuwgkttdQNHuw821jlQbpF5aK/dZFjW6fkOQx7mPa5psQbhVArpoKfUuFnR/Hs7UWtoaOZj3tMsvNlBvYJlPGxtO6KBsgIBdI5\u002BwoEDGJT/8AEsKcTVyXO1jrqNxGFVFjtlCjN8ImB8ULDpmQ1bHP5hYi/C6paN0da2Q1LC0uJFnXLlGRmxb7qGmj9mgfHA2Un6y51sqxneItnRDkYHu7/UqrpjyKaRrJDm2EWRpJL8xBbxuoomWk2PcDzC6mFqdoygHNsCq/rZ6Aqb4o5mDaRzKFrmMqAeYhqg6KfyRcGx0xOwFOaS/O2NpG3NmTHlzap2wqDoZ/LkQdKzz/AIYLFOhb6uXc8eVc6IJo4x8UIc69wbqSR0r3PdtPIw3d/uVQbpFybDgrBWHIsD2KaN72WZJkPEBU1NqS9znl73bXKVjnxlrXZTxtdAWAHIr91kWNbp\u002BQ5Nzx0XPEq548iJ4jka/IHWOw7Cm4hDGS\u002BKja2Tje9k5znOcSecm5Vzx5OB7u/wBSqumPJuePyMwyFtue\u002B3lQdKzz63bkW5YWKdC31cuOF0jZHC1mC5UULpASC0eZtcp8EjM1xfKBe3ZdQwumcWttcC6EN4XSZ28xtbtUdO\u002BRuYFo4XNroggkHl4bu/3KoN0i0yzsifE1wN3mw5c1SyJwblc42uQ0XsEx7XtDmm4KfOxkscZBu/YibAm11DO2XNYEFpsQdo0Tzsga0uB53AC2mv3WRY1un5D5EFJJM0uDmtF7AuNrlPY5ji1wsQVHTPkgllBGVlroC5AvZTwPhLbkEEXDgbg6KemfUF4YR8LS435WB7u/1Kq6Y8hjC9waNpTgWuI4FMjzNecwFkyJzwTcAcSnNLSQdo5QtdSMazLY3BF\u002BRB0rPPrXYiiuwrgvsuwrs5IWKdC31cqmjjEUsz25suwKKSOSnqS2IMOXnspmNFJTuDQCb3KmOSihDQBn\u002Bo8bLDumf6CmsYaOR2UZs4F0YGxBjREx3MMxc6xTKeEVT2gBzdWSBtsqJjHySBzQQGHlYbu/3KoN0iRNgSoW1FW10vtDmc5DWhVjZr0TS8GTN9SOvpaiAGdz2yGxBQM9XPMBMY2RmwAVHLLrJoZHZizY5Yg\u002BVrqdsby0ufZTCqgmiY2pJ1vNc9ibr6erijMxe2QHao9fWPlcJixrXZQAqKaR\u002BtjkN3Rutfiq4PdVUoY7K43sU3X01XDGZi9sgO1MlkMmIfGfhHw/0o2VUlLrvaXAgEgeSqpXzUVM8/UXhTCopTDIahzw5wDgdFfusixrdPyHJw5kBhq3yxhwY0FROo56eWZ1K1pi7G9qkEFTQyTNgbG\u002BNwHw9oKlNPQshZ7O2Rzmhzi5YhBFGYZIxZsrM2XgsPdGyhrHPZmaCObiniCqoppWwNjfGR9PaCpIYg3DPgHx2zf2pH0cdb7OKRhBcAT5qjiZBW1rNrGxn9KE0tYydgpmsLGFzXDk4Hu7/UqrpjyKbp2eazRPmMeqHOTzpkbQ2oBF8uxNiDI2EMa4kXNyjEzXxcws7aNqja01OUjmzFSAB7wOJTtXCxg1YcXC5JUjI705a0AOKe1oqsoHNmHMsgE8gEQcB\u002BgpowYc\u002BQNcD2HkQdKzz6zdXV0dF19ldX5IWKdC31cqCoMOYFocx20Fe2RiORjIA0OHFR1TREI5Ig9oNwqipEzI2iMNDVTz6h5dlvdpCE9qd8WXa690ycSsJkgDzGNt7JlSWTmRrAB3U2tiZmyU4GYc/PysN3f7lUG6RaPYZGFwhqCxjjctsnUd/Z/9QnVG/Pzkqen1skLs1sjrqSjfrXSQzGMu\u002BoWuCqamEAccxc9xu5xVRT658Ls1sjr\u002Bamp9bLA/NbVm9uKlp9ZPDLmtkvzcU6ieJHuhnMef6ha6pqZtO0gEkk3c49pUtPrJ4Zc1sl\u002BbipafWTwy5rZL83FNpMrqo5\u002Bl/rYo6fJTanNf4SL\u002BadQ3p4YtZ9Dr3sqqn9oYxua2VwOiv3WRY1un5Dk09VqYaiPJfWNtfgoarVU88WS\u002Bstz8LKOqyUs0GS\u002Bcg34WTa\u002BN0bGz04kLBZpvZVVU\u002BpeHEAACzWjYAoqrV008OS\u002BsI5\u002BFlFVaumnhyX1lufhZOrcwpBk6H\u002B9qkqs9Z7Rkt8QdbyQxC1RUS6vpWltr7FSVXs5lOS\u002BdhbycD3d/qVV0x5Eb8j2uteybLabWW7b2Qntrfh\u002BtRSZ2hjow7KObnsjL/qB7WhtuxCpYHZhCM3abpxzOJ4lCdpYGvjDrbCqh92QOHMvaWXDjEM/FCo\u002BOQllw/aE6dpjLGx2BPHkQdKzz/hgsU6Fvq6phu7/cqg3SLqdfusixrdPyHVMD3d/qVV0x6nB0rPP\u002BGCxToW\u002BrqmG7v9yqDdIup1\u002B6yLGt0/IdUwPd3\u002BpVXTHqcHSs8/4YLFOhb6uqYbu/3KoN0i6nX7rIsa3T8h1TA93f6lVdMepwdKzz/hgsU6Fvq6phu7/cqg3SLqdfusixrdPyHVMD3d/qVV0x6nB0rPP\u002BGCxToW\u002BrqmG7v9yqDdIup1\u002B6yLGt0/IdUwPd3\u002BpVXTHqcHSs8/4YLFOhb6uqYbu/3KoN0i6nX7rIsa3T8h1TA93f6lVdMepwdKzz/hgsU6Fvq6phu7/cqg3SLqdfusixrdPyHVMD3d/qVV0x6nB0rPP\u002BGCxToW\u002BrqmG7v9yqDdIup1\u002B6yLGt0/IdUwPd3\u002BpVXTHqcHSs8/4YLFOhb6uqYbu/3KoN0i6nX7rIsa3T8h1TA93f6lVdMepwdKzz/hgsU6Fvq6phu7/cqg3SLqdfusixrdPyHVMD3d/qVV0x6nB0rPP\u002BGCxToW\u002BrqmG7v9yqDdIup1\u002B6yLGt0/IdUwPd3\u002BpVXTH5Ya4gkD5EHSs8\u002BtOcGi5TTmaD8sLFOhb6uqYbu/3KoN0i6nX7rIsa3T8h1TA93f6lVdMfl0ps16mh/wA2bOXB0rPPrLnBounOLio/oHywsSaXRNsCedauTuO/S1cncd\u002Blq5O479LVydx36Wrk7jv0tXJ3HfpauTuO/S1cncd\u002Blq5O479LVydx36Wrk7jv0tXJ3HfpauTuO/S1cncd\u002Blq5O479LVydx36Wrk7jv0tXJ3HfpauTuO/Sw4EQc4I51QyRiljBeAfNa2Lvt/a1sXfb\u002B1rYu\u002B39rWxd9v7Wti77f2tbF32/ta2Lvt/a1sXfb\u002B1rYu\u002B39rWxd9v7Wti77f2tbF32/ta2Lvt/a1sXfb\u002B1rYu\u002B39rWxd9v7Wti77f2tbF32/tV0kZppAHgnzWMNc6lsAScwWpm8N36Wpm8N36Wpm8N36Wpm8N36Wpm8N36Wpm8N36Wpm8N36Wpm8N36Wpm8N36Wpm8N36Wpm8N36Wpm8N36Wpm8N36Wpm8N36Wpm8N36Wpm8N36Wpm8N36Wpm8N36Wpm8N36WCtc2B\u002BZpHxKqa4ymwKyP7pWR/dKyP7pWR/dKyP7pWR/dKyP7pWR/dKyP7pWR/dKpwQx9wmuspof8ANmzlQdKzz6w5waLlOcXHQHuA5itY/itY/itY/itY/itY/itY/itY/itY/itY/itY/itY/itY/itY7itY7itY7itY7itY7itY7itY7itY7itY7itY7itY7itY7itY7itY7itY7itY7itY7itY7itY7itY/itY/itY/itY/itY/itY/itY/itY/itY/itY/itY/itY/itY/itY/itY/itY/itY/itY/itY/itY/itY/itY/is7lncs7lncs7lncs7lncs7lncs7lncs7lncs7lncs7lncs7lrHcVrH8VrH8VrH8VrH8VrH8VrH8VrH8VrH8VrH8VrH8VrH8UXuIsToBspof82bOTB0rPPq7nBouU5xcf8A1sGymh/zZs5EHSs8\u002BryMLucf\u002BuveImm\u002B09iJudMHSs8\u002BsSR35x/6297Ym3P1dgTnF5JPIg6Vnn1mSO/ONDGNLQSFq2cFq2cFq2cFq2cFq2cFq2cFq2cFq2cFq2cFq2cFq2cFVSMp2B2S9yveDPCXvBnhL3gzwl7wZ4S94M8Je8GeEveDPCXvBnhL3gzwl7wZ4S94M8Je8GeEveDPCXvBnhL3gzwl7wZ4S94M8Je8GeEveDPCVM9k8ebLZQYQ2aJr89rr3G3xF7jb4i9xt8Re42\u002BIvcbfEXuNviL3G3xF7jb4i9xt8Re42\u002BIvcbfEXuNviL3G3xF7jb4i9xt8Re42\u002BIvcbfEXuNviKfCGwxOfnvZVszKWHWZL8698s8Be\u002BWeAvfLPAXvlngL3yzwF75Z4C98s8Be\u002BWeAvfLPAXvlngL3yzwF75Z4C98s8Be\u002BWeAvfLPAXvlngL3yzwF75Z4C98s8BUM7KuMuyWsVLMyN5bkXtLPDXtLPDXtLPDXtLPDXtLPDXtLPDXtLPDXtLPDXtLPDXtLPDTHtka4htraHvbE25\u002BrsCc4uJJ5MHSs8\u002BtSR35wo/oHywsU6Fvq6phu7/AHKoN0i6nX7rIsa3T8h1TA93f6lVdMfl030PT3tibc/V2BOcXEknlQdKzz/hgsU6Fvq6phu7/cqg3SLqdfusixrdPyHVMD3d/qVV0x\u002BXDMI2u5ucpzi4kk8uDpWefUz1MLEm3gB4HqmHAinHmVhzr0rOp4g4ClesYaXUbrdhHVMEaRSk8XKrFpT1OnF5Wef8PJGJGOae1T074XEEc3YepU9M\u002BZ4sObtKYwMYGjYAsPrBA4sf9BTXNcAQQR1FzmtFyQAsQrBM4MZ9IUsbZWOY4cxCrKKWmkILSW9h6lS0ctS8BrTbtKghbDE1jdgCqYdY242hOaWmxHUQCdgVLAWfE7b/ABDmtcLEAo0lP4YXsdP4YXsdP4YXsdP4YXsdP4YXsdP4YXsdP4YXsdP4YXsdP4YXsdP4YXsdP4YXsdP4YXsdP4YXsdP4YXsdP4YXsdP4YQpKcHowmta0WAA0snmj\u002Bl5C9tqfFK9tqfFK9tqfFK9tqfFK9tqfFK9tqfFK9tqfFK9tqfFK9tqfFK9tqfFK9tqfFK9tqfFK9tqfFK9tqfFK9tqfFK9tqfFKfPNJ9UhOlzGvFnNBCNBSE31LV7vo/Bavd9H4LV7vo/Bavd9H4LV7vo/Bavd9H4LV7vo/Bavd9H4LV7vo/Bavd9H4LV7vo/Bavd9H4LV7vo/Bavd9H4LV7vo/Bahh9ID0LUxjGCzWgDS6NjtrQVqIu4FqIu4FqIu4FqIu4FqIu4FqIu4FqIu4FqIu4FqIu4FqIu4FqIu4FqIu4FqIu4FqIu4FqIu4FqIu4E2KNuxo/wDoP//EAEIRAAEDAQMICQMDAwMDBAMAAAEAAgMEBRESEBMxMjRRUnEUFSAhQEFTcpEwM4EiVGEWI6ElQmI1YHMGJHCCZYCx/9oACAEDAQE/AP8A5zfI1huKz7dxQmaTcs\u002B3cVn27is8269Z9u4rPt3FEgC9A3i/sE3XdlovICwtLzidcqhjA83O7\u002B7uuTxcRy/7jmP9xFox4vK69MN7if4KYbnDuCld3kXBHUaiRHcA0Hehc6QXC7vTiMQCDrg5YTdfiN6OnvJ5BAkgC/zThcW9/mgb7ySULyWi9AHERebkCQR3\u002BdyBJcdwRwuF\u002BgoXH9TnJxvP/ccne9yMl7A1N0PP8JpucCnG8kp/\u002B3ksbDcXNN6i75AhcCUQCV33XYu5AG84SgO7W870byQSdC7xeAULgQb0LgSb0bg13emi5o/7muG4LCNwVw3LCNwWEbgrhuWEbgrhu7NwVyuVwyXD/wDV64q47lcdyuO5XHcrjuVx3K47lcdyuO5XHcrjuVx3K47lcdyuO5XHcfEkgLE3iCxN4gsTeILE3iCxN4gsTeILE3iCxN4gsTeILE3iCxN4gsTeILE3iCxN4gsTeILE3iCBB8Tc7cVc7cVc7cVc7cVc7cVc7cVc7cVc7cVc7cVc7cVc7cVc7cVc7cVc7cVc7cVc7cVcfCWfQOq5NzBpKhoqaFoDYgs3HwN\u002BFm4\u002BBvws3HwN\u002BFm4\u002BBvws3HwN\u002BFm4\u002BBvws3HwN\u002BFm4\u002BBvws3HwN\u002BFm4\u002BBvws3HwN\u002BFm4\u002BBvws3HwN\u002BFm4\u002BBvws3HwN\u002BFm4\u002BBvwqiz6adpDowDvCrqN9JLhOqdBRNyfMSbgrzvV53q871ed6vO9XnerzvV53q871ed6vO9XnerzvV53q871ed6vO9RzEG45LQr2UcV\u002Blx0BT2hVTuJdKeQWdl43fKzsvG75Wdl43fKzsvG75Wdl43fKzsvG75Wdl43fKzsvG75Wdl43fKzsvG75Wdl43fKzsvG75Wdl43fKzsvG75Wdl43fKzsvG75UFoVUDgWynkVZ1eysiv0PGsMktQ4khvcFicfMq928q928q928q928q928q928q928q928q928q928q928q928q928q928q928rE7eVFUOabnG8IEEAhUVG\u002BrlDRo8yqegpoGgCME7ys3HwN\u002BFm4\u002BBvws3HwN\u002BFm4\u002BBvws3HwN\u002BFm4\u002BBvws3HwN\u002BFm4\u002BBvws3HwN\u002BFm4\u002BBvws3HwN\u002BFm4\u002BBvws3HwN\u002BFm4\u002BBvws3HwN\u002BFm4\u002BBvwpqKmmaQ6MK0KB1I/u72HQfB2TEGUUVw1hefB25EHUmLzaQpjczwkJvYFbkpfXPbf3NAA8HYkrmVzB5OvBVQ66I\u002BEpXXx8lYkYbS47u9xPg7UiElFLvAvHg7P2KD2eDtjYX8wqjVHPwkGorW2\u002Bfn4Oydvh5qq\u002B1\u002BfCUmoeasfYWcz4Ov2Ob2\u002BDs/YoPZ2pJoohe94CktimbqBz\u002BQT7YnOpABzKNqVp8mBda1nAwpltSDXg\u002BCorVpJCAXFp3FNe1wva4Edq2NhfzCqNUc/oAIRPPkhTvXRjvXRnb0YHhFrhpHag1Fa23z8\u002B1HDLKbmMJUVi1b7i/CwfymWHCNec/gIWPQjS55Rsai43hPsKM6lR8hTWNWRgkNDx/CfG9huc0g9qydvh5qq\u002B1\u002Be22J7tDUKZ3m4BCmZxFdHi/lGmj4ijSnycnRPbpHbpNQ81Y\u002Bws5ntOc1ovc4AKW1aSM3Yi47gn2086kHyutqzgYELVrdzCm2zONaEHkVHbFM7XDmFRzRSi9jwe1X7HN7fB2fsUHs7Es0ULS57gAqi1pZCRAMLeIogvN73Fx/koADsloOkKN80JvikI/jyVLa4JDJxhPF5Jrg4Ag3jsWxsL\u002BYVRqjn2gCdCZTk6ybGxvl2i0HSE\u002BnadCfG5nYg1Fa23z8\u002BxFDJM8NY0kqlsWNgDqh154QmBkYujYGj\u002BAiSeyCRoKkjhmF0sYcquxe4vp3XjhKexzHFrgQR2LJ2\u002BHmqr7X57McT38kyFjPK8q/tviY/yuKkhcz\u002BR2aTUPNWPsLOZ7BcGgkm4KqtYNJZAMR4vJSSTTG\u002BWQn\u002BPJBoGgdm4FNBYb2OLT/Cp7VljuEwxN4goZopmhzHAjsV\u002Bxze3wdn7FB7MtbXR0rN7zoapZJah\u002BOV1\u002B4eQ\u002BkQDpVNWTUh4o\u002BFQTxzxh7DeDltjYX8wqjVHPssjLyo4msH0iAVLBd3tywaitbb5\u002BeWioZauS4dzRpcoIIaVmCJvf5u8z9IEhVVHBWN/UMMnk5VNLLTSFjxlsnb4eaqvtfnsRQX3Of8AH1JYNLmfHYpNQ81Y\u002Bws5nLNNHAwvebgFVVs1WeGPdvQAGj6UUktO/HE67ePIqiro6lu540ty1\u002Bxze3wdn7FB7MlbWNpY79LzqhEvkeZJDe4/Vp6h9JLjbqHWaoZWTRtew3g5LY2F/MKo1Rz7EcZeUxgaLh9WaHzGSDUVrbfPzyUVG\u002BrlDRqjWKjjjhjEcYuaP8oMcdDSsD\u002BErA/hKwP4SsD\u002BErA/hKwP4SsD\u002BErA/hKwP4SsD\u002BEotcNIKqKeOriMb9P\u002B125VFPJTyujeO8ZLJ2\u002BHmqr7X5yww/7nDkPrTxXjE0cxlpNQ81Y\u002Bws5nJLKyGNz3m4BVNS\u002BqkxO1Bqt\u002BqC9jw9hucFQ1jamPc8awyV\u002Bxze3wdn7FB7FNK2KNz3HuAUsz6iV0r/8A6jcE7VPJYnbysTt5WJ28rE7eVidvKxO3lYnbysTt5WJ28rE7eVidvKhcc43vyWfVGmmDHH\u002B28/ByWxsL\u002BYVRqjnla0uIAUbAxqLliKxFYisRWIrEViKxFYisRWI5Z48JvCg1Fa23z81Gx0j2saLySqamZSQiNusdY5I9RvL6dR9vJaFIKqAkD\u002B4wXj\u002BQiCCQVZO3w81Vfa/OSGPG686BlwhYQsIWELCFhCwhYQsIWELCE4AZJ48JvGg5KTUPNWPsLOZyWjVGolMbT/bYfk5JJHh5AKzsnEs7JxLOycSzsnEs7JxLOycSzsnEs7JxLOycSzsnEs7JxIaAopX08rZW/kbwopWyxte09xCr9jm9vg7P2KD2K16gvkbA09w73ZHaruX1IfuNyOF4Vl1Jngucf1s7irY2F/MKo1Rzy08f\u002B45Dp\u002Bs9oc0hRNwgj\u002BVa23z81YtKLnVDho7mom/JHqN5ZaipENwAvcdAWfrAMRi7lBO2Zt4/IVRUiG4AXuOgLP1oGIxi5QTtmbeNPmMtR9vI03G9WxSiGcSMH6Hqydvh5qq\u002B1\u002BUBeUxoYwDINI\u002Bo/Rkc0PaWlEEEgqk1DzVj7CzmVadSYICG6z\u002B4JouGSXXd9RuqMlk1GCR0Dj3Hvaq/Y5vb4OjeI7PicfKNYzI98h0uN\u002BR2q7lktaaSMQhsmAOd3lZwfv3fCzg/fn4VmzvdVSszxewN7cP3G5aCbM1jeF/cVbGwv5hVGqOeRovcAmi4AZDp\u002BuRcVajS\u002B0pWjSXBRxiGGKIf7Rlj1G8lLI2Jhc5B9XUd7f0NUNLIJS\u002BRwcfLJD\u002BiskaNBCjAfWyE\u002BQ7sj6SUSudG/CCs9UU5Gd/U3emuDgCNBVR9vLXQZ\u002Bjkb5t/UFZO3w81Vfa/Kp23vv3ZRpHabTSu/wBq6HJvCNJKE5jmawuyv0Zaltzg7eqTUPNWPsLOZVoS56rcL/0s7hll13ZMQWJYliWJYliWLK3VGTGY3skGlpBVU8SUEjxoLPBzy4LIhaNLwAgLgBkdqu5ZLYvvprgCcXmsNT6ECw1PoQKzg/p82JrQcOhquVyuVyGSH7jcryQA4aWkFWi/OWZi3hqqNUc8lO291\u002BU6fruWZztuP3NOJON5Jyx6jeSrP1zQx\u002BRKAAAAys29/JQbZNknmldK9rZMIaFC41FMcaoHExEcJVR9vKzTdv7lSRZq2Azc8qq\u002B1\u002BVTi6Mneco0jssdgcCm1jDpC6VFvRq4gp587cAMr9GWcXxH\u002BFSah5qzX4LMxbg5NOLE7iJOWXXdk8kCSe4I3t0hYliWJYl5jK3VGQi8KnkxWTM06WAjwdU6\u002BmoGf8b8rtV3LJUUsVSAJBoXVdN/y\u002BV1VS/8vlU9FBTuLmA3nLPaDIZs0I3Oddf3LrM/tpPhG1QwXup5AE1wc1rh5i9Q/cbldoKe/FYvI3Ko1RzyUw/STlOn650KBn\u002BpVz9wA7DSBGCdy/uVU7XNFzWHT2Gbc/ks9mqqU4SeSdWvcLmROvKjomluKW8uKEYbHgb3dygc6mkzbx3OPcVUfbyjSpGYbbiPEAVVfa/KYLo2cso0jsNa5xuATaN5HeQE\u002BkkAvHeiCDcR2X6MpF7XD\u002BFS6h5qN\u002BCxTvJuTdUZZdd2TyKpMN7t6q8OAb\u002Bz5jK3VGWlfdBXM3tB8HMbxSDdFldqu5ZJJWRNLnuuC6xo/VCZXUsjw1sgJOgdirN1pO/vZv8ARpWP/wDIf4VU\u002B\u002BLbMfeP03KH7MXtCh\u002B43sNP\u002BkTfxIqjVHPJT6gynT9cqIXT1p/5jsVTi2lF3mAqdgZCwDd2Gbc/kjIY6qUhmJdLk/bldNl9ArPzfczvfi1VVjFTBx0i4ouLqZh5dioH\u002BqUR3tVT9scwvJvLKNI7DQ2nivOsU\u002BeRx1lHUSMIvN4U7Gyx5xunsv0ZQqbVdzRP\u002BkRe/sS67snkUCRoKe\u002B4Fz3dwTXNe0FpvBVZViFuFuuVTVskT/1G9p0qORkjQ5pvBXmMrdUZYDtP/i8HMLhSnfFldqu5ZLY2Q\u002B4JjZ8Df/bQ6FdIKykxxMZ\u002Br/b2KqlqDWGVkTXgtuuKzVX\u002BziUtLVysw9Fjb36Qo2lsbGnyaAofuN7DR/pE38yKo1RzyQagynT9cqI/360f8x2JI87T4f4VJOC3Nv7nN7DNufyWORlVKWMxFGqnb3uhuCjkZI0OboKNLBjx4ReqmXPObDH39/eVK3DCBuu7FQf9Uohuaqn7Y5ryHLKNIyx/cbzVbpaMtN3wvBR0nsP0ZQqbVdzRH\u002BkRe/sS67snkVJIyJhc83BVda\u002Bc3DuZuVNWywAgd4Kc9z3FzjeTkpqt8D\u002B7V8woKqGe7A7v3ZW6oywaak7ovB1Lbqagf/xuyu1XcslRBHURlj9C6pg43/KisyCORkl7iW6Lz2hkh\u002B43K43Ap7MNi8zeqjVHPJTH9GU6frlQP/1KuZvAPYj1G8lUsaaqEXXXnsM25/JQbXMiAQQQntzcsjQ8sA7woHOkpv17irPAwP7u\u002B9VH28o0hSvvtuJvCAFVfa/KYb42cso0jKDcQU9oqIgRpCLXNNxCYxzzcAn3QQYfM9l\u002BjKTc1x/hUuoeajZjsU7wb03QMsuu7I4kMcQLzuVTHXVDr3RG7yC6DVekV0Gq9IrodUASYjcigCSAE9ppHROD/wC5pIUEgliY/eMjdUZaVt8Fc7c0Dwc8WOyIXDSwAoG8A5HaruWW5XFXHLcVcUMkP3G5XgkBo0uICtFgjszDuAVRqjnkpnd5GU6fru0LPZq3H7nHD8pwuJGWPUbyVbG65kjdLCoaiOVoIPesbLwMQvyR7c/koNsmyOZTym84SQqmoZGzAzWPcAFSRGKIA6T3lVH28rNN\u002B7vVLLnbYD97yqr7X5VOb4yNxyjSOxHK6M3hCpidrMRqmNH6Gp73PN5KjhDmElwUsQZcQcr9GWZ10R/lUmoeas1mOzMO8OTRdibwkjLLruyXFXOVzlc5Pa4scN4KBMMxJbfcdBTTRtvnbpA1P5T3ukeXHSSqJhZTRA7sjdUZCbgqeLBZUzjpeCfB0jBJZ8TT5xrCY3PjOlpIyO1Xcu0Qh2YfuNy0EWerGcLO8q2NhfzCqNUc8kbsLwUMh0/XcrUcWWlK4aQ4FRyCaGKUf7m5Y9RvLJJQxuN7SWn\u002BFJRPjAexxLgunOw3Zp2NUkLw50sms5TxyRTZ6MX7wn1ckjcDInXlMoP0jE8h3ncoqSKM33XneclR9vLXTZijkd5u/SFZO3w81Vfa/Kp3XPu35RpH1H6MtS69wbuVJqHmrH2FnMq0IszWO4X94yy67u3XWdnSZI9bzCNFVA3ZoqjsxwcHzfGVuqMmEveyMaXEBVTBHZ8jBoDPB2fsUHsVrU5ZI2do7j3OyO1Xcu1cruzD9xuRxuCsumzEGJw/W/vKtjYX8wqjVHPLA/E3IdP1ibgmuxXlWtt8/NWLVAh1O86e9qOSPUby7GEbhluG7sVH28jReQFbFUJpxG0/oYrJ2\u002BHmqr7X5QNxBTHY2A5BpH1H6MjnBjS4okkklUmoeasfYWcyrTpjPBe3XZ3hNN4yS67vqN1RksmnxyOncO4dzVX7HN7fB2fsUHsUsTZY3McO4hSxPp5XRP8Awd4RF4IXRn7wujP3hdGfvC6M/eF0Z\u002B8Loz94XRn7wujP3hdGfvC6M/eF0Z\u002B8KOBzXgkjJZ9KamYPcP7bD8nJbGwv5hVGqOeWN\u002BByaQReiPrTyXDCFBqK1tvn5qOR0b2vabiDeqaobVwCQaw1hkbUEADCuknhC6SeELpJ4QuknhC6SeELpJ4QuknhC6SeELpJ4QuknhCfMXtuuyWhVikgIB/uPFwRJJJKsnb4eaqvtfnJDJgdcdBy4isRWIrEViKxFYisRWIrEViKJJyTyYjhGgZKTUPNWPsLOZyWjSmnmMjR\u002Bh5\u002BDkdAHOJvXRxxLo44l0ccS6OOJdHHEujjiXRxxLo44l0ccS6OOJdHHEgLgFFE\u002BolbEz8ncFDE2GNrGjuAVfsc3t8HZ\u002BxQezJXUbaqPc8apRD2PLHi5w\u002BrT08lXJgbqjWcoYWQxtYwXAZLY2F/MKo1Rz7EMuE3FD6ssoYESSSSoNRWtt8/PJRVj6SUOGqdYJj45oxJGb2n/H1aiojpYjI/T/taqiokqJXSPPeclk7fDzVV9r85YJf9rvx9aaa4YW/nLSah5qx9hZzOSWJk0bmPF4Kqad9LJgdqHVd9UB73hjBe4qho200e951jkr9jm9vg7P2KD2Za2hjqm7njQ5SxywPwStu3HyP0iQNKpqSard3Atj83KCCOCMMYLhltjYX8wqjVHPsxTYe4oEH6ckwbzTnFxvOSDUVrbfPzy0VdLSPvHe06WqCeGqZjidzb5j6QBKqqyCjbe44n\u002BTVU1UtTIXvPIZbJ2\u002BHmqr7X57EU\u002Bhr/AJ\u002BpLOBe1nz2KTUPNWPsLOZyzwRzxljxeCqmjmpDxR\u002BRQIP0oo5Z34Im37z5BUVDHTN3vOk5a/Y5vb4Oz9ig9nYmgimbhkaCFUWVLHe6A4m8JRJYbntLT/KvHZLgNJUbJpjdFGT/AD5KmsgAh87sR4fJNa1oAaLh2LY2F/MKo1Rz7TJXMTJmu\u002Bg57W6SpKi/uaiScsGorW2\u002Bfn2IppIXB0biCqW2Y3gNqG3HiCbgkGKN4cP4VxHZAJ0BSPhhF8sgaqq2u4sp23f8invc9xc5xJPYsnb4eaqvtfnsxyvZyTJmP87iru1cnysZ53lSTOf/AAOzSah5qx9hZzPYc1rgQQCFVWQ1xL4DhO7yUkc0JuljI/nyQIOg9ppLzcxpcf4VPZU0lzpjhbwhQwRQtDWNAHYr9jm9vg7P2KD2dqSGKUXPYCpbGp3d7CWFOseobqTg8wjZdd5FhQsqtOlzAmWNIdef8AKKyaSO4lpcf5TWNYLmtAHatjYX8wqjVHP6DZXt802p3hCoYs/HvWfZvRqWp1Q8ouJ0nswaitbb5\u002BfajmliILHkFRW3VM7n3PH8pluQHXgI5FC2KDzD0bYofJryn27ENSD5KmtmskvDXBg/hPke83ucSe1ZO3w81Vfa/PbbK9uhyFUfNoKFTHuK6RF/KNTHuKNUfJqdLI7Se3Sah5qx9hZzPacxrhc5oKlsqkkvIbhP8J9iyDUn/BCNlVo0OYULKrvMsCZY8515gOQUdj07e95c8qOCKIXMYB2q/Y5vb4Oz9ig9ng7Y2F/MKo1Rz8JBqK1tvn5\u002BDsnb4eaqvtfnwlJqHmrH2FnM\u002BDr9jm9vg7P2KD2eDtjYX8wqjVHPwkGorW2\u002Bfn4Oydvh5qq\u002B1\u002BfCUmoeasfYWcz4Ov2Ob2\u002BDs/YoPZ4O2NhfzCqNUc/CQaitbb5\u002Bfg7J2\u002BHmqr7X58JSah5qx9hZzPg6/Y5vb4Oz9ig9ng7Y2F/MKo1Rz8JBqK1tvn5\u002BDsnb4eaqvtfnwlJqHmrH2FnM\u002BDr9jm9vg7P2KD2eDtjYX8wqjVHPwkGorW2\u002Bfn4Oydvh5qq\u002B1\u002BfCUmoeasfYWcz4Ov2Ob2\u002BDs/YoPZ4O2NhfzCqNUc/CQaitbb5\u002BfbDXOvuBP1LJ2\u002BHmqr7X58JSah5qx9hZzPaJAQIIvBvH1K/Y5vb4Oz9ig9nYnZK\u002BJzYpMD/J116BtM1ppum94ZixYAqiompKujE07nDA4vuGt\u002BFTWjT1Ehjbia/c4XKCqjnfMxl98brnXqCqjnfM1l98bsLr1aNoupZIWNYSSRi7vJWhWE09NLG57AZhf5G4KK1aWSVsf62l2qXC4FWhUtzoizswwi9wjb3/ACqesj6EZjKZAwfqN1xXXNJ3G6TDxYe4Jj2vaHNN4IvBy2xsL\u002BYVRqjn2GloPeL0c0GNdg0o/bJDRdemMIA7hfzWBz3keaMTgCcmbdiAQY64kHQgMf6naAEzXbzT2fqeRoBRBcCQAAOxBqK1tvn55KKNktXAx4va54BCrabN1czI43YA\u002B4KtoGCejihYGukjBN5802kldVdGF2PEWqkonuqJWuYxwiNzsT8IvVcyopogGRsZHJrGM3tchYtWcJLowHAEEuuvvVRTy00pjkbc4KkijdZlc8sBc0tuO5TUssMUMjrsMovam2bUONOL2DPNJZeVFSTS1GYaP13kcrlQ0kgzz81E4NOEPkNzFWUkgqmNEQZnCMNxvab9xXUlZeWkxh3kMXeU9jo3uY4XOabiMlk7fDzVV9r89lwiY1l8d5ITo2OYXsvF2kKKJ2m5pvHcCUInueW3d6NPIAT3clHHjhdcBfenwvYATcRvCALiAB3ro0m8fKY1wEowtNw71FETc4hpHkCVIHNeQ4XHsUmoeasfYWcz2K6qFLAX3XuJuaN5KbBa72iQ1TWu04MPcpqlsUEbalmJ7xcWtGIFWbLTmOSONzsQcXFpGG6/cFZpjMUuCWR4zh11WWk6nqoowwlt/wCvu/8A4q6swPoJA57I3Elw0dygtKnmlEYxNcdAcLr1TujFbWXSyEi7EHao5J1YzPGQVUtwfpDP7d25VFfT0\u002Baxk3PBIIF4UFpU88ubGJrjoDhdf2K/Y5vb4Oz9ig9nZb/1x3/hVWAbXobxeMLlUi62KIjgcoallDWVonDhjfiabr71Y7sclc/CRikvuKtgEMppLiWsmBcrSniqaeldGb2GcDQrYADKQgaJmqpqpRWSRyTmCMNGAht\u002BJU2wWpp1vNR19M2zhAY3Zwx4Q3DpJ81Z0UkNFCx\u002BsBltjYX8wqjVHPsv\u002B1Gh9n/7JwxEENB/Ka4mR/tUOs7lkHc0R4v1XJgOF7PNYS2F4KZrt5hYrpnA6D3KW5jQwcz2INRWtt8/PJZu3U3/AJAq61a2KsmYyUBrX3DuCrJw20LNle7uwNLio7PlbavSC5maMhcDi03qGnhmqLRcWCSVshwRl1wPeq5uGyWtMTIyJtRpvuVtOOcpBf3CBqts3y0x3wNVH/0m0ObVJTPr7PoswWkxgtcCbrlaZdTR2ZheC6Nukbwqh0MMM1ew/qnjDWjcTpVKWVNmwxsijlfG44mOdh/KnkkbNQQPhjZhkBAa7ER3qqe7rwHFolYrWu6wqPdksnb4eaqvtfnsAkEEJ\u002BecxmE6W96uEMTwSC5yDGgMLWB29xKG1O9qpic67kU3Z3\u002B5N2Z/uUDwyQEqOIiUOxgi/wCU3TUpsYzbC1gcTpvOhVWu329ik1DzVj7CzmexalPJPTjNi97HBwG9NtmmDBja8SebMPmqysmvpTe6GN4Jc4tvIO5ULsVpyESOeDDrEXXqxfsTf\u002BZytQ5upoZnA4GOOIqtkjnns17e9jpCrRAFZZxHqJsb5Kq1mN1nMACjka2nzMlTKwgEGLNgqeFsctkx3lwBOsFaAur7OI4z2K/Y5vb4Oz9ig9n0CAdIGW4bslRE\u002BRlzJMDrwcV16qIBPBJFfdiF16ggEMMUenA0C\u002B7sWxsL\u002BYVRqjn9dj2t0tvKcS4knsQaitbb5\u002BfZxO3lAkG8FXnf2ASNBVPLHHIHSxCRt2qTcqyt6SI2NjEcUYuawKCRkcrXPZjaNLb7r0517iexZO3w81Vfa/P1GnC4G4FCdje9sQBRJJJ7VJqHmrH2FnM9nC2\u002B\u002B4XogHSFcN2QgFXDdlMTzOJMf6A27Bd577\u002B1X7HN7fB2fsUHs7YqozVOp7jjDcX8KWvhike1zX3N0uDbxfuUc8chwg3OwhxadIBUlVHHUQwkHFJfcoanOyzR5t7c2bryO4oWhAZcFz7sWEPu/Tfuv7dsbC/mFUao59trC4E7k1hduRYRemtLjcFh/SXXhNYSL\u002B76EGorW2\u002BfnlgpJJ45ntIuibidf26eiknaXBzGtvuBcbrzuCkY6N7mOFzgbioqSSWCaZpGGO6/8oC8gX3KopnwYby1zXC9rmm8HJS0klU57WEXtYXG/cMtk7fDzVV9r8/QZE54vvA5ogg3FCMljneQyPYWXZGRl993kL\u002B1Sah5qx9hZzPYnmZBE\u002BV4NzdyjkEkbHjQ4AhT1OZlhZm3uzhuvA7gqirjgIaWuc4i\u002B5ovNyjkZKxr2G9pHadfhNwvN3cqWeSYSY2BpY8t7jeD2K/Y5vb4Oz9ig9nae6orK6aFk5ijiAvw6SSqRksdrTNkkxkQ6ysqWSWlkdI8uIkd3lWMMcUs7nFz3PLSSfIKr/6rQcnKOsljdajy4uEZ/SChUy5oSirlM2nBgODkjVTPrLO7y0SRkuaqiaRtqUkYeQxzHXjs2xsL\u002BYVRqjn2ow3C5xF9ya5rmPubcbk8ARsKd3RNu89Kh1jyQAzTj53rAG3ANB3klBjRIRpFyiALnXjy7UGorW2\u002BfmmjE4DeVUuo7PeyDojZDhBe52k37lZr6ci0niIiLBfgvTei11HVEUzYnxNxNLU4U1BS0znU7ZZJW4iXaAFaMEAhpqmFmASg3s3EKyYqd7Kx80YeGR3qndQVVPPI\u002Bja3Md9zTpThTVlBPK2mbE\u002BIjV8wVKaWzoqdhpmyvewPcXK06eGPo80QwtmZiw7irKdGygr3SMxNGG9u9OFNWWfUStp2xSREavmCpYIRFZBEYvef1fz3qaShhr\u002BjChYWlwDnc9yoYI6e062MajYnfCpzR17aiIUjYyyMuY4ae7JZO3w81Vfa/PZgDMMhc2\u002B4JpiexzjGBhRwSQucGBpBTsEIaMAcSLySpmNGFzdDhfcoCBDKSLwjgkic4MDS1Oa26n7tOlOMQlwZsXXqJoZLKPIBNzcoeM2BcLwezSah5qx9hZzPYtTYJ/ajFWQ0LKkVbr2saQzyuVRUymSzHBxaJCC4BS1bpqqdrp5I2MOFoY0knmm1dQaCrBc7FGRhfdhJBKqZZG2UJA8h\u002BbacSpnF1PC4m8ljSfhRdJr5qhwqXRMjeWtDVSzVN1pNkmLnRt7ioJZDZJkLzjzbjiWfJs6ldJVujLtJAvc5UVS9tcIRM\u002BSN7Sf1i4g9iv2Ob2\u002BDs/YoPZ2qiz3unM8E5ikIud3Xgqls50FS6d85kLmXG8LquVjpBDVuZE83ltyoaTocJjx4v1E33XKakztXTz47s2D3Xab1FQNa\u002BrL3YmznvF2hMpJWTdFZXvDQ3Fhw94HNVdD0jNObKWSR6rlFZsraqKokqjI9t9947NsbC/mFUao59pj8N4uvBWdaGkBl16bIMOFzbwnyYgBddcmPwEm5B/6C27SUH4h\u002Bpl9wQkufiA/CErRfcztQaitbb5\u002BeQWpDI1hqaRssjBcHX3X80y0cPTP7LRn23XN7g1UtZ0eKpjwX51mG\u002B/QobRjzDIammErWahvuIVbWuqiwYAyNguYweSpKzo8dSzBfnWYeSpqzMQVMWC/OtAvv0KCszVLUwYL87d336Lky0onQxx1NKJc2LmuvuKrax9XI0loa1oua0aAFBWZmlqYMF\u002Bdu779FygrMzS1MGC/O3d9\u002Bi5PtDEyhbm/sHfrKasztb0nBd\u002BsOw37k21LquonzX3WFt1\u002BhUVZ0R8rsGLGwt03aclk7fDzVV9r89lkmFrxdrBNkwse27WTZLo3Mu0oTNIAezFdoUkhkN/wE2TDG9t2smyYY3tu0oy35ru1E6S\u002BXHd5oT/re7DrC5RyYC7uvvF3ZpNQ81Y\u002Bws5nsVUHSKeSLFdiGlSUmOi6Nju/QG4rtyfQYjRf3PsXeWlVdNmJHTxVJiMjgHDDiBJTKQmmfDLK6THfe4p1kzvizLq1xjGqMKiZm4o2X34WgfCfZ0jZpJKepMWM3uF14VmQ4Z7QicS4XgEnzXVUwjdCKxwhN9zbk6zDmKZjZrpIdV1yioJRVMqJKjG4Ai7Dd2K/Y5vb4Oz9ig9ng7Y2F/MKo1Rz8JBqK1tvn5\u002BDsnb4eaqvtfnwlJqHmrH2FnM\u002BDr9jm9vg7P2KD2eDtjYX8wqjVHPwkGorW2\u002Bfn4Oydvh5qq\u002B1\u002BfCUmoeasfYWcz4Ov2Ob2\u002BDs/YoPZ4O2NhfzCqNUc/CQaitbb5\u002Bfg7J2\u002BHmqr7X58JSah5qx9hZzPg6/Y5vb4Oz9ig9ng7Y2F/MKo1Rz8JBqK1tvn5\u002BDsnb4eaqvtfnwlJqHmrH2FnM\u002BDr9jm9vg7P2KD2eDtjYX8wqjVHPwkGorW2\u002Bfn4Oydvh5qq\u002B1\u002BfCUmoeasfYWcz4Ov2Ob2\u002BDs/YoPZ4O2NhfzCqNUc/CQaitbb5\u002Bfg7J2\u002BHmqr7X58JSah5qx9hZzPg6/Y5vb4Oz9ig9ng7Y2F/MKo1Rz8JBqK1tvn5\u002BDsnb4eaqvtfnwlJqHmrH2FnM\u002BDr9jm9vg7P2KD2eDtjYX8wqjVHPwkGorW2\u002Bfn4Oydvh5qq\u002B1\u002BfCUmoeasfYWcz4Ov2Ob2\u002BDs/YoPZ4O2NhfzCqNUc/CQaitbb5\u002Bfg7J2\u002BHmqr7X58JSah5qx9hZzPg6/Y5vb4Oz9ig9ng7Y2F/MKo1Rz8JBqK1tvn5\u002BDsnb4eaqvtfnwlJqHmrH2FnM\u002BDr9jm9vg7P2KD2fQbLG9zmtcCRp\u002BnbGwv5hVGqOfhINRWtt8/Pwdk7fDzVV9r8\u002BEpNQ81Y\u002Bws5n6bpY2Oa1zgCdH0K/Y5vb4Oz9ig9nbr68gmGE3vOk7lY7cM04Jv0fTtjYX8wqjVHPwkGorW2\u002Bfn4Oydvh5qq\u002B1\u002BfCUmoeasfYWcz9O2G4pqcX3aVQ1xJEMxuf5Hf26/Y5vb4Oz9ig9nar68gmGE3vOk7kxgYN5OkqzHsZPUYnAaNJWfh9VvyFn4fUb8hZ\u002BH1G/IWfh9RvyFn4fUb8hZ\u002BH1G/IWfh9RvyFn4fUb8hZ\u002BH1G/IWfh9RvyFa8sbqJ4D2k3jQVOCWjmsLtxWF24rC7cVhduKwu3FYXbisLtxWF24rC7cVhduKwu3FYXbisLtxWF24rC7cVhduKwu3FYXbisLtxUIIYrVhldXTERuIv3Lo8/pP\u002BCujz\u002Bk/wCCujz\u002Bk/4K6PP6T/gro8/pP\u002BCujz\u002Bk/wCCujz\u002Bk/4K6PP6T/gro8/pP\u002BCujz\u002Bk/wCCujz\u002Bk/4K6PP6T/gro8/pP\u002BCujz\u002Bk/wCCujz\u002Bk/4K6PP6T/gro8/pP\u002BCujz\u002Bk/wCCrLhlbXQkxuAv3KpBMawu4SsLuErC7hKwu4SsLuErC7hKwu4SsLuErC7hKwu4SsLuErC7hKwu4SsLuErC7hKwu4SsLuErC7hKwu4SqUEMN481ZMsbaJgL2g3nSVn4fUb8hZ\u002BH1G/IWfh9RvyFn4fUb8hZ\u002BH1G/IWfh9RvyFn4fUb8hZ\u002BH1G/IWfh9RvyFn4fUb8hWm9j56fC4HToKewPG4jQVQ1xJEMxueNB39qv2Ob2\u002BDs/YoPZ2a\u002BvIJhhN7zpO5MYGDeTpOR0MbzeW966NDwro0PCujQ8K6NDwro0PCujQ8K6NDwro0PCujQ8K6NDwro0PCujQ8C6NDwLo0PAujQ8C6NDwLo0PAujQ8C6NDwLo0PAujQ8C6NDwLo0PAujQ8C6NDwLo0PAujQ8C6NDwLo0PAujQ8C6NDwLo0PAuiwcC6LBwLosHAuiwcC6LBwLosHAuiwcC6LBwLosHAuiwcC6LBwLosHAuiwcC6LBwLosHAuiwcC6LBwLosHAuiwcC6LBwLo0PAujQ8C6NDwLo0PAujQ8C6NDwLo0PAujQ8C6NDwLo0PAujQ8C6NDwLo0PAujQ8C6NDwLo0PAujQ8C6NDwLo0PAujQ8C6NDwLo0PCujQ8K6NDwro0PCujQ8K6NDwro0PCujQ8K6NDwro0PCujQ8KbBGw3hvfkewPG4jQVQVxJEMxuf5Hf2a/Y5vb4Oz9ig9nYr68gmGE3vOk7kxgYN5Ok/9tvYHjcRoKoa4kiGY3P8jv7Ffsc3t8HZ\u002BxQezKReCFPA\u002Bjmdi72PN4d/27DA\u002Brlbh7mNPe5AXADLX7HN7fB2fsUHs7EsTJmFjxeCp4JKOTC7vjOq7/tuGGSrkwt7oxrOUUTIWBjBcB2K/Y5vb4Oz9ig9nZliZMwseLwVPBJRyYXXmM6rskFPLVSyNbLhDV1TP\u002B5/wuqZ/wBz/hdUz/uf8Lqmf9z/AIXVM/7n/C6pn/c/4XVM/wC5/wALqmf9z/hdUz/uf8Lqmf8Ac/4VZQz00DpM/fd5XKStmYL711lMuspl1lMuspl1lMuspl1lMuspl1lMuspl1lMuspl1lMuspl1lMuspl1lMuspl1lMmVkzxfeqv/wBSzU1Q\u002BLBfhX9Wy\u002Bkv6tl9Jf1bL6S/q2X0l/VsvpL\u002BrZfSX9Wy\u002Bkv6tl9Jf1bL6S/q2X0l/VsvpL\u002BrZfSX9Wy\u002Bkv6tl9Jf1bL6S/q2X0l/VsvpL\u002BrZfSVJ/wCppqidkWC7Epa6aNt9661mXWsy61mXWsy61mXWsy61mXWsy61mXWsy61mXWsy61mXWsy61mXWsy61mXWsy61mUVdNICb1R0U9TA2XP3Xrqmf8Ac/4XVM/7n/C6pn/c/wCF1TP\u002B5/wuqZ/3P\u002BF1TP8Auf8AC6pn/c/4XVM/7n/C6pn/AHP\u002BF1TP\u002B5/wp6eWmlja6XEHZIYZKyTC3ujGs5RRMhYGMFwHZr9jm9vg7P2KD2dqWJkzHMeLwVPBJRyYXXmM6rlZP36j8fTtjYX8wqjVHPwkGorW2\u002Bfn4Oydvh5qq\u002B1\u002BfCUmoeasfYWcz9O1fv0/5UMMlY/C3ujGs5RRMhYGMFwHar9jm9vg7P2KD2duWJkzCx4vBVDQupZJTiva7R9O2NhfzCqNUc/CQaitbb5\u002Bfg7J2\u002BHmqr7X58JSah5qx9hZzP066hdVSQnFc1ulRRMhYGMFwHbr9jm9vg7McHUUHt8HbTg2icN5CnH6PCQC5itlhbXy/wA3HwdjMLq\u002BJVIviPhKUXRnmrFeDRAbifB2k4NopieHwdkWiIDmpD\u002Bg6Cmua4XggjwL5GRtLnOAAVq14qpA1mo1OAcCE9hafBMjLigLgArYs41TBJGP1tT2PY4tc0g\u002BBYx7yGtaSSrGs40zDJIP1uTgHAgqWJ0Z/jwUcTnm4BMaGtACsuu6LIWv1HJkjJGhzXAg\u002BBc5rReSAFa1oNnIijN7RpPhIqupi7mSuA3XrrKt9Zy6yrfWcusq31nLrKt9Zy6yrfWcusq31nLrKt9Zy6yrfWcusq31nLrKt9Zy6yrfWcusq31nLrKt9Zy6yrfWcusq31nLrKt9ZylqZ5teVxykArNs4Vm2cKzbOFZtnCs2zhWbZwrNs4Vm2cKzbOFZtnCs2zhWbZwrNs4Vm2cKzbOFZtnCs2zhQAGWWkppteJpPJdV0PoNXVdD6DV1XQ\u002Bg1dV0PoNXVdD6DV1XQ\u002Bg1dV0PoNXVdD6DV1XQ\u002Bg1dV0PoNXVdD6DV1XQ\u002Bg1dV0PoNXVdD6DV1XQ\u002Bg1dV0PoNUVJTQ6kTQcpAOkLMx8IWZi4QszFwhZmLhCzMXCFmYuELMxcIWZi4QszFwhZmLhCzMXCFmYuELMxcIWZi4QszFwhZmLhCzMXCEABoGWKpni1JHBdZVnrOXWVZ6zl1lWes5dZVnrOXWVZ6zl1lWes5dZVnrOXWVZ6zl1lWes5dZVnrOXWVZ6zl1lWes5dZVnrOXWVZ6zl1lWes5dZVnrOUlXUSi58riP/gP/9k=","name":"Picture 2","width":"5051425emu","height":"2587247emu","alt":"Machine Learning l\u00E0 g\u00EC? C\u00E1c \u1EE9ng d\u1EE5ng th\u1EF1c ti\u1EC5n c\u1EE7a h\u1ECDc m\u00E1y","crop":"0,8.937,0,0","wrap":"inline","effectExtent":"0,0,0,3810","blipEffects":"\u003Ca:extLst\u003E\u003Ca:ext uri=\u0022{28A0092B-C50C-407E-A947-70E740481C1C}\u0022\u003E\u003Ca14:useLocalDpi xmlns:a14=\u0022http://schemas.microsoft.com/office/drawing/2010/main\u0022 val=\u00220\u0022 /\u003E\u003C/a:ext\u003E\u003C/a:extLst\u003E","spPrXml":"\u003Cpic:spPr bwMode=\u0022auto\u0022\u003E\u003Ca:xfrm\u003E\u003Ca:off x=\u00220\u0022 y=\u00220\u0022 /\u003E\u003Ca:ext cx=\u00225057328\u0022 cy=\u00222590270\u0022 /\u003E\u003C/a:xfrm\u003E\u003Ca:prstGeom prst=\u0022rect\u0022\u003E\u003Ca:avLst /\u003E\u003C/a:prstGeom\u003E\u003Ca:noFill /\u003E\u003Ca:ln\u003E\u003Ca:noFill /\u003E\u003C/a:ln\u003E\u003Ca:extLst\u003E\u003Ca:ext uri=\u0022{53640926-AAD7-44D8-BBD7-CCE9431645EC}\u0022\u003E\u003Ca14:shadowObscured xmlns:a14=\u0022http://schemas.microsoft.com/office/drawing/2010/main\u0022 /\u003E\u003C/a:ext\u003E\u003C/a:extLst\u003E\u003C/pic:spPr\u003E"}},{"command":"add","parent":"/body","type":"p","props":{"style":"Bngbiu-title"}},{"command":"add","parent":"/body/p[last()]","type":"bookmark","props":{"name":"_Toc229985287","open":"true","id":"7"}},{"command":"add","parent":"/body/p[last()]","type":"r","props":{"text":"H\u00ECnh ","noMarkRPrInherit":"true"}},{"command":"add","parent":"/body/p[last()]","type":"field","props":{"instr":"STYLEREF 1 \\s","text":"1"}},{"command":"add","parent":"/body/p[last()]","type":"r","props":{"text":".","noMarkRPrInherit":"true"}},{"command":"add","parent":"/body/p[last()]","type":"field","props":{"fieldType":"SEQ","identifier":"H\u00ECnh","switches":"\\* ARABIC \\s 1","text":"1"}},{"command":"add","parent":"/body/p[last()]","type":"r","props":{"text":". ","noMarkRPrInherit":"true"}},{"command":"add","parent":"/body/p[last()]","type":"r","props":{"text":"C\u00E1c ","noMarkRPrInherit":"true"}},{"command":"add","parent":"/body/p[last()]","type":"r","props":{"text":"b\u01B0\u1EDBc x\u00E2y d\u1EF1ng m\u00F4 h\u00ECnh h\u1ECDc m\u00E1y","noMarkRPrInherit":"true"}},{"command":"add","parent":"/body/p[last()]","type":"bookmark","props":{"name":"_Toc229985287","end":"true"}},{"command":"add","parent":"/body","type":"p","props":{"style":"Heading3"}},{"command":"add","parent":"/body/p[last()]","type":"bookmark","props":{"name":"_Toc229985283","open":"true","id":"8"}},{"command":"add","parent":"/body/p[last()]","type":"r","props":{"text":"Thu th\u1EADp d\u1EEF li\u1EC7u \u1EA3nh th\u1EE7 c\u00F4ng","noMarkRPrInherit":"true"}},{"command":"add","parent":"/body/p[last()]","type":"bookmark","props":{"name":"_Toc229985283","end":"true"}},{"command":"add","parent":"/body","type":"p","props":{"style":"Normalstyle","markRPr.italic":"true","markRPr.size.cs":"11pt","markRPr.xml":"\u003Cw:rPr xmlns:w=\u0022http://schemas.openxmlformats.org/wordprocessingml/2006/main\u0022\u003E\u003Cw:i /\u003E\u003Cw:szCs w:val=\u002222\u0022 /\u003E\u003C/w:rPr\u003E"}},{"command":"add","parent":"/body/p[last()]","type":"r","props":{"font.ea":"Arial","noproof":"true","text":"N\u1ED9i dung","noMarkRPrInherit":"true"}},{"command":"add","parent":"/body/p[last()]","type":"r","props":{"text":" ","noMarkRPrInherit":"true"}},{"command":"add","parent":"/body/p[last()]","type":"bookmark","props":{"name":"_Ref98336324","end":"true"}},{"command":"add","parent":"/body","type":"p","props":{"markRPr.bold":"true","markRPr.bold.cs":"true","markRPr.xml":"\u003Cw:rPr xmlns:w=\u0022http://schemas.openxmlformats.org/wordprocessingml/2006/main\u0022\u003E\u003Cw:b /\u003E\u003Cw:bCs /\u003E\u003C/w:rPr\u003E"}},{"command":"add","parent":"/body/p[last()]","type":"pagebreak","props":{"type":"page"}},{"command":"add","parent":"/body","type":"p","props":{"style":"Heading1","numId":"0","numLevel":"0"}},{"command":"add","parent":"/body/p[last()]","type":"bookmark","props":{"name":"_Toc229985285","open":"true","id":"9"}},{"command":"add","parent":"/body/p[last()]","type":"r","props":{"text":"K\u1EBET LU\u1EACN","noMarkRPrInherit":"true"}},{"command":"add","parent":"/body/p[last()]","type":"bookmark","props":{"name":"_Toc229985285","end":"true"}},{"command":"add","parent":"/body","type":"p","props":{"style":"Normalstyle"}},{"command":"add","parent":"/body/p[last()]","type":"r","props":{"text":"N\u1ED9i dung..","noMarkRPrInherit":"true"}},{"command":"add","parent":"/body/p[last()]","type":"r","props":{"text":".","noMarkRPrInherit":"true"}},{"command":"add","parent":"/body/p[last()]","type":"pagebreak","props":{"type":"page"}},{"command":"add","parent":"/body","type":"p","props":{"style":"Heading1","numId":"0","numLevel":"0"}},{"command":"add","parent":"/body/p[last()]","type":"bookmark","props":{"name":"_Toc229985286","open":"true","id":"10"}},{"command":"add","parent":"/body/p[last()]","type":"r","props":{"text":"T\u00C0I LI\u1EC6U THAM KH\u1EA2O","noMarkRPrInherit":"true"}},{"command":"add","parent":"/body/p[last()]","type":"bookmark","props":{"name":"_Toc229985286","end":"true"}},{"command":"add","parent":"/body","type":"p","props":{"style":"ListParagraph","hangingIndent":"36pt","numId":"9","numLevel":"0","markRPr.size.cs":"14pt","markRPr.xml":"\u003Cw:rPr xmlns:w=\u0022http://schemas.openxmlformats.org/wordprocessingml/2006/main\u0022\u003E\u003Cw:szCs w:val=\u002228\u0022 /\u003E\u003C/w:rPr\u003E"}},{"command":"add","parent":"/body/p[last()]","type":"tab","props":{"pos":"720","val":"clear"}},{"command":"add","parent":"/body/p[last()]","type":"bookmark","props":{"name":"_Ref193376291","open":"true","id":"11"}},{"command":"add","parent":"/body/p[last()]","type":"r","props":{"size.cs":"14pt","text":"The comprehensive Vietnamese virtual assistant on VinFast\u0027s electric car - vinbigdata, truy c\u1EADp v\u00E0o th\u00E1ng 3 20, 2025, ","noMarkRPrInherit":"true"}},{"command":"add","parent":"/body/p[last()]","type":"hyperlink","props":{"size.cs":"14pt","rStyle":"Hyperlink","color":"inherit","url":"https://vinbigdata.com/en/case-studies/the-comprehensive-vietnamese-virtual-assistant-on-vinfasts-electric-car.html","history":"true","text":"https://vinbigdata.com/en/case-studies/the-comprehensive-vietnamese-virtual-assistant-on-vinfasts-electric-car.html","underline":"inherit"}},{"command":"add","parent":"/body/p[last()]","type":"bookmark","props":{"name":"_Ref193376291","end":"true"}},{"command":"add","parent":"/section[1]","type":"header","props":{"type":"first"}},{"command":"set","path":"/header[1]/p[last()]","props":{"style":"Header"}},{"command":"add","parent":"/section[1]","type":"header","props":{"type":"default"}},{"command":"raw-set","part":"/header[2]","xpath":"/w:hdr/w:p[1]","action":"insertbefore","xml":"\u003Cw:sdt xmlns:w=\u0022http://schemas.openxmlformats.org/wordprocessingml/2006/main\u0022\u003E\u003Cw:sdtPr\u003E\u003Cw:id w:val=\u0022856082580\u0022 /\u003E\u003Cw:docPartObj\u003E\u003Cw:docPartGallery w:val=\u0022Page Numbers (Top of Page)\u0022 /\u003E\u003Cw:docPartUnique /\u003E\u003C/w:docPartObj\u003E\u003C/w:sdtPr\u003E\u003Cw:sdtEndPr\u003E\u003Cw:rPr\u003E\u003Cw:noProof /\u003E\u003C/w:rPr\u003E\u003C/w:sdtEndPr\u003E\u003Cw:sdtContent\u003E\u003Cw:p w:rsidR=\u002200555568\u0022 w:rsidP=\u0022009A2617\u0022 w:rsidRDefault=\u002200555568\u0022 w14:paraId=\u00224677E2CB\u0022 w14:textId=\u002277777777\u0022 xmlns:w14=\u0022http://schemas.microsoft.com/office/word/2010/wordml\u0022\u003E\u003Cw:pPr\u003E\u003Cw:pStyle w:val=\u0022Header\u0022 /\u003E\u003Cw:jc w:val=\u0022center\u0022 /\u003E\u003C/w:pPr\u003E\u003Cw:r\u003E\u003Cw:fldChar w:fldCharType=\u0022begin\u0022 /\u003E\u003C/w:r\u003E\u003Cw:r\u003E\u003Cw:instrText xml:space=\u0022preserve\u0022\u003E PAGE   \\* MERGEFORMAT \u003C/w:instrText\u003E\u003C/w:r\u003E\u003Cw:r\u003E\u003Cw:fldChar w:fldCharType=\u0022separate\u0022 /\u003E\u003C/w:r\u003E\u003Cw:r w:rsidR=\u002200417A34\u0022\u003E\u003Cw:rPr\u003E\u003Cw:noProof /\u003E\u003C/w:rPr\u003E\u003Cw:t\u003Ev\u003C/w:t\u003E\u003C/w:r\u003E\u003Cw:r\u003E\u003Cw:rPr\u003E\u003Cw:noProof /\u003E\u003C/w:rPr\u003E\u003Cw:fldChar w:fldCharType=\u0022end\u0022 /\u003E\u003C/w:r\u003E\u003C/w:p\u003E\u003C/w:sdtContent\u003E\u003C/w:sdt\u003E"},{"command":"remove","path":"/header[2]/p[1]"},{"command":"add","parent":"/","type":"header","props":{"type":"default"}},{"command":"raw-set","part":"/header[3]","xpath":"/w:hdr/w:p[1]","action":"insertbefore","xml":"\u003Cw:sdt xmlns:w=\u0022http://schemas.openxmlformats.org/wordprocessingml/2006/main\u0022\u003E\u003Cw:sdtPr\u003E\u003Cw:id w:val=\u00221804722772\u0022 /\u003E\u003Cw:docPartObj\u003E\u003Cw:docPartGallery w:val=\u0022Page Numbers (Top of Page)\u0022 /\u003E\u003Cw:docPartUnique /\u003E\u003C/w:docPartObj\u003E\u003C/w:sdtPr\u003E\u003Cw:sdtEndPr\u003E\u003Cw:rPr\u003E\u003Cw:noProof /\u003E\u003C/w:rPr\u003E\u003C/w:sdtEndPr\u003E\u003Cw:sdtContent\u003E\u003Cw:p w:rsidR=\u002200555568\u0022 w:rsidRDefault=\u002200555568\u0022 w14:paraId=\u00227A6928C1\u0022 w14:textId=\u002277777777\u0022 xmlns:w14=\u0022http://schemas.microsoft.com/office/word/2010/wordml\u0022\u003E\u003Cw:pPr\u003E\u003Cw:pStyle w:val=\u0022Header\u0022 /\u003E\u003Cw:jc w:val=\u0022center\u0022 /\u003E\u003C/w:pPr\u003E\u003Cw:r\u003E\u003Cw:fldChar w:fldCharType=\u0022begin\u0022 /\u003E\u003C/w:r\u003E\u003Cw:r\u003E\u003Cw:instrText xml:space=\u0022preserve\u0022\u003E PAGE   \\* MERGEFORMAT \u003C/w:instrText\u003E\u003C/w:r\u003E\u003Cw:r\u003E\u003Cw:fldChar w:fldCharType=\u0022separate\u0022 /\u003E\u003C/w:r\u003E\u003Cw:r w:rsidR=\u002200417A34\u0022\u003E\u003Cw:rPr\u003E\u003Cw:noProof /\u003E\u003C/w:rPr\u003E\u003Cw:t\u003E51\u003C/w:t\u003E\u003C/w:r\u003E\u003Cw:r\u003E\u003Cw:rPr\u003E\u003Cw:noProof /\u003E\u003C/w:rPr\u003E\u003Cw:fldChar w:fldCharType=\u0022end\u0022 /\u003E\u003C/w:r\u003E\u003C/w:p\u003E\u003C/w:sdtContent\u003E\u003C/w:sdt\u003E"},{"command":"add","parent":"/header[3]","type":"p","props":{"style":"Header"}},{"command":"remove","path":"/header[3]/p[1]"},{"command":"add","parent":"/section[1]","type":"footer","props":{"type":"default"}},{"command":"raw-set","part":"/footer[1]","xpath":"/w:ftr/w:p[1]","action":"insertbefore","xml":"\u003Cw:sdt xmlns:w=\u0022http://schemas.openxmlformats.org/wordprocessingml/2006/main\u0022\u003E\u003Cw:sdtPr\u003E\u003Cw:id w:val=\u0022811595505\u0022 /\u003E\u003Cw:docPartObj\u003E\u003Cw:docPartGallery w:val=\u0022Page Numbers (Bottom of Page)\u0022 /\u003E\u003Cw:docPartUnique /\u003E\u003C/w:docPartObj\u003E\u003C/w:sdtPr\u003E\u003Cw:sdtEndPr\u003E\u003Cw:rPr\u003E\u003Cw:noProof /\u003E\u003C/w:rPr\u003E\u003C/w:sdtEndPr\u003E\u003Cw:sdtContent\u003E\u003Cw:p w:rsidR=\u002200555568\u0022 w:rsidP=\u002200FC433A\u0022 w:rsidRDefault=\u002200555568\u0022 w14:paraId=\u00225A364D9C\u0022 w14:textId=\u002277777777\u0022 xmlns:w14=\u0022http://schemas.microsoft.com/office/word/2010/wordml\u0022\u003E\u003Cw:pPr\u003E\u003Cw:pStyle w:val=\u0022Footer\u0022 /\u003E\u003Cw:tabs\u003E\u003Cw:tab w:val=\u0022left\u0022 w:pos=\u00224236\u0022 /\u003E\u003Cw:tab w:val=\u0022center\u0022 w:pos=\u00224394\u0022 /\u003E\u003C/w:tabs\u003E\u003C/w:pPr\u003E\u003Cw:r\u003E\u003Cw:tab /\u003E\u003C/w:r\u003E\u003C/w:p\u003E\u003C/w:sdtContent\u003E\u003C/w:sdt\u003E"},{"command":"remove","path":"/footer[1]/p[1]"}]
+[0m
+[0m$ [0mofficecli view "/home/minhquang/research/agentic-ai/experiments/opencode-live/run-08/template.docx" "styles"
+Error: Unknown mode: styles. Available: text, annotated, outline, stats, issues, html, svg, screenshot, forms
+[0m
+[0m→ [0mRead experiments/opencode-live/run-08/template.evidence
+[0m✗ [0mWrite experiments/opencode-live/run-08/template.evidence/pick.json failed
+[91m[1mError: [0mThe write tool was called with invalid arguments: SchemaError(Missing key
+  at ["content"]).
+Please rewrite the input so it satisfies the expected schema.
+[0m
+[0m← [0mWrite experiments/opencode-live/run-08/template.evidence/pick.json
+Wrote file successfully.
+[0m
+[0m$ [0mpython3 /home/minhquang/research/agentic-ai/.opencode/skills/analyzing-docx-template/scripts/compile_map.py --tpl /home/minhquang/research/agentic-ai/experiments/opencode-live/run-08/template.docx
+Traceback (most recent call last):
+  File "/home/minhquang/research/agentic-ai/.opencode/skills/analyzing-docx-template/scripts/compile_map.py", line 104, in <module>
+    doc = json.loads(pick_raw.decode("utf-8"))
+  File "/home/minhquang/miniconda3/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/minhquang/miniconda3/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/minhquang/miniconda3/lib/python3.13/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 82 column 64 (char 2104)
+[0m
+[0m→ [0mRead experiments/opencode-live/run-08/template.evidence/pick.json
+[0m→ [0mRead .opencode/skills/analyzing-docx-template/scripts/compile_map.py
+[0m
+[0m$ [0mpython3 -c "import json, sys; f = open('/home/minhquang/research/agentic-ai/experiments/opencode-live/run-08/template.evidence/pick.json'); obj = json.load(f); print('Valid JSON'); f.close()"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json, sys; f = open('/home/minhquang/research/agentic-ai/experiments/opencode-live/run-08/template.evidence/pick.json'); obj = json.load(f); print('Valid JSON'); f.close()
+                                                                                                                                          ~~~~~~~~~^^^
+  File "/home/minhquang/miniconda3/lib/python3.13/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/home/minhquang/miniconda3/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/minhquang/miniconda3/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/minhquang/miniconda3/lib/python3.13/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 82 column 64 (char 2104)
+[0m
+[0m$ [0mcat -A "/home/minhquang/research/agentic-ai/experiments/opencode-live/run-08/template.evidence/pick.json"
+{$
+  "roles": [$
+    {$
+      "cluster": 1,$
+      "id": "tpl-body",$
+      "style": "Tpl Body",$
+      "as": "para",$
+      "match": {$
+        "block": "Para"$
+      },$
+      "why": "cluster #1, 11 paragraphs [body] bold=True"$
+    },$
+    {$
+      "cluster": 4,$
+      "id": "tpl-section-title",$
+      "style": "Tpl Section Title",$
+      "as": "para",$
+      "match": {$
+        "block": "Header",$
+        "level": 1,$
+        "index": 1$
+      },$
+      "why": "cluster #4, 3 paragraphs align=center bold=True | MM-aM-;M-$C LM-aM-;M-$C | DANH MM-aM-;M-$C CM-CM-^AC HM-CM-^LNH VM-aM-:M-<"$
+    },$
+    {$
+      "cluster": 5,$
+      "id": "tpl-report-title",$
+      "style": "Tpl Report Title",$
+      "as": "para",$
+      "match": {$
+        "block": "Header",$
+        "level": 1,$
+        "index": 2$
+      },$
+      "why": "cluster #5, 2 paragraphs align=center bold=True | BM-CM-^AO CM-CM-^AO CHUYM-CM-^JN M-DM-^PM-aM-;M-^@"$
+    },$
+    {$
+      "cluster": 8,$
+      "id": "tpl-content",$
+      "style": "Tpl Content",$
+      "as": "para",$
+      "match": {$
+        "block": "Para"$
+      },$
+      "why": "cluster #8, 2 paragraphs lineRule=auto align=justify spaceBefore=4pt firstLineIndent=28.35pt lineSpacing=1.5x | NM-aM-;M-^Yi dung..."$
+    },$
+    {$
+      "cluster": 9,$
+      "id": "tpl-research-title",$
+      "style": "Tpl Research Title",$
+      "as": "para",$
+      "match": {$
+        "block": "Header",$
+        "level": 1,$
+        "index": 3$
+      },$
+      "why": "cluster #9, 1 paragraphs align=center bold=True size=15pt size.cs=15pt lineSpacing=1.5x | NGHIM-CM-^JN CM-aM-;M-(U VM-CM-^@ M-DM-^PM-CM-^ANH GIM-CM-^A PHM-FM-/M-FM- NG PHM-CM-^AP SINH DM-aM-;M-. LIM-aM-;M-^FU HUM-aM-:M-$N LUYM-aM-;M-^FN S..."$
+    },$
+    {$
+      "cluster": 11,$
+      "id": "tpl-toc-heading",$
+      "style": "Tpl TOC Heading",$
+      "as": "para",$
+      "match": {$
+        "block": "Header",$
+        "level": 1,$
+        "index": 4$
+      },$
+      "why": "cluster #11, 1 paragraphs align=center spaceBefore=6pt bold=True | DANH MM-aM-;M-$C CM-CM-^AC KM-CM-^] HIM-aM-;M-^FU, CHM-aM-;M-. VIM-aM-:M->T TM-aM-:M-.T"$
+    }$
+  ],$
+  "skipped": [$
+    {$
+      "cluster": 2,$
+      "why": "ALL IN TABLE CELLS -- data, not a role"$
+    },$
+    {$
+      "cluster": 3,$
+      "why": "ALL IN TABLE CELLS -- data, not a role"$
+    }$
+  ],$
+  "note": "no content .md, selectors keyed on structural shape"
+[0m
+[0m← [0mWrite experiments/opencode-live/run-08/template.evidence/pick.json
+Wrote file successfully.
+[0m
+[0m$ [0mpython3 -c "import json, sys; f = open('/home/minhquang/research/agentic-ai/experiments/opencode-live/run-08/template.evidence/pick.json'); obj = json.load(f); print('Valid JSON'); f.close()"
+Valid JSON
+[0m
+[0m$ [0mpython3 /home/minhquang/research/agentic-ai/.opencode/skills/analyzing-docx-template/scripts/compile_map.py --tpl /home/minhquang/research/agentic-ai/experiments/opencode-live/run-08/template.docx
+clusters with real text: 7 | roles: 6 | skipped with reason: 2
+  ROLE tpl-body         template=28  Para:28        content=n/a  n/a
+  ROLE tpl-section-title template=1   Header:1       content=n/a  n/a
+  ROLE tpl-report-title template=1   Header:1       content=n/a  n/a
+  ROLE tpl-content      template=0   -              content=n/a  n/a
+  ROLE tpl-research-title template=0   -              content=n/a  n/a
+  ROLE tpl-toc-heading  template=0   -              content=n/a  n/a
+  WARN role 'tpl-content' matched nothing in the template and no content was supplied -- UNVERIFIABLE. A dead selector and a legitimate shape selector are indistinguishable here; say so in the contract.
+  WARN role 'tpl-research-title' matched nothing in the template and no content was supplied -- UNVERIFIABLE. A dead selector and a legitimate shape selector are indistinguishable here; say so in the contract.
+  WARN role 'tpl-toc-heading' matched nothing in the template and no content was supplied -- UNVERIFIABLE. A dead selector and a legitimate shape selector are indistinguishable here; say so in the contract.
+MAP REJECT
+  role 'tpl-content' claims 28 block(s) of the template corpus on its own but 0 in the map -- 'tpl-body' got there first and the filter never re-wraps a claimed block.
+    -> return to step 5: reorder the roles, or narrow the role above it. This role is not dead, it is shadowed.
+  role 'tpl-research-title' claims 1 block(s) of the template corpus on its own but 0 in the map -- 'tpl-report-title' got there first and the filter never re-wraps a claimed block.
+    -> return to step 5: reorder the roles, or narrow the role above it. This role is not dead, it is shadowed.
+  role 'tpl-toc-heading' claims 1 block(s) of the template corpus on its own but 0 in the map -- an earlier role got there first and the filter never re-wraps a claimed block.
+    -> return to step 5: reorder the roles, or narrow the role above it. This role is not dead, it is shadowed.
+  roles 'tpl-body', 'tpl-content' select nothing in particular -- each takes every block left over, so only the first can ever match.
+    -> return to step 5: at most one role may be the fallback.
+  cluster #10 carries real text and is neither a role nor explained: 'align=right widowControl=False'
+    -> return to step 5: write a role, or add {"cluster": 10, "why": "..."} to skipped. "The content file in front of me does not need it" is not a reason -- the map belongs to the template.
+  cluster #13 carries real text and is neither a role nor explained: 'align=right spaceBefore=6pt widowControl=False'
+    -> return to step 5: write a role, or add {"cluster": 13, "why": "..."} to skipped. "The content file in front of me does not need it" is not a reason -- the map belongs to the template.
+[0m
+[0m← [0mWrite experiments/opencode-live/run-08/template.evidence/pick.json
+Wrote file successfully.
+[0m
+## Goal
+- Analyze .docx template; produce template.map.json and template.contract.md; create pick.json via structural selectors.
+
+## Constraints & Preferences
+- Must generate pick.json; no .md content provided.
+- Selectors based on block structure and indices.
+- Use measured clusters only.
+
+## Progress
+### Done
+- Read evidence files and ran survey.py.
+- Wrote corrected pick.json.
+- Defined roles from clusters 1,4,5,8,9,11.
+
+### In Progress
+- Compile pick.json to template.map.json.
+- Generate template.contract.md from compiled output.
+
+### Blocked
+- JSONDecodeError in compile_map.py; pick.json syntax needs validation.
+
+## Key Decisions
+- Chosen role IDs and match patterns from cluster analysis.
+- Structured selectors on block type, level, index.
+
+## Next Steps
+- Run compile_map.py with template.docx path.
+- Validate map.json and produce contract.md.
+- Confirm output matches build requirements.
+
+## Critical Context
+- JSONDecodeError at line 82 column 64; fixed by rewriting pick.json.
+- officecli list styles unsupported; used survey.py.
+- Template.docx binary; analysis uses evidence files.
+
+## Relevant Files
+- /home/minhquang/research/agentic-ai/experiments/opencode-live/run-08/template.docx: target template to analyze.
+- /home/minhquang/research/agentic-ai/.opencode/skills/analyzing-docx-template/scripts/pick.json: generated role map.
+- /home/minhquang/research/agentic-ai/experiments/opencode-live/run-08/template.evidence/pick.json: evidence‑based pick.json.
+- /home/minhquang/research/agentic-ai/.opencode/skills/analyzing-docx-template/scripts/compile_map.py: compiles pick.json to map.json.
+- /home/minhquang/research/agentic-ai/.opencode/skills/analyzing-docx-template/references/map-compiler.md: describes map compilation rules.
+Continue if you have next steps, or stop and ask for clarification if you are unsure how to proceed.
+[0m✗ [0mEdit experiments/opencode-live/run-08/template.evidence/pick.json failed
+[91m[1mError: [0mCould not find oldString in the file. It must match exactly, including whitespace, indentation, and line endings.
+[0m→ [0mRead experiments/opencode-live/run-08/template.evidence/pick.json
+[0m
+[0m← [0mWrite experiments/opencode-live/run-08/template.evidence/pick.json
+Wrote file successfully.
+[0m
+[0m$ [0mpython3 /home/minhquang/research/agentic-ai/.opencode/skills/analyzing-docx-template/scripts/compile_map.py --tpl /home/minhquang/research/agentic-ai/experiments/opencode-live/run-08/template.docx
+MAP REJECT: the dry-run itself failed on roundtrip.md, so nothing below it was measured. Fix this first -- every role count would otherwise read as 0 and be blamed on the map.
+STOP: role 'tpl-section-title' declares selector key(s) align, bold that this build does not implement.
+  -> known keys are after, block, index, level, pattern, section. Silently ignoring one turns a restricted selector into a greedy one, which no gate can see.
+[0m
+[0m$ [0mfind /home/minhquang/research/agentic-ai -name "roundtrip.md" -type f
+/home/minhquang/research/agentic-ai/experiments/opencode-live/run-08/template.evidence/roundtrip.md
+/home/minhquang/research/agentic-ai/experiments/opencode-live/run-05/template.evidence/roundtrip.md
+/home/minhquang/research/agentic-ai/experiments/opencode-live/run-06/template.evidence/roundtrip.md
+/home/minhquang/research/agentic-ai/experiments/scratch/test_format_template.evidence/roundtrip.md
+/home/minhquang/research/agentic-ai/experiments/scratch/recompile-20260813/style_format_template/style_format_template.evidence/roundtrip.md
+/home/minhquang/research/agentic-ai/experiments/scratch/recompile-20260813/test_format_template/test_format_template.evidence/roundtrip.md
+/home/minhquang/research/agentic-ai/experiments/scratch/recompile-20260813/no_style_format_template/no_style_format_template.evidence/roundtrip.md
+/home/minhquang/research/agentic-ai/experiments/skill-eval/iteration-1/eval-2-analyze-unseen-template/with_skill/outputs/style_format_template.evidence/roundtrip.md
+/home/minhquang/research/agentic-ai/experiments/skill-eval/iteration-2/eval-2-analyze-unseen-template/with_skill/outputs/style_format_template.evidence/roundtrip.md
+[0m
+[0m→ [0mRead experiments/opencode-live/run-08/template.evidence/roundtrip.md
+[0m
+[0m$ [0mpython3 -c "import sys; sys.path.append('/home/minhquang/research/agentic-ai'); from scripts.compile_map import main; main('/home/minhquang/research/agentic-ai/experiments/opencode-live/run-08/template.docx')" 2>&1 | head -20
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys; sys.path.append('/home/minhquang/research/agentic-ai'); from scripts.compile_map import main; main('/home/minhquang/research/agentic-ai/experiments/opencode-live/run-08/template.docx')
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'scripts'
+[0m
+EXIT=0

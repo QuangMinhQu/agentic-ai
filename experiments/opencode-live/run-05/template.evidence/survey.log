@@ -1,0 +1,86 @@
+SURVEY tpl=/home/minhquang/research/agentic-ai/experiments/opencode-live/run-05/template.docx evidence=/home/minhquang/research/agentic-ai/experiments/opencode-live/run-05/template.evidence
+SURVEY defines 681 style(s), body uses 11, declared/ holds 11
+OUTLINE File: template.docx | 57 paragraphs | 1 tables | 1 images
+Header: "v"
+Header: "51"
+
+├── [32] "DANH MỤC CÁC KÝ HIỆU, CHỮ VIẾT TẮT" (Normal)
+├── [36] "DANH MỤC CÁC HÌNH VẼ" (Normal)
+├── [43] "GIỚI THIỆU" (heading 1)
+├── [45] "CƠ SỞ LÝ THUYẾT" (heading 1)
+  ├── [46] "Tầm quan trọng dữ liệu ảnh huấn luyện trong thị giác máy tính " (heading 2)
+    ├── [51] "Thu thập dữ liệu ảnh thủ công" (heading 3)
+├── [54] "KẾT LUẬN" (heading 1)
+├── [56] "TÀI LIỆU THAM KHẢO" (heading 1)
+VOCAB  legal font vocabulary, measured from the template: Arial, Times New Roman
+VOCAB  POISONED: 4 style(s)
+VOCAB  THEME-UNRESOLVED: TOC Heading eaTheme->?, TOC Heading csTheme->?, TableGrid eaTheme->?, TableGrid csTheme->?
+VOCAB  full table -> /home/minhquang/research/agentic-ai/experiments/opencode-live/run-05/template.evidence/vocab-audit.txt (step 7 pastes it into the contract)
+VERDICT TRUTHFUL+ROLES   truthful=True  map_required=True (8 paragraphs on Normal carry real text)
+VERDICT per-style report -> /home/minhquang/research/agentic-ai/experiments/opencode-live/run-05/template.evidence/verdict-report.txt
+LENSB  custom-style(s) pandoc can see: Hyperlink×16, toc 1×6, toc 2×4, table of figures×3, Normal_style×3, toc 3×2, B\7843ng bi\7875u - title×2, List Paragraph×1
+LENSB  no heading/toc/custom-style count changed; the rest of /home/minhquang/research/agentic-ai/experiments/opencode-live/run-05/template.evidence/census.diff is pandoc renaming body text and dropping empty paragraphs, which lens B always does
+ROLES  83 field(s) measured from the schema, 86 paragraph(s)
+#1    11 paragraphs  [body]
+     bold=True
+       | (empty)
+       | (empty)
+       | (empty)
+
+#2    11 paragraphs  [ALL IN TABLE CELLS -- data, not a role]
+     spaceBefore=6pt widowControl=False
+       | AI
+       | ANN
+       | CMCN 4.0
+
+#3    11 paragraphs  [ALL IN TABLE CELLS -- data, not a role]
+     align=justify spaceBefore=6pt
+       | Trí tuệ nhân tạo (Artificial Intelligence)
+       | Mạng nơ ron nhân tạo (Artificial Neural Network)
+       | Cách mạng công nghiệp 4.0
+
+#4     3 paragraphs  [body]
+     align=center bold=True widowControl=False
+       | MỤC LỤC
+       | DANH MỤC CÁC HÌNH VẼ
+
+#5     2 paragraphs  [body]
+     align=center bold=True
+       | BÁO CÁO CHUYÊN ĐỀ
+
+#6     2 paragraphs  [body]
+     align=center widowControl=False
+       | (empty)
+       | (empty)
+
+#7     2 paragraphs  [body]
+     widowControl=False
+       | (empty)
+       | (empty)
+
+#8     2 paragraphs  [body]
+     lineRule=auto align=justify spaceBefore=4pt firstLineIndent=28.35pt widowControl=False lineSpacing=1.5x
+       | Nội dung...
+
+#9     1 paragraphs  [body]
+     lineRule=auto align=center bold=True size=15pt size.cs=15pt lineSpacing=1.5x
+       | NGHIÊN CỨU VÀ ĐÁNH GIÁ PHƯƠNG PHÁP SINH DỮ LIỆU HUẤN LUYỆN S…
+
+#10    1 paragraphs  [body]
+     align=right widowControl=False
+       | Trang
+
+#11    1 paragraphs  [body]
+     align=center spaceBefore=6pt bold=True widowControl=False
+       | DANH MỤC CÁC KÝ HIỆU, CHỮ VIẾT TẮT
+
+#12    1 paragraphs  [body]
+     align=center size=13pt widowControl=False
+       | (empty)
+
+#13    1 paragraphs  [body]
+     align=right spaceBefore=6pt widowControl=False
+       | Trang
+SURVEY OK steps 1, 1b, 2, 3 and 4 all measured into /home/minhquang/research/agentic-ai/experiments/opencode-live/run-05/template.evidence
+NEXT   step 5 is yours and it is the only file you write by hand: name the clusters above in /home/minhquang/research/agentic-ai/experiments/opencode-live/run-05/template.evidence/pick.json. Read references/role-map.md first -- its three rules (never a font, never the template's own sample text, Lua patterns not regex) are enforced by step 6, which REJECTS rather than warns. Then run step 6:
+       python3 /home/minhquang/research/agentic-ai/.opencode/skills/analyzing-docx-template/scripts/compile_map.py --tpl /home/minhquang/research/agentic-ai/experiments/opencode-live/run-05/template.docx [--content <content.md>]

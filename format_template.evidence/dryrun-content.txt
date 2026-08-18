@@ -1,0 +1,54 @@
+BLOCKS 62
+CLAIM heading1 1 Header 1. Khái quát vấn đề cụ thể, cấp thiết của địa phương
+CLAIM heading1 12 Header 2. Thực trạng, khó khăn, vướng mắc và nguyên nhân
+CLAIM heading1 34 Header 3. Kiến nghị, đề xuất đối với Ban Thường vụ Thành ủy
+ROLE heading1 -> Tpl Heading1 : 3 block(s)
+CLAIM heading2 2 Header 1.1. Vấn đề đặt ra
+CLAIM heading2 5 Header 1.2. Tính cấp thiết của vấn đề
+CLAIM heading2 9 Header 1.3. Nội dung cần kiến nghị, đề xuất
+CLAIM heading2 13 Header 2.1. Thực trạng bước đầu
+CLAIM heading2 16 Header 2.2. Khó khăn, vướng mắc
+CLAIM heading2 29 Header 2.3. Nguyên nhân của những khó khăn, vướng mắc
+CLAIM heading2 35 Header 3.1. Kiến nghị về cơ chế lãnh đạo, chỉ đạo và phối hợp
+CLAIM heading2 40 Header 3.2. Kiến nghị về phân cấp, ủy quyền và tháo gỡ điểm nghẽn t
+CLAIM heading2 45 Header 3.3. Kiến nghị về nâng cao chất lượng đội ngũ cán bộ cơ sở
+CLAIM heading2 50 Header 3.4. Kiến nghị về dữ liệu, nền tảng số và trí tuệ nhân tạo
+CLAIM heading2 55 Header 3.5. Kiến nghị về bảo đảm điều kiện thực thi ở cấp xã
+CLAIM heading2 58 Header 3.6. Đề xuất tổ chức thực hiện
+CLAIM heading2 61 Header 3.7. Kết luận
+ROLE heading2 -> Tpl Heading2 : 13 block(s)
+CLAIM heading3 18 Header 2.2.1. Về cơ chế, quy trình và phân định thẩm quyền
+CLAIM heading3 21 Header 2.2.2. Về tổ chức bộ máy và nguồn nhân lực
+CLAIM heading3 23 Header 2.2.3. Về cơ sở vật chất, hạ tầng kỹ thuật và dữ liệu
+CLAIM heading3 26 Header 2.2.4. Về chất lượng phục vụ người dân, doanh nghiệp
+CLAIM heading3 30 Header 2.3.1. Nguyên nhân khách quan
+CLAIM heading3 32 Header 2.3.2. Nguyên nhân chủ quan
+ROLE heading3 -> Tpl Heading2 : 6 block(s)
+CLAIM body 3 Para Trong quá trình vận hành mô hình chính quyền địa phương 2 cấ
+CLAIM body 4 Para Sau khi thực hiện mô hình chính quyền địa phương 2 cấp, cấp 
+CLAIM body 6 Para Thực tiễn cho thấy nếu không sớm tháo gỡ các điểm nghẽn tron
+CLAIM body 7 Para Tính cấp thiết của vấn đề thể hiện ở một số khía cạnh sau:
+CLAIM body 10 Para Từ yêu cầu thực tiễn nêu trên, việc kiến nghị Ban Thường vụ 
+CLAIM body 11 Para Mục tiêu của kiến nghị không chỉ nhằm tháo gỡ khó khăn trước
+CLAIM body 14 Para Thời gian qua, [tên xã/phường] đã tích cực triển khai các nh
+CLAIM body 15 Para Công tác cải cách hành chính, tiếp nhận và giải quyết thủ tụ
+CLAIM body 17 Para Tuy nhiên, quá trình vận hành thực tế vẫn còn một số khó khă
+CLAIM body 20 Para Luật Tổ chức chính quyền địa phương 2025 xác định việc phân 
+CLAIM body 25 Para Trong Kế hoạch chuyển đổi số năm 2026, Hà Nội xác định phát 
+CLAIM body 28 Para Hà Nội xác định chuyển đổi số phải gắn chặt với cải cách hàn
+CLAIM body 36 Para Đề nghị Ban Thường vụ Thành ủy chỉ đạo rà soát, hoàn thiện c
+CLAIM body 37 Para Cụ thể:
+CLAIM body 39 Para Kiến nghị này phù hợp với định hướng của Luật Tổ chức chính 
+CLAIM body 41 Para Đề nghị Ban Thường vụ Thành ủy chỉ đạo UBND Thành phố và các
+CLAIM body 42 Para Trong quá trình đó cần bảo đảm:
+CLAIM body 44 Para Nội dung này bám sát tinh thần của luật là việc phân cấp, ủy
+CLAIM body 46 Para Đề nghị Ban Thường vụ Thành ủy quan tâm chỉ đạo đổi mới mạnh
+CLAIM body 47 Para Trọng tâm bồi dưỡng nên tập trung vào:
+CLAIM body 49 Para Bên cạnh đào tạo tập trung, cần có cơ chế huấn luyện tại chỗ
+CLAIM body 51 Para Đề nghị Ban Thường vụ Thành ủy chỉ đạo thúc đẩy xây dựng chí
+CLAIM body 52 Para Cần tập trung một số nội dung:
+CLAIM body 54 Para Hà Nội đã xác định chuyển đổi số năm 2026 theo ba trụ cột ch
+CLAIM body 56 Para Đề nghị Ban Thường vụ Thành ủy quan tâm chỉ đạo bố trí đồng 
+CLAIM body 59 Para Để các kiến nghị nêu trên sớm đi vào thực tiễn, đề nghị Ban 
+CLAIM body 62 Para Từ thực tiễn tại [tên xã/phường], có thể thấy việc nâng cao 
+ROLE body -> Tpl Body : 27 block(s)

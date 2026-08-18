@@ -1,0 +1,50 @@
+Abstract
+Abstract Title
+Author
+Bibliography
+Block Text
+Body Text
+Body Text Char
+Caption
+Captioned Figure
+Compact
+Date
+Default Paragraph Font
+Definition
+Definition Term
+Figure
+First Paragraph
+Footnote Block Text
+Footnote Reference
+Footnote Text
+Heading 1 Char
+Heading 2 Char
+Heading 3 Char
+Heading 4 Char
+Heading 5 Char
+Heading 6 Char
+Heading 7 Char
+Heading 8 Char
+Heading 9 Char
+Hyperlink
+Image Caption
+Normal
+Section Number
+Subtitle
+Subtitle Char
+TOC Heading
+Table
+Table Caption
+Title
+Title Char
+Verbatim Char
+heading 1
+heading 2
+heading 3
+heading 4
+heading 5
+heading 6
+heading 7
+heading 8
+heading 9
+total: 49 of 24 elements

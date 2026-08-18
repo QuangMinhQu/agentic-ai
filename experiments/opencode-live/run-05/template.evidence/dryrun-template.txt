@@ -1,0 +1,14 @@
+BLOCKS 37
+CLAIM title 25 Header GIỚI THIỆU
+ROLE title -> Tpl Title : 1 block(s)
+CLAIM section 28 Header Tầm quan trọng dữ liệu ảnh huấn luyện trong thị giác máy tín
+ROLE section -> Tpl Section : 1 block(s)
+CLAIM toc 36 Header TÀI LIỆU THAM KHẢO
+ROLE toc -> Tpl TOC : 1 block(s)
+CLAIM research 34 Header KẾT LUẬN
+ROLE research -> Tpl Research : 1 block(s)
+CLAIM content 26 Para Nội dung …
+CLAIM content 29 Para Nội dung...
+CLAIM content 33 Para Nội dung
+CLAIM content 35 Para Nội dung...
+ROLE content -> Tpl Content : 4 block(s)

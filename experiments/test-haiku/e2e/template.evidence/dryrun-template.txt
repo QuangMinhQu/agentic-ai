@@ -1,0 +1,113 @@
+BLOCKS 127
+CLAIM title 13 Header Mục lục
+ROLE title -> Tpl Title : 1 block(s)
+CLAIM titleEn 40 Header Tóm tắt
+ROLE titleEn -> Tpl Title En : 1 block(s) (optional)
+CLAIM author 3 Para Nguyễn Hồ Nhật Minh: 11247321@st.neu.edu.vn
+CLAIM author 5 Para Nguyễn Quang Minh: 11247324@st.neu.edu.vn
+CLAIM author 7 Para Nguyễn Thúy Quỳnh: 11247346@st.neu.edu.vn
+CLAIM author 9 Para Lê Đức Minh: 11247320@st.neu.edu.vn
+CLAIM author 11 Para TS. Nguyễn Trọng Nghĩa: nghiant@neu.edu.vn
+ROLE author -> Tpl Author : 5 block(s)
+CLAIM affiliation1 14 Para Tóm tắt [3](#tom-tăt)
+ROLE affiliation1 -> Tpl Affiliation : 1 block(s)
+CLAIM affiliation2 15 Para Abstract [3](#abstract)
+ROLE affiliation2 -> Tpl Affiliation : 1 block(s) (optional)
+CLAIM affiliation3 16 Para 1. Giới thiệu [3](#giới-thiệu)
+ROLE affiliation3 -> Tpl Affiliation : 1 block(s) (optional)
+CLAIM affiliation4 17 Para 2. Cơ sở lý thuyết [4](#cơ-sở-lý-thuyết)
+ROLE affiliation4 -> Tpl Affiliation : 1 block(s) (optional)
+CLAIM keywordsVi 42 Para Từ khoá: AI có khả năng diễn giải (XAI), Dấu hiệu sinh tồn, 
+ROLE keywordsVi -> Tpl Keywords : 1 block(s) (optional)
+CLAIM keywordsEn 47 Para Keywords: Acute Kidney Ịnjury, Explainable AI (XAI), Machine
+ROLE keywordsEn -> Tpl Keywords En : 1 block(s) (optional)
+ROLE figureCaption -> Tpl Figure Caption : 0 block(s) (optional)
+ROLE tableCaption -> Tpl Table Caption : 0 block(s) (optional)
+CLAIM reference 113 Para [1] Kidney Disease: Improving Global Outcomes (KDIGO) Acute 
+CLAIM reference 114 Para [2] Hoste, E. A., Kellum, J. A., Katz, N. M., Rosner, M. H.,
+CLAIM reference 115 Para [3] Rewa, O., & Bagshaw, S. M. (2014), Acute kidney injury-e
+CLAIM reference 116 Para [4] Topol, E. J. (2019), High-performance medicine: the conv
+CLAIM reference 117 Para [5] Koyner, J. L., Carey, K. A., Edelson, D. P., & Churpek, 
+CLAIM reference 118 Para [6] Tomasev, N., Glorot, X., Rae, J. W., Zielinski, M., Askh
+CLAIM reference 119 Para [7] Amann, J., Blasimme, A., Vayena, E., Frey, D., & Madai, 
+CLAIM reference 120 Para [8] Lundberg, S. M., & Lee, S. I. (2017), A unified approach
+CLAIM reference 121 Para [9] Lee H. C., Park Y., Yoon S. B., Yang S. M., Park D., Jun
+CLAIM reference 122 Para [10] Meersch M., Schmidt C., Hoffmeier A., Van Aken H., Wemp
+CLAIM reference 123 Para [11] Büttner, S., Stadler, A., Mayer, C., Patyna, S., Betz, 
+CLAIM reference 124 Para [12] Hobson C, Ozrazgat-Baslanti T, Kuxhausen A, Thottakkara
+CLAIM reference 125 Para [13]Hazem Koozi, Jonas Engström, Hans Friberg and Attila Fri
+ROLE reference -> Tpl Reference : 13 block(s)
+CLAIM body 1 Para AXKI: Hệ thống chấm điểm AI có thể giải thích được
+CLAIM body 2 Para để đánh giá rủi ro tổn thương thận cấp tính
+CLAIM body 4 Para Khoa Khoa học dữ liệu và Trí tuệ nhân tạo, Trường Công nghệ,
+CLAIM body 6 Para Khoa Khoa học dữ liệu và Trí tuệ nhân tạo, Trường Công nghệ,
+CLAIM body 8 Para Khoa Khoa học dữ liệu và Trí tuệ nhân tạo, Trường Công nghệ,
+CLAIM body 10 Para Khoa Khoa học dữ liệu và Trí tuệ nhân tạo, Trường Công nghệ,
+CLAIM body 12 Para Khoa Khoa học dữ liệu và Trí tuệ nhân tạo, Trường Công nghệ,
+CLAIM body 18 Para 2.1. Nghiên cứu các hướng tiếp cận trong dự đoán suy thận cấ
+CLAIM body 19 Para 2.2. Hệ thống AI có thể giải thích được (Explainable AI – XA
+CLAIM body 20 Para 2.3. Đề xuất mô hình AXKI [5](#đề-xuất-mô-hình-axki)
+CLAIM body 21 Para 3. Phương pháp nghiên cứu [5](#phương-pháp-nghiên-cứu)
+CLAIM body 22 Para 3.1. Thiết kế nghiên cứu [5](#thiết-kế-nghiên-cứu)
+CLAIM body 23 Para 3.2. Phương pháp chọn mẫu và dữ liệu đầu vào [5](#phương-phá
+CLAIM body 24 Para 3.3. Tiền xử lý dữ liệu [6](#tiền-xử-lý-dữ-liệu)
+CLAIM body 25 Para 3.4. Quy trình dự đoán [7](#quy-trình-dự-đoán)
+CLAIM body 26 Para 3.5. Quy trình lựa chọn với XAI [7](#quy-trình-lựa-chọn-với-
+CLAIM body 27 Para 3.6. Quy trình quyết định lâm sàng [7](#quy-trình-quyết-định
+CLAIM body 28 Para 3.7. Hướng tiếp cận trong tương lai [8](#hướng-tiếp-cận-tron
+CLAIM body 29 Para 4. Kết quả nghiên cứu [9](#kết-quả-nghiên-cứu)
+CLAIM body 30 Para 4.1. Môi trường thực nghiệm [9](#môi-trường-thực-nghiệm)
+CLAIM body 31 Para 4.2. Kết quả đánh giá mô hình [9](#kết-quả-đánh-giá-mô-hình)
+CLAIM body 32 Para 4.3. Phân tích tính giải thích được [10](#phân-tích-tính-giả
+CLAIM body 33 Para 4.3.1. Tham số quan trọng từ SHAP [10](#tham-số-quan-trọng-t
+CLAIM body 34 Para 4.3.2. Ví dụ dự đoán cá nhân [11](#ví-dụ-dự-đoán-cá-nhân)
+CLAIM body 35 Para 4.4. Kết quả và bàn luận [12](#kết-quả-và-bàn-luận)
+CLAIM body 36 Para 5. Kết luận và khuyến nghị [12](#kết-luận-và-khuyến-nghị)
+CLAIM body 37 Para Tài liệu tham khảo [13](#tài-liệu-tham-khảo)
+CLAIM body 38 Para Phụ lục 1 [14](#phụ-lục-1)
+CLAIM body 41 Para Suy thận cấp là biến chứng nặng và phổ biến sau phẫu thuật, 
+CLAIM body 43 Para AXKI: An explainable AI scoring system
+CLAIM body 44 Para to assess the risk of acute kidney injury
+CLAIM body 46 Para Acute Kidney Injury is a serious and popular postoperation c
+CLAIM body 49 Para Trong bối cảnh y học hiện đại, những tiến bộ vượt bậc về côn
+CLAIM body 50 Para Mặc dù nhu cầu chẩn đoán sớm là vô cùng cấp thiết, việc tiên
+CLAIM body 51 Para Trong nghiên cứu này, chúng tôi đề xuất khung mô hình AXKI -
+CLAIM body 54 Para Căn cứ theo những nghiên cứu đã được phát triển trước đó, nh
+CLAIM body 55 Para Tuy nhiên, một hạn chế đáng kể của các mô hình Học máy truyề
+CLAIM body 57 Para XAI (Explainable Artificial Intelligence) là một hướng nghiê
+CLAIM body 59 Para Dựa trên tổng hợp lý thuyết và các nghiên cứu trước, nhóm đề
+CLAIM body 62 Para 
+CLAIM body 63 Para Hình 1. Sơ đồ khái quát phương pháp AXKI: (0) Nhập vital sig
+CLAIM body 65 Para Trong nghiên cứu này, chúng tôi đề xuất AXKI, một framework 
+CLAIM body 67 Para Hệ thống AXKI sử dụng dữ liệu từ VitalDB [9], một bộ dữ liệu
+CLAIM body 69 Para Để phục vụ cho các mô hình Học máy hoạt động hiệu quả, bộ dữ
+CLAIM body 70 Para Cụ thể, mô hình Rừng ngẫu nhiên và XGB sử dụng kĩ thuật xử l
+CLAIM body 71 Para A diagram of a diagram AI-generated content may be incorrect
+CLAIM body 73 Para Trong nghiên cứu này, bốn mô hình Học máy được sử dụng bao g
+CLAIM body 74 Para Trở lại với bài toán, ở tập huấn luyện chiếm 80% bộ dữ liệu,
+CLAIM body 76 Para Trong quy trình lựa chọn với XAI, khung làm việc SHAP được s
+CLAIM body 78 Para Trong nghiên cứu này, chúng tôi đề xuất hệ thống AXKI với đầ
+CLAIM body 79 Para Việc kết hợp các mô hình Học máy và diễn giải AI theo cách n
+CLAIM body 81 Para 
+CLAIM body 82 Para Hình 3. Giao diện Hệ thống Hỗ trợ Quyết định AXKI. Hệ thống 
+CLAIM body 83 Para Hướng phát triển tiếp theo của hệ thống AXKI là tích hợp các
+CLAIM body 86 Para Nghiên cứu của chúng tôi được thực hiện dựa trên bộ dữ liệu 
+CLAIM body 88 Para Bảng 1. Kết quả đánh giá hiệu năng dự đoán của các mô hình
+CLAIM body 90 Para Mặc dù đã cân bằng hai lớp, tuy nhiên với Precision, chỉ số 
+CLAIM body 91 Para 
+CLAIM body 92 Para Hình 4. Đường cong ROC của các mô hình
+CLAIM body 95 Para Kết quả thu được sau khi đưa các mô hình Học máy vào SHAP là
+CLAIM body 97 Para 
+CLAIM body 98 Para Hình 5. Biểu đồ SHAP với những tham số quan trọng nhất
+CLAIM body 99 Para trong mô hình XGB
+CLAIM body 100 Para 
+CLAIM body 101 Para Hình 6. Biểu đồ SHAP với những tham số quan trọng
+CLAIM body 102 Para trong mô hình Hồi quy Logistic
+CLAIM body 104 Para Kết quả tiến hành thực nghiệm cho thấy mô hình XGB thể hiện 
+CLAIM body 105 Para Để đánh giá tiềm năng của mô hình AXKI trong bức tranh nghiê
+CLAIM body 106 Para Thứ hai, về tính khả thi và chi phí: Một hạn chế lớn của các
+CLAIM body 107 Para Cuối cùng, về tính tương tác lâm sàng: Khác biệt hoàn toàn v
+CLAIM body 109 Para Trong quá trình nghiên cứu đề tài, nhóm đã thực hiện được to
+CLAIM body 110 Para Kết quả cho thấy mô hình XGB đạt hiệu suất cao nhất với giá 
+CLAIM body 111 Para Trong thời gian tới, nhóm nghiên cứu dự kiến sẽ mở rộng quy 
+ROLE body -> Tpl Body : 73 block(s)

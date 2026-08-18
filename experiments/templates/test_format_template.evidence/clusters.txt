@@ -1,0 +1,65 @@
+#1  (2aa2)   11 paragraphs  [ALL IN TABLE CELLS -- data, not a role]
+     align=justify spaceBefore=6pt
+       | Trí tuệ nhân tạo (Artificial Intelligence)
+       | Mạng nơ ron nhân tạo (Artificial Neural Network)
+       | Cách mạng công nghiệp 4.0
+
+#2  (2875)   11 paragraphs  [body]
+     bold=True
+       | (empty)
+       | (empty)
+       | (empty)
+
+#3  (6f53)   11 paragraphs  [ALL IN TABLE CELLS -- data, not a role]
+     spaceBefore=6pt widowControl=False
+       | AI
+       | ANN
+       | CMCN 4.0
+
+#4  (29bc)    3 paragraphs  [body]
+     align=center bold=True widowControl=False
+       | MỤC LỤC
+       | DANH MỤC CÁC HÌNH VẼ
+
+#5  (16eb)    2 paragraphs  [body]
+     align=center bold=True
+       | BÁO CÁO CHUYÊN ĐỀ
+
+#6  (fcc3)    2 paragraphs  [body]
+     align=center widowControl=False
+       | (empty)
+       | (empty)
+
+#7  (ba0b)    2 paragraphs  [body]
+     lineRule=auto align=justify spaceBefore=4pt firstLineIndent=28.35pt widowControl=False lineSpacing=1.5x
+       | Nội dung...
+
+#8  (96cd)    2 paragraphs  [body]
+     widowControl=False
+       | (empty)
+       | (empty)
+
+#9  (2f85)    1 paragraphs  [body]
+     align=center size=13pt widowControl=False
+       | (empty)
+
+#10 (b321)    1 paragraphs  [body]
+     align=center spaceBefore=6pt bold=True widowControl=False
+       | DANH MỤC CÁC KÝ HIỆU, CHỮ VIẾT TẮT
+
+#11 (abd6)    1 paragraphs  [body]
+     align=justify spaceBefore=4.5pt widowControl=False
+       | (empty)
+
+#12 (bfea)    1 paragraphs  [body]
+     align=right spaceBefore=6pt widowControl=False
+       | Trang
+
+#13 (5a6d)    1 paragraphs  [body]
+     align=right widowControl=False
+       | Trang
+
+#14 (6ff6)    1 paragraphs  [body]
+     lineRule=auto align=center bold=True size=15pt size.cs=15pt lineSpacing=1.5x
+       | NGHIÊN CỨU VÀ ĐÁNH GIÁ PHƯƠNG PHÁP SINH DỮ LIỆU HUẤN LUYỆN S…
+

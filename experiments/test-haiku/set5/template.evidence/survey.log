@@ -1,0 +1,92 @@
+SURVEY tpl=/home/minhquang/research/agentic-ai/format_template.docx evidence=/home/minhquang/research/agentic-ai/format_template.evidence
+SURVEY defines 19 style(s), body uses 1, declared/ holds 1
+OUTLINE File: format_template.docx | 30 paragraphs | 1 tables | 1 images
+Header: "2"
+Footer: "[PAGE]"
+
+  ├── [1] "ĐẢNG CỘNG SẢN VIỆT NAM" (Normal)
+    ├── [11] "1. Khái quát vấn đề cụ thể, cấp thiết của địa phương" (Normal)
+    ├── [13] "2. Thực trạng, khó khăn, vướng mắc và nguyên nhân" (Normal)
+    ├── [15] "3. Kiến nghị, đề xuất đối với Ban Thường vụ Thành ủy" (Normal)
+VOCAB  legal font vocabulary, measured from the template: Times New Roman
+VOCAB  POISONED: 0 style(s)
+VOCAB  full table -> /home/minhquang/research/agentic-ai/format_template.evidence/vocab-audit.txt (step 7 pastes it into the contract)
+VERDICT TRUTHFUL+ROLES   truthful=True  map_required=True (23 paragraphs on Normal carry real text)
+VERDICT per-style report -> /home/minhquang/research/agentic-ai/format_template.evidence/verdict-report.txt
+LENSB  custom-style(s) pandoc can see: TableGrid×1
+LENSB  no heading/toc/custom-style count changed; the rest of /home/minhquang/research/agentic-ai/format_template.evidence/census.diff is pandoc renaming body text and dropping empty paragraphs, which lens B always does
+ROLLUP 4 propert(ies) measured on the runs, not on the paragraph: bold=1 para, font.cs=1 para, font.ea=1 para, size=1 para
+ROLES  83 field(s) measured from the schema, 46 paragraph(s)
+#1  (9e42)    8 paragraphs  [body]
+     lineRule=exact align=justify spaceAfter=0pt bold=True size=14pt font.cs=Times New Roman font.ea=Times New Roman font.latin=Times New Roman bold.cs=True size.cs=14pt firstLineIndent=36pt contextualSpacing=True lineSpacing=17pt
+       | Họ và tên: .................................................…
+       | Chức vụ: ...................................................…
+       | Đơn vị công tác: ...........................................…
+
+#2  (b2d9)    7 paragraphs  [body]
+     lineRule=exact align=justify spaceAfter=0pt size=14pt font.cs=Times New Roman font.ea=Times New Roman font.latin=Times New Roman size.cs=14pt firstLineIndent=36pt contextualSpacing=True lineSpacing=17pt
+       | Nội dung kiến nghị, đề xuất có thể tập trung vào một hoặc mộ…
+       | - Hoàn thiện cơ chế lãnh đạo, chỉ đạo, phối hợp trong vận hà…
+       | - Nâng cao năng lực quản trị toàn diện, kiến tạo phát triển …
+
+#3  (bf82)    5 paragraphs  [ALL IN TABLE CELLS -- data, not a role]
+     align=center size=14pt font.cs=Times New Roman font.ea=Times New Roman font.latin=Times New Roman size.cs=14pt
+       | (Ký, ghi rõ họ tên)
+       | (empty)
+       | (empty)
+
+#4  (0f34)    4 paragraphs  [body]
+     lineRule=auto spaceAfter=0pt lineSpacing=1x
+       | (empty)
+       | (empty)
+       | (empty)
+
+#5  (6cea)    3 paragraphs  [body]
+     lineRule=exact align=justify spaceAfter=0pt size=14pt font.cs=Times New Roman font.ea=Times New Roman font.latin=Times New Roman size.cs=14pt contextualSpacing=True lineSpacing=17pt
+       | Nêu ngắn gọn vấn đề, tình huống hoặc nội dung cấp thiết đang…
+       | Đánh giá ngắn gọn tình hình thực hiện tại địa phương; nêu rõ…
+       | Đề xuất một hoặc một số giải pháp cụ thể, cấp thiết, có tính…
+
+#6  (c495)    2 paragraphs  [ALL IN TABLE CELLS -- data, not a role]
+     align=center bold=True size=14pt font.cs=Times New Roman font.ea=Times New Roman font.latin=Times New Roman size.cs=14pt
+       | Người viết bài thu hoạch
+       | Nguyễn Văn A
+
+#7  (4c86)    2 paragraphs  [body]
+     lineRule=auto align=justify spaceAfter=0pt size=14pt font.cs=Times New Roman font.ea=Times New Roman font.latin=Times New Roman size.cs=14pt firstLineIndent=36pt contextualSpacing=True lineSpacing=1.2x
+       | - Bài thu hoạch của học viên đặt tên file bài thu hoạch theo…
+
+#8  (dd21)    2 paragraphs  [body]
+     lineRule=auto align=justify spaceAfter=0pt size=14pt font.cs=Times New Roman font.ea=Times New Roman font.latin=Times New Roman size.cs=14pt firstLineIndent=36pt lineSpacing=1x
+       | (empty)
+       | (empty)
+
+#9  (3f07)    1 paragraphs  [ALL IN TABLE CELLS -- data, not a role]
+     align=justify size=14pt font.cs=Times New Roman font.ea=Times New Roman font.latin=Times New Roman size.cs=14pt
+       | (empty)
+
+#10 (f794)    1 paragraphs  [body]
+     lineRule=auto align=center spaceAfter=0pt bold=True size=14pt font.cs=Times New Roman font.ea=Times New Roman font.latin=Times New Roman bold.cs=True size.cs=14pt firstLineIndent=36pt lineSpacing=1x
+       | đối với đội ngũ cán bộ cơ sở
+
+#11 (20f6)    1 paragraphs  [body]
+     lineRule=auto align=center spaceAfter=0pt bold=True size=14pt font.cs=Times New Roman font.ea=Times New Roman lineSpacing=1x
+       | (empty)
+
+#12 (c102)    1 paragraphs  [body]
+     lineRule=auto align=center spaceAfter=0pt bold=True size=15pt font.cs=Times New Roman font.ea=Times New Roman font.latin=Times New Roman bold.cs=True size.cs=14pt lineSpacing=1x
+       | ĐẢNG CỘNG SẢN VIỆT NAM
+
+#14 (08d6)    1 paragraphs  [body]
+     lineRule=auto align=justify spaceAfter=0pt bold=True size=14pt font.cs=Times New Roman font.ea=Times New Roman font.latin=Times New Roman bold.cs=True size.cs=14pt firstLineIndent=36pt contextualSpacing=True lineSpacing=1.2x
+       | Yêu cầu chung: 
+
+#16 (0436)    1 paragraphs  [body]
+     lineRule=auto align=justify spaceBefore=4pt spaceAfter=4pt size=14pt font.cs=Times New Roman font.ea=Times New Roman font.latin=Times New Roman size.cs=14pt firstLineIndent=34pt lineSpacing=1x
+       | - Bài thu hoạch trình bày khoảng 01-02 trang A4; gắn với nội…
+SURVEY OK steps 1, 1b, 2, 3 and 4 all measured into /home/minhquang/research/agentic-ai/format_template.evidence
+NEXT   step 5 is yours and it is the only file you write by hand: name the clusters above in /home/minhquang/research/agentic-ai/format_template.evidence/pick.json. Read references/role-map.md first -- its three rules (never a font, never the template's own sample text, Lua patterns not regex) are enforced by step 6, which REJECTS rather than warns.
+       Every cluster sample printed above is the TEMPLATE's own text. A selector copied from one is REJECTED at step 6 unless a content .md answers it too, because one corpus cannot tell a landmark from a copied string. With no content .md in the task, key on structural shape -- block type, level, index, section, after -- not on words.
+       Everything step 5 needs is above: each cluster's number, its property record and its sample text. Do not re-derive it with awk, grep or officecli.
+       Then run step 6 (add --content <content.md> if the task has one):
+       python3 /home/minhquang/research/agentic-ai/.claude/skills/analyzing-docx-template/scripts/compile_map.py --tpl /home/minhquang/research/agentic-ai/format_template.docx

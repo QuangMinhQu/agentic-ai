@@ -1,0 +1,45 @@
+{
+  "note": "Vietnamese thesis/report template. Chapter headings truthfully use the named heading 1/2/3 styles (verdict: truthful), so they resolve through the build's default style map with no role needed. The chapter body text -- justified, 1.5x line spacing, 1cm first-line indent, 4pt space-before -- sits on Normal as direct formatting (cluster #7), so it needs a role or every paragraph flattens to plain Normal. Everything else the survey clustered is cover-page / TOC / list-of-figures / list-of-abbreviations furniture that this content.md, a set of chapter sections only, has no counterpart for.",
+  "roles": [
+    {
+      "id": "body",
+      "style": "Tpl Body",
+      "cluster": 7,
+      "match": {
+        "block": "Para"
+      },
+      "why": "cluster #7 (fp ba0b), 2 paragraphs: lineRule=auto align=justify spaceBefore=4pt firstLineIndent=28.35pt widowControl=False lineSpacing=1.5x -- direct formatting on Normal that carries this template's actual chapter-prose look (justified, 1.5x spacing, 1cm first-line indent). No pattern/section/index, so it is the sole fallback role and takes every Para block the (auto-resolved) heading styles do not claim -- which is all of this content's body prose, including the reference-list paragraphs under TÀI LIỆU THAM KHẢO, since the template defines no separate reference style",
+      "fingerprint": "ba0b"
+    }
+  ],
+  "skipped": [
+    {
+      "clusters": [1, 3],
+      "why": "ALL IN TABLE CELLS -- the abbreviation table's own cell data (cluster #1: full terms, cluster #3: acronyms like AI/ANN/CMCN 4.0). That is the template's data, not typography, and content.md carries no abbreviations table for the build to populate"
+    },
+    {
+      "clusters": [2, 6, 8, 9, 11],
+      "why": "empty paragraphs (spacers between front-matter blocks: cover page, list headings, abbreviation table). Spacing belongs in spaceBefore/spaceAfter on a real role, not in an empty-paragraph cluster; these carry no text and no role"
+    },
+    {
+      "cluster": 4,
+      "why": "'MỤC LỤC' / 'DANH MỤC CÁC HÌNH VẼ' -- the template's own front-matter section headings for the table of contents and the list of figures, which Word manages as fields. content.md supplies chapter body only, no TOC or list of figures for the build to generate"
+    },
+    {
+      "cluster": 5,
+      "why": "'BÁO CÁO CHUYÊN ĐỀ' -- cover-page subtitle furniture. content.md has no cover page"
+    },
+    {
+      "cluster": 10,
+      "why": "'DANH MỤC CÁC KÝ HIỆU, CHỮ VIẾT TẮT' -- the front-matter heading for the list of abbreviations. content.md has no abbreviations list"
+    },
+    {
+      "clusters": [12, 13],
+      "why": "'Trang' -- the page-number column header repeated in the TOC/list-of-figures front-matter tables. Word furniture, not content typography"
+    },
+    {
+      "cluster": 14,
+      "why": "the cover-page document title (15pt bold centred). content.md opens directly with its first level-1 chapter heading ('# CƠ SỞ LÝ THUYẾT'), not a title line -- a title role keyed on the first Header/level 1 would misclaim that real chapter heading, which must stay a heading 1 (already truthful and auto-resolved), not become a cover title"
+    }
+  ]
+}

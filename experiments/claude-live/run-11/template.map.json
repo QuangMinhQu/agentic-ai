@@ -1,0 +1,68 @@
+{
+  "template": "template.docx",
+  "generated": "2026-08-16",
+  "verdict": "TRUTHFUL+ROLES",
+  "definitions_truthful": true,
+  "map_required": true,
+  "note": "TODO: one sentence on where this template keeps its look.",
+  "styles": [
+    {
+      "id": "MainTitle",
+      "name": "MainTitle",
+      "basedOn": "Normal",
+      "align": "center",
+      "bold": true,
+      "size": "15pt",
+      "measured": "cluster #9, 1 paragraphs: lineRule=auto align=center bold=True size=15pt size.cs=15pt lineSpacing=1.5x"
+    },
+    {
+      "id": "Body",
+      "name": "Body",
+      "basedOn": "Normal",
+      "align": "justify",
+      "spaceBefore": "4pt",
+      "firstLineIndent": "28.35pt",
+      "measured": "cluster #8, 2 paragraphs: lineRule=auto align=justify spaceBefore=4pt firstLineIndent=28.35pt widowControl=False lineSpacing=1.5x"
+    }
+  ],
+  "roles": [
+    {
+      "id": "main_title",
+      "style": "MainTitle",
+      "match": {
+        "block": "Para",
+        "index": 1
+      },
+      "why": "cluster #9: first body paragraph, 15pt bold centered - document title"
+    },
+    {
+      "id": "body",
+      "style": "Body",
+      "match": {
+        "block": "Para"
+      },
+      "why": "cluster #8: body paragraphs with indent and 1.5x spacing (fallback for all remaining)"
+    }
+  ],
+  "compiled": {
+    "tool": "map-compiler v3",
+    "at": "2026-08-16",
+    "tool_sha": "37d7caef1ff75bf4",
+    "inputs_sha": "bab9c54f61d9913c",
+    "body_sha": "1af618834e4562b4",
+    "geom": [
+      "size",
+      "align",
+      "indent",
+      "spaceBefore",
+      "spaceAfter",
+      "hangingIndent",
+      "firstLineIndent",
+      "rightIndent"
+    ],
+    "bool": [
+      "bold",
+      "italic"
+    ]
+  }
+}

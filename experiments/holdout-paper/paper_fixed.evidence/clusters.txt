@@ -1,0 +1,211 @@
+#1  (7077)    5 paragraphs  [body]
+     lineRule=auto align=left spaceBefore=0pt spaceAfter=0pt direction=ltr firstLineIndent=0pt rightIndent=0pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=1x indent=0pt
+       | (empty)
+       | (empty)
+       | (empty)
+
+#2  (e9b2)    4 paragraphs  [body]
+     lineRule=auto align=left spaceBefore=10.5pt spaceAfter=0pt bold=False italic=False size=10pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=10pt firstLineIndent=0pt rightIndent=0pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=1x indent=44.75pt
+       | The experiments were conducted using the following setup:
+       | We evaluated our approach on the following datasets...
+       | Table 1 presents a comparison of different methods.
+
+#3  (4260)    3 paragraphs  [body]
+     lineRule=auto align=left spaceBefore=0.1pt spaceAfter=0pt bold=False italic=False size=10pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=10pt rightIndent=0pt hangingIndent=10.65pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False tabs=System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Object]] pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=1x indent=61.6pt
+       | Software and libraries used
+       | Parameter settings
+       | Evaluation metrics
+
+#4  (803a)    3 paragraphs  [ALL IN TABLE CELLS -- data, not a role]
+     lineRule=auto align=left spaceBefore=0pt spaceAfter=0pt bold=False italic=False size=9pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=9pt firstLineIndent=0pt rightIndent=0pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=0.7792x indent=1.3pt
+       | Baseline
+       | 0.XX
+       | 0.XX
+
+#5  (82e5)    3 paragraphs  [ALL IN TABLE CELLS -- data, not a role]
+     lineRule=auto align=left spaceBefore=0pt spaceAfter=0pt bold=False italic=False size=9pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=9pt firstLineIndent=0pt rightIndent=0pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=0.8208x indent=1.3pt
+       | Method
+       | Metric 1
+       | Metric 2
+
+#6  (eb26)    3 paragraphs  [ALL IN TABLE CELLS -- data, not a role]
+     lineRule=auto align=left spaceBefore=0pt spaceAfter=0pt bold=False italic=False size=9pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=9pt firstLineIndent=0pt rightIndent=0pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=0.8292x indent=1.3pt
+       | Method A
+       | 0.XX
+       | 0.XX
+
+#7  (28ad)    3 paragraphs  [ALL IN TABLE CELLS -- data, not a role]
+     lineRule=auto align=left spaceBefore=0pt spaceAfter=0pt bold=False italic=False size=9pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=9pt firstLineIndent=0pt rightIndent=0pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=0.8708x indent=1.3pt
+       | Proposed
+       | 0.XX
+       | 0.XX
+
+#8  (eaa4)    3 paragraphs  [body]
+     lineRule=auto align=left spaceBefore=8.05pt spaceAfter=0pt direction=ltr firstLineIndent=0pt rightIndent=0pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=1x indent=0pt
+       | (empty)
+       | (empty)
+       | (empty)
+
+#9  (3582)    2 paragraphs  [body]
+     lineRule=auto align=justify spaceBefore=13.9pt spaceAfter=0pt bold=False italic=False size=10pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=10pt firstLineIndent=0pt rightIndent=41.2pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=0.9583x indent=44.75pt
+       | This section reviews relevant previous work in the field. It…
+       | This section describes the methodology, approach, or algorit…
+
+#10 (a428)    2 paragraphs  [body]
+     lineRule=auto align=left spaceBefore=7.7pt spaceAfter=0pt direction=ltr firstLineIndent=0pt rightIndent=0pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=1x indent=0pt
+       | (empty)
+       | (empty)
+
+#11 (b8f5)    2 paragraphs  [body]
+     lineRule=auto align=left spaceBefore=9.15pt spaceAfter=0pt bold=False italic=False size=10pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=10pt firstLineIndent=0pt rightIndent=0pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=1x indent=44.75pt
+       | Our approach consists of the following steps:
+       | The proposed algorithm can be summarized as follows:
+
+#12 (8fdc)    1 paragraphs  [body]
+     lineRule=auto align=center spaceBefore=0pt bold=True size=9pt direction=ltr bold.cs=True size.cs=9pt firstLineIndent=0pt rightIndent=0.5pt indent=3.85pt
+       | Fig. 1. Overview of the proposed method architecture and wor…
+
+#13 (f2dc)    1 paragraphs  [body]
+     lineRule=auto align=center spaceBefore=0pt bold=True size=9pt direction=ltr bold.cs=True size.cs=9pt firstLineIndent=0pt rightIndent=0.5pt indent=3.8pt
+       | Table 1. Comparison of different approaches.
+
+#14 (0cf5)    1 paragraphs  [body]
+     lineRule=auto align=center spaceBefore=0pt size=10pt direction=ltr size.cs=10pt firstLineIndent=0pt rightIndent=0.5pt indent=3.35pt
+       | First Author1[20201234], Second Author1[20205678], and Third…
+
+#15 (2faa)    1 paragraphs  [body]
+     lineRule=auto align=center spaceBefore=10.05pt spaceAfter=0pt bold=False italic=False size=10pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=10pt firstLineIndent=0pt rightIndent=3.85pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=1x indent=3.35pt
+       | Despite the progress made, several limitations remain in exi…
+
+#16 (0b76)    1 paragraphs  [body]
+     lineRule=auto align=center spaceBefore=9.7pt size=9pt direction=ltr size.cs=9pt firstLineIndent=0.05pt rightIndent=105.4pt lineSpacing=0.9667x indent=108.9pt
+       | Faculty of Data Science and Artificial Intelligence, College…
+
+#17 (da75)    1 paragraphs  [body]
+     lineRule=auto align=justify spaceBefore=0.05pt spaceAfter=0pt bold=False italic=False size=9pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=9pt rightIndent=41.15pt hangingIndent=12.15pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False tabs=System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Object]] pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=0.9792x indent=56.9pt
+       | Author, F., Author, S.: Title of a proceedings paper. In: Ed…
+
+#18 (cd36)    1 paragraphs  [body]
+     lineRule=auto align=justify spaceBefore=0.1pt spaceAfter=0pt bold=False italic=False size=10pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=10pt firstLineIndent=14.9pt rightIndent=41.25pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=0.9583x indent=44.75pt
+       | For citations of references, we prefer the use of square bra…
+
+#19 (ac8a)    1 paragraphs  [body]
+     lineRule=auto align=justify spaceBefore=0.2pt spaceAfter=0pt bold=False italic=False size=10pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=10pt firstLineIndent=0pt rightIndent=0pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=1x indent=59.7pt
+       | Subsequent paragraphs, however, are indented.
+
+#20 (0b54)    1 paragraphs  [body]
+     lineRule=auto align=justify spaceBefore=0.55pt spaceAfter=0pt bold=False italic=False size=10pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=10pt firstLineIndent=14.9pt rightIndent=41.2pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=0.9583x indent=44.75pt
+       | Please note that the first paragraph of a section or subsect…
+
+#21 (752c)    1 paragraphs  [body]
+     lineRule=auto align=justify spaceBefore=0pt bold=True size=10pt direction=ltr bold.cs=True size.cs=10pt firstLineIndent=0pt rightIndent=41.3pt lineSpacing=0.9875x indent=44.75pt
+       | Theorem 1. This is a sample theorem. The run-in heading is s…
+
+#22 (81c1)    1 paragraphs  [body]
+     lineRule=auto align=justify spaceBefore=0pt size=9pt direction=ltr size.cs=9pt firstLineIndent=0pt rightIndent=0pt lineSpacing=0.9125x indent=56.9pt
+       | pp. 1–2. Publisher Name, Location (2010)
+
+#23 (d93a)    1 paragraphs  [body]
+     lineRule=auto align=justify spaceBefore=0pt spaceAfter=0pt bold=False italic=False size=9pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=9pt rightIndent=0pt hangingIndent=12.1pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False tabs=System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Object]] pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=0.9125x indent=56.85pt
+       | Author, F.: Article title. Journal Name 2(5), 99–110 (2016)
+
+#24 (4fae)    1 paragraphs  [body]
+     lineRule=auto align=justify spaceBefore=0pt spaceAfter=0pt bold=False italic=False size=9pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=9pt rightIndent=41.1pt hangingIndent=12.15pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False tabs=System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Object]] pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=0.9792x indent=56.9pt
+       | Author, F., Author, S., Author, T.: Book title. Publisher Na…
+
+#25 (26d1)    1 paragraphs  [body]
+     lineRule=auto align=justify spaceBefore=0pt spaceAfter=0pt bold=False italic=False size=9pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=9pt rightIndent=41.2pt hangingIndent=12.15pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False tabs=System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Object]] pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=0.9792x indent=56.9pt
+       | LNCS Homepage: Lncs homepage. http://www.springer.com/lncs, …
+
+#26 (9ce2)    1 paragraphs  [body]
+     lineRule=auto align=justify spaceBefore=10.4pt spaceAfter=0pt bold=False italic=False size=10pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=10pt firstLineIndent=0pt rightIndent=41.2pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=0.9583x indent=44.75pt
+       | Previous research in this area has addressed various aspects…
+
+#27 (a5f6)    1 paragraphs  [body]
+     lineRule=auto align=justify spaceBefore=11.1pt spaceAfter=0pt bold=False italic=False size=9pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=9pt rightIndent=0pt hangingIndent=12.1pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False tabs=System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Object]] pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=0.9208x indent=56.85pt
+       | Author, A.B.: Contribution title. In: 9th International Proc…
+
+#28 (d892)    1 paragraphs  [body]
+     lineRule=auto align=justify spaceBefore=11.25pt spaceAfter=0pt bold=False italic=True size=10pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=True size.cs=10pt firstLineIndent=0pt rightIndent=41.3pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=0.9583x indent=44.75pt
+       | Proof. Proofs, examples, and remarks have the initial word i…
+
+#29 (469c)    1 paragraphs  [body]
+     lineRule=auto align=justify spaceBefore=11.5pt spaceAfter=0pt bold=False italic=False size=10pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=10pt firstLineIndent=0pt rightIndent=41.15pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=0.9583x indent=44.75pt
+       | This section summarizes the main contributions of the paper,…
+
+#30 (f9df)    1 paragraphs  [body]
+     lineRule=auto align=justify spaceBefore=11.5pt spaceAfter=0pt bold=False italic=False size=10pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=10pt firstLineIndent=0pt rightIndent=41.25pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=0.9583x indent=44.75pt
+       | This section discusses the implications of the results, thei…
+
+#31 (a68b)    1 paragraphs  [body]
+     lineRule=auto align=justify spaceBefore=13.9pt spaceAfter=0pt bold=False italic=False size=10pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=10pt firstLineIndent=0pt rightIndent=41.15pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=0.9583x indent=44.75pt
+       | This section introduces the research topic, provides necessa…
+
+#32 (8c93)    1 paragraphs  [body]
+     lineRule=auto align=justify spaceBefore=14.35pt spaceAfter=0pt bold=False italic=False size=10pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=10pt firstLineIndent=0pt rightIndent=41.2pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=0.9583x indent=44.75pt
+       | This section presents the experimental setup, datasets used,…
+
+#33 (f7ea)    1 paragraphs  [body]
+     lineRule=auto align=justify spaceBefore=4.25pt size=9pt direction=ltr size.cs=9pt firstLineIndent=0pt rightIndent=0pt tabs=System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Object]] indent=44.75pt
+       | 4\tF. Author et al.
+
+#37 (d0bc)    1 paragraphs  [body]
+     lineRule=auto align=left spaceBefore=0pt bold=True size=9pt direction=ltr bold.cs=True size.cs=9pt firstLineIndent=0pt rightIndent=0pt indent=73.1pt
+       | Keywords: First keyword · Second keyword · Another keyword.
+
+#38 (48eb)    1 paragraphs  [body]
+     lineRule=auto align=left spaceBefore=0pt bold=True size=9pt direction=ltr bold.cs=True size.cs=9pt firstLineIndent=0pt rightIndent=0pt lineSpacing=0.9167x indent=59.7pt
+       | Third Author: Validation, Resources, Writing - review & edit…
+
+#39 (514b)    1 paragraphs  [body]
+     lineRule=auto align=left spaceBefore=0pt bold=True size=9pt direction=ltr bold.cs=True size.cs=9pt firstLineIndent=0pt rightIndent=58.85pt lineSpacing=0.9792x indent=73.1pt
+       | Abstract. The abstract should briefly summarize the contents…
+
+#40 (82c0)    1 paragraphs  [body]
+     lineRule=auto align=left spaceBefore=0pt bold=True size=9pt direction=ltr bold.cs=True size.cs=9pt firstLineIndent=14.9pt rightIndent=23pt lineSpacing=0.9792x indent=44.75pt
+       | Second Author: Methodology, Formal analysis, Investigation, …
+
+#41 (2c6c)    1 paragraphs  [body]
+     lineRule=auto align=left spaceBefore=0pt spaceAfter=0pt bold=False italic=False size=10pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=10pt rightIndent=0pt hangingIndent=12.65pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False tabs=System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Object]] pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=1.0208x indent=61.6pt
+       | Second step description
+
+#42 (3f94)    1 paragraphs  [body]
+     lineRule=auto align=left spaceBefore=0pt spaceAfter=0pt bold=False italic=False size=10pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=10pt rightIndent=0pt hangingIndent=12.65pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False tabs=System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Object]] pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=1.0292x indent=61.6pt
+       | Third step description
+
+#45 (b6ea)    1 paragraphs  [body]
+     lineRule=auto align=left spaceBefore=11.8pt bold=True size=9pt direction=ltr bold.cs=True size.cs=9pt firstLineIndent=0pt rightIndent=23pt lineSpacing=0.9792x indent=44.75pt
+       | Author Contributions First Author: Conceptualization, Method…
+
+#51 (49d9)    1 paragraphs  [body]
+     lineRule=auto align=left spaceBefore=4.25pt size=9pt direction=ltr size.cs=9pt firstLineIndent=0pt rightIndent=0pt tabs=System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Object]] indent=311.3pt
+       | Paper Title\t3
+
+#52 (de6f)    1 paragraphs  [body]
+     lineRule=auto align=left spaceBefore=4.25pt size=9pt direction=ltr size.cs=9pt firstLineIndent=0pt rightIndent=0pt tabs=System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Object]] indent=44.75pt
+       | 2\tF. Author et al.
+
+#62 (1e3f)    1 paragraphs  [body]
+     lineRule=auto align=left spaceBefore=8.7pt italic=True size=10pt direction=ltr font.cs=Bookman Old Style font.ea=Bookman Old Style font.latin=Bookman Old Style italic.cs=True size.cs=10pt firstLineIndent=0pt rightIndent=0pt tabs=System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Object]] indent=196.9pt
+       | x + y = z\t(1)
+
+#63 (cfbb)    1 paragraphs  [body]
+     lineRule=auto align=left spaceBefore=8.7pt spaceAfter=0pt bold=False italic=False size=10pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=10pt rightIndent=0pt hangingIndent=12.65pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False tabs=System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Object]] pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=1.0292x indent=61.6pt
+       | First step description
+
+#64 (9ace)    1 paragraphs  [body]
+     lineRule=auto align=left spaceBefore=8.8pt spaceAfter=0pt bold=False italic=False size=10pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=10pt firstLineIndent=14.9pt rightIndent=23pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=0.9583x indent=44.75pt
+       | Figure 1 illustrates the overall architecture and workflow o…
+
+#65 (838e)    1 paragraphs  [body]
+     lineRule=auto align=left spaceBefore=9.25pt spaceAfter=0pt bold=False italic=False size=10pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=10pt firstLineIndent=0pt rightIndent=58.85pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=0.9875x indent=44.75pt
+       | The problem can be formally stated as follows. Let X represe…
+
+#67 (cfa3)    1 paragraphs  [body]
+     lineRule=auto align=left spaceBefore=9.75pt spaceAfter=0pt bold=False italic=False size=10pt color=#000000 underline=none strike=True smallcaps=False direction=ltr font.cs=Book Antiqua font.ea=Book Antiqua font.latin=Book Antiqua bold.cs=False italic.cs=False size.cs=10pt rightIndent=0pt hangingIndent=10.65pt keepNext=False keepLines=False pageBreakBefore=False widowControl=False tabs=System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Object]] pbdr.top=nil pbdr.bottom=nil pbdr.left=nil pbdr.right=nil pbdr.between=nil lineSpacing=1x indent=61.6pt
+       | Hardware specifications
+
+#68 (5281)    1 paragraphs  [body]
+     lineRule=auto firstLineIndent=0pt rightIndent=0pt tabs=System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Object]] lineSpacing=1x indent=45.1pt
+       | \t
+
