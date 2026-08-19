@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Create per-build semantic bindings; template-specific selectors stay in instance data."""
+"""Create per-build semantic bindings; template-specific selectors stay in instance data.
+
+A binding is only verified by an explicit per-block review decision. A blanket confirmation is
+recorded as such so the compiler can refuse it in strict delivery.
+"""
 
 from __future__ import annotations
 
@@ -7,7 +11,7 @@ import argparse
 import re
 from pathlib import Path
 
-from common import FidelityError, load_json, sha256, write_json
+from common import FidelityError, load_json, write_json
 
 LUA = {
     "d": r"\d", "D": r"\D", "s": r"\s", "S": r"\S", "a": "[A-Za-z]",
@@ -62,7 +66,116 @@ def candidate(block: dict, match: dict, after_order: int) -> bool:
     return True
 
 
-def bind(blocks_doc: dict, profile: dict, role_map: dict | None, confirmed: bool) -> dict:
+def review_index(review: dict | None) -> dict[str, dict]:
+    if not review:
+        return {}
+    decisions = {}
+    for decision in review.get("decisions", []):
+        block_id = decision.get("blockId")
+        if block_id in decisions:
+            raise FidelityError(f"review decides {block_id} twice")
+        decisions[block_id] = decision
+    return decisions
+
+
+def apply_review(binding: dict, decisions: dict[str, dict], confirmed: bool,
+                 issues: list[dict]) -> dict:
+    """A claim is verified because a reviewer said so about that block, never in bulk."""
+    if binding["state"] != "bound":
+        return binding
+    decision = decisions.get(binding["blockId"])
+    if decision is None:
+        binding["verified"] = bool(confirmed)
+        binding["verification"] = "blanket-confirmed" if confirmed else "candidate-only"
+        if not confirmed:
+            issues.append({"type": "unreviewed-binding", "blockId": binding["blockId"]})
+        return binding
+    if decision.get("decision") == "rejected":
+        binding.update({"state": "unsupported", "verified": False,
+                        "verification": "explicit-refusal",
+                        "reason": decision.get("basis", "reviewer rejected the claim")})
+        return binding
+    if decision.get("decision") != "approved":
+        raise FidelityError(f"review decision for {binding['blockId']} is neither "
+                            f"approved nor rejected: {decision.get('decision')!r}")
+    for key in ("role", "recipe"):
+        if decision.get(key):
+            binding[key] = decision[key]
+    binding.update({"verified": True, "verification": "reviewed",
+                    "reviewBasis": decision.get("basis", "")})
+    if not binding.get("reviewBasis"):
+        issues.append({"type": "review-without-basis", "blockId": binding["blockId"]})
+    return binding
+
+
+def bind_sequence(blocks_doc: dict, profile: dict, sequence_doc: dict,
+                  decisions: dict[str, dict], confirmed: bool) -> dict:
+    """Bind a template's own extracted content: order, roles and formatting come from the
+    measured sequence, never from another manuscript's selectors."""
+    blocks = blocks_doc["blocks"]
+    issues: list[dict] = []
+    content_items = [item for item in sequence_doc["sequence"] if item["kind"] == "content"]
+    if len(content_items) != len(blocks):
+        issues.append({"type": "sequence-block-count-mismatch",
+                       "sequence": len(content_items), "blocks": len(blocks)})
+    bindings: list[dict] = []
+    sequence: list[dict] = []
+    paired = dict(zip((item["blockIndex"] for item in content_items), blocks))
+    for item in sequence_doc["sequence"]:
+        if item["kind"] != "content":
+            sequence.append({key: item[key] for key in item
+                             if key in {"kind", "sourceOrdinal", "sourcePath", "blockKind",
+                                        "startOrdinal", "endOrdinal", "elements", "breaks",
+                                        "instructions", "bookmarkTargets", "reason", "write",
+                                        "bookmarks"}})
+            continue
+        block = paired.get(item["blockIndex"])
+        if block is None:
+            issues.append({"type": "sequence-block-missing", "blockIndex": item["blockIndex"]})
+            continue
+        if block["kind"] != item["blockKind"]:
+            issues.append({"type": "sequence-kind-mismatch", "blockId": block["id"],
+                           "want": item["blockKind"], "have": block["kind"]})
+        if block["plainText"][:80] != item["plainText"][:80]:
+            issues.append({"type": "sequence-text-mismatch", "blockId": block["id"],
+                           "sourcePath": item.get("sourcePath"),
+                           "want": item["plainText"][:80], "have": block["plainText"][:80]})
+        proposed = item.get("proposal", {}).get("proposed") or {}
+        binding = {
+            "blockId": block["id"], "kind": block["kind"], "role": proposed.get("role"),
+            "recipe": proposed.get("recipe"), "sectionSlot": "main", "state": "bound",
+            "verified": False, "claimPreview": block.get("plainText", "")[:160],
+            "verification": "candidate-only", "sourcePath": item.get("sourcePath"),
+            "write": item.get("write"), "assets": item.get("assets", []),
+            "bookmarks": item.get("bookmarks", [])
+        }
+        if binding["recipe"] not in profile.get("recipes", {}):
+            issues.append({"type": "missing-recipe", "blockId": block["id"],
+                           "recipe": binding["recipe"]})
+        bindings.append(apply_review(binding, decisions, confirmed, issues))
+        sequence.append({"kind": "content", "blockId": block["id"],
+                         "sourceOrdinal": item.get("sourceOrdinal"),
+                         "sourcePath": item.get("sourcePath")})
+    unknown = sorted(set(decisions) - {item["blockId"] for item in bindings})
+    if unknown:
+        issues.append({"type": "review-of-unknown-block", "blocks": unknown})
+    return {
+        "schema": "content-binding-v1",
+        "contentSha256": blocks_doc["content"]["sha256"],
+        "profileSha256": profile["template"]["sha256"],
+        "bindings": bindings, "roleClaims": {}, "sequence": sequence,
+        "coverage": {
+            "total": len(blocks), "bound": sum(item["state"] == "bound" for item in bindings),
+            "ignored": 0,
+            "unsupported": sum(item["state"] == "unsupported" for item in bindings),
+            "verified": sum(item["verified"] for item in bindings)
+        },
+        "issues": issues
+    }
+
+
+def bind(blocks_doc: dict, profile: dict, role_map: dict | None, confirmed: bool,
+         decisions: dict[str, dict] | None = None) -> dict:
     blocks = blocks_doc["blocks"]
     by_id = {block["id"]: block for block in blocks}
     assigned: dict[str, dict] = {}
@@ -74,6 +187,10 @@ def bind(blocks_doc: dict, profile: dict, role_map: dict | None, confirmed: bool
         profile_role = profile.get("roles", {}).get(role_id)
         if not profile_role:
             issues.append({"type": "missing-profile-role", "role": role_id})
+            continue
+        if profile_role.get("autoClaim") is False:
+            # A V2 overlay role has no authored content selector yet; only an explicit
+            # per-block review may assign it.
             continue
         match = role.get("match", {})
         after_order = 0
@@ -90,9 +207,9 @@ def bind(blocks_doc: dict, profile: dict, role_map: dict | None, confirmed: bool
             binding = {
                 "blockId": block["id"], "kind": block["kind"], "role": role_id,
                 "recipe": profile_role["recipe"], "sectionSlot": "main",
-                "state": "bound", "verified": confirmed,
+                "state": "bound", "verified": False,
                 "claimPreview": block.get("plainText", "")[:160],
-                "verification": "operator-confirmed" if confirmed else "candidate-only"
+                "verification": "candidate-only"
             }
             assigned[block["id"]] = binding
             role_claims[role_id].append(block["id"])
@@ -139,17 +256,20 @@ def bind(blocks_doc: dict, profile: dict, role_map: dict | None, confirmed: bool
         assigned[block["id"]] = {
             "blockId": block["id"], "kind": kind, "role": role_name,
             "recipe": recipe, "sectionSlot": "main", "state": state,
-            "verified": confirmed if state == "bound" else False,
-            "claimPreview": block.get("plainText", "")[:160],
+            "verified": False, "claimPreview": block.get("plainText", "")[:160],
             "reason": reason,
-            "verification": ("operator-confirmed" if confirmed and state == "bound"
-                             else "explicit-refusal" if state == "unsupported"
+            "verification": ("explicit-refusal" if state == "unsupported"
                              else "explicit-ignore" if state == "ignored" else "candidate-only")
         }
         if state == "unsupported":
             issues.append({"type": "unsupported-block", "blockId": block["id"], "reason": reason})
 
-    bindings = [assigned[block["id"]] for block in blocks]
+    decisions = decisions or {}
+    bindings = [apply_review(assigned[block["id"]], decisions, confirmed, issues)
+                for block in blocks]
+    unknown = sorted(set(decisions) - {item["blockId"] for item in bindings})
+    if unknown:
+        issues.append({"type": "review-of-unknown-block", "blocks": unknown})
     duplicates = [block_id for block_id in assigned if sum(1 for item in bindings if item["blockId"] == block_id) != 1]
     if duplicates:
         issues.append({"type": "duplicate-binding", "blocks": duplicates})
@@ -174,13 +294,27 @@ def main() -> int:
     parser.add_argument("--blocks", required=True, type=Path)
     parser.add_argument("--profile", required=True, type=Path)
     parser.add_argument("--role-map", type=Path)
+    parser.add_argument("--sequence", type=Path,
+                        help="template-self-sequence artifact; binds the template's own content")
+    parser.add_argument("--review", type=Path,
+                        help="binding-review artifact: one explicit decision per block")
     parser.add_argument("--confirm", action="store_true",
-                        help="mark candidates verified only after semantic review")
+                        help="blanket confirmation; recorded as such and refused by strict delivery")
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
     blocks_doc, profile = load_json(args.blocks), load_json(args.profile)
-    role_map = load_json(args.role_map) if args.role_map else None
-    result = bind(blocks_doc, profile, role_map, args.confirm)
+    review = load_json(args.review) if args.review else None
+    if review and review.get("target", {}).get("contentSha256") not in {
+            None, blocks_doc["content"]["sha256"]}:
+        print("REJECT: review targets different content than the parsed blocks")
+        return 2
+    decisions = review_index(review)
+    if args.sequence:
+        result = bind_sequence(blocks_doc, profile, load_json(args.sequence), decisions,
+                               args.confirm)
+    else:
+        role_map = load_json(args.role_map) if args.role_map else None
+        result = bind(blocks_doc, profile, role_map, args.confirm, decisions)
     write_json(args.out, result)
     coverage = result["coverage"]
     print(f"BINDING wrote {args.out}: {coverage}")

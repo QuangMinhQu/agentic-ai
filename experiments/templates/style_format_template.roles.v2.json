@@ -1,0 +1,67 @@
+{
+  "schema": "template-role-overlay-v1",
+  "template": "style_format_template.docx",
+  "generated": "2026-08-19",
+  "note": "V2-only roles the template demonstrably has but the V1 role map never named. Kept in a separate artifact so the V1 map and its compiled hashes stay untouched. Every role here is autoClaim=false: it has no authored content selector, so only an explicit per-block review decision may assign it.",
+  "styles": [
+    {
+      "id": "TplAbstract",
+      "name": "Tpl Abstract",
+      "basedOn": "Normal",
+      "lineRule": "atLeast",
+      "align": "justify",
+      "spaceBefore": "6pt",
+      "italic": true,
+      "size": "13pt",
+      "color": "#000000",
+      "size.cs": "13pt",
+      "lineSpacing": "1.3pt",
+      "measured": "/body/p[45] and /body/p[50], the Vietnamese and English abstracts: body geometry but italic throughout, which TplBody does not carry"
+    },
+    {
+      "id": "TplFigure",
+      "name": "Tpl Figure",
+      "basedOn": "Normal",
+      "lineRule": "atLeast",
+      "align": "justify",
+      "lineSpacing": "1.3pt",
+      "measured": "/body/p[68], [88], [99], [105], [108]: paragraphs whose only content is an inline drawing, so they carry paragraph geometry and no run properties at all"
+    },
+    {
+      "id": "TplFigureCaptionCont",
+      "name": "Tpl Figure Caption Continuation",
+      "basedOn": "Normal",
+      "lineRule": "atLeast",
+      "align": "center",
+      "italic": true,
+      "size": "13pt",
+      "size.cs": "13pt",
+      "rightIndent": "25.9pt",
+      "lineSpacing": "1.3pt",
+      "measured": "/body/p[107] and /body/p[110]: the second line of a two-line figure caption. Same centred italic face as the caption it continues, but without the 18pt spaceBefore that opens a caption"
+    }
+  ],
+  "roles": [
+    {
+      "id": "abstract",
+      "style": "Tpl Abstract",
+      "required": false,
+      "autoClaim": false,
+      "why": "the abstract paragraphs. Measured as body geometry plus italic; binding them to body-text would silently drop the italic that distinguishes an abstract from prose"
+    },
+    {
+      "id": "figure",
+      "style": "Tpl Figure",
+      "required": false,
+      "autoClaim": false,
+      "why": "a paragraph that carries a picture and nothing else. It has no text, so no text selector can find it and no caption or body role describes it"
+    },
+    {
+      "id": "figure-caption-cont",
+      "style": "Tpl Figure Caption Continuation",
+      "required": false,
+      "autoClaim": false,
+      "why": "the continuation line of a figure caption. Binding it to table-caption would be the exact failure the strict spec names: right look, wrong semantics"
+    }
+  ]
+}

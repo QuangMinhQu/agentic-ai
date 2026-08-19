@@ -383,8 +383,25 @@ def table_write_props(fmt: dict) -> dict:
     return props
 
 
+def merge_overlay(spec: dict, overlay: dict) -> dict:
+    """Add V2-only roles without editing the V1 role map, which V1 gates still hash."""
+    styles = list(spec.get("styles", []))
+    known = {style["id"] for style in styles}
+    for style in overlay.get("styles", []):
+        if style["id"] in known:
+            raise FidelityError(f"overlay redefines existing style {style['id']!r}")
+        styles.append(style)
+    roles = list(spec.get("roles", []))
+    claimed = {role["id"] for role in roles}
+    for role in overlay.get("roles", []):
+        if role["id"] in claimed:
+            raise FidelityError(f"overlay redefines existing role {role['id']!r}")
+        roles.append({**role, "autoClaim": role.get("autoClaim", False)})
+    return {**spec, "styles": styles, "roles": roles}
+
+
 def extract(template: Path, role_map: Path | None, capabilities: Path | None,
-            contact_sheet: Path | None) -> dict:
+            contact_sheet: Path | None, role_overlay: Path | None = None) -> dict:
     measured = officecli_json("query", str(template), "paragraph", timeout=600)
     results = measured.get("results", []) if isinstance(measured, dict) else []
     paragraphs = top_level_paragraphs(results)
@@ -396,6 +413,8 @@ def extract(template: Path, role_map: Path | None, capabilities: Path | None,
     package = package_inventory(template)
     sections = package["sections"]
     spec = load_json(role_map) if role_map else {"styles": [], "roles": []}
+    if role_overlay:
+        spec = merge_overlay(spec, load_json(role_overlay))
     style_records = {style["id"]: style for style in spec.get("styles", [])}
     style_name_records = {style.get("name", style["id"]): style for style in spec.get("styles", [])}
     recipes: dict[str, dict] = {}
@@ -410,7 +429,9 @@ def extract(template: Path, role_map: Path | None, capabilities: Path | None,
         recipe = style_to_recipe.get(role.get("style"))
         if recipe:
             roles[role["id"]] = {"recipe": recipe, "required": role.get("required", True),
-                                  "source": "agent-role-map"}
+                                 "autoClaim": role.get("autoClaim", True),
+                                 "source": "agent-role-overlay" if "autoClaim" in role
+                                 else "agent-role-map"}
     body_candidates = [name for name in roles if "body" in name.casefold()]
     if body_candidates:
         roles["body"] = {"recipe": roles[body_candidates[0]]["recipe"], "required": True,
@@ -539,6 +560,8 @@ def extract(template: Path, role_map: Path | None, capabilities: Path | None,
             "measuredAt": datetime.now(timezone.utc).isoformat(),
             "engine": "officecli query + OOXML package inventory",
             "roleMap": ({"path": str(role_map.resolve()), "sha256": sha256(role_map)} if role_map else None),
+            "roleOverlay": ({"path": str(role_overlay.resolve()), "sha256": sha256(role_overlay)}
+                            if role_overlay else None),
             "capabilities": capability_ref
         }
     }
@@ -548,12 +571,15 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--template", required=True, type=Path)
     parser.add_argument("--role-map", type=Path)
+    parser.add_argument("--role-overlay", type=Path,
+                        help="V2-only additional roles; never claimed by selector alone")
     parser.add_argument("--capabilities", type=Path)
     parser.add_argument("--contact-sheet", type=Path)
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
     try:
-        result = extract(args.template, args.role_map, args.capabilities, args.contact_sheet)
+        result = extract(args.template, args.role_map, args.capabilities, args.contact_sheet,
+                         args.role_overlay)
         write_json(args.out, result)
         print(f"PROFILE wrote {args.out}: {len(result['recipes'])} recipes, "
               f"{len(result['roles'])} roles, support={result['support']['status']}")

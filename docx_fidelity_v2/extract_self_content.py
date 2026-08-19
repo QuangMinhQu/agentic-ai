@@ -211,8 +211,11 @@ def table_markdown(table: ET.Element) -> tuple[str, list[list[str]], list[str]]:
 
 def measured_write(measured: dict) -> dict:
     """The direct formatting this very paragraph carries -- never a cluster majority."""
-    fmt = normalized_format(measured.get("format", {}))
+    raw = measured.get("format", {})
+    fmt = normalized_format(raw)
     return {
+        "baseStyle": {"id": raw.get("styleId") or measured.get("style") or "Normal",
+                      "name": raw.get("styleName") or measured.get("style") or "Normal"},
         "paragraph": {key: value for key, value in fmt.items() if key in PARAGRAPH_PROPERTIES},
         "run": {key: value for key, value in fmt.items() if key in RUN_PROPERTIES}
     }

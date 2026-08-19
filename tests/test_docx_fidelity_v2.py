@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "docx_fidelity_v2"))
 
-from bind_content_v2 import bind
+from bind_content_v2 import apply_review, bind, review_index
 from common import json_envelope, stable_hash
 from compile_officecli_plan import binding_contract_issues
 from execute_officecli_plan import batch_summary
@@ -223,6 +223,46 @@ class RuntimeProtocolTests(unittest.TestCase):
             package = package_readback(path)
         self.assertFalse(package["hasBodyText"])
         self.assertEqual(package["sectionCount"], 2)
+
+
+class BindingReviewTests(unittest.TestCase):
+    """Verification is a statement about one block, never a bulk flag."""
+
+    def binding(self) -> dict:
+        return {"blockId": "b-1", "state": "bound", "role": "caption",
+                "recipe": "style:TplCaption", "verified": False}
+
+    def test_unreviewed_block_is_not_verified_and_is_reported(self) -> None:
+        issues: list[dict] = []
+        result = apply_review(self.binding(), {}, False, issues)
+        self.assertFalse(result["verified"])
+        self.assertEqual(result["verification"], "candidate-only")
+        self.assertEqual([item["type"] for item in issues], ["unreviewed-binding"])
+
+    def test_blanket_confirmation_is_recorded_as_blanket(self) -> None:
+        result = apply_review(self.binding(), {}, True, [])
+        self.assertTrue(result["verified"])
+        self.assertEqual(result["verification"], "blanket-confirmed")
+
+    def test_review_can_move_a_block_to_the_role_it_really_has(self) -> None:
+        decisions = {"b-1": {"blockId": "b-1", "role": "reference",
+                             "recipe": "style:TplReference", "decision": "approved",
+                             "basis": "entry opens with a bracketed number"}}
+        result = apply_review(self.binding(), decisions, False, [])
+        self.assertEqual((result["role"], result["recipe"], result["verification"]),
+                         ("reference", "style:TplReference", "reviewed"))
+        self.assertTrue(result["verified"])
+
+    def test_rejected_block_becomes_unsupported_not_silently_bound(self) -> None:
+        decisions = {"b-1": {"blockId": "b-1", "decision": "rejected", "basis": "no role fits"}}
+        result = apply_review(self.binding(), decisions, True, [])
+        self.assertEqual(result["state"], "unsupported")
+        self.assertFalse(result["verified"])
+
+    def test_a_block_cannot_be_decided_twice(self) -> None:
+        with self.assertRaises(Exception):
+            review_index({"decisions": [{"blockId": "b-1", "decision": "approved"},
+                                        {"blockId": "b-1", "decision": "rejected"}]})
 
 
 class TemplateInventoryTests(unittest.TestCase):
