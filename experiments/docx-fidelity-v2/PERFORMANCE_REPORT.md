@@ -6,7 +6,8 @@ run below is a cold run: nothing is cached between stages yet.
 
 | Run | Result | Total | Profile | Self-content | Parse | Bind | Compile | Execute | Verify |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `style` self-reconstruction | `PASS` | 17.1974 | 3.0413 | 1.4157 | 0.1288 | 0.0490 | 0.1687 | 3.1877 | 9.2073 |
+| `style` self-reconstruction | `PASS` | 19.4004 | 3.5564 | 1.5914 | 0.2558 | 0.0725 | 0.1650 | 3.6475 | 10.1112 |
+| `style` template + `style_noidung.compat.md` | `PASS` | 14.4490 | 3.3698 | — | 0.1315 | 0.0510 | 0.1091 | 2.9247 | 7.8624 |
 | `style` template + `style_noidung.md` | `UNSUPPORTED` | 1.4979 | 1.2562 | — | 0.1014 | 0.0415 | 0.0984 | — | — |
 | `no_style` template + `no_style_noidung.md` | `UNSUPPORTED` | 2.8044 | 2.6008 | — | 0.0887 | 0.0405 | 0.0741 | — | — |
 | `test` template + `test_noidung.md` | `UNSUPPORTED` | 3.0852 | 2.6502 | — | 0.1988 | 0.0558 | 0.1800 | — | — |
@@ -15,23 +16,31 @@ run below is a cold run: nothing is cached between stages yet.
 
 `style_format_template.docx` rebuilds itself: 1,191 atomic OfficeCLI operations, 4,067 machine
 gates passing with zero rejects and zero limitations, and an accepted side-by-side visual
-review. `qualify_template_v2.py` issues `qualified=true` on twenty gates. The detail, including
+review. `qualify_template_v2.py` issues `qualified=true` on nineteen gates. The detail, including
 the three fidelity defects the new gates caught, is in `QUALIFICATION_REPORT.md`.
 
-Of the 17.20-second run, independent verification uses 53.5%, execution 18.5% and profile
-extraction 17.7%. Self-content extraction is 8.2%; Pandoc parsing, binding and compilation
-together are 2.0%. OfficeCLI measurement and readback remain the whole cost; the deterministic
-compiler is not a bottleneck. The verifier grew from 9.98 s to 9.21 s while gaining per-character
-run comparison, per-cell comparison, field/TOC/bookmark readback and raw-fallback readback,
-because it no longer re-renders a screenshot it was given.
+Of the 19.40-second run, independent verification uses 52.1%, execution 18.8% and profile
+extraction 18.3%. Self-content extraction is 8.2%; Pandoc parsing, binding and compilation
+together are 2.5%. OfficeCLI measurement and readback remain the whole cost; the deterministic
+compiler is not a bottleneck. The latest verifier measurement is 10.11 s with per-character run
+comparison, per-cell comparison, field/TOC/bookmark readback and raw-fallback readback; timing
+still varies between cold runs, so optimization should be judged against repeated measurements.
 
 The earlier `LIMITED` benchmark of this template (19.41 s, 485 operations, 1,758 gates) is
 superseded. That build was not delivery evidence: it ran with `--allow-unqualified`, it wrote
 equations into a template that has none, and its gates never compared run formatting.
 
+## Strict content build
+
+The equation-free compatible fixture `style_noidung.compat.md` is the first strict content-build
+`PASS`: 78/78 semantic bindings are reviewed, the compiler emits 443 operations for 79 expected
+groups, all 2,246 machine gates pass, and the six-page render is visually accepted. Its 14.449 s
+cold run is dominated by verification (54.4%), profile extraction (23.3%) and execution (20.2%).
+The original `style_noidung.md` is unchanged as the V1/boundary baseline.
+
 ## Refusal results
 
-All three corpus builds now refuse before any operation runs, each for a concrete reason.
+The three original corpus builds refuse before any operation runs, each for a concrete reason.
 
 - `style` + `style_noidung.md`: 16 blocks carry display or inline equations. The template
   contains no equation of its own, so there is no equation typography to measure and strict
@@ -44,9 +53,10 @@ All three corpus builds now refuse before any operation runs, each for a concret
   `widowControl` property without a tested V2 writer; it also has a body-level `w:bookmarkEnd`
   the analyzer cannot account for.
 
-No template in this corpus contains an equation, and all three content files do. A strict
-content-build `PASS` therefore needs either an equation-bearing template or equation-free
-content; it is not blocked by the engine.
+No original template in this corpus contains an equation, and all three original content files
+do. The compatible fixture proves that equation-free content inside `style`'s measured support
+boundary can be delivered strictly; equation-bearing input still requires an equation-bearing
+template and is deliberately refused here.
 
 ## V1 regression
 

@@ -6,7 +6,7 @@ with the command in `docx_fidelity_v2/README.md`), `experiments/templates/style_
 
 ## Result
 
-`qualified=true`. Twenty gates, all `PASS`.
+`qualified=true`. Nineteen gates, all `PASS`.
 
 | Gate | Original | Rebuilt |
 |---|---|---|
@@ -100,7 +100,7 @@ depends on banded rows.
 
 ## Timing
 
-Cold run, one laptop CPU, 17.20 s total: profile 3.04, self-content extraction 1.42, Pandoc
-parse 0.13, binding 0.05, compile 0.17, execute 3.19, verify 9.21. The verifier is now the
-bottleneck at 54%, because it reads paragraphs, tables, cells, equations, fields, the TOC and
+Cold run, one laptop CPU, 19.40 s total: profile 3.56, self-content extraction 1.59, Pandoc
+parse 0.26, binding 0.07, compile 0.17, execute 3.65, verify 10.11. The verifier is now the
+bottleneck at 52%, because it reads paragraphs, tables, cells, equations, fields, the TOC and
 the raw package back independently.

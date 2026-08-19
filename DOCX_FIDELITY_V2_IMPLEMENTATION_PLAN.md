@@ -23,13 +23,15 @@ Cập nhật lần cuối: 2026-08-19 (vòng thứ hai).
 - Branch triển khai: `feat/docx-fidelity-v2`.
 - V1 checkpoint: `ddcdc3c`; V1 scripts vẫn byte-identical, V1 build corpus vẫn khớp 3/3 baseline.
 - **`style_format_template.docx` đã đạt `qualified=true`** — self-reconstruction đầu tiên được
-  chấp nhận. 20/20 qualification gate PASS, 4.067 machine gate PASS/0 reject, visual review
+  chấp nhận. 19/19 qualification gate PASS, 4.067 machine gate PASS/0 reject, visual review
   đã thực sự so sánh hai bản render và được accept.
 - Content build `style_noidung.md` **từ chối đúng** với `UNSUPPORTED`, zero operations: 16 khối
   chứa công thức toán mà template không có equation exemplar nào để đo. Đây là giới hạn thật của
   cặp content/template, không phải lỗi engine.
-- Không template nào trong corpus có equation, cả ba content file đều có. Muốn có một strict
-  content-build `PASS` cần template có equation hoặc content không có equation.
+- Đã tạo biến thể tương thích `style_noidung.compat.md`: bỏ 8 display equation, chuyển toàn bộ
+  inline math thành văn bản và không giữ component ngoài support boundary của template. Strict
+  content-build đạt `PASS`: 78/78 binding reviewed, 443 operations, 2.246/2.246 machine gate,
+  visual review `accepted`. File `style_noidung.md` gốc vẫn được giữ nguyên làm baseline.
 - Chưa chọn holdout, chưa có cache/warm-run.
 
 Quy ước trạng thái trong tài liệu:
@@ -51,24 +53,26 @@ Quy ước trạng thái trong tài liệu:
 | Milestone 4 — Semantic binding | `COMPLETE` | Stable AST IDs, `binding-review-v1` một quyết định + một lý do cho mỗi block, blanket confirm bị strict mode từ chối, role overlay V2 không tự claim | Chỉ mở rộng khi thêm role/selector mới |
 | Milestone 5 — Compiler/executor | `COMPLETE` | Body sequence, preserved field region qua raw OOXML có provenance, structural paragraph kèm break kind, bookmark, picture theo kích thước đo được, 1.191 operations atomic | Insertion-slot model cho multi-section (P2) |
 | Milestone 6 — Verifier | `COMPLETE` | 4.067 gates trên self-reconstruction: run formatting theo từng ký tự, break kind, per-cell, field/TOC/bookmark readback, raw-fallback readback | Chỉ mở rộng theo capability mới |
-| Milestone 7 — Qualification | `COMPLETE` | `style_format_template.qualification.json` với `qualified=true`, 20/20 gate, scope so sánh được khai báo, 9 non-critical divergence có mẫu | Áp dụng cho template kế tiếp |
-| Milestone 8 — Regression/holdout | `PARTIAL` | 41/41 V2 tests; V1 regression khớp baseline; 4 corpus runs; accepted self-reconstruction | Blind holdout PASS; fault injection cho field region và insertion |
+| Milestone 7 — Qualification | `COMPLETE` | `style_format_template.qualification.json` với `qualified=true`, 19/19 gate, scope so sánh được khai báo, 9 non-critical divergence có mẫu | Áp dụng cho template kế tiếp |
+| Milestone 8 — Regression/holdout | `PARTIAL` | 52/52 V2 tests; V1 regression khớp baseline; accepted self-reconstruction và strict content-build | Blind holdout PASS |
 | Milestone 9 — Skills/agent | `COMPLETE` | Hai skill và `.claude/agents/docx.md` đã chuyển sang V2, V1 rollback path vẫn được ghi rõ | Cập nhật command theo workflow qualification mới |
-| Definition of Done | `PARTIAL` | Self-reconstruction PASS đã có; fail-closed gates hoạt động | Chưa có holdout PASS và chưa có strict content-build PASS |
+| Definition of Done | `PARTIAL` | Self-reconstruction và strict content-build đều PASS; fail-closed gates hoạt động | Chưa có accepted blind holdout |
 | P0 — `style` qualification | `COMPLETE` | `qualified=true`, machine + visual đều accept | — |
-| P1 — Holdout/performance | `PARTIAL` | Cold benchmark 17,20s; verifier chiếm 53,5% | Chưa cache, chưa warm benchmark, chưa có accepted holdout |
+| P1 — Holdout/performance | `PARTIAL` | Self cold benchmark 19,40s; content-build cold benchmark 14,45s | Chưa cache, chưa warm benchmark, chưa có accepted holdout |
 | P2 — Mở rộng template | `PENDING` | `no_style`, `test` đều fail closed, zero operations | Chỉ bắt đầu sau khi holdout đạt PASS |
 
 ### 1.3. Kết quả đo gần nhất
 
-- Self-reconstruction `style`: 17,1974 giây; 102 binding đều `reviewed`; 1.191 operations;
-  fidelity report `PASS` với 4.067 gate, 0 reject, 0 limited; qualification `PASS` 20/20;
+- Self-reconstruction `style`: 19,4004 giây; 102 binding đều `reviewed`; 1.191 operations;
+  fidelity report `PASS` với 4.067 gate, 0 reject, 0 limited; qualification `PASS` 19/19;
   visual `accepted` sau khi so sánh hai bản render ở full resolution.
+- `style` + `style_noidung.compat.md`: 14,4490 giây; strict `PASS`; 78/78 binding reviewed;
+  443 operations; 2.246 gate PASS, 0 reject, 0 limited; visual `accepted`.
 - `style` + `style_noidung.md`: 1,4979 giây; `UNSUPPORTED`; zero operations; 16 khối equation.
 - `no_style`: 2,8044 giây; `UNSUPPORTED`; zero operations.
 - `test`: 3,0852 giây; `UNSUPPORTED`; zero operations.
-- Bottleneck của self-reconstruction: verifier 53,5%, execute 18,5%, profile 17,7%,
-  self-content 8,2%; parse + bind + compile khoảng 2,0%.
+- Bottleneck của self-reconstruction: verifier 52,1%, execute 18,8%, profile 18,3%,
+  self-content 8,2%; parse + bind + compile khoảng 2,5%.
 
 Ba lỗi fidelity thật do gate mới bắt được (chi tiết trong `QUALIFICATION_REPORT.md`):
 
@@ -631,7 +635,7 @@ Phân biệt:
 
 ## 12. Milestone 7 — Self-reconstruction qualification
 
-**Trạng thái: `COMPLETE` cho `style_format_template.docx`.** `qualified=true`, 20/20 gate.
+**Trạng thái: `COMPLETE` cho `style_format_template.docx`.** `qualified=true`, 19/19 gate.
 
 Điểm thiết kế quan trọng: qualification so sánh **delivery-critical property scope** của spec
 chứ không phải mọi key trong readback. Word revision id, proofing language, paragraph-mark run
@@ -667,9 +671,9 @@ Nếu pipeline không dựng lại được chính template, không được s�
 
 ## 13. Milestone 8 — Regression, holdout và fault injection
 
-**Trạng thái: `PARTIAL`.** V2 unit/fault suite đạt 41/41, V1 regression khớp baseline, corpus
-benchmark đầy đủ, và self-reconstruction đã được accept. Còn thiếu blind holdout PASS và fault
-injection cho preserved field region / insertion slot.
+**Trạng thái: `PARTIAL`.** V2 unit/fault suite đạt 52/52, V1 regression khớp baseline,
+self-reconstruction và strict content-build đã được accept. Fault injection hiện đã phủ
+preserved field region, bookmark, break kind và raw fallback. Còn thiếu blind holdout PASS.
 
 ### Regression corpus
 
@@ -810,9 +814,8 @@ Biện pháp:
 
 ## 17. Definition of Done
 
-**Trạng thái tổng: `PARTIAL — CHƯA ĐƯỢC PHÉP THAY V1`.** Self-reconstruction `PASS` đã có.
-Hai mục còn chặn DoD: accepted blind holdout, và một strict content-build `PASS` (hiện bị chặn
-bởi việc không template nào trong corpus có equation trong khi cả ba content file đều có).
+**Trạng thái tổng: `PARTIAL — CHƯA ĐƯỢC PHÉP THAY V1`.** Self-reconstruction và strict
+content-build đều `PASS`. Mục còn chặn DoD là accepted blind holdout.
 
 V2 chỉ được coi là sẵn sàng thay V1 khi:
 
@@ -930,12 +933,11 @@ Exit criteria:
 
 ### P0 — Qualification và content build
 
-**Trạng thái: `PARTIAL`.** Bảy bước đầu đã xong: qualification `PASS`. Bước 8 — chạy lại
-`style_noidung.md` bằng qualification vừa được chấp nhận — trả `UNSUPPORTED` với zero
-operations vì content có 16 khối equation còn template không có equation nào để đo. Đó là giới
-hạn thật của cặp content/template, và là kết quả fail-closed đúng, không phải lỗi engine.
-Muốn có một strict content-build `PASS` cần template có equation hoặc content không có
-equation.
+**Trạng thái: `COMPLETE`.** Qualification và strict content-build đều `PASS`.
+`style_noidung.md` gốc vẫn trả `UNSUPPORTED` với zero operations vì có 16 khối equation còn
+template không có equation exemplar. Biến thể `style_noidung.compat.md` loại các component đó,
+giữ nguyên phần nội dung được template hỗ trợ, và đạt 78/78 binding reviewed, 443 operations,
+2.246 machine gate PASS cùng visual `accepted`.
 
 1. Trích nội dung gốc của template.
 2. Review semantic binding.
@@ -944,7 +946,7 @@ equation.
 5. Diff paragraph, run, table, cell, equation, picture, field, section và preserved package parts.
 6. Render original và reconstruction, sau đó thực sự review cả hai.
 7. Chỉ sinh qualification khi mọi gate đều `PASS`.
-8. Chạy lại `style_noidung.md` bằng qualification vừa được chấp nhận.
+8. Chạy content tương thích `style_noidung.compat.md` bằng qualification đã được chấp nhận.
 
 Exit criteria:
 
@@ -1015,17 +1017,13 @@ Thứ tự triển khai tiếp theo (mục 1–7 của vòng trước đã xong)
 
 1. **Chọn holdout.** Một template một-section chưa dùng khi phát triển, qualify nó bằng đúng
    workflow self-reconstruction, rồi build content vào. Đây là việc còn lại lớn nhất của DoD.
-2. **Tìm cặp content/template hỗ trợ equation** để có một strict content-build `PASS`. Hoặc lấy
-   một template có equation, hoặc dựng content không có equation. Không được nới gate equation.
-3. **Fault injection cho cơ chế mới**: hỏng preserved field region, mất bookmark target, đổi
-   break kind, đổi một property trên một phần dòng, sửa raw fallback XML. Mỗi cái phải bị bắt.
-4. **Cache và warm run**: cache profile theo template SHA + OfficeCLI version + capability hash.
-   Verifier chiếm 53,5% thời gian; gom readback lại mà không làm yếu gate.
-5. **`tblLook` flags**: hiện là non-critical divergence. Nếu một template phụ thuộc banded row
+2. **Cache và warm run**: cache profile theo template SHA + OfficeCLI version + capability hash.
+   Verifier chiếm 52,1% self-run; gom readback lại mà không làm yếu gate.
+3. **`tblLook` flags**: hiện là non-critical divergence. Nếu một template phụ thuộc banded row
    thì phải tìm đường ghi thật hoặc tuyên bố `UNSUPPORTED`.
-6. **Bookmark span nhiều đoạn**: V2 ghi point bookmark. Nếu cần span thật thì phải thêm
+4. **Bookmark span nhiều đoạn**: V2 ghi point bookmark. Nếu cần span thật thì phải thêm
    `bookmarkEnd` operation hoặc raw fallback có readback.
-7. Chỉ sau khi holdout đạt `PASS` mới mở rộng support boundary (P2).
+5. Chỉ sau khi holdout đạt `PASS` mới mở rộng support boundary (P2).
 
 Các command kiểm tra bắt buộc trước mỗi commit:
 
