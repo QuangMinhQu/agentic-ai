@@ -19,7 +19,10 @@ capability provenance. A profile is reusable; semantic selectors for one manuscr
    ```
 
 2. If this template already has a reviewed V1 role map, use it only as instance data for role
-   names and exemplars. Do not copy its selectors into the V2 profile.
+   names and exemplars. Do not copy its selectors into the V2 profile, and do not edit it: V1
+   gates still hash it. A role the template demonstrably has but the map never named goes in a
+   separate `template.roles.v2.json` overlay, whose roles never claim by selector -- only an
+   explicit review decision may assign one.
 
 3. Measure every paragraph, run, table/cell and section:
 
@@ -27,9 +30,15 @@ capability provenance. A profile is reusable; semantic selectors for one manuscr
    python3 docx_fidelity_v2/extract_profile_v2.py \
      --template template.docx \
      --role-map template.map.json \
+     --role-overlay template.roles.v2.json \
      --capabilities officecli-capabilities.json \
      --out template.profile.v2.json
    ```
+
+   The profile accounts for every body-level element. A complex field spanning several elements
+   -- a table of contents and its cached entries -- becomes a preserved region rather than
+   something to rebuild element by element. If any body element cannot be accounted for, the
+   template is `UNSUPPORTED`.
 
 4. Read the exemplar paths and representative render. The agent, not a regex, decides which
    recipe is body/title/author/caption/reference. The engine decides all numeric formatting
@@ -49,6 +58,8 @@ capability provenance. A profile is reusable; semantic selectors for one manuscr
 - Named styles do not prove appearance; retain direct and effective formatting separately.
 - Inline variation stays on runs and must not be promoted to a paragraph role.
 - A screenshot being generated means `generated`, never `reviewed` or `accepted`.
+- A template is not usable for strict delivery until it has rebuilt itself. Measuring it is
+  step one of qualification, not the end of the job.
 
 ## Refusal boundary
 
