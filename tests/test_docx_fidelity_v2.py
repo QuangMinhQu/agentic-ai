@@ -18,7 +18,9 @@ from execute_officecli_plan import batch_summary
 from extract_content_blocks import extract
 from extract_profile_v2 import body_elements, field_regions
 from extract_self_content import escape, plain_of, recipe_score, render
-from verify_fidelity_v2 import compare_cell, compare_paragraph, equivalent, package_readback
+from qualify_template_v2 import fingerprint, inline_signature
+from verify_fidelity_v2 import (compare_cell, compare_paragraph, compare_run_formats,
+                                equivalent, package_readback)
 
 
 class StableContentTests(unittest.TestCase):
@@ -322,6 +324,62 @@ class TemplateInventoryTests(unittest.TestCase):
         self.assertFalse(records[0]["empty"])
         self.assertTrue(records[1]["empty"])
         self.assertEqual(records[2]["path"], "/body/tbl[1]")
+
+
+class RunFormattingGateTests(unittest.TestCase):
+    """The gate that a visual review had to find first: run formatting was never compared."""
+
+    def gates_for(self, want: dict, have: dict) -> list[dict]:
+        gates: list[dict] = []
+        compare_run_formats(gates, "b-1", [{"type": "run", "text": "TITLE", "format": want}],
+                            [{"type": "run", "text": "TITLE", "format": have}])
+        return gates
+
+    def test_dropped_caps_is_rejected(self) -> None:
+        gates = self.gates_for({"caps": "true"}, {})
+        self.assertEqual([item["status"] for item in gates], ["REJECT"])
+
+    def test_matching_run_formatting_passes(self) -> None:
+        gates = self.gates_for({"caps": "true"}, {"caps": True})
+        self.assertEqual([item["status"] for item in gates], ["PASS"])
+
+    def test_a_property_dropped_on_part_of_a_line_is_rejected(self) -> None:
+        gates: list[dict] = []
+        compare_run_formats(gates, "b-1",
+                            [{"type": "run", "text": "bold", "format": {"bold": "true"}},
+                             {"type": "run", "text": "plain", "format": {}}],
+                            [{"type": "run", "text": "boldplain", "format": {}}])
+        self.assertIn("REJECT", [item["status"] for item in gates])
+
+
+class QualificationScopeTests(unittest.TestCase):
+    """Run splitting is a serialization detail; dropping a property is not."""
+
+    def paragraph(self, runs: list[dict]) -> dict:
+        return {"type": "paragraph", "path": "/body/p[1]", "format": {"align": "justify"},
+                "children": runs}
+
+    def test_merged_runs_match_split_runs(self) -> None:
+        split = self.paragraph([{"type": "run", "text": "Tri tue ", "format": {"bold": True}},
+                                {"type": "run", "text": "nhan tao", "format": {"bold": True}}])
+        merged = self.paragraph([{"type": "run", "text": "Tri tue nhan tao",
+                                  "format": {"bold": True}}])
+        self.assertEqual(fingerprint(split), fingerprint(merged))
+
+    def test_a_property_lost_on_one_run_does_not_match(self) -> None:
+        good = self.paragraph([{"type": "run", "text": "abcd", "format": {"caps": True}}])
+        bad = self.paragraph([{"type": "run", "text": "ab", "format": {"caps": True}},
+                              {"type": "run", "text": "cd", "format": {}}])
+        self.assertNotEqual(fingerprint(good), fingerprint(bad))
+
+    def test_where_a_bookmark_closes_is_not_compared_but_its_name_is(self) -> None:
+        with_end = inline_signature([{"type": "bookmark", "format": {"name": "_Toc1"}},
+                                     {"type": "run", "text": "x", "format": {}},
+                                     {"type": "bookmarkEnd", "format": {"name": "_Toc9"}}])
+        without = inline_signature([{"type": "bookmark", "format": {"name": "_Toc1"}},
+                                    {"type": "run", "text": "x", "format": {}}])
+        self.assertEqual(with_end, without)
+        self.assertEqual(with_end["marks"], [{"type": "bookmark", "name": "_Toc1"}])
 
 
 class SelfContentTests(unittest.TestCase):

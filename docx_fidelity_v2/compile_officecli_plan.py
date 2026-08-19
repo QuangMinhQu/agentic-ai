@@ -12,7 +12,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
-from common import FidelityError, as_bool_string, load_json, sha256, stable_hash, write_json
+from common import (FidelityError, as_bool_string, load_json, sha256, stable_hash,
+                    write_json, xml_signature)
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 RAW_TOGGLE = {
@@ -131,6 +132,32 @@ def expected_fields(template: Path, regions: list[dict]) -> dict:
         "fieldInstructions": sorted(text for text in every if not text.startswith("TOC ")),
         "tocInstructions": sorted(text for text in every if text.startswith("TOC "))
     }
+
+
+def table_property_xml(template: Path, ordinal: int) -> dict | None:
+    """The source table's own tblPr and tblGrid.
+
+    OfficeCLI's `add table` always writes its own tblBorders grid and can only write w:val on
+    tblLook, so firstRow/firstCol/bandedRows never survive a typed rebuild. Replacing the two
+    property elements verbatim is the recorded raw fallback for that gap.
+    """
+    for prefix, uri in NAMESPACES:
+        ET.register_namespace(prefix, uri)
+    with zipfile.ZipFile(template) as archive:
+        body = ET.fromstring(archive.read("word/document.xml")).find(W + "body")
+    tables = [child for child in (body if body is not None else []) if child.tag == W + "tbl"]
+    if not 1 <= ordinal <= len(tables):
+        return None
+    parts = {}
+    for name in ("tblPr", "tblGrid"):
+        node = tables[ordinal - 1].find(W + name)
+        if node is not None:
+            parts[name] = ET.tostring(node, encoding="unicode")
+    if not parts:
+        return None
+    payload = "".join(parts[name] for name in ("tblPr", "tblGrid") if name in parts)
+    return {"sourceOrdinal": ordinal, "elements": sorted(parts),
+            "xml": parts, "xmlSha256": hashlib.sha256(payload.encode("utf-8")).hexdigest()}
 
 
 def preserved_part_hashes(template: Path) -> dict[str, str]:
@@ -254,10 +281,11 @@ def table_rows(block: dict) -> list[list[str]]:
 
 class Builder:
     def __init__(self, p_base: int, t_base: int, content_dir: Path,
-                 anchor: dict | None = None) -> None:
+                 anchor: dict | None = None, template: Path | None = None) -> None:
         self.p = p_base
         self.t = t_base
         self.content_dir = content_dir
+        self.template = template
         self.anchor = anchor or {"xpath": "//w:body", "action": "append"}
         self.operations: list[dict] = []
         self.expected: list[dict] = []
@@ -288,6 +316,12 @@ class Builder:
                                 "props": props})
         self.p += 1
         path = f"/body/p[{self.p}]"
+        mark = wire_props(write.get("run", {}))
+        if mark:
+            # An empty paragraph carries its face on the paragraph mark, and that mark decides
+            # how tall the blank line is. Setting run properties on a run-less paragraph is how
+            # OfficeCLI writes w:pPr/w:rPr.
+            self.operations.append({"command": "set", "path": path, "props": mark})
         for break_type in breaks:
             self.operations.append({"command": "add", "parent": path, "type": "pagebreak",
                                     "props": {"type": break_type}})
@@ -295,7 +329,7 @@ class Builder:
             "kind": "paragraph", "blockId": f"structural:{source_path}", "path": path,
             "paragraphOrdinal": self.p, "recipe": None,
             "baseStyle": write.get("baseStyle", {"id": "Normal", "name": "Normal"}),
-            "paragraph": props, "effective": expected_effective(write), "runs": [],
+            "paragraph": {**props, **mark}, "effective": expected_effective(write), "runs": [],
             "breaks": list(breaks)})
 
     def bookmarks(self, path: str, names: list[str]) -> None:
@@ -305,7 +339,7 @@ class Builder:
 
     def paragraph(self, block_id: str, recipe: dict, items: list[dict], extra: dict | None = None,
                   write: dict | None = None, assets: list[dict] | None = None,
-                  bookmarks: list[str] | None = None) -> None:
+                  bookmarks: list[str] | None = None, links: list[dict] | None = None) -> None:
         source = write or recipe["write"]
         props = wire_props(source["paragraph"])
         props.update(extra or {})
@@ -319,25 +353,41 @@ class Builder:
         path = f"/body/p[{self.p}]"
         expected_runs = []
         hyperlink_index = 0
+        run_index = 0
         widths = {asset["file"]: asset for asset in (assets or []) if asset.get("widthCm")}
         for item in items:
-            if item["type"] == "run":
-                run_props = wire_props(source["run"])
-                run_props.update(item.get("props", {})); run_props["text"] = item["text"]
+            if item["type"] == "break":
+                self.operations.append({"command": "add", "parent": path, "type": "pagebreak",
+                                        "props": {"type": item.get("breakType", "textWrapping")}})
+                run_index += 1
+                expected_runs.append({"type": "break",
+                                      "breakType": item.get("breakType", "textWrapping")})
+            elif item["type"] == "run":
+                run_props = (wire_props(item["props"]) if item.get("authoritative")
+                             else wire_props(source["run"]))
+                if not item.get("authoritative"):
+                    run_props.update(item.get("props", {}))
+                run_props["text"] = item["text"]
                 self.operations.append({"command": "add", "parent": path, "type": "run", "props": run_props})
+                run_index += 1
                 expected_runs.append({"type": "run", "text": item["text"],
-                                      "format": {key: value for key, value in run_props.items() if key != "text"}})
+                                      "format": {key: value for key, value in run_props.items()
+                                                 if key != "text"},
+                                      "effective": item.get("effective")})
             elif item["type"] == "equation":
                 self.operations.append({"command": "add", "parent": path, "type": "equation",
                                         "props": {"mode": "inline", "formula": item["formula"]}})
+                run_index += 1
                 expected_runs.append({"type": "equation", "formula": item["formula"]})
             elif item["type"] == "hyperlink":
                 hyperlink_index += 1
                 link_props = {key: item[key] for key in ("url", "anchor", "tooltip") if item.get(key)}
                 link_props["text"] = item["text"]
                 self.operations.append({"command": "add", "parent": path, "type": "hyperlink", "props": link_props})
-                run_props = wire_props(source["run"])
-                run_props.update(item.get("props", {}))
+                run_props = (wire_props(item["props"]) if item.get("authoritative")
+                             else wire_props(source["run"]))
+                if not item.get("authoritative"):
+                    run_props.update(item.get("props", {}))
                 self.operations.append({"command": "set", "path": f"{path}/hyperlink[{hyperlink_index}]/r[1]",
                                         "props": run_props})
                 expected_runs.append({"type": "hyperlink", "text": item["text"], "target": link_props,
@@ -357,8 +407,42 @@ class Builder:
                     picture_props["height"] = f"{asset['heightCm']}cm"
                 self.operations.append({"command": "add", "parent": path, "type": "picture",
                                         "props": picture_props})
+                run_index += 1
+                measured_props = wire_props(item.get("props") or {})
+                if measured_props:
+                    # `add picture` cannot carry run formatting, and the run a picture sits in
+                    # still has a measured face in the template.
+                    self.operations.append({"command": "set", "path": f"{path}/r[{run_index}]",
+                                            "props": measured_props})
                 expected_runs.append({"type": "picture", "src": str(asset_path),
-                                      "width": picture_props["width"]})
+                                      "width": picture_props["width"],
+                                      "runFormat": measured_props})
+        raw_links = []
+        for index, link in enumerate(links or [], 1):
+            if index > hyperlink_index or not link.get("runProperties"):
+                continue
+            xpath = f"//w:body/w:p[{self.p}]/w:hyperlink[{index}]/w:r/w:rPr"
+            self.operations.append({
+                "command": "raw-set", "part": "/document", "xpath": xpath,
+                "action": "replace", "xml": link["runProperties"],
+                "provenance": {"reason": "officecli writes a direct colour and underline on a "
+                                         "hyperlink run; the template inherits them from the "
+                                         "Hyperlink character style",
+                               "target": link.get("target")}})
+            raw_links.append({"index": index, "xpath": xpath,
+                              "xmlSha256": xml_signature(link["runProperties"])})
+        if raw_links:
+            # The typed expectation no longer describes these runs, so the readback test for the
+            # fallback is an XML comparison instead of a per-character property comparison.
+            link_ordinal = 0
+            for item in expected_runs:
+                if item.get("type") != "hyperlink":
+                    continue
+                link_ordinal += 1
+                if any(entry["index"] == link_ordinal for entry in raw_links):
+                    item["format"] = {}
+                    item["rawRunProperties"] = next(entry for entry in raw_links
+                                                    if entry["index"] == link_ordinal)
         if bookmarks:
             self.bookmarks(path, bookmarks)
         self.expected.append({
@@ -366,7 +450,8 @@ class Builder:
             "paragraphOrdinal": self.p, "recipe": recipe["id"],
             "baseStyle": base, "paragraph": props,
             "effective": expected_effective(write) if write else recipe.get("effective", {}),
-            "runs": expected_runs
+            "runs": expected_runs,
+            "rawRunProperties": raw_links
         })
 
     def display_equation(self, block_id: str, formula: str) -> None:
@@ -374,12 +459,14 @@ class Builder:
                                 "props": {"mode": "display", "formula": formula}})
         self.expected.append({"kind": "equation", "blockId": block_id, "formula": formula})
 
-    def table(self, block_id: str, recipe: dict, rows: list[list[str]]) -> None:
+    def table(self, block_id: str, recipe: dict, rows: list[list[str]],
+              write: dict | None = None) -> None:
         if not rows:
             raise FidelityError("empty table is outside strict V2 scope", "UNSUPPORTED")
-        props = wire_props(recipe.get("tableWrite", {}))
+        measured_cells = (write or {}).get("cells") or {}
+        props = wire_props((write or {}).get("table") or recipe.get("tableWrite", {}))
         props.update({"rows": str(len(rows)), "cols": str(len(rows[0]))})
-        if recipe.get("baseStyle", {}).get("id"):
+        if not write and recipe.get("baseStyle", {}).get("id"):
             props["style"] = recipe["baseStyle"]["id"]
         self.operations.append({"command": "add", "parent": "/body", "type": "table", "props": props})
         self.t += 1
@@ -388,8 +475,27 @@ class Builder:
         for row_index, row in enumerate(rows, 1):
             for col_index, text in enumerate(row, 1):
                 cell_path = f"{path}/tr[{row_index}]/tc[{col_index}]"
-                self.operations.append({"command": "set",
-                                        "path": cell_path,
+                measured = measured_cells.get(f"{row_index},{col_index}")
+                if measured is not None:
+                    # Column-majority recipes cannot express a single highlighted row, so a
+                    # self-reconstruction writes each cell from its own measurement.
+                    cell_props = wire_props(measured.get("cell", {}))
+                    cell_props["text"] = text
+                    self.operations.append({"command": "set", "path": cell_path,
+                                            "props": cell_props})
+                    inner = measured.get("paragraph")
+                    if inner:
+                        inner_props = wire_props({**inner.get("paragraph", {}),
+                                                  **inner.get("run", {})})
+                        inner_props["style"] = inner.get("baseStyle", {}).get("id") or "Normal"
+                        self.operations.append({"command": "set", "path": cell_path + "/p[1]",
+                                                "props": inner_props})
+                    expected_cells.append({"path": cell_path, "row": row_index,
+                                           "column": col_index, "text": text,
+                                           "measured": measured.get("cell", {}),
+                                           "measuredParagraph": inner})
+                    continue
+                self.operations.append({"command": "set", "path": cell_path,
                                         "props": {"text": text}})
                 group = "headerByColumn" if row_index == 1 else "bodyByColumn"
                 cell_recipe = recipe.get("cellRecipes", {}).get(group, {}).get(str(col_index))
@@ -403,10 +509,25 @@ class Builder:
                                         "props": cell_props})
                 expected_cells.append({"path": cell_path, "row": row_index, "column": col_index,
                                        "text": text, "recipe": cell_recipe})
+        properties = (write or {}).get("properties")
+        if properties:
+            for name in ("tblPr", "tblGrid"):
+                fragment = properties["xml"].get(name)
+                if not fragment:
+                    continue
+                self.operations.append({
+                    "command": "raw-set", "part": "/document",
+                    "xpath": f"//w:body/w:tbl[{self.t}]/w:{name}", "action": "replace",
+                    "xml": fragment,
+                    "provenance": {"sourceTable": properties["sourceOrdinal"],
+                                   "xmlSha256": properties["xmlSha256"],
+                                   "reason": "officecli add table forces its own tblBorders and "
+                                             "writes only w:val on tblLook"}})
         self.expected.append({"kind": "table", "blockId": block_id, "path": path,
                               "recipe": recipe["id"], "props": props, "rows": rows,
-                              "tableExpected": recipe.get("tableDirect", {}),
-                              "cells": expected_cells})
+                              "tableExpected": (write or {}).get("table")
+                              or recipe.get("tableDirect", {}),
+                              "tableProperties": properties, "cells": expected_cells})
 
 
 def expected_effective(write: dict) -> dict:
@@ -479,7 +600,7 @@ def compile_plan(template: Path, content: Path, profile: dict, blocks_doc: dict,
         return make_plan_shell(template, content, profile, blocks_doc, binding_doc, mode,
                                status, issues, [], [], qualified, allow_unqualified, self_reconstruction)
     doomed, p_base, t_base = body_paths(template)
-    builder = Builder(p_base, t_base, content.parent, body_anchor(template))
+    builder = Builder(p_base, t_base, content.parent, body_anchor(template), template)
     builder.operations.extend({"command": "remove", "path": path} for path in doomed)
     regions: list[dict] = []
     sequence = binding_doc.get("sequence")
@@ -513,6 +634,30 @@ def compile_plan(template: Path, content: Path, profile: dict, blocks_doc: dict,
                            allow_unqualified, self_reconstruction, regions)
 
 
+def measured_inline_items(inline: list[dict]) -> list[dict]:
+    """Builder items whose formatting is the measurement, not the Markdown."""
+    items: list[dict] = []
+    for item in inline:
+        kind = item["type"]
+        if kind == "run":
+            items.append({"type": "run", "text": item["text"], "props": item["props"],
+                          "effective": item.get("effective"), "authoritative": True})
+        elif kind == "hyperlink":
+            link = {"type": "hyperlink", "text": item["text"], "props": item["props"],
+                    "authoritative": True}
+            if item.get("url"):
+                link["url"] = item["url"]
+            elif item.get("anchor"):
+                link["anchor"] = item["anchor"]
+            items.append(link)
+        elif kind == "picture":
+            items.append({"type": "picture", "src": item["src"], "alt": item.get("alt", ""),
+                          "props": item.get("props") or {}})
+        elif kind == "break":
+            items.append({"type": "break", "breakType": item.get("breakType", "textWrapping")})
+    return items
+
+
 def emit_block(builder: Builder, block: dict, binding: dict, profile: dict,
                issues: list[dict]) -> None:
     """Turn one bound content block into operations, using the block's measured formatting
@@ -522,10 +667,14 @@ def emit_block(builder: Builder, block: dict, binding: dict, profile: dict,
     recipe = profile["recipes"][binding["recipe"]]
     write = binding.get("write")
     assets, bookmarks = binding.get("assets") or [], binding.get("bookmarks") or []
+    links = binding.get("links") or []
     kind, ast = block["kind"], block["ast"]
     if kind in {"Para", "Plain", "Header"}:
         inlines = ast["c"][2] if kind == "Header" else ast["c"]
-        items, bad = inline_items(inlines)
+        if (write or {}).get("inline") is not None:
+            items, bad = measured_inline_items(write["inline"]), []
+        else:
+            items, bad = inline_items(inlines)
         if bad:
             issues.extend({"type": "unsupported-inline", "blockId": block["id"], "reason": reason}
                           for reason in bad)
@@ -533,7 +682,7 @@ def emit_block(builder: Builder, block: dict, binding: dict, profile: dict,
         if len(items) == 1 and items[0]["type"] == "equation" and items[0]["mode"] == "display":
             builder.display_equation(block["id"], items[0]["formula"])
         else:
-            builder.paragraph(block["id"], recipe, items, None, write, assets, bookmarks)
+            builder.paragraph(block["id"], recipe, items, None, write, assets, bookmarks, links)
     elif kind in {"BulletList", "OrderedList"}:
         for inlines, list_style, depth, start in list_items(ast):
             items, bad = inline_items(inlines)
@@ -549,9 +698,14 @@ def emit_block(builder: Builder, block: dict, binding: dict, profile: dict,
                 extra.pop("listStyle", None)
             if start is not None:
                 extra["start"] = str(start)
-            builder.paragraph(block["id"], recipe, items, extra, write, assets, bookmarks)
+            builder.paragraph(block["id"], recipe, items, extra, write, assets, bookmarks, links)
     elif kind == "Table":
-        builder.table(block["id"], recipe, table_rows(ast))
+        if write is not None and binding.get("sourcePath"):
+            found = re.search(r"/tbl\[(\d+)\]", binding["sourcePath"])
+            if found:
+                write = {**write,
+                         "properties": table_property_xml(builder.template, int(found.group(1)))}
+        builder.table(block["id"], recipe, table_rows(ast), write)
     else:
         issues.append({"type": "unsupported-block", "blockId": block["id"], "reason": kind})
 

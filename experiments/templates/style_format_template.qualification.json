@@ -1,0 +1,314 @@
+{
+  "schema": "template-qualification-v1",
+  "qualified": true,
+  "status": "PASS",
+  "qualifiedAt": "2026-08-19T02:02:53.635801+00:00",
+  "template": {
+    "path": "/home/minhquang/research/agentic-ai/experiments/templates/style_format_template.docx",
+    "sha256": "0747af85067bf8c2c6f7a717115f4ce7ca09c9c324aee61041368a720a644229"
+  },
+  "reconstruction": {
+    "path": "/tmp/claude-1000/-home-minhquang-research-agentic-ai/224d4ba8-7e7e-4391-a2ce-aa2b2da42b23/scratchpad/self/out.docx",
+    "sha256": "7d7127f7afe6c5ca3f3cd5e8ecd874d13fedbb01c0481176aa40e6bfde841d0e"
+  },
+  "visual": {
+    "original": "/tmp/claude-1000/-home-minhquang-research-agentic-ai/224d4ba8-7e7e-4391-a2ce-aa2b2da42b23/scratchpad/self/template.contact.png",
+    "reconstruction": "/tmp/claude-1000/-home-minhquang-research-agentic-ai/224d4ba8-7e7e-4391-a2ce-aa2b2da42b23/scratchpad/self/out.contact.png",
+    "review": "accepted"
+  },
+  "comparisonScope": {
+    "criticalKeys": [
+      "align",
+      "alt",
+      "bold",
+      "bold.cs",
+      "breakType",
+      "caps",
+      "colWidths",
+      "color",
+      "cols",
+      "dstrike",
+      "fieldType",
+      "fill",
+      "firstLineIndent",
+      "font",
+      "font.cs",
+      "font.ea",
+      "font.latin",
+      "formula",
+      "hangingIndent",
+      "highlight",
+      "hyperlinks",
+      "indent",
+      "instruction",
+      "italic",
+      "italic.cs",
+      "keepLines",
+      "keepNext",
+      "layout",
+      "leftIndent",
+      "levels",
+      "lineRule",
+      "lineSpacing",
+      "numId",
+      "numLevel",
+      "outlineLvl",
+      "pageBreakBefore",
+      "rightIndent",
+      "rows",
+      "shading",
+      "shading.color",
+      "shading.fill",
+      "shading.val",
+      "shd",
+      "size",
+      "size.cs",
+      "smallCaps",
+      "smallcaps",
+      "spaceAfter",
+      "spaceAfterAuto",
+      "spaceBefore",
+      "spaceBeforeAuto",
+      "strike",
+      "style",
+      "underline",
+      "valign",
+      "width"
+    ],
+    "criticalPrefixes": [
+      "effective.",
+      "border.",
+      "padding."
+    ],
+    "excluded": "Word revision ids, proofing language, paragraph-mark run properties, OfficeCLI provenance keys, border space, a picture's Word object name, and a paragraph's trailing space, none of which changes what a reader sees",
+    "runSplitting": "compared per character, so a writer that merges runs is not penalised and one that drops a property on part of a line is",
+    "bookmarkSpans": "bookmark start names are gated in full; where a bookmark closes is not compared, because V2 writes point bookmarks and PAGEREF resolves to the start"
+  },
+  "nonCriticalDivergences": {
+    "name": {
+      "count": 125,
+      "sample": {
+        "original": "_Toc215764380",
+        "rebuilt": null
+      }
+    },
+    "bdr": {
+      "count": 88,
+      "sample": {
+        "original": "none;0;auto;0;false;true",
+        "rebuilt": null
+      }
+    },
+    "relId": {
+      "count": 12,
+      "sample": {
+        "original": "rId16",
+        "rebuilt": "Rc48d2514de0c4ca7"
+      }
+    },
+    "noproof": {
+      "count": 6,
+      "sample": {
+        "original": true,
+        "rebuilt": null
+      }
+    },
+    "history": {
+      "count": 5,
+      "sample": {
+        "original": true,
+        "rebuilt": null
+      }
+    },
+    "endPara": {
+      "count": 4,
+      "sample": {
+        "original": 29,
+        "rebuilt": null
+      }
+    },
+    "bandedRows": {
+      "count": 2,
+      "sample": {
+        "original": true,
+        "rebuilt": null
+      }
+    },
+    "firstCol": {
+      "count": 2,
+      "sample": {
+        "original": true,
+        "rebuilt": null
+      }
+    },
+    "firstRow": {
+      "count": 2,
+      "sample": {
+        "original": true,
+        "rebuilt": null
+      }
+    }
+  },
+  "gates": [
+    {
+      "name": "reconstruction fidelity report passes",
+      "status": "PASS",
+      "evidence": "PASS"
+    },
+    {
+      "name": "paragraph count",
+      "status": "PASS",
+      "evidence": {
+        "original": 271,
+        "rebuilt": 271
+      }
+    },
+    {
+      "name": "paragraph content and delivery-critical formatting",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "name": "table count",
+      "status": "PASS",
+      "evidence": {
+        "original": 2,
+        "rebuilt": 2
+      }
+    },
+    {
+      "name": "table content and delivery-critical formatting",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "name": "cell count",
+      "status": "PASS",
+      "evidence": {
+        "original": 123,
+        "rebuilt": 123
+      }
+    },
+    {
+      "name": "cell content and delivery-critical formatting",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "name": "equation count",
+      "status": "PASS",
+      "evidence": {
+        "original": 0,
+        "rebuilt": 0
+      }
+    },
+    {
+      "name": "equation content and delivery-critical formatting",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "name": "picture count",
+      "status": "PASS",
+      "evidence": {
+        "original": 6,
+        "rebuilt": 6
+      }
+    },
+    {
+      "name": "picture content and delivery-critical formatting",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "name": "field count",
+      "status": "PASS",
+      "evidence": {
+        "original": 26,
+        "rebuilt": 26
+      }
+    },
+    {
+      "name": "field content and delivery-critical formatting",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "name": "toc count",
+      "status": "PASS",
+      "evidence": {
+        "original": 1,
+        "rebuilt": 1
+      }
+    },
+    {
+      "name": "toc content and delivery-critical formatting",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "name": "bookmark names",
+      "status": "PASS",
+      "evidence": {
+        "missing": [],
+        "unexpected": [],
+        "original": 71,
+        "rebuilt": 71
+      }
+    },
+    {
+      "name": "section placement and geometry",
+      "status": "PASS",
+      "evidence": {
+        "original": [
+          {
+            "index": 1,
+            "pageSize": {
+              "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}w": "11906",
+              "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}h": "16838",
+              "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}code": "9"
+            },
+            "pageMargins": {
+              "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}top": "1134",
+              "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}right": "1134",
+              "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}bottom": "1134",
+              "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}left": "1701",
+              "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}header": "709",
+              "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}footer": "709",
+              "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}gutter": "0"
+            }
+          }
+        ],
+        "rebuilt": [
+          {
+            "index": 1,
+            "pageSize": {
+              "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}w": "11906",
+              "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}h": "16838",
+              "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}code": "9"
+            },
+            "pageMargins": {
+              "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}top": "1134",
+              "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}right": "1134",
+              "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}bottom": "1134",
+              "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}left": "1701",
+              "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}header": "709",
+              "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}footer": "709",
+              "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}gutter": "0"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "both visual renders generated",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "name": "visual comparison accepted",
+      "status": "PASS",
+      "evidence": "accepted"
+    }
+  ]
+}

@@ -76,6 +76,22 @@ def officecli_json(*args: str, timeout: int = 300) -> Any:
     return json_envelope(proc)
 
 
+def xml_signature(xml: str) -> str:
+    """Prefix-independent digest of an OOXML fragment.
+
+    C14N keeps whatever namespace prefix the writer used, so the same element serialized as
+    `w:rPr` and as `ns0:rPr` canonicalizes differently. Hashing the parsed tree by expanded
+    name and sorted attributes compares the document instead of the serializer.
+    """
+    import xml.etree.ElementTree as ET
+
+    def walk(node: "ET.Element") -> tuple:
+        return (node.tag, tuple(sorted(node.attrib.items())),
+                (node.text or "").strip(), tuple(walk(child) for child in node))
+
+    return hashlib.sha256(repr(walk(ET.fromstring(xml))).encode("utf-8")).hexdigest()
+
+
 def plain_text(node: Any) -> str:
     """Pandoc AST text without inventing markup."""
     pieces: list[str] = []

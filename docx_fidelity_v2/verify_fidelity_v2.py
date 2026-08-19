@@ -13,7 +13,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from common import FidelityError, command, load_json, normalize_color, officecli_json, sha256, write_json
+from common import (FidelityError, command, load_json, normalize_color, officecli_json,
+                    sha256, write_json, xml_signature)
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
@@ -117,7 +118,10 @@ def compare_paragraph(gates: list[dict], expected: dict, actual: dict) -> None:
          {"want": expected_text[:300], "have": actual_text[:300]})
     if expected_text == actual_text:
         compare_run_formats(gates, prefix, expected.get("runs", []), actual_runs)
+    raw_links = expected.get("rawRunProperties") or []
     effective = expected.get("effective", {})
+    skip_characters = sum(len(item.get("text") or "") for item in expected.get("runs", [])
+                          if item.get("rawRunProperties"))
     critical_map = {
         "effective.font.ascii": "effective.font.ascii",
         "effective.font.hAnsi": "effective.font.hAnsi",
@@ -126,6 +130,26 @@ def compare_paragraph(gates: list[dict], expected: dict, actual: dict) -> None:
         "effective.size": "effective.size",
         "effective.color": "effective.color"
     }
+    per_run = [item for item in expected.get("runs", []) if item.get("type") == "run"]
+    if per_run and all(item.get("effective") is not None for item in per_run):
+        # Measured per-run faces are stricter than one paragraph-wide expectation: a run whose
+        # complex-script font really is inherited is not forced to match its neighbours.
+        wanted = by_character(per_run)
+        have = by_character(actual_runs)
+        if len(wanted) == len(have):
+            for key in sorted({name for item in per_run for name in item["effective"]}):
+                bad = []
+                for index, (want_run, have_run) in enumerate(zip(wanted, have)):
+                    want = (want_run.get("effective") or {}).get(key)
+                    if want is None:
+                        continue
+                    actual = resolved_actual(have_run.get("format", {}), key)
+                    if actual is None or not equivalent(want, actual, key):
+                        bad.append({"character": index, "text": have_run.get("text", "")[:40],
+                                    "want": want, "have": actual})
+                gate(gates, prefix + " run " + key, not bad,
+                     bad[:3] or {"characters": len(wanted)})
+            return
     for key, actual_key in critical_map.items():
         if key not in effective:
             continue
@@ -136,7 +160,11 @@ def compare_paragraph(gates: list[dict], expected: dict, actual: dict) -> None:
             gate(gates, prefix + " " + key, True, "paragraph has no text runs")
             continue
         bad = []
+        raw_texts = {item.get("text") for item in expected.get("runs", [])
+                     if item.get("rawRunProperties")}
         for index, run in enumerate(actual_runs, 1):
+            if run.get("text") in raw_texts:
+                continue  # asserted by the raw run-properties readback instead
             have = resolved_actual(run.get("format", {}), actual_key)
             if have is None or not equivalent(effective[key], have, key):
                 bad.append({"run": index, "text": run.get("text", "")[:60],
@@ -162,6 +190,11 @@ def compare_run_formats(gates: list[dict], prefix: str, expected_runs: list[dict
                    if key != "text"})
     if not keys:
         return
+    wanted = [run for run in wanted if not run.get("rawRunProperties")] \
+        if any(run.get("rawRunProperties") for run in expected_runs) else wanted
+    if any(run.get("rawRunProperties") for run in expected_runs):
+        raw_texts = {run.get("text") for run in expected_runs if run.get("rawRunProperties")}
+        have = [run for run in have if run.get("text") not in raw_texts]
     if len(wanted) != len(have):
         gate(gates, prefix + " run formatting", False,
              {"reason": "text length differs", "want": len(wanted), "have": len(have)})
@@ -186,6 +219,53 @@ def compare_preserved(gates: list[dict], expected: dict, actual: dict) -> None:
     gate(gates, prefix + " preserved text", expected.get("text", "") == have,
          {"want": expected.get("text", "")[:200], "have": have[:200],
           "sourceOrdinal": expected.get("sourceOrdinal")})
+
+
+def border_matches(fmt: dict, key: str, want: Any) -> tuple[bool, list]:
+    """A border is written as STYLE;SIZE;COLOR and read back as three separate keys."""
+    style, size, color, space = (str(want).split(";") + ["", "", ""])[:4]
+    have = [fmt.get(key), fmt.get(key + ".sz"), fmt.get(key + ".color"), fmt.get(key + ".space")]
+    ok = equivalent(style, have[0], key) \
+        and (not size or str(size) == str(have[1])) \
+        and (not color or color.casefold() in {str(have[2] or "").lstrip("#").casefold(), "auto"}) \
+        and (not space or str(space) == str(have[3]))
+    return ok, have
+
+
+def compare_measured_cell(gates: list[dict], block_id: str, expected: dict, actual: dict) -> None:
+    """Every property measured on the source cell has to read back on the rebuilt cell."""
+    prefix = f"{block_id} cell[{expected['row']},{expected['column']}]"
+    gate(gates, prefix + " text", expected["text"] == actual.get("text", ""),
+         {"want": expected["text"], "have": actual.get("text", "")})
+    fmt = actual.get("format", {})
+    for key, want in expected["measured"].items():
+        if key.startswith("border."):
+            ok, have = border_matches(fmt, key, want)
+            gate(gates, prefix + " " + key, ok, {"want": want, "have": have})
+            continue
+        have = fmt.get(key)
+        gate(gates, prefix + " " + key, have is not None and equivalent(want, have, key),
+             {"want": want, "have": have})
+    inner = expected.get("measuredParagraph")
+    paragraphs = [child for child in actual.get("children", []) if child.get("type") == "paragraph"]
+    if not inner:
+        return
+    if not paragraphs:
+        gate(gates, prefix + " paragraph", False, "cell has no paragraph")
+        return
+    inner_fmt = paragraphs[0].get("format", {})
+    base = inner.get("baseStyle", {})
+    gate(gates, prefix + " paragraph base style",
+         paragraphs[0].get("style") in {base.get("id"), base.get("name")},
+         {"want": base, "have": paragraphs[0].get("style")})
+    for key, want in {**inner.get("paragraph", {}), **inner.get("run", {})}.items():
+        have = inner_fmt.get(key, inner_fmt.get("leftIndent") if key == "indent" else None)
+        gate(gates, prefix + f" paragraph.{key}", have is not None and equivalent(want, have, key),
+             {"want": want, "have": have})
+    for key, want in inner.get("effective", {}).items():
+        have = resolved_actual(inner_fmt, key)
+        gate(gates, prefix + " " + key, have is not None and equivalent(want, have, key),
+             {"want": want, "have": have})
 
 
 def compare_cell(gates: list[dict], block_id: str, expected: dict, actual: dict) -> None:
@@ -297,6 +377,7 @@ def verify(plan: dict, output: Path, report_path: Path, screenshot: Path | None,
         else:
             compare_paragraph(gates, expected, actual)
     verify_fields(gates, plan, output, paragraphs)
+    verify_raw_fallbacks(gates, plan, output)
     gate(gates, "generated table count", len(tables) == len(expected_tables),
          {"want": len(expected_tables), "have": len(tables)})
     all_cells = cells_data.get("results", [])
@@ -313,9 +394,13 @@ def verify(plan: dict, output: Path, report_path: Path, screenshot: Path | None,
         for key, want in expected.get("props", {}).items():
             if key in {"rows", "cols", "style", "padding", "border.all"}:
                 continue
-            have = actual.get("format", {}).get(key)
-            gate(gates, f"{expected['blockId']} table.{key}",
-                 have is not None and equivalent(want, have, key), {"want": want, "have": have})
+            fmt = actual.get("format", {})
+            if key.startswith("border."):
+                ok, have = border_matches(fmt, key, want)
+            else:
+                have = fmt.get(key)
+                ok = have is not None and equivalent(want, have, key)
+            gate(gates, f"{expected['blockId']} table.{key}", ok, {"want": want, "have": have})
         actual_by_position = {}
         for cell in table_cells:
             found = re.search(r"/tr\[(\d+)\]/tc\[(\d+)\]", cell["path"])
@@ -323,7 +408,9 @@ def verify(plan: dict, output: Path, report_path: Path, screenshot: Path | None,
                 actual_by_position[(int(found.group(1)), int(found.group(2)))] = cell
         for expected_cell in expected.get("cells", []):
             actual_cell = actual_by_position.get((expected_cell["row"], expected_cell["column"]))
-            if actual_cell:
+            if actual_cell and expected_cell.get("measured") is not None:
+                compare_measured_cell(gates, expected["blockId"], expected_cell, actual_cell)
+            elif actual_cell:
                 compare_cell(gates, expected["blockId"], expected_cell, actual_cell)
             else:
                 gate(gates, f"{expected['blockId']} cell[{expected_cell['row']},{expected_cell['column']}] exists",
@@ -374,6 +461,31 @@ def bookmark_names(paragraphs: list[dict]) -> set[str]:
     for paragraph in paragraphs:
         walk(paragraph)
     return names
+
+
+def verify_raw_fallbacks(gates: list[dict], plan: dict, output: Path) -> None:
+    """Every recorded raw operation needs its own readback test, or it is a silent edit."""
+    entries = [(item, raw) for item in plan.get("expectedReadback", [])
+               for raw in (item.get("rawRunProperties") or [])]
+    if not entries:
+        return
+    with zipfile.ZipFile(output) as archive:
+        document = archive.read("word/document.xml").decode("utf-8")
+    root = ET.fromstring(document)
+    body = root.find(W + "body")
+    paragraphs = [child for child in (body if body is not None else []) if child.tag == W + "p"]
+    for item, raw in entries:
+        ordinal = item.get("paragraphOrdinal")
+        node = None
+        if ordinal and ordinal <= len(paragraphs):
+            links = paragraphs[ordinal - 1].findall(W + "hyperlink")
+            if raw["index"] <= len(links):
+                run = links[raw["index"] - 1].find(W + "r")
+                node = run.find(W + "rPr") if run is not None else None
+        have = xml_signature(ET.tostring(node, encoding="unicode")) if node is not None else None
+        gate(gates, f"{item['blockId']} raw hyperlink run properties[{raw['index']}]",
+             have == raw["xmlSha256"], {"want": raw["xmlSha256"][:16],
+                                        "have": (have or "missing")[:16]})
 
 
 def verify_fields(gates: list[dict], plan: dict, output: Path, paragraphs: list[dict]) -> None:

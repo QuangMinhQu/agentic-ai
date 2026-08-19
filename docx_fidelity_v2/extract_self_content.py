@@ -27,6 +27,12 @@ WP = "{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}"
 PACKAGE_RELS = "{http://schemas.openxmlformats.org/package/2006/relationships}"
 EMU_PER_CM = 360000
 PUNCTUATION = set("\\`*_{}[]()>#+-.!|~^$&<\"'@%:;,/?=")
+TABLE_WRITE_KEYS = ("align", "indent", "cellSpacing", "layout", "tblLook", "rowBandSize",
+                    "colBandSize", "width", "colWidths", "direction", "style")
+CELL_WRITE_KEYS = ("width", "font", "size", "bold", "italic", "underline", "strike", "color",
+                   "highlight", "fill", "align", "valign", "nowrap", "hideMark",
+                   "padding.top", "padding.bottom", "padding.left", "padding.right")
+BORDER_SIDES = ("top", "bottom", "left", "right")
 EFFECTIVE_FALLBACK = {
     "font.latin": "effective.font.ascii", "font.ea": "effective.font.eastAsia",
     "font.cs": "effective.font.cs", "size": "effective.size", "color": "effective.color"
@@ -89,10 +95,11 @@ def picture_asset(drawing: ET.Element, targets: dict[str, str], media_dir: Path,
 
 
 def segments(paragraph: ET.Element, targets: dict[str, str], media_dir: Path,
-             archive: zipfile.ZipFile) -> tuple[list[dict], list[dict], list[str]]:
+             archive: zipfile.ZipFile) -> tuple[list[dict], list[dict], list[dict], list[str]]:
     """Flatten a paragraph into ordered inline segments before any Markdown is written."""
     items: list[dict] = []
     assets: list[dict] = []
+    links: list[dict] = []
     unsupported: list[str] = []
 
     def add_text(text: str, bold: bool, italic: bool, link: str | None) -> None:
@@ -128,11 +135,18 @@ def segments(paragraph: ET.Element, targets: dict[str, str], media_dir: Path,
             destination = targets.get(rel, "") if rel else ("#" + anchor if anchor else "")
             if not destination:
                 unsupported.append("hyperlink-without-target")
-            for run in child.findall(W + "r"):
+            runs = child.findall(W + "r")
+            first = runs[0].find(W + "rPr") if runs else None
+            # OfficeCLI always writes a direct colour and underline on a hyperlink run, so the
+            # source run properties are carried for a recorded raw replacement.
+            links.append({"target": destination,
+                          "runProperties": ET.tostring(first, encoding="unicode")
+                          if first is not None else None})
+            for run in runs:
                 walk_run(run, destination or None)
         elif child.tag not in IGNORED_PARAGRAPH_CHILDREN:
             unsupported.append("paragraph-child:" + child.tag.replace(W, "w:"))
-    return items, assets, unsupported
+    return items, assets, links, unsupported
 
 
 def merge_text(items: list[dict]) -> list[dict]:
@@ -213,6 +227,46 @@ def table_markdown(table: ET.Element) -> tuple[str, list[list[str]], list[str]]:
     return "\n".join(lines), rows, unsupported
 
 
+def measured_inline(measured: dict, assets: list[dict], media_prefix: str) -> list[dict]:
+    """The paragraph's inline content exactly as measured.
+
+    Markdown carries bold and italic and nothing else, so a paragraph whose label is bold and
+    whose body is italic in a different colour cannot be rebuilt from the Markdown alone. For a
+    self-reconstruction the measured run sequence is authoritative and the Markdown only has to
+    agree about the text.
+    """
+    inline: list[dict] = []
+    picture_index = 0
+    for child in measured.get("children", []):
+        kind = child.get("type")
+        raw = child.get("format") or {}
+        props = {key: value for key, value in normalized_format(raw).items()
+                 if key in RUN_PROPERTIES}
+        if kind == "run":
+            text = child.get("text") or ""
+            if not text:
+                continue
+            item = {"type": "run", "text": text, "props": props,
+                    "effective": {key: normalize_color(value) for key, value in raw.items()
+                                  if key.startswith("effective.") and not key.endswith(".src")}}
+            if raw.get("isHyperlink"):
+                item["type"] = "hyperlink"
+                item["url"] = raw.get("url")
+                item["anchor"] = raw.get("anchor")
+            inline.append(item)
+        elif kind == "picture":
+            asset = assets[picture_index] if picture_index < len(assets) else None
+            picture_index += 1
+            if asset:
+                inline.append({"type": "picture", "src": media_prefix + asset["file"],
+                               "alt": asset["alt"], "widthCm": asset["widthCm"],
+                               "heightCm": asset["heightCm"], "props": props})
+        elif kind == "break":
+            inline.append({"type": "break",
+                           "breakType": raw.get("breakType", "textWrapping")})
+    return inline
+
+
 def measured_write(measured: dict) -> dict:
     """The direct formatting this very paragraph carries -- never a cluster majority."""
     raw = measured.get("format", {})
@@ -234,6 +288,59 @@ def measured_write(measured: dict) -> dict:
         "effective": {key: normalize_color(value) for key, value in raw.items()
                       if key.startswith("effective.") and not key.endswith(".src")}
     }
+
+
+def border_props(fmt: dict) -> dict:
+    """OfficeCLI reads a border back as three keys and writes it as one STYLE;SIZE;COLOR value."""
+    props = {}
+    for side in BORDER_SIDES:
+        value = fmt.get(f"border.{side}")
+        if not value:
+            continue
+        size, color = fmt.get(f"border.{side}.sz"), fmt.get(f"border.{side}.color")
+        space = fmt.get(f"border.{side}.space")
+        if size is None:
+            props[f"border.{side}"] = value
+            continue
+        compound = f"{value};{size};{str(color or 'auto').lstrip('#')}"
+        # OfficeCLI accepts a fourth SPACE component but never reads it back, so it is only
+        # written when it differs from the OOXML default of zero, where it would be a real loss.
+        props[f"border.{side}"] = compound + (f";{space}" if space not in (None, 0, "0") else "")
+    return props
+
+
+def measured_cell_write(cell: dict) -> dict:
+    """Cell-level properties plus the cell's own paragraph.
+
+    The cell element carries geometry, borders and a coarse font summary, but not the
+    complex-script font or the line spacing -- those live on the paragraph inside it, and
+    dropping them makes a renderer fall back to the theme's complex-script face.
+    """
+    fmt = cell.get("format", {})
+    props = {key: normalize_color(value) for key, value in fmt.items() if key in CELL_WRITE_KEYS}
+    props.update(border_props(fmt))
+    paragraph = next((child for child in cell.get("children", [])
+                      if child.get("type") == "paragraph"), None)
+    return {"cell": props, "paragraph": measured_write(paragraph) if paragraph else None}
+
+
+def measured_table_write(table: dict, cells: list[dict]) -> dict:
+    """Everything the reconstruction has to state explicitly; OfficeCLI's own `add table`
+    defaults are not the template's."""
+    fmt = table.get("format", {})
+    props = {key: value for key, value in fmt.items() if key in TABLE_WRITE_KEYS}
+    if table.get("style"):
+        props["style"] = table["style"]
+    padding = [fmt.get(f"padding.{side}") for side in BORDER_SIDES]
+    if padding[0] is not None and len(set(padding)) == 1:
+        props["padding"] = padding[0]
+    props.update(border_props(fmt))
+    positions = {}
+    for cell in cells:
+        found = re.search(r"/tr\[(\d+)\]/tc\[(\d+)\]", cell.get("path", ""))
+        if found:
+            positions[f"{found.group(1)},{found.group(2)}"] = measured_cell_write(cell)
+    return {"table": props, "cells": positions}
 
 
 def recipe_score(measured: dict, recipe: dict) -> dict:
@@ -297,6 +404,8 @@ def extract(template: Path, profile: dict, content_out: Path, media_dir: Path) -
     measured = officecli_json("query", str(template), "paragraph", timeout=900)
     measured_paragraphs = [item for item in measured.get("results", [])
                            if re.match(r"^/body/p(?:\[|$)", item.get("path", ""))]
+    measured_tables = officecli_json("query", str(template), "table", timeout=900).get("results", [])
+    measured_cells = officecli_json("query", str(template), "cell", timeout=900).get("results", [])
     starts = {region["startOrdinal"]: region for region in profile["inventory"]["preservedRegions"]}
     inside = {ordinal for region in profile["inventory"]["preservedRegions"]
               for ordinal in range(region["startOrdinal"], region["endOrdinal"] + 1)}
@@ -331,6 +440,10 @@ def extract(template: Path, profile: dict, content_out: Path, media_dir: Path) -
                 markdown, rows, unsupported = table_markdown(child)
                 block_index += 1
                 chunks.append(markdown)
+                table_record = (measured_tables[table_ordinal - 1]
+                                if table_ordinal <= len(measured_tables) else {})
+                own_cells = [cell for cell in measured_cells
+                             if cell.get("path", "").startswith(f"/body/tbl[{table_ordinal}]/")]
                 sequence.append({
                     "kind": "content", "blockIndex": block_index, "sourceOrdinal": ordinal,
                     "sourcePath": f"/body/tbl[{table_ordinal}]", "blockKind": "Table",
@@ -338,16 +451,18 @@ def extract(template: Path, profile: dict, content_out: Path, media_dir: Path) -
                                               "recipe": f"structural:table:{table_ordinal}",
                                               "score": None, "matched": None, "mismatches": []},
                                  "alternatives": []},
-                    "write": None, "recipeDelta": [], "bookmarks": [], "assets": [],
+                    "write": measured_table_write(table_record, own_cells),
+                    "recipeDelta": [], "bookmarks": [], "assets": [],
                     "plainText": "".join(cell for row in rows for cell in row)[:240],
                     "unsupported": unsupported
                 })
                 continue
             record = measured_paragraphs[paragraph_ordinal - 1] \
                 if paragraph_ordinal <= len(measured_paragraphs) else {}
-            items, assets, unsupported = segments(child, targets, media_dir, archive)
+            items, assets, links, unsupported = segments(child, targets, media_dir, archive)
             proposal = propose(record, profile)
             write = measured_write(record)
+            write["inline"] = measured_inline(record, assets, media_prefix)
             recipe = profile.get("recipes", {}).get(
                 (proposal.get("proposed") or {}).get("recipe", ""))
             entry = {
@@ -357,7 +472,7 @@ def extract(template: Path, profile: dict, content_out: Path, media_dir: Path) -
                               if node.get(W + "name")],
                 "proposal": proposal, "write": write,
                 "recipeDelta": recipe_delta(write, recipe), "assets": assets,
-                "unsupported": unsupported
+                "links": links, "unsupported": unsupported
             }
             has_text = any(item["type"] == "text" and item["text"].strip() for item in items)
             if has_text or assets:

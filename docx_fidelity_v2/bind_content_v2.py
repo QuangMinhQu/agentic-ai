@@ -147,7 +147,7 @@ def bind_sequence(blocks_doc: dict, profile: dict, sequence_doc: dict,
             "verified": False, "claimPreview": block.get("plainText", "")[:160],
             "verification": "candidate-only", "sourcePath": item.get("sourcePath"),
             "write": item.get("write"), "assets": item.get("assets", []),
-            "bookmarks": item.get("bookmarks", [])
+            "links": item.get("links", []), "bookmarks": item.get("bookmarks", [])
         }
         if binding["recipe"] not in profile.get("recipes", {}):
             issues.append({"type": "missing-recipe", "blockId": block["id"],

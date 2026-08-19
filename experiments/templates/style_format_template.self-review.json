@@ -1,7 +1,7 @@
 {
   "schema": "binding-review-v1",
   "reviewer": "claude-opus-5, implementation agent",
-  "reviewedAt": "2026-08-19T01:33:44.008424+00:00",
+  "reviewedAt": "2026-08-19T02:01:27.223343+00:00",
   "subject": "style_format_template.docx self-reconstruction",
   "method": "every block read against its source paragraph's measured formatting and the ranked recipe evidence in template.self-sequence.json; nine proposals corrected, each with its own reason",
   "target": {
