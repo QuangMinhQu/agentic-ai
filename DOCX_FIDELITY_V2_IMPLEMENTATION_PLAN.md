@@ -16,6 +16,64 @@ git switch -c restore-pre-fidelity ddcdc3c
 
 Không dùng `git reset --hard` như một thao tác rollback mặc định. Ưu tiên tạo branch hoặc worktree mới từ checkpoint để bảo toàn công việc đang có.
 
+### 1.1. Trạng thái handoff hiện tại
+
+Cập nhật lần cuối: 2026-08-19.
+
+- Branch triển khai: `feat/docx-fidelity-v2`.
+- Commit handoff trước cập nhật trạng thái: `847a59e`.
+- V1 checkpoint: `ddcdc3c`; V1 scripts chưa bị thay đổi.
+- Verdict tốt nhất của content build: `LIMITED`, chưa có output strict-delivery `PASS`.
+- Nguyên nhân duy nhất còn giữ build `style` ở `LIMITED`: template chưa có accepted
+  self-reconstruction qualification.
+- Worktree sạch tại thời điểm bắt đầu cập nhật trạng thái này.
+
+Quy ước trạng thái trong tài liệu:
+
+- `COMPLETE`: deliverable của milestone đã có và exit criteria trong scope hiện tại đã đạt.
+- `PARTIAL`: đã có implementation/evidence chạy được nhưng còn exit criteria chưa đạt.
+- `PENDING`: chưa bắt đầu hoặc mới có preflight, chưa có implementation đủ để đánh giá.
+- `BLOCKED`: chỉ dùng khi không thể tiếp tục nếu thiếu quyết định/quyền truy cập bên ngoài. Hiện
+  không có milestone nào bị blocked; các phần chưa đạt đều có next action kỹ thuật rõ ràng.
+
+### 1.2. Bảng tiến độ tổng
+
+| Phần | Trạng thái | Bằng chứng hiện có | Việc còn lại |
+|---|---|---|---|
+| Milestone 0 — Đóng băng V1 | `COMPLETE` | Branch riêng, baseline manifest, V1 unit/build regression khớp 3/3 baseline | Giữ V1 nguyên trạng tới khi migration xong |
+| Milestone 1 — Strict spec | `COMPLETE` | `STRICT_FIDELITY_SPEC.md`, support matrix, status/tolerance/refusal rules | Chỉ cập nhật khi support boundary mở rộng |
+| Milestone 2 — Capability probe | `PARTIAL` | OfficeCLI 1.0.144, 9 runtime probes, typed/lossy classification, spill parser test | Thêm probe Word field/TOC và mọi raw OOXML fallback mới |
+| Milestone 3 — Analyzer V2 | `PARTIAL` | Full paragraph/table/cell/section measurement, base/direct/effective formatting, font slots, provenance | Account Word field/TOC/picture placement đầy đủ; chứng minh 100% original template elements |
+| Milestone 4 — Semantic binding | `PARTIAL` | Stable AST IDs, explicit states, duplicate/missing/role-recipe gates, 87/87 verified trên content `style` | Thay blanket `--confirm` bằng review từng binding; tạo self-binding đúng cho template gốc |
+| Milestone 5 — Compiler/executor | `PARTIAL` | Deterministic plan, 485 operations, atomic OfficeCLI batch, zero-op refusal | Field/TOC operations, picture assertions và insertion-slot model |
+| Milestone 6 — Verifier | `PARTIAL` | 1.758 machine gates pass trên `style`; package/style/font/size/outline/table/equation/section checks | Field/picture/relationship-specific gates và self-reconstruction coordinate diff |
+| Milestone 7 — Qualification | `PENDING` | Preflight 127 blocks; invalid self-binding bị `REJECT`, zero operations | Sửa semantic extraction/binding, reconstruct, render/diff và tạo `qualified=true` |
+| Milestone 8 — Regression/holdout | `PARTIAL` | 20/20 V2 tests; V1 regressions pass; 4 corpus runs có báo cáo | Accepted self-reconstruction, blind holdout PASS và fault tests cho field/insertion |
+| Milestone 9 — Skills/agent | `COMPLETE` | Hai skill và `.claude/agents/docx.md` đã chuyển sang V2, V1 rollback path vẫn được ghi rõ | Cập nhật command nếu artifact/workflow qualification thay đổi |
+| Definition of Done | `PARTIAL` | Engine và fail-closed gates đã hoạt động | Chưa có self-reconstruction PASS, holdout PASS hoặc strict content-build PASS |
+| P0 — `style` qualification | `PENDING` | Content build experimental đã machine/visual pass ngoài qualification | Đây là ưu tiên đầu tiên của agent tiếp theo |
+| P1 — Holdout/performance | `PARTIAL` | Cold benchmark hiện có; bottleneck profile/readback đã đo | Chưa cache, chưa warm benchmark, chưa có accepted holdout |
+| P2 — Mở rộng template | `PENDING` | `no_style`, `test`, Sonnet eval-3 đều fail closed, zero operations | Chỉ bắt đầu sau khi `style` và holdout đạt PASS |
+
+### 1.3. Kết quả đo gần nhất
+
+- `style`: 19.4143 giây; 87 verified bindings; 485 operations; final report có 1.758
+  `PASS`, 0 `REJECT`, 1 `LIMITED`; visual đã `ACCEPTED`.
+- `no_style`: 6.6663 giây; `UNSUPPORTED`; zero operations.
+- `test`: 7.8589 giây; `UNSUPPORTED`; zero operations.
+- Sonnet eval-3: 7.3892 giây; `UNSUPPORTED`; zero operations.
+- Self-reconstruction preflight của `style`: 127 blocks; `REJECT`; zero operations vì
+  `keywords-vi` chưa được claim và selector title lấy nhầm `Mục lục`.
+- Bottleneck của run `style`: profile 35.8%, execute 11.7%, verifier 51.4%; parse + bind + compile
+  khoảng 1.1%.
+
+Nguồn chi tiết:
+
+- `experiments/docx-fidelity-v2/PERFORMANCE_REPORT.md`;
+- `experiments/docx-fidelity-v2/FAULT_INJECTION_REPORT.md`;
+- `experiments/docx-fidelity-v2/runs/style/fidelity-report.json`;
+- `experiments/docx-fidelity-v2/runs/style_self/officecli-plan.json`.
+
 ## 2. Mục tiêu
 
 Xây dựng pipeline generic nhận hai input chính:
@@ -257,6 +315,9 @@ Report máy phải phân biệt:
 
 ## 5. Milestone 0 — Đóng băng V1
 
+**Trạng thái: `COMPLETE`.** Branch, checkpoint, baseline manifest và dual-run regression đã có.
+V1 build corpus khớp cả ba baseline; không sửa V1 scripts.
+
 ### Công việc
 
 - Tạo branch triển khai riêng từ `ddcdc3c`.
@@ -276,6 +337,9 @@ Report máy phải phân biệt:
 - Có thể chạy V1 và V2 cạnh nhau trên cùng input.
 
 ## 6. Milestone 1 — Strict-fidelity specification
+
+**Trạng thái: `COMPLETE`.** Spec, support matrix, acceptance/counterexample, tolerance và status
+machine đã được version hóa.
 
 ### Công việc
 
@@ -303,6 +367,10 @@ Report máy phải phân biệt:
 
 ## 7. Milestone 2 — OfficeCLI capability probes
 
+**Trạng thái: `PARTIAL`.** Probe hiện tại bao phủ paragraph, run, style, list, table, cell,
+equation, picture, atomic batch và output spill. Word field/TOC chưa được probe và là next action
+bắt buộc trước qualification của template `style`.
+
 ### Công việc
 
 - Query runtime schema bằng `officecli help`.
@@ -328,6 +396,10 @@ Report máy phải phân biệt:
 - Mọi raw fallback đều có validate/readback test.
 
 ## 8. Milestone 3 — Analyzer V2
+
+**Trạng thái: `PARTIAL`.** Analyzer đã đo base/direct/effective formatting, mọi font slot,
+paragraph/table/cell/section inventory và provenance. Chưa account đầy đủ field/TOC và picture
+placement của self-reconstruction, nên exit criterion 100% original elements chưa đạt.
 
 ### Công việc
 
@@ -364,6 +436,10 @@ Report máy phải phân biệt:
 
 ## 9. Milestone 4 — Semantic binding workflow
 
+**Trạng thái: `PARTIAL`.** Stable IDs, explicit state, role-to-recipe contract và compile refusal
+đã có. `style_noidung.md` đạt 87/87 binding, nhưng self-binding của template gốc chưa đúng và
+`--confirm` hiện xác nhận toàn bộ candidates cùng lúc thay vì lưu review từng block.
+
 ### Công việc
 
 - Sinh stable IDs từ Pandoc AST.
@@ -394,6 +470,10 @@ Report máy phải phân biệt:
 - Caption/reference phải được phân biệt bằng explicit binding.
 
 ## 10. Milestone 5 — OfficeCLI plan compiler và executor
+
+**Trạng thái: `PARTIAL`.** Single-flow compiler/executor đã tạo deterministic plan, copy package,
+thực thi atomic batch và từ chối bằng zero operations. Chưa có field/TOC operation và
+multi-section insertion-slot model.
 
 ### Công việc
 
@@ -440,6 +520,10 @@ Sau khi single-flow đạt fidelity mới xây insertion model cho:
 - Mỗi generated element có expected recipe và readback path.
 
 ## 11. Milestone 6 — Fidelity verifier V2
+
+**Trạng thái: `PARTIAL`.** Verifier hiện bắt base/effective formatting, font slots, size,
+paragraph semantics, table/cell typography, equation count, section/package preservation,
+execution receipt và visual state. Field/picture/relationship-specific comparison vẫn còn thiếu.
 
 ### Property-level verification
 
@@ -491,6 +575,10 @@ Phân biệt:
 
 ## 12. Milestone 7 — Self-reconstruction qualification
 
+**Trạng thái: `PENDING`.** Qualification code đã có, nhưng chưa template nào đạt
+`qualified=true`. Preflight `style` bị compiler từ chối đúng vì semantic binding chưa hợp lệ;
+chưa có reconstruction để chạy machine/visual comparison.
+
 Đây là test quan trọng nhất trước khi template được phép build content mới.
 
 ### Quy trình
@@ -517,6 +605,10 @@ Một template chỉ được đánh dấu `qualified=true` khi:
 Nếu pipeline không dựng lại được chính template, không được sử dụng template đó để giao content mới trong strict mode.
 
 ## 13. Milestone 8 — Regression, holdout và fault injection
+
+**Trạng thái: `PARTIAL`.** V2 unit/fault suite đạt 20/20, V1 regression khớp baseline và corpus
+benchmark đã bắt đầu. Chưa có accepted self-reconstruction, blind holdout PASS hoặc fault
+injection cho Word field/insertion-slot.
 
 ### Regression corpus
 
@@ -552,6 +644,9 @@ Nếu pipeline không dựng lại được chính template, không được s�
 - Mọi injected defect quan trọng đều bị gate bắt.
 
 ## 14. Milestone 9 — Viết lại skills và agent
+
+**Trạng thái: `COMPLETE`.** Hai skill và DOCX agent đã được rút gọn để route sang artifact
+pipeline V2, ghi rõ responsibility/refusal boundary và giữ V1 làm rollback path.
 
 Chỉ cập nhật instructions sau khi engine đã có bằng chứng hoạt động.
 
@@ -654,6 +749,10 @@ Biện pháp:
 
 ## 17. Definition of Done
 
+**Trạng thái tổng: `PARTIAL — CHƯA ĐƯỢC PHÉP THAY V1`.** Các mục còn chặn DoD là
+self-reconstruction PASS, accepted blind holdout và content build strict `PASS` dùng qualification
+thật. Không được dùng experimental `out.docx` hiện tại làm bằng chứng hoàn tất.
+
 V2 chỉ được coi là sẵn sàng thay V1 khi:
 
 - strict-fidelity spec đã được version hóa;
@@ -727,6 +826,9 @@ khi mở rộng support sang các template phức tạp hơn.
 
 ### P0 — Self-reconstruction đúng semantics
 
+**Trạng thái: `PENDING`; đây là next action số 1.** Preflight đã xác định hai lỗi cụ thể:
+`Mục lục` bị nhận nhầm làm title và `keywords-vi` không được claim.
+
 - Tách TOC field khỏi heading thật để không nhận `Mục lục` làm title.
 - Tạo binding riêng cho nội dung gốc của template; không tái sử dụng mù quáng selector của một
   manuscript khác.
@@ -746,6 +848,9 @@ Exit criteria:
 
 ### P0 — Word field, TOC và package fidelity
 
+**Trạng thái: `PENDING`; next action số 2.** Chưa có OfficeCLI field capability probe hoặc
+recorded raw OOXML fallback cho TOC.
+
 - Probe khả năng đọc/ghi field của OfficeCLI.
 - Nếu typed API không đủ, xây raw OOXML operation có provenance cho TOC field và field result.
 - Preserve relationships, styles, numbering, theme, headers, footers, media và section properties.
@@ -760,6 +865,9 @@ Exit criteria:
 - package validation và independent readback đều `PASS`.
 
 ### P0 — Qualification và content build
+
+**Trạng thái: `PENDING`; phụ thuộc hai P0 phía trên.** `qualify_template_v2.py` đã có nhưng chưa
+được cấp một reconstruction machine/visual PASS.
 
 1. Trích nội dung gốc của template.
 2. Review semantic binding.
@@ -779,6 +887,9 @@ Exit criteria:
 
 ### P1 — Holdout và performance
 
+**Trạng thái: `PARTIAL`.** Cold-run benchmark đã có; chưa có cache/warm-run và chưa chọn holdout
+đạt support boundary.
+
 - Chọn ít nhất một template một-section chưa được dùng khi phát triển để làm blind holdout.
 - Chạy cùng qualification, content build, readback và visual workflow.
 - Cache profile theo template SHA, OfficeCLI version và capability-probe hash.
@@ -793,6 +904,9 @@ Mục tiêu performance ban đầu:
 - mọi tối ưu phải giữ nguyên số lượng và kết quả critical gates.
 
 ### P2 — Mở rộng support boundary
+
+**Trạng thái: `PENDING`.** Các refusal hiện tại đã được ghi nhận và đúng fail-closed policy; chưa
+triển khai thêm writer/capability cho các case này.
 
 Chỉ thực hiện sau khi `style` và holdout đạt `PASS`:
 
@@ -818,3 +932,44 @@ Không tuyên bố V2 hoàn tất chỉ dựa trên một file DOCX nhìn có v�
 
 Nếu chưa có self-reconstruction và holdout `PASS`, trạng thái phải được mô tả là
 `strict-fidelity prototype` hoặc `LIMITED`, không phải production-ready hay V1 replacement.
+
+## 22. Handoff cho agent triển khai tiếp
+
+Agent tiếp theo bắt đầu bằng cách đọc theo thứ tự:
+
+1. mục 1.1–1.3 của tài liệu này;
+2. `STRICT_FIDELITY_SPEC.md`;
+3. `DOCX_FIDELITY_V2_SUPPORT_MATRIX.md`;
+4. `docx_fidelity_v2/README.md`;
+5. performance/fault reports và các artifact `style_self` đã liệt kê ở trên.
+
+Thứ tự triển khai tiếp theo:
+
+1. Probe OfficeCLI cho Word field/TOC; không suy đoán command hoặc property.
+2. Inventory TOC field, field result, picture và relationship trong
+   `style_format_template.docx`.
+3. Thiết kế self-content extraction/binding không nhận TOC entry làm manuscript heading.
+4. Thay blanket confirmation bằng danh sách block ID được review rõ ràng.
+5. Tạo self-reconstruction plan; yêu cầu zero implicit fallback và zero unverified binding.
+6. Execute, machine diff, render original/reconstruction và review visual.
+7. Chỉ sau khi qualification `PASS`, chạy content build không có `--allow-unqualified`.
+8. Sau đó mới chọn holdout và tối ưu performance.
+
+Các command kiểm tra bắt buộc trước mỗi commit:
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 experiments/skill-eval/scripts/run_evals.py --stage units
+python3 docx_fidelity_v2/validate_artifact.py <artifact...>
+git diff --check
+```
+
+Khi thay đổi writer, verifier, skills hoặc support boundary, phải chạy lại V1 build regression
+ngoài unit tests. Không được sửa/squash checkpoint `ddcdc3c`.
+
+Lưu ý artifact benchmark dưới `experiments/docx-fidelity-v2/runs/` hiện tồn tại trong workspace
+nhưng bị Git ignore; hai báo cáo Markdown và baseline manifest mới là evidence đã commit. Nếu agent
+làm việc từ clone khác, cần tái tạo runs bằng command trong `docx_fidelity_v2/README.md`.
+
+Sau mỗi milestone, agent phải cập nhật lại cả trạng thái tại heading tương ứng và bảng tiến độ
+tổng ở mục 1.2; không chỉ ghi kết quả trong commit message.
