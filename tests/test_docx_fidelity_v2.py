@@ -279,6 +279,24 @@ class BindingReviewTests(unittest.TestCase):
                                         {"blockId": "b-1", "decision": "rejected"}]})
 
 
+class EquationScopeTests(unittest.TestCase):
+    """Strict mode copies typography; it does not invent an equation face."""
+
+    def test_equation_without_a_template_exemplar_is_refused(self) -> None:
+        from compile_officecli_plan import Builder, emit_block
+        profile = {"recipes": {"body": {"id": "body", "baseStyle": {"id": "Normal"},
+                                        "write": {"paragraph": {}, "run": {}}}},
+                   "roles": {"body": {"recipe": "body"}}, "inventory": {"equations": 0}}
+        block = {"id": "b-1", "kind": "Para",
+                 "ast": {"t": "Para", "c": [{"t": "Math", "c": [{"t": "DisplayMath"}, "x^2"]}]}}
+        binding = {"blockId": "b-1", "state": "bound", "recipe": "body", "role": "body"}
+        issues: list[dict] = []
+        builder = Builder(0, 0, Path("."))
+        emit_block(builder, block, binding, profile, issues)
+        self.assertEqual([item["type"] for item in issues], ["unsupported-equation"])
+        self.assertEqual(builder.operations, [])
+
+
 class TemplateInventoryTests(unittest.TestCase):
     """A field spanning several paragraphs cannot be rebuilt paragraph by paragraph."""
 

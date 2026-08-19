@@ -13,7 +13,10 @@ the probe.
 | List numbering | typed round-trip | Supported when a measured template `numId`/level recipe exists |
 | Rectangular table and cell text | typed round-trip | Supported with a measured same-column-count table recipe |
 | Table cell typography | typed paragraph set + independent cell readback | Supported; header/body/column recipes are verified separately |
-| Equation | typed round-trip | Supported except semantic TeX commands rejected by OfficeCLI (for example `\tag`) |
+| Equation | typed round-trip | Supported only into a template that contains an equation of its own; otherwise `UNSUPPORTED`, because there is no measured equation typography to copy. Semantic TeX commands OfficeCLI rejects (for example `\tag`) stay refused |
+| Table cell typography beyond a column majority | per-cell readback and per-cell write, including the cell's own paragraph | Supported; a single highlighted row or a cell-level complex-script font is reproduced, which a column-majority recipe cannot express |
+| `tblLook` conditional-formatting flags (`firstRow`, `firstColumn`, banding) | typed write records only `w:val`; the flags do not read back, and OfficeCLI re-serializes them out of a raw replacement too | `typed-lossy`; recorded as a non-critical divergence. It only changes appearance for a table style with conditional formatting |
+| Multi-paragraph bookmark spans | V2 writes point bookmarks | Bookmark start names are reproduced and gated; where a bookmark closes is not |
 | Picture | typed round-trip | Supported when the source asset exists; width must come from a measured recipe before qualification |
 | Word field (`PAGE`, `PAGEREF`, `SEQ`, …) | typed round-trip: add, instruction and cached result readback | Supported; the instruction is compared, the cached result is only preserved, never computed |
 | Table of contents | typed `toc` round-trip for a fresh field; `refresh` needs Word on Windows | A regenerated TOC carries no page numbers, so a build that regenerates one sets `updateFields` and reports the field result as `LIMITED` |

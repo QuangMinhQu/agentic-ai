@@ -1,48 +1,55 @@
 # DOCX Fidelity V2 workspace benchmark
 
 Measured on 2026-08-19 (Asia/Shanghai) with OfficeCLI 1.0.144. Timings are wall-clock
-seconds from `run_pipeline.py`; they include process startup and OfficeCLI readback.
+seconds from `run_pipeline.py`; they include process startup and OfficeCLI readback. Every
+run below is a cold run: nothing is cached between stages yet.
 
-| Corpus | Result | Total | Profile | Parse | Bind | Compile | Execute | Verify |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `style` template + `style_noidung.md` | `LIMITED` | 19.4143 | 6.9539 | 0.0974 | 0.0392 | 0.0767 | 2.2699 | 9.9768 |
-| `no_style` template + `no_style_noidung.md` | `UNSUPPORTED` | 6.6663 | 6.4493 | 0.1028 | 0.0402 | 0.0736 | — | — |
-| `test` template + `test_noidung.md` | `UNSUPPORTED` | 7.8589 | 7.4747 | 0.1973 | 0.0514 | 0.1350 | — | — |
-| Sonnet eval-3 unverified map | `UNSUPPORTED` | 7.3892 | 7.1210 | 0.1424 | 0.0449 | 0.0804 | — | — |
+| Run | Result | Total | Profile | Self-content | Parse | Bind | Compile | Execute | Verify |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `style` self-reconstruction | `PASS` | 17.1974 | 3.0413 | 1.4157 | 0.1288 | 0.0490 | 0.1687 | 3.1877 | 9.2073 |
+| `style` template + `style_noidung.md` | `UNSUPPORTED` | 1.4979 | 1.2562 | — | 0.1014 | 0.0415 | 0.0984 | — | — |
+| `no_style` template + `no_style_noidung.md` | `UNSUPPORTED` | 2.8044 | 2.6008 | — | 0.0887 | 0.0405 | 0.0741 | — | — |
+| `test` template + `test_noidung.md` | `UNSUPPORTED` | 3.0852 | 2.6502 | — | 0.1988 | 0.0558 | 0.1800 | — | — |
 
-## Supported experimental build
+## The qualified run
 
-The `style` pair produced 87 verified bindings, 485 replayable OfficeCLI operations, and 88
-expected element groups. Atomic execution passed. Independent readback plus accepted HTML-render
-review produced 1,758 passing gates, zero rejects, and one limitation: the source template has
-not passed self-reconstruction qualification. The output is therefore benchmark evidence, not a
-strict-delivery artefact.
+`style_format_template.docx` rebuilds itself: 1,191 atomic OfficeCLI operations, 4,067 machine
+gates passing with zero rejects and zero limitations, and an accepted side-by-side visual
+review. `qualify_template_v2.py` issues `qualified=true` on twenty gates. The detail, including
+the three fidelity defects the new gates caught, is in `QUALIFICATION_REPORT.md`.
 
-Of the 19.4143-second timed run, profile extraction used 35.8%, execution 11.7%, and independent
-verification 51.4%. Pandoc parsing, semantic binding, and compilation together used 1.1%.
-OfficeCLI measurement/readback is the clear optimization target; the deterministic compiler is
-not a meaningful bottleneck.
+Of the 17.20-second run, independent verification uses 53.5%, execution 18.5% and profile
+extraction 17.7%. Self-content extraction is 8.2%; Pandoc parsing, binding and compilation
+together are 2.0%. OfficeCLI measurement and readback remain the whole cost; the deterministic
+compiler is not a bottleneck. The verifier grew from 9.98 s to 9.21 s while gaining per-character
+run comparison, per-cell comparison, field/TOC/bookmark readback and raw-fallback readback,
+because it no longer re-renders a screenshot it was given.
+
+The earlier `LIMITED` benchmark of this template (19.41 s, 485 operations, 1,758 gates) is
+superseded. That build was not delivery evidence: it ran with `--allow-unqualified`, it wrote
+equations into a template that has none, and its gates never compared run formatting.
 
 ## Refusal results
 
-- `no_style`: content contains `BlockQuote`, `CodeBlock`, list, and heading-level requirements
-  without corresponding strict recipes. Its existing role map also leaves the required abstract
-  role unclaimed. Compilation emitted zero operations.
+All three corpus builds now refuse before any operation runs, each for a concrete reason.
+
+- `style` + `style_noidung.md`: 16 blocks carry display or inline equations. The template
+  contains no equation of its own, so there is no equation typography to measure and strict
+  mode will not use the writer's default. The 87 role-map claims themselves are reviewed and
+  verified, and three were corrected during review: the English title had been claimed as a
+  level-1 heading, and both abstracts as body text.
+- `no_style`: content contains `BlockQuote`, `CodeBlock`, list and heading-level requirements
+  without corresponding strict recipes.
 - `test`: the template has two sections without an insertion-slot model and exposes the critical
-  `widowControl` property without a tested V2 writer. Required heading/caption recipes are also
-  absent. Compilation emitted zero operations.
-- Sonnet eval-3: its unverified map does not assign a dominant body recipe. Compilation emitted
-  zero operations.
+  `widowControl` property without a tested V2 writer; it also has a body-level `w:bookmarkEnd`
+  the analyzer cannot account for.
 
-## Self-reconstruction preflight
-
-Pandoc extraction of `style_format_template.docx` produced 127 blocks. The existing reusable map
-incorrectly selects the table-of-contents heading `Mục lục` as the title and leaves the required
-Vietnamese-keywords role unclaimed. The hardened compiler records `REJECT`, zero operations, so
-this template remains unqualified rather than being promoted on a claim-count-only result.
+No template in this corpus contains an equation, and all three content files do. A strict
+content-build `PASS` therefore needs either an equation-bearing template or equation-free
+content; it is not blocked by the engine.
 
 ## V1 regression
 
-The unchanged V1 scripts were rerun through `experiments/skill-eval/scripts/run_evals.py`.
-Unit checks passed, and the build corpus matched its three stored baselines: `test` PASS,
-`style` PASS, and the intentionally failing `no_style` case REJECT.
+The V1 scripts under `.claude/skills/*/scripts/` are byte-identical to checkpoint `ddcdc3c`.
+Rerunning the V1 build corpus reproduced its three stored baselines: `style` GATE PASS,
+`test` GATE PASS, and the intentionally failing `no_style` case GATE REJECT.

@@ -675,6 +675,13 @@ def emit_block(builder: Builder, block: dict, binding: dict, profile: dict,
             items, bad = measured_inline_items(write["inline"]), []
         else:
             items, bad = inline_items(inlines)
+        if any(item["type"] == "equation" for item in items) \
+                and not profile.get("inventory", {}).get("equations"):
+            # Strict mode copies typography, it does not invent it. A template with no equation
+            # of its own offers nothing to measure, so the writer default would be a guess.
+            issues.append({"type": "unsupported-equation", "blockId": block["id"],
+                           "reason": "the template has no equation exemplar to measure"})
+            return
         if bad:
             issues.extend({"type": "unsupported-inline", "blockId": block["id"], "reason": reason}
                           for reason in bad)

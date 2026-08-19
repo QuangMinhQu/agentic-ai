@@ -1,0 +1,708 @@
+{
+  "schema": "binding-review-v1",
+  "reviewer": "claude-opus-5, implementation agent",
+  "reviewedAt": "2026-08-19T02:05:49.409483+00:00",
+  "subject": "style_noidung.md into style_format_template.docx",
+  "method": "all 87 role-map claims read against their block text; three corrected, each with its own reason. Display and inline equations are left to the compiler's equation gate rather than being approved here, because the template has no equation to measure",
+  "target": {
+    "contentSha256": "3ad44202a757cd0793d5d05d14d4d98ea57c290d4e223186e3cd0b3c9926ac90"
+  },
+  "decisions": [
+    {
+      "blockId": "b-ee5e044146a4d099-01",
+      "sourceOrder": 1,
+      "role": "title",
+      "recipe": "style:TplTitle",
+      "decision": "approved",
+      "basis": "the paper title, centred bold caps 13pt on Normal rather than on a heading style; claimed by the role map's `title` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-0fa8605cede5311e-01",
+      "sourceOrder": 2,
+      "role": "author",
+      "recipe": "style:TplAuthor",
+      "decision": "approved",
+      "basis": "an author line of the form `Name: email`; claimed by the role map's `author` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-a73c6408a593fb66-01",
+      "sourceOrder": 3,
+      "role": "affiliation",
+      "recipe": "style:TplAffiliation",
+      "decision": "approved",
+      "basis": "the centred italic department line under an author; claimed by the role map's `affiliation` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-44b97f93a1272906-01",
+      "sourceOrder": 4,
+      "role": "author",
+      "recipe": "style:TplAuthor",
+      "decision": "approved",
+      "basis": "an author line of the form `Name: email`; claimed by the role map's `author` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-a73c6408a593fb66-02",
+      "sourceOrder": 5,
+      "role": "affiliation",
+      "recipe": "style:TplAffiliation",
+      "decision": "approved",
+      "basis": "the centred italic department line under an author; claimed by the role map's `affiliation` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-d6d98a0f7e5ed52d-01",
+      "sourceOrder": 6,
+      "role": "author",
+      "recipe": "style:TplAuthor",
+      "decision": "approved",
+      "basis": "an author line of the form `Name: email`; claimed by the role map's `author` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-a73c6408a593fb66-03",
+      "sourceOrder": 7,
+      "role": "affiliation",
+      "recipe": "style:TplAffiliation",
+      "decision": "approved",
+      "basis": "the centred italic department line under an author; claimed by the role map's `affiliation` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-eed1fcde1672bd89-01",
+      "sourceOrder": 8,
+      "role": "author",
+      "recipe": "style:TplAuthor",
+      "decision": "approved",
+      "basis": "an author line of the form `Name: email`; claimed by the role map's `author` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-a73c6408a593fb66-04",
+      "sourceOrder": 9,
+      "role": "affiliation",
+      "recipe": "style:TplAffiliation",
+      "decision": "approved",
+      "basis": "the centred italic department line under an author; claimed by the role map's `affiliation` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-e1b7324924b3592f-01",
+      "sourceOrder": 10,
+      "role": "heading-1",
+      "recipe": "style:Heading1",
+      "decision": "approved",
+      "basis": "a level-1 manuscript heading on the template's heading 1 style; claimed by the role map's `heading-1` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-3e0bf10dcfc2a76a-01",
+      "sourceOrder": 11,
+      "role": "abstract",
+      "recipe": "style:TplAbstract",
+      "decision": "approved",
+      "basis": "the Vietnamese abstract, the paragraph that follows `Tóm tắt`. The template sets its abstracts in italic throughout (/body/p[45]); binding this to body-text would silently drop that italic"
+    },
+    {
+      "blockId": "b-70157b9e746f0230-01",
+      "sourceOrder": 12,
+      "role": "keywords-vi",
+      "recipe": "style:TplKeywords",
+      "decision": "approved",
+      "basis": "the Vietnamese keyword line, justified bold with 12pt before; claimed by the role map's `keywords-vi` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-aef3eabb94fec016-01",
+      "sourceOrder": 13,
+      "role": "title",
+      "recipe": "style:TplTitle",
+      "decision": "approved",
+      "basis": "`ESEP: An explainable AI system for early sepsis risk prediction` is the English title, not a section heading. The role map's title selector keys on `index: 1`, so it can only ever claim the first level-1 heading; the template carries its English title on the same Tpl Title look at /body/p[47]"
+    },
+    {
+      "blockId": "b-d88751a9741df7c1-01",
+      "sourceOrder": 14,
+      "role": "heading-1",
+      "recipe": "style:Heading1",
+      "decision": "approved",
+      "basis": "a level-1 manuscript heading on the template's heading 1 style; claimed by the role map's `heading-1` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-c1b02ba95046e2d2-01",
+      "sourceOrder": 15,
+      "role": "abstract",
+      "recipe": "style:TplAbstract",
+      "decision": "approved",
+      "basis": "the English abstract, following `Abstract`, same measured look as the Vietnamese one at /body/p[50]"
+    },
+    {
+      "blockId": "b-152eb63fa8393075-01",
+      "sourceOrder": 16,
+      "role": "keywords-en",
+      "recipe": "style:TplKeywords",
+      "decision": "approved",
+      "basis": "the English keyword line: same typography, different language and role; claimed by the role map's `keywords-en` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-ebae2ff97378a8d8-01",
+      "sourceOrder": 17,
+      "role": "heading-1",
+      "recipe": "style:Heading1",
+      "decision": "approved",
+      "basis": "a level-1 manuscript heading on the template's heading 1 style; claimed by the role map's `heading-1` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-958168734d75a336-01",
+      "sourceOrder": 18,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-52708913ac82b7c7-01",
+      "sourceOrder": 19,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-999137484725d293-01",
+      "sourceOrder": 20,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-0973798fbb9b3b19-01",
+      "sourceOrder": 21,
+      "role": "heading-1",
+      "recipe": "style:Heading1",
+      "decision": "approved",
+      "basis": "a level-1 manuscript heading on the template's heading 1 style; claimed by the role map's `heading-1` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-5f07fd5ea8dc5e89-01",
+      "sourceOrder": 22,
+      "role": "heading-2",
+      "recipe": "style:Heading2",
+      "decision": "approved",
+      "basis": "a level-2 manuscript heading on the template's heading 2 style; claimed by the role map's `heading-2` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-db45b6b410a3dc14-01",
+      "sourceOrder": 23,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-33a6ad7dc6f72ff9-01",
+      "sourceOrder": 24,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-e26947052295d73d-01",
+      "sourceOrder": 25,
+      "role": "heading-2",
+      "recipe": "style:Heading2",
+      "decision": "approved",
+      "basis": "a level-2 manuscript heading on the template's heading 2 style; claimed by the role map's `heading-2` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-5ba1e0e715a13e46-01",
+      "sourceOrder": 26,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-c4959e664fac8361-01",
+      "sourceOrder": 27,
+      "role": "heading-2",
+      "recipe": "style:Heading2",
+      "decision": "approved",
+      "basis": "a level-2 manuscript heading on the template's heading 2 style; claimed by the role map's `heading-2` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-586a21acb6ff5aa9-01",
+      "sourceOrder": 28,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-bdbe3113a8c69097-01",
+      "sourceOrder": 29,
+      "role": "list",
+      "recipe": "style:ListParagraph",
+      "decision": "approved",
+      "basis": "a bulleted item on the template's List Paragraph style with its measured numbering; claimed by the role map's `list` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-adac7c6caa0a6c81-01",
+      "sourceOrder": 30,
+      "role": "heading-1",
+      "recipe": "style:Heading1",
+      "decision": "approved",
+      "basis": "a level-1 manuscript heading on the template's heading 1 style; claimed by the role map's `heading-1` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-0952e626cfe1a469-01",
+      "sourceOrder": 31,
+      "role": "figure-caption",
+      "recipe": "style:TplFigureCaption",
+      "decision": "approved",
+      "basis": "a figure caption opening with `[Hình N.`, centred italic with 18pt before; claimed by the role map's `figure-caption` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-e7356cb08343398a-01",
+      "sourceOrder": 32,
+      "role": "heading-2",
+      "recipe": "style:Heading2",
+      "decision": "approved",
+      "basis": "a level-2 manuscript heading on the template's heading 2 style; claimed by the role map's `heading-2` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-823aa0129ef6bb6b-01",
+      "sourceOrder": 33,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-eaaa5f7887966576-01",
+      "sourceOrder": 34,
+      "role": "heading-2",
+      "recipe": "style:Heading2",
+      "decision": "approved",
+      "basis": "a level-2 manuscript heading on the template's heading 2 style; claimed by the role map's `heading-2` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-d49d924271df57f8-01",
+      "sourceOrder": 35,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-78cbc351f34a79f5-01",
+      "sourceOrder": 36,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-5610c201e5219cd1-01",
+      "sourceOrder": 37,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-7007caa4cc455608-01",
+      "sourceOrder": 38,
+      "role": "heading-2",
+      "recipe": "style:Heading2",
+      "decision": "approved",
+      "basis": "a level-2 manuscript heading on the template's heading 2 style; claimed by the role map's `heading-2` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-5ceefdeff22472c5-01",
+      "sourceOrder": 39,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-2f50bf61fe6df781-01",
+      "sourceOrder": 40,
+      "role": "figure-caption",
+      "recipe": "style:TplFigureCaption",
+      "decision": "approved",
+      "basis": "a figure caption opening with `[Hình N.`, centred italic with 18pt before; claimed by the role map's `figure-caption` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-995f7ae2f14528da-01",
+      "sourceOrder": 41,
+      "role": "heading-2",
+      "recipe": "style:Heading2",
+      "decision": "approved",
+      "basis": "a level-2 manuscript heading on the template's heading 2 style; claimed by the role map's `heading-2` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-39a45e2add87199c-01",
+      "sourceOrder": 42,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-3b69f318b6289f0e-01",
+      "sourceOrder": 43,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-1eea2b1c30ee9f1c-01",
+      "sourceOrder": 44,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-87042df875877325-01",
+      "sourceOrder": 45,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-34de9c71c40b7c66-01",
+      "sourceOrder": 46,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-92ebcb8795eae5ef-01",
+      "sourceOrder": 47,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-03758db714c6524a-01",
+      "sourceOrder": 48,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-33eb4e0e46e51872-01",
+      "sourceOrder": 49,
+      "role": "heading-2",
+      "recipe": "style:Heading2",
+      "decision": "approved",
+      "basis": "a level-2 manuscript heading on the template's heading 2 style; claimed by the role map's `heading-2` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-43ffcd43be22938e-01",
+      "sourceOrder": 50,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-f8838c0868b6c9a2-01",
+      "sourceOrder": 51,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-90f42b8da33b4bfd-01",
+      "sourceOrder": 52,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-4f6359fe5cb94f09-01",
+      "sourceOrder": 53,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-98005366cd6b4fb8-01",
+      "sourceOrder": 54,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-feca3405cf7b7232-01",
+      "sourceOrder": 55,
+      "role": "heading-2",
+      "recipe": "style:Heading2",
+      "decision": "approved",
+      "basis": "a level-2 manuscript heading on the template's heading 2 style; claimed by the role map's `heading-2` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-b6b1ef9e84ab2e22-01",
+      "sourceOrder": 56,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-480b7087d18c92ee-01",
+      "sourceOrder": 57,
+      "role": "heading-1",
+      "recipe": "style:Heading1",
+      "decision": "approved",
+      "basis": "a level-1 manuscript heading on the template's heading 1 style; claimed by the role map's `heading-1` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-18dc865622bae5ad-01",
+      "sourceOrder": 58,
+      "role": "heading-2",
+      "recipe": "style:Heading2",
+      "decision": "approved",
+      "basis": "a level-2 manuscript heading on the template's heading 2 style; claimed by the role map's `heading-2` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-aaa4ed228e7066e4-01",
+      "sourceOrder": 59,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-4800fd1076c79c2a-01",
+      "sourceOrder": 60,
+      "role": "heading-2",
+      "recipe": "style:Heading2",
+      "decision": "approved",
+      "basis": "a level-2 manuscript heading on the template's heading 2 style; claimed by the role map's `heading-2` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-521b2c695b0ee485-01",
+      "sourceOrder": 61,
+      "role": "table-caption",
+      "recipe": "style:TplTableCaption",
+      "decision": "approved",
+      "basis": "a table caption opening with `[Bảng N.`, centred italic; claimed by the role map's `table-caption` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-d13fc49ef97a780b-01",
+      "sourceOrder": 62,
+      "role": "table-1",
+      "recipe": "structural:table:1",
+      "decision": "approved",
+      "basis": "the results table, seven columns, bound to the seven-column recipe measured from the template's own results table; claimed by the role map's `table-1` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-a923fac5427366a4-01",
+      "sourceOrder": 63,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-fd0a331d6ee4d6a5-01",
+      "sourceOrder": 64,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-512c9518655b9858-01",
+      "sourceOrder": 65,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-49f1298a0dab2e8a-01",
+      "sourceOrder": 66,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-e2705f8b84fbb239-01",
+      "sourceOrder": 67,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-622b6a7cea036259-01",
+      "sourceOrder": 68,
+      "role": "figure-caption",
+      "recipe": "style:TplFigureCaption",
+      "decision": "approved",
+      "basis": "a figure caption opening with `[Hình N.`, centred italic with 18pt before; claimed by the role map's `figure-caption` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-7624e1775ab2f8ee-01",
+      "sourceOrder": 69,
+      "role": "heading-2",
+      "recipe": "style:Heading2",
+      "decision": "approved",
+      "basis": "a level-2 manuscript heading on the template's heading 2 style; claimed by the role map's `heading-2` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-b184c3534c4c26e9-01",
+      "sourceOrder": 70,
+      "role": "heading-3",
+      "recipe": "style:Heading3",
+      "decision": "approved",
+      "basis": "a level-3 manuscript heading on the template's heading 3 style; claimed by the role map's `heading-3` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-fa5827f5d2784d50-01",
+      "sourceOrder": 71,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-884eba90d9c60455-01",
+      "sourceOrder": 72,
+      "role": "heading-3",
+      "recipe": "style:Heading3",
+      "decision": "approved",
+      "basis": "a level-3 manuscript heading on the template's heading 3 style; claimed by the role map's `heading-3` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-093f031b0e88c2a2-01",
+      "sourceOrder": 73,
+      "role": "figure-caption",
+      "recipe": "style:TplFigureCaption",
+      "decision": "approved",
+      "basis": "a figure caption opening with `[Hình N.`, centred italic with 18pt before; claimed by the role map's `figure-caption` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-be7395d87d60b800-01",
+      "sourceOrder": 74,
+      "role": "heading-2",
+      "recipe": "style:Heading2",
+      "decision": "approved",
+      "basis": "a level-2 manuscript heading on the template's heading 2 style; claimed by the role map's `heading-2` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-c4a5dca0b2c9ff51-01",
+      "sourceOrder": 75,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-f7c884b84cf78f0c-01",
+      "sourceOrder": 76,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-21adeb371757bda3-01",
+      "sourceOrder": 77,
+      "role": "heading-1",
+      "recipe": "style:Heading1",
+      "decision": "approved",
+      "basis": "a level-1 manuscript heading on the template's heading 1 style; claimed by the role map's `heading-1` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-3a13219781a60f16-01",
+      "sourceOrder": 78,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-e095fda7910607b7-01",
+      "sourceOrder": 79,
+      "role": "body-text",
+      "recipe": "style:TplBody",
+      "decision": "approved",
+      "basis": "the paper's prose: justified 13pt with 6pt before and after, on Normal; claimed by the role map's `body-text` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-0ce71f7370a6f026-01",
+      "sourceOrder": 80,
+      "role": "heading-1",
+      "recipe": "style:Heading1",
+      "decision": "approved",
+      "basis": "a level-1 manuscript heading on the template's heading 1 style; claimed by the role map's `heading-1` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-195b0b55ceb5045d-01",
+      "sourceOrder": 81,
+      "role": "reference",
+      "recipe": "style:TplReference",
+      "decision": "approved",
+      "basis": "a bibliography entry opening with a bracketed number; claimed by the role map's `reference` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-eefe7a8191c1a519-01",
+      "sourceOrder": 82,
+      "role": "reference",
+      "recipe": "style:TplReference",
+      "decision": "approved",
+      "basis": "a bibliography entry opening with a bracketed number; claimed by the role map's `reference` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-bdda0291356e35c5-01",
+      "sourceOrder": 83,
+      "role": "reference",
+      "recipe": "style:TplReference",
+      "decision": "approved",
+      "basis": "a bibliography entry opening with a bracketed number; claimed by the role map's `reference` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-1aceb3d766a56725-01",
+      "sourceOrder": 84,
+      "role": "reference",
+      "recipe": "style:TplReference",
+      "decision": "approved",
+      "basis": "a bibliography entry opening with a bracketed number; claimed by the role map's `reference` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-50b4244e57afaf45-01",
+      "sourceOrder": 85,
+      "role": "reference",
+      "recipe": "style:TplReference",
+      "decision": "approved",
+      "basis": "a bibliography entry opening with a bracketed number; claimed by the role map's `reference` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-fdbee10681485fe1-01",
+      "sourceOrder": 86,
+      "role": "heading-1",
+      "recipe": "style:Heading1",
+      "decision": "approved",
+      "basis": "a level-1 manuscript heading on the template's heading 1 style; claimed by the role map's `heading-1` selector and read against the block's own text"
+    },
+    {
+      "blockId": "b-f30ec57bf2870eea-01",
+      "sourceOrder": 87,
+      "role": "table-2",
+      "recipe": "structural:table:2",
+      "decision": "approved",
+      "basis": "the appendix feature table, two columns, bound to the two-column recipe measured from the template's own appendix table; claimed by the role map's `table-2` selector and read against the block's own text"
+    }
+  ]
+}

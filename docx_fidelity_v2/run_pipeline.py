@@ -34,8 +34,12 @@ def stage(name: str, script: str, arguments: list[str], records: list[dict]) -> 
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--template", required=True, type=Path)
-    parser.add_argument("--content", required=True, type=Path)
+    parser.add_argument("--content", type=Path,
+                        help="omit with --self-reconstruction: the template's own content is extracted")
     parser.add_argument("--role-map", required=True, type=Path)
+    parser.add_argument("--role-overlay", type=Path)
+    parser.add_argument("--review", type=Path,
+                        help="binding-review artifact; strict delivery requires one")
     parser.add_argument("--workdir", required=True, type=Path)
     parser.add_argument("--capabilities", type=Path)
     parser.add_argument("--confirm-bindings", action="store_true")
@@ -48,8 +52,11 @@ def main() -> int:
     parser.add_argument("--self-reconstruction", action="store_true",
                         help="build a qualification candidate from the template's own content")
     args = parser.parse_args()
+    if not args.content and not args.self_reconstruction:
+        parser.error("--content is required unless --self-reconstruction is set")
     args.workdir.mkdir(parents=True, exist_ok=True)
     profile = args.workdir / "template.profile.v2.json"
+    sequence = args.workdir / "template.self-sequence.json"
     blocks = args.workdir / "content.blocks.json"
     binding = args.workdir / "content.binding.json"
     plan = args.workdir / "officecli-plan.json"
@@ -60,18 +67,30 @@ def main() -> int:
     total_started = time.perf_counter()
     profile_args = ["--template", str(args.template.resolve()), "--role-map", str(args.role_map.resolve()),
                     "--out", str(profile)]
+    if args.role_overlay:
+        profile_args += ["--role-overlay", str(args.role_overlay.resolve())]
     if args.capabilities:
         profile_args += ["--capabilities", str(args.capabilities.resolve())]
     stage("profile", "extract_profile_v2.py", profile_args, records)
+    content = args.content.resolve() if args.content else (args.workdir / "template-content.md")
+    if args.self_reconstruction and not args.content:
+        stage("self-content", "extract_self_content.py",
+              ["--template", str(args.template.resolve()), "--profile", str(profile),
+               "--out-content", str(content), "--out-sequence", str(sequence)], records)
     stage("content", "extract_content_blocks.py",
-          ["--content", str(args.content.resolve()), "--out", str(blocks)], records)
-    bind_args = ["--blocks", str(blocks), "--profile", str(profile),
-                 "--role-map", str(args.role_map.resolve()), "--out", str(binding)]
+          ["--content", str(content), "--out", str(blocks)], records)
+    bind_args = ["--blocks", str(blocks), "--profile", str(profile), "--out", str(binding)]
+    if args.self_reconstruction and not args.content:
+        bind_args += ["--sequence", str(sequence)]
+    else:
+        bind_args += ["--role-map", str(args.role_map.resolve())]
+    if args.review:
+        bind_args += ["--review", str(args.review.resolve())]
     if args.confirm_bindings:
         bind_args.append("--confirm")
     stage("binding", "bind_content_v2.py", bind_args, records)
     compile_args = ["--template", str(args.template.resolve()),
-                          "--content", str(args.content.resolve()), "--profile", str(profile),
+                          "--content", str(content), "--profile", str(profile),
                           "--blocks", str(blocks), "--binding", str(binding), "--out", str(plan)]
     if args.qualification:
         compile_args += ["--qualification", str(args.qualification.resolve())]
@@ -99,8 +118,9 @@ def main() -> int:
     performance = {
         "schema": "docx-fidelity-v2-performance-v1",
         "measuredAt": datetime.now(timezone.utc).isoformat(),
-        "inputs": {"template": str(args.template.resolve()), "content": str(args.content.resolve()),
-                   "roleMap": str(args.role_map.resolve())},
+        "inputs": {"template": str(args.template.resolve()), "content": str(content),
+                   "roleMap": str(args.role_map.resolve()),
+                   "review": str(args.review.resolve()) if args.review else None},
         "status": final_status, "totalSeconds": round(total, 4), "stages": records,
         "artifacts": {"profile": str(profile), "blocks": str(blocks), "binding": str(binding),
                       "plan": str(plan), "output": str(output), "report": str(report),

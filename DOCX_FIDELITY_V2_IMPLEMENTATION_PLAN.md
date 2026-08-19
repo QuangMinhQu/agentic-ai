@@ -18,15 +18,19 @@ Không dùng `git reset --hard` như một thao tác rollback mặc định. Ưu
 
 ### 1.1. Trạng thái handoff hiện tại
 
-Cập nhật lần cuối: 2026-08-19.
+Cập nhật lần cuối: 2026-08-19 (vòng thứ hai).
 
 - Branch triển khai: `feat/docx-fidelity-v2`.
-- Commit handoff trước cập nhật trạng thái: `847a59e`.
-- V1 checkpoint: `ddcdc3c`; V1 scripts chưa bị thay đổi.
-- Verdict tốt nhất của content build: `LIMITED`, chưa có output strict-delivery `PASS`.
-- Nguyên nhân duy nhất còn giữ build `style` ở `LIMITED`: template chưa có accepted
-  self-reconstruction qualification.
-- Worktree sạch tại thời điểm bắt đầu cập nhật trạng thái này.
+- V1 checkpoint: `ddcdc3c`; V1 scripts vẫn byte-identical, V1 build corpus vẫn khớp 3/3 baseline.
+- **`style_format_template.docx` đã đạt `qualified=true`** — self-reconstruction đầu tiên được
+  chấp nhận. 20/20 qualification gate PASS, 4.067 machine gate PASS/0 reject, visual review
+  đã thực sự so sánh hai bản render và được accept.
+- Content build `style_noidung.md` **từ chối đúng** với `UNSUPPORTED`, zero operations: 16 khối
+  chứa công thức toán mà template không có equation exemplar nào để đo. Đây là giới hạn thật của
+  cặp content/template, không phải lỗi engine.
+- Không template nào trong corpus có equation, cả ba content file đều có. Muốn có một strict
+  content-build `PASS` cần template có equation hoặc content không có equation.
+- Chưa chọn holdout, chưa có cache/warm-run.
 
 Quy ước trạng thái trong tài liệu:
 
@@ -44,35 +48,43 @@ Quy ước trạng thái trong tài liệu:
 | Milestone 1 — Strict spec | `COMPLETE` | `STRICT_FIDELITY_SPEC.md`, support matrix, status/tolerance/refusal rules | Chỉ cập nhật khi support boundary mở rộng |
 | Milestone 2 — Capability probe | `COMPLETE` | OfficeCLI 1.0.144, 16 runtime probes gồm field/TOC/bookmark/`updateFields`/positional insert/raw field-region replay | Chỉ thêm probe khi xuất hiện raw OOXML fallback mới |
 | Milestone 3 — Analyzer V2 | `COMPLETE` | Full paragraph/table/cell/section measurement, base/direct/effective formatting, font slots, provenance, body/field/bookmark/picture/relationship inventory, accounting 139/139 trên `style` | Chỉ mở rộng khi support boundary đổi |
-| Milestone 4 — Semantic binding | `PARTIAL` | Stable AST IDs, explicit states, duplicate/missing/role-recipe gates, 87/87 verified trên content `style` | Thay blanket `--confirm` bằng review từng binding; tạo self-binding đúng cho template gốc |
-| Milestone 5 — Compiler/executor | `PARTIAL` | Deterministic plan, 485 operations, atomic OfficeCLI batch, zero-op refusal | Field/TOC operations, picture assertions và insertion-slot model |
-| Milestone 6 — Verifier | `PARTIAL` | 1.758 machine gates pass trên `style`; package/style/font/size/outline/table/equation/section checks | Field/picture/relationship-specific gates và self-reconstruction coordinate diff |
-| Milestone 7 — Qualification | `PENDING` | Preflight 127 blocks; invalid self-binding bị `REJECT`, zero operations | Sửa semantic extraction/binding, reconstruct, render/diff và tạo `qualified=true` |
-| Milestone 8 — Regression/holdout | `PARTIAL` | 20/20 V2 tests; V1 regressions pass; 4 corpus runs có báo cáo | Accepted self-reconstruction, blind holdout PASS và fault tests cho field/insertion |
-| Milestone 9 — Skills/agent | `COMPLETE` | Hai skill và `.claude/agents/docx.md` đã chuyển sang V2, V1 rollback path vẫn được ghi rõ | Cập nhật command nếu artifact/workflow qualification thay đổi |
-| Definition of Done | `PARTIAL` | Engine và fail-closed gates đã hoạt động | Chưa có self-reconstruction PASS, holdout PASS hoặc strict content-build PASS |
-| P0 — `style` qualification | `PENDING` | Content build experimental đã machine/visual pass ngoài qualification | Đây là ưu tiên đầu tiên của agent tiếp theo |
-| P1 — Holdout/performance | `PARTIAL` | Cold benchmark hiện có; bottleneck profile/readback đã đo | Chưa cache, chưa warm benchmark, chưa có accepted holdout |
-| P2 — Mở rộng template | `PENDING` | `no_style`, `test`, Sonnet eval-3 đều fail closed, zero operations | Chỉ bắt đầu sau khi `style` và holdout đạt PASS |
+| Milestone 4 — Semantic binding | `COMPLETE` | Stable AST IDs, `binding-review-v1` một quyết định + một lý do cho mỗi block, blanket confirm bị strict mode từ chối, role overlay V2 không tự claim | Chỉ mở rộng khi thêm role/selector mới |
+| Milestone 5 — Compiler/executor | `COMPLETE` | Body sequence, preserved field region qua raw OOXML có provenance, structural paragraph kèm break kind, bookmark, picture theo kích thước đo được, 1.191 operations atomic | Insertion-slot model cho multi-section (P2) |
+| Milestone 6 — Verifier | `COMPLETE` | 4.067 gates trên self-reconstruction: run formatting theo từng ký tự, break kind, per-cell, field/TOC/bookmark readback, raw-fallback readback | Chỉ mở rộng theo capability mới |
+| Milestone 7 — Qualification | `COMPLETE` | `style_format_template.qualification.json` với `qualified=true`, 20/20 gate, scope so sánh được khai báo, 9 non-critical divergence có mẫu | Áp dụng cho template kế tiếp |
+| Milestone 8 — Regression/holdout | `PARTIAL` | 41/41 V2 tests; V1 regression khớp baseline; 4 corpus runs; accepted self-reconstruction | Blind holdout PASS; fault injection cho field region và insertion |
+| Milestone 9 — Skills/agent | `COMPLETE` | Hai skill và `.claude/agents/docx.md` đã chuyển sang V2, V1 rollback path vẫn được ghi rõ | Cập nhật command theo workflow qualification mới |
+| Definition of Done | `PARTIAL` | Self-reconstruction PASS đã có; fail-closed gates hoạt động | Chưa có holdout PASS và chưa có strict content-build PASS |
+| P0 — `style` qualification | `COMPLETE` | `qualified=true`, machine + visual đều accept | — |
+| P1 — Holdout/performance | `PARTIAL` | Cold benchmark 17,20s; verifier chiếm 53,5% | Chưa cache, chưa warm benchmark, chưa có accepted holdout |
+| P2 — Mở rộng template | `PENDING` | `no_style`, `test` đều fail closed, zero operations | Chỉ bắt đầu sau khi holdout đạt PASS |
 
 ### 1.3. Kết quả đo gần nhất
 
-- `style`: 19.4143 giây; 87 verified bindings; 485 operations; final report có 1.758
-  `PASS`, 0 `REJECT`, 1 `LIMITED`; visual đã `ACCEPTED`.
-- `no_style`: 6.6663 giây; `UNSUPPORTED`; zero operations.
-- `test`: 7.8589 giây; `UNSUPPORTED`; zero operations.
-- Sonnet eval-3: 7.3892 giây; `UNSUPPORTED`; zero operations.
-- Self-reconstruction preflight của `style`: 127 blocks; `REJECT`; zero operations vì
-  `keywords-vi` chưa được claim và selector title lấy nhầm `Mục lục`.
-- Bottleneck của run `style`: profile 35.8%, execute 11.7%, verifier 51.4%; parse + bind + compile
-  khoảng 1.1%.
+- Self-reconstruction `style`: 17,1974 giây; 102 binding đều `reviewed`; 1.191 operations;
+  fidelity report `PASS` với 4.067 gate, 0 reject, 0 limited; qualification `PASS` 20/20;
+  visual `accepted` sau khi so sánh hai bản render ở full resolution.
+- `style` + `style_noidung.md`: 1,4979 giây; `UNSUPPORTED`; zero operations; 16 khối equation.
+- `no_style`: 2,8044 giây; `UNSUPPORTED`; zero operations.
+- `test`: 3,0852 giây; `UNSUPPORTED`; zero operations.
+- Bottleneck của self-reconstruction: verifier 53,5%, execute 18,5%, profile 17,7%,
+  self-content 8,2%; parse + bind + compile khoảng 2,0%.
+
+Ba lỗi fidelity thật do gate mới bắt được (chi tiết trong `QUALIFICATION_REPORT.md`):
+
+1. Title mất `caps` — 2.690 gate máy vẫn PASS, chỉ visual review nhìn ra. Nguyên nhân kép:
+   rollup cấp paragraph của OfficeCLI không surface `caps`, và không có gate nào so sánh run
+   formatting.
+2. Ô bảng mất `font.cs` nên renderer rơi về Angsana New; cột xuống dòng khác và pagination lệch.
+3. Đoạn keywords bị bold toàn bộ vì rollup cấp paragraph là majority chứ không phải unanimous.
 
 Nguồn chi tiết:
 
+- `experiments/docx-fidelity-v2/QUALIFICATION_REPORT.md`;
 - `experiments/docx-fidelity-v2/PERFORMANCE_REPORT.md`;
 - `experiments/docx-fidelity-v2/FAULT_INJECTION_REPORT.md`;
-- `experiments/docx-fidelity-v2/runs/style/fidelity-report.json`;
-- `experiments/docx-fidelity-v2/runs/style_self/officecli-plan.json`.
+- `experiments/templates/style_format_template.qualification.json`;
+- `experiments/templates/style_format_template.self-review.json`.
 
 ## 2. Mục tiêu
 
