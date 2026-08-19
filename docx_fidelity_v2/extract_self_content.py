@@ -1,0 +1,398 @@
+#!/usr/bin/env python3
+"""Extract a template's own content as reviewable Markdown plus an ordered body sequence.
+
+Self-reconstruction must not re-use another manuscript's selectors, and it must not invent
+formatting. This extractor walks the template body in order and emits, for every element, either
+a content block, an explicitly structural element, or a preserved field region -- each carrying
+the formatting measured from its own source paragraph and the evidence a reviewer needs.
+Nothing here marks a binding verified.
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import zipfile
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+from common import FidelityError, load_json, normalize_color, officecli_json, sha256, write_json
+from extract_profile_v2 import ALIASES, PARAGRAPH_PROPERTIES, RUN_PROPERTIES, normalized_format
+
+W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+R = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
+A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
+WP = "{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}"
+PACKAGE_RELS = "{http://schemas.openxmlformats.org/package/2006/relationships}"
+EMU_PER_CM = 360000
+PUNCTUATION = set("\\`*_{}[]()>#+-.!|~^$&<\"'@%:;,/?=")
+EFFECTIVE_FALLBACK = {
+    "font.latin": "effective.font.ascii", "font.ea": "effective.font.eastAsia",
+    "font.cs": "effective.font.cs", "size": "effective.size", "color": "effective.color"
+}
+IGNORED_RUN_CHILDREN = {W + "rPr", W + "lastRenderedPageBreak", W + "noBreakHyphen",
+                        W + "softHyphen", W + "annotationRef", W + "commentReference"}
+IGNORED_PARAGRAPH_CHILDREN = {W + "pPr", W + "bookmarkStart", W + "bookmarkEnd", W + "proofErr",
+                              W + "commentRangeStart", W + "commentRangeEnd"}
+NAMESPACES = (
+    ("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"),
+    ("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships"),
+    ("m", "http://schemas.openxmlformats.org/officeDocument/2006/math"),
+    ("wp", "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"),
+    ("a", "http://schemas.openxmlformats.org/drawingml/2006/main"),
+    ("pic", "http://schemas.openxmlformats.org/drawingml/2006/picture"),
+    ("w14", "http://schemas.microsoft.com/office/word/2010/wordml")
+)
+
+
+def escape(text: str) -> str:
+    """Escape every ASCII punctuation mark; Pandoc reads each one back as the literal character."""
+    return "".join("\\" + char if char in PUNCTUATION else char for char in text)
+
+
+def toggle(properties: ET.Element | None, tag: str) -> bool:
+    if properties is None:
+        return False
+    node = properties.find(W + tag)
+    return node is not None and node.get(W + "val", "true") not in {"false", "0"}
+
+
+def relationship_targets(archive: zipfile.ZipFile) -> dict[str, str]:
+    if "word/_rels/document.xml.rels" not in archive.namelist():
+        return {}
+    root = ET.fromstring(archive.read("word/_rels/document.xml.rels"))
+    return {node.get("Id"): node.get("Target", "")
+            for node in root.iter(PACKAGE_RELS + "Relationship")}
+
+
+def picture_asset(drawing: ET.Element, targets: dict[str, str], media_dir: Path,
+                  archive: zipfile.ZipFile) -> dict:
+    blip = next(drawing.iter(A + "blip"), None)
+    extent = next(drawing.iter(WP + "extent"), None)
+    embed = blip.get(R + "embed") if blip is not None else None
+    target = targets.get(embed, "")
+    part = target if target.startswith("word/") else "word/" + target.lstrip("/")
+    if not target or part not in archive.namelist():
+        raise FidelityError(f"picture relationship {embed!r} has no package part", "UNSUPPORTED")
+    media_dir.mkdir(parents=True, exist_ok=True)
+    name = Path(part).name
+    (media_dir / name).write_bytes(archive.read(part))
+    docpr = next(drawing.iter(WP + "docPr"), None)
+    return {
+        "part": part, "file": name,
+        # Alt text can carry newlines; inside a Markdown image they would split the paragraph.
+        "alt": re.sub(r"\s+", " ", (docpr.get("descr") or "")).strip() if docpr is not None else "",
+        "widthCm": round(int(extent.get("cx")) / EMU_PER_CM, 4) if extent is not None else None,
+        "heightCm": round(int(extent.get("cy")) / EMU_PER_CM, 4) if extent is not None else None
+    }
+
+
+def segments(paragraph: ET.Element, targets: dict[str, str], media_dir: Path,
+             archive: zipfile.ZipFile) -> tuple[list[dict], list[dict], list[str]]:
+    """Flatten a paragraph into ordered inline segments before any Markdown is written."""
+    items: list[dict] = []
+    assets: list[dict] = []
+    unsupported: list[str] = []
+
+    def add_text(text: str, bold: bool, italic: bool, link: str | None) -> None:
+        if text:
+            items.append({"type": "text", "text": text, "bold": bold,
+                          "italic": italic, "link": link})
+
+    def walk_run(run: ET.Element, link: str | None) -> None:
+        properties = run.find(W + "rPr")
+        bold, italic = toggle(properties, "b"), toggle(properties, "i")
+        for child in run:
+            if child.tag == W + "t":
+                add_text(child.text or "", bold, italic, link)
+            elif child.tag == W + "tab":
+                add_text("\t", bold, italic, link)
+            elif child.tag == W + "br":
+                items.append({"type": "break"})
+            elif child.tag == W + "drawing":
+                asset = picture_asset(child, targets, media_dir, archive)
+                assets.append(asset)
+                items.append({"type": "picture", "asset": asset})
+            elif child.tag not in IGNORED_RUN_CHILDREN:
+                unsupported.append("run-child:" + child.tag.replace(W, "w:"))
+
+    for child in paragraph:
+        if child.tag == W + "r":
+            walk_run(child, None)
+        elif child.tag == W + "hyperlink":
+            anchor, rel = child.get(W + "anchor"), child.get(R + "id")
+            destination = targets.get(rel, "") if rel else ("#" + anchor if anchor else "")
+            if not destination:
+                unsupported.append("hyperlink-without-target")
+            for run in child.findall(W + "r"):
+                walk_run(run, destination or None)
+        elif child.tag not in IGNORED_PARAGRAPH_CHILDREN:
+            unsupported.append("paragraph-child:" + child.tag.replace(W, "w:"))
+    return items, assets, unsupported
+
+
+def merge_text(items: list[dict]) -> list[dict]:
+    """Word splits a sentence into runs freely; two emphasis spans in a row are not the same
+    thing as one, so neighbours that share a format are joined before any mark is written."""
+    merged: list[dict] = []
+    for item in items:
+        last = merged[-1] if merged else None
+        if item["type"] == "text" and last is not None and last["type"] == "text" \
+                and (last["bold"], last["italic"], last["link"]) \
+                == (item["bold"], item["italic"], item["link"]):
+            last["text"] += item["text"]
+        else:
+            merged.append(dict(item))
+    return merged
+
+
+def render(items: list[dict], media_prefix: str) -> str:
+    """Markdown for one paragraph. Emphasis marks never straddle the spaces around them."""
+    pieces: list[str] = []
+    for item in merge_text(items):
+        if item["type"] == "break":
+            pieces.append("\\\n")
+        elif item["type"] == "picture":
+            pieces.append(f"![{escape(item['asset']['alt'])}]({media_prefix}{item['asset']['file']})")
+            continue
+        elif item["type"] == "text":
+            text = item["text"]
+            core = text.strip(" ")
+            if not core:
+                pieces.append(text)
+                continue
+            lead = text[:len(text) - len(text.lstrip(" "))]
+            trail = text[len(text.rstrip(" ")):]
+            marks = ("**" if item["bold"] else "") + ("*" if item["italic"] else "")
+            body = marks + escape(core) + marks[::-1]
+            if item["link"]:
+                body = f"[{body}]({item['link']})"
+            pieces.append(lead + body + trail)
+    return "".join(pieces).strip()
+
+
+def plain_of(items: list[dict]) -> str:
+    """The text Pandoc will read back: segment text plus picture alt, no markup, no escapes."""
+    pieces = []
+    for item in items:
+        if item["type"] == "text":
+            pieces.append(item["text"])
+        elif item["type"] == "break":
+            pieces.append(" ")
+        elif item["type"] == "picture":
+            pieces.append(item["asset"]["alt"])
+    return re.sub(r"\s+", " ", "".join(pieces)).strip()
+
+
+def table_markdown(table: ET.Element) -> tuple[str, list[list[str]], list[str]]:
+    rows: list[list[str]] = []
+    unsupported: list[str] = []
+    for row in table.findall(W + "tr"):
+        cells: list[str] = []
+        for cell in row.findall(W + "tc"):
+            span = cell.find(W + "tcPr/" + W + "gridSpan")
+            if span is not None and span.get(W + "val") not in {None, "1"}:
+                unsupported.append("merged-cell")
+            text = " ".join(
+                "".join(node.text or "" for node in child.iter(W + "t")).strip()
+                for child in cell.findall(W + "p"))
+            cells.append(re.sub(r"\s+", " ", text).strip())
+        if cells:
+            rows.append(cells)
+    if not rows:
+        return "", [], ["empty-table"]
+    if len({len(row) for row in rows}) != 1:
+        unsupported.append("irregular-row-width")
+    escaped = [[escape(cell) for cell in row] for row in rows]
+    lines = ["| " + " | ".join(escaped[0]) + " |", "|" + "---|" * len(escaped[0])]
+    lines += ["| " + " | ".join(row) + " |" for row in escaped[1:]]
+    return "\n".join(lines), rows, unsupported
+
+
+def measured_write(measured: dict) -> dict:
+    """The direct formatting this very paragraph carries -- never a cluster majority."""
+    fmt = normalized_format(measured.get("format", {}))
+    return {
+        "paragraph": {key: value for key, value in fmt.items() if key in PARAGRAPH_PROPERTIES},
+        "run": {key: value for key, value in fmt.items() if key in RUN_PROPERTIES}
+    }
+
+
+def recipe_score(measured: dict, recipe: dict) -> dict:
+    """Net score: credit for what the recipe reproduces, debt for what it gets wrong or misses."""
+    fmt = normalized_format(measured.get("format", {}))
+    effective = {key: value for key, value in measured.get("format", {}).items()
+                 if key.startswith("effective.") and not key.endswith(".src")}
+    wanted = {**recipe.get("write", {}).get("paragraph", {}),
+              **recipe.get("write", {}).get("run", {})}
+    matched, mismatches = 0, []
+    for key, want in wanted.items():
+        have = fmt.get(ALIASES.get(key, key))
+        if have is None and key in EFFECTIVE_FALLBACK:
+            have = effective.get(EFFECTIVE_FALLBACK[key])
+        if str(have).casefold() == str(normalize_color(want)).casefold():
+            matched += 1
+        else:
+            mismatches.append(f"{key}: want {want!r} have {have!r}")
+    for key, have in fmt.items():
+        if key in PARAGRAPH_PROPERTIES | RUN_PROPERTIES and key not in wanted:
+            mismatches.append(f"{key}: recipe writes nothing, source has {have!r}")
+    base = recipe.get("baseStyle", {})
+    if measured.get("style") in {base.get("id"), base.get("name")}:
+        matched += 3
+    else:
+        mismatches.append(f"baseStyle: want {base.get('id')!r} have {measured.get('style')!r}")
+    return {"matched": matched, "compared": len(wanted) + 1,
+            "score": matched - len(mismatches), "mismatches": mismatches}
+
+
+def propose(measured: dict, profile: dict) -> dict:
+    ranked = []
+    for role_id, role in profile.get("roles", {}).items():
+        recipe = profile.get("recipes", {}).get(role["recipe"])
+        if not recipe or recipe.get("kind") == "table":
+            continue
+        ranked.append({"role": role_id, "recipe": role["recipe"], **recipe_score(measured, recipe)})
+    ranked.sort(key=lambda item: (item["score"], item["matched"]), reverse=True)
+    return {"proposed": ranked[0] if ranked else None,
+            "alternatives": [{key: item[key] for key in ("role", "recipe", "score", "matched")}
+                             for item in ranked[1:4]]}
+
+
+def recipe_delta(write: dict, recipe: dict | None) -> list[str]:
+    """Where this paragraph's own formatting departs from the role recipe it was proposed for."""
+    if not recipe:
+        return ["no recipe proposed"]
+    delta = []
+    for group in ("paragraph", "run"):
+        want = recipe.get("write", {}).get(group, {})
+        have = write.get(group, {})
+        for key in sorted(set(want) | set(have)):
+            if str(normalize_color(want.get(key))).casefold() != str(have.get(key)).casefold():
+                delta.append(f"{group}.{key}: recipe {want.get(key)!r} source {have.get(key)!r}")
+    return delta
+
+
+def extract(template: Path, profile: dict, content_out: Path, media_dir: Path) -> dict:
+    for prefix, uri in NAMESPACES:
+        ET.register_namespace(prefix, uri)
+    measured = officecli_json("query", str(template), "paragraph", timeout=900)
+    measured_paragraphs = [item for item in measured.get("results", [])
+                           if re.match(r"^/body/p(?:\[|$)", item.get("path", ""))]
+    starts = {region["startOrdinal"]: region for region in profile["inventory"]["preservedRegions"]}
+    inside = {ordinal for region in profile["inventory"]["preservedRegions"]
+              for ordinal in range(region["startOrdinal"], region["endOrdinal"] + 1)}
+    media_prefix = media_dir.name + "/"
+    sequence: list[dict] = []
+    chunks: list[str] = []
+    block_index = 0
+    with zipfile.ZipFile(template) as archive:
+        targets = relationship_targets(archive)
+        body = ET.fromstring(archive.read("word/document.xml")).find(W + "body")
+        if body is None:
+            raise FidelityError("template has no Word body", "UNSUPPORTED")
+        paragraph_ordinal = table_ordinal = 0
+        for ordinal, child in enumerate(body, 1):
+            if child.tag == W + "p":
+                paragraph_ordinal += 1
+            elif child.tag == W + "tbl":
+                table_ordinal += 1
+            else:
+                continue
+            if ordinal in inside:
+                region = starts.get(ordinal)
+                if region:
+                    sequence.append({
+                        "kind": "preserved", "sourceOrdinal": ordinal,
+                        "startOrdinal": region["startOrdinal"], "endOrdinal": region["endOrdinal"],
+                        "elements": region["elements"], "instructions": region["instructions"][:4],
+                        "bookmarkTargets": region["bookmarkTargets"], "reason": region["reason"]
+                    })
+                continue
+            if child.tag == W + "tbl":
+                markdown, rows, unsupported = table_markdown(child)
+                block_index += 1
+                chunks.append(markdown)
+                sequence.append({
+                    "kind": "content", "blockIndex": block_index, "sourceOrdinal": ordinal,
+                    "sourcePath": f"/body/tbl[{table_ordinal}]", "blockKind": "Table",
+                    "proposal": {"proposed": {"role": f"table-{table_ordinal}",
+                                              "recipe": f"structural:table:{table_ordinal}",
+                                              "score": None, "matched": None, "mismatches": []},
+                                 "alternatives": []},
+                    "write": None, "recipeDelta": [], "bookmarks": [], "assets": [],
+                    "plainText": "".join(cell for row in rows for cell in row)[:240],
+                    "unsupported": unsupported
+                })
+                continue
+            record = measured_paragraphs[paragraph_ordinal - 1] \
+                if paragraph_ordinal <= len(measured_paragraphs) else {}
+            items, assets, unsupported = segments(child, targets, media_dir, archive)
+            proposal = propose(record, profile)
+            write = measured_write(record)
+            recipe = profile.get("recipes", {}).get(
+                (proposal.get("proposed") or {}).get("recipe", ""))
+            entry = {
+                "sourceOrdinal": ordinal, "sourcePath": f"/body/p[{paragraph_ordinal}]",
+                "sourceStyle": record.get("style"),
+                "bookmarks": [node.get(W + "name") for node in child.iter(W + "bookmarkStart")
+                              if node.get(W + "name")],
+                "proposal": proposal, "write": write,
+                "recipeDelta": recipe_delta(write, recipe), "assets": assets,
+                "unsupported": unsupported
+            }
+            has_text = any(item["type"] == "text" and item["text"].strip() for item in items)
+            if not has_text and not assets:
+                sequence.append({**entry, "kind": "structural", "blockKind": "EmptyParagraph",
+                                 "breaks": sum(item["type"] == "break" for item in items),
+                                 "plainText": ""})
+                continue
+            markdown = render(items, media_prefix)
+            block_index += 1
+            chunks.append(markdown)
+            sequence.append({**entry, "kind": "content", "blockIndex": block_index,
+                             "blockKind": "Para", "plainText": plain_of(items)[:240]})
+    content_out.parent.mkdir(parents=True, exist_ok=True)
+    content_out.write_text("\n\n".join(chunks) + "\n", encoding="utf-8")
+    divergent = [item for item in sequence if item.get("recipeDelta")]
+    return {
+        "schema": "template-self-sequence-v1",
+        "template": {"path": str(template.resolve()), "sha256": sha256(template)},
+        "content": {"path": str(content_out.resolve()), "sha256": sha256(content_out)},
+        "mediaDir": str(media_dir.resolve()),
+        "counts": {
+            "sequence": len(sequence),
+            "content": sum(item["kind"] == "content" for item in sequence),
+            "structural": sum(item["kind"] == "structural" for item in sequence),
+            "preserved": sum(item["kind"] == "preserved" for item in sequence),
+            "unsupported": sum(bool(item.get("unsupported")) for item in sequence),
+            "divergingFromRoleRecipe": len(divergent)
+        },
+        "sequence": sequence
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--template", required=True, type=Path)
+    parser.add_argument("--profile", required=True, type=Path)
+    parser.add_argument("--out-content", required=True, type=Path)
+    parser.add_argument("--out-sequence", required=True, type=Path)
+    parser.add_argument("--media-dir", type=Path)
+    args = parser.parse_args()
+    media_dir = args.media_dir or args.out_content.parent / "media"
+    try:
+        result = extract(args.template, load_json(args.profile), args.out_content, media_dir)
+        write_json(args.out_sequence, result)
+        print(f"SELF CONTENT wrote {args.out_content} and {args.out_sequence}: {result['counts']}")
+        for item in result["sequence"]:
+            if item.get("unsupported"):
+                print(f"  UNSUPPORTED {item.get('sourcePath')}: {item['unsupported']}")
+        return 0 if not result["counts"]["unsupported"] else 1
+    except FidelityError as exc:
+        print(f"{exc.status}: {exc}")
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

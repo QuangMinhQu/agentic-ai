@@ -17,6 +17,7 @@ from compile_officecli_plan import binding_contract_issues
 from execute_officecli_plan import batch_summary
 from extract_content_blocks import extract
 from extract_profile_v2 import body_elements, field_regions
+from extract_self_content import escape, plain_of, recipe_score, render
 from verify_fidelity_v2 import compare_cell, compare_paragraph, equivalent, package_readback
 
 
@@ -269,6 +270,42 @@ class TemplateInventoryTests(unittest.TestCase):
         self.assertFalse(records[0]["empty"])
         self.assertTrue(records[1]["empty"])
         self.assertEqual(records[2]["path"], "/body/tbl[1]")
+
+
+class SelfContentTests(unittest.TestCase):
+    """The template's own content must survive the Markdown round trip unchanged."""
+
+    def test_punctuation_survives_pandoc(self) -> None:
+        samples = ["[1] Nguyen, A. (2024). *Not emphasis* — see http://x.y?a=b&c=d",
+                   "Hình 1. Sơ đồ 100% <tag> _under_ #hash |pipe| ~tilde~ ^caret^"]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "escaped.md"
+            path.write_text("\n\n".join(escape(item) for item in samples) + "\n",
+                            encoding="utf-8")
+            blocks = extract(path)["blocks"]
+        self.assertEqual([item["plainText"] for item in blocks], samples)
+
+    def test_adjacent_runs_with_one_format_become_one_emphasis_span(self) -> None:
+        items = [{"type": "text", "text": "Tri tue ", "bold": True, "italic": False, "link": None},
+                 {"type": "text", "text": "nhan tao", "bold": True, "italic": False, "link": None}]
+        self.assertEqual(render(items, "media/"), "**Tri tue nhan tao**")
+
+    def test_emphasis_marks_stay_off_the_surrounding_spaces(self) -> None:
+        items = [{"type": "text", "text": " word ", "bold": False, "italic": True, "link": None}]
+        self.assertEqual(render(items, "media/"), "*word*")
+
+    def test_plain_text_matches_what_pandoc_will_read_back(self) -> None:
+        items = [{"type": "text", "text": "Hinh 2. ", "bold": False, "italic": False, "link": None},
+                 {"type": "picture", "asset": {"alt": "sơ đồ", "file": "image2.png"}}]
+        self.assertEqual(plain_of(items), "Hinh 2. sơ đồ")
+
+    def test_recipe_is_penalised_for_formatting_it_would_not_write(self) -> None:
+        recipe = {"write": {"paragraph": {"align": "justify"}, "run": {}},
+                  "baseStyle": {"id": "Normal", "name": "Normal"}}
+        plain = {"style": "Normal", "format": {"align": "justify"}}
+        italic = {"style": "Normal", "format": {"align": "justify", "italic": True}}
+        self.assertGreater(recipe_score(plain, recipe)["score"],
+                           recipe_score(italic, recipe)["score"])
 
 
 if __name__ == "__main__":
