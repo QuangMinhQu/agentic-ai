@@ -2,18 +2,18 @@
   "schema": "template-qualification-v1",
   "qualified": true,
   "status": "PASS",
-  "qualifiedAt": "2026-08-19T02:02:53.635801+00:00",
+  "qualifiedAt": "2026-08-19T02:18:16.725672+00:00",
   "template": {
     "path": "/home/minhquang/research/agentic-ai/experiments/templates/style_format_template.docx",
     "sha256": "0747af85067bf8c2c6f7a717115f4ce7ca09c9c324aee61041368a720a644229"
   },
   "reconstruction": {
-    "path": "/tmp/claude-1000/-home-minhquang-research-agentic-ai/224d4ba8-7e7e-4391-a2ce-aa2b2da42b23/scratchpad/self/out.docx",
-    "sha256": "7d7127f7afe6c5ca3f3cd5e8ecd874d13fedbb01c0481176aa40e6bfde841d0e"
+    "path": "/home/minhquang/research/agentic-ai/experiments/docx-fidelity-v2/runs/style_self/out.docx",
+    "sha256": "c2d684c57a25a4941c0e0d90b201aa342098b144aa5ac4d3f478ea8951b9be42"
   },
   "visual": {
-    "original": "/tmp/claude-1000/-home-minhquang-research-agentic-ai/224d4ba8-7e7e-4391-a2ce-aa2b2da42b23/scratchpad/self/template.contact.png",
-    "reconstruction": "/tmp/claude-1000/-home-minhquang-research-agentic-ai/224d4ba8-7e7e-4391-a2ce-aa2b2da42b23/scratchpad/self/out.contact.png",
+    "original": "/home/minhquang/research/agentic-ai/experiments/docx-fidelity-v2/runs/style_self/template.contact.png",
+    "reconstruction": "/home/minhquang/research/agentic-ai/experiments/docx-fidelity-v2/runs/style_self/contact.png",
     "review": "accepted"
   },
   "comparisonScope": {
@@ -103,7 +103,7 @@
       "count": 12,
       "sample": {
         "original": "rId16",
-        "rebuilt": "Rc48d2514de0c4ca7"
+        "rebuilt": "Ra0ab83dcf2154f19"
       }
     },
     "noproof": {
@@ -127,13 +127,6 @@
         "rebuilt": null
       }
     },
-    "bandedRows": {
-      "count": 2,
-      "sample": {
-        "original": true,
-        "rebuilt": null
-      }
-    },
     "firstCol": {
       "count": 2,
       "sample": {
@@ -142,6 +135,13 @@
       }
     },
     "firstRow": {
+      "count": 2,
+      "sample": {
+        "original": true,
+        "rebuilt": null
+      }
+    },
+    "bandedRows": {
       "count": 2,
       "sample": {
         "original": true,
