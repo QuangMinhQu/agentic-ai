@@ -687,3 +687,134 @@ V2 chỉ được coi là sẵn sàng thay V1 khi:
 5. Chỉ mở rộng sang title, heading, reference, list và table sau khi vertical slice body đạt hoàn toàn.
 
 Vertical slice đầu tiên phải chứng minh được lỗi 12pt/13pt hiện tại đã bị loại bỏ bằng thiết kế mới, không chỉ bằng một exception dành riêng cho fixture.
+
+## 19. Giới hạn toolchain
+
+V2 chỉ sử dụng hai document engine chính:
+
+1. **Pandoc** để parse `content.md` thành AST, stable content blocks và metadata nội dung.
+2. **OfficeCLI** để đo, đọc, ghi, validate, readback và render DOCX.
+
+Python standard library chỉ được dùng cho orchestration và verification, bao gồm `json`,
+`hashlib`, `pathlib`, `subprocess`, `zipfile`, `xml.etree.ElementTree` và `unittest`. Các thư viện
+này không được trở thành một document engine song song với OfficeCLI.
+
+Không sử dụng trong pipeline V2:
+
+- `python-docx` hoặc DOCX writer khác;
+- LibreOffice conversion/automation;
+- Microsoft Word COM/AppleScript automation;
+- một renderer khác để tự động nâng kết quả lên `PASS`;
+- chỉnh sửa DOCX thủ công ngoài operation plan.
+
+Khi typed API của OfficeCLI không round-trip được một property hoặc Word field cần thiết, thứ tự
+xử lý bắt buộc là:
+
+1. xác nhận capability bằng `officecli help` và runtime probe;
+2. dùng raw OOXML thông qua OfficeCLI nếu capability đó có thể replay và readback;
+3. chỉ dùng `zipfile`/XML của Python để inspect, canonicalize hoặc thực hiện raw fallback đã được
+   ghi rõ trong plan;
+4. thêm validate, package diff và readback test cho fallback;
+5. trả `UNSUPPORTED` nếu không thể chứng minh round-trip an toàn.
+
+Raw OOXML fallback không được dùng để lách OfficeCLI, không được diễn ra sau verification và phải
+được ghi đầy đủ trong `officecli-plan.json`.
+
+## 20. Kế hoạch cải thiện sau benchmark đầu tiên
+
+Mục tiêu gần nhất là đưa `style_format_template.docx` từ `LIMITED` lên qualification `PASS` trước
+khi mở rộng support sang các template phức tạp hơn.
+
+### P0 — Self-reconstruction đúng semantics
+
+- Tách TOC field khỏi heading thật để không nhận `Mục lục` làm title.
+- Tạo binding riêng cho nội dung gốc của template; không tái sử dụng mù quáng selector của một
+  manuscript khác.
+- Xử lý khác biệt Unicode như `Từ khoá`/`Từ khóa` bằng candidate matching nhưng vẫn yêu cầu agent
+  xác nhận semantic block.
+- Account toàn bộ title, author, affiliation, abstract, keywords, heading, body, caption, table,
+  equation, picture, reference, appendix và TOC/field.
+- Required role thiếu, binding chưa xác nhận hoặc role-to-recipe mismatch phải làm compiler phát
+  zero operations.
+
+Exit criteria:
+
+- 100% block ở một trong ba trạng thái `verified`, `ignored-with-reason` hoặc `unsupported`;
+- không có required role bị bỏ sót;
+- title, caption và reference được xác nhận theo nội dung, không theo claim count;
+- self-reconstruction plan không có implicit fallback.
+
+### P0 — Word field, TOC và package fidelity
+
+- Probe khả năng đọc/ghi field của OfficeCLI.
+- Nếu typed API không đủ, xây raw OOXML operation có provenance cho TOC field và field result.
+- Preserve relationships, styles, numbering, theme, headers, footers, media và section properties.
+- So canonical XML thay vì byte hash đối với part bị OfficeCLI reserialize nhưng không đổi nghĩa.
+- Reject nếu field, relationship hoặc pagination-critical property không round-trip được.
+
+Exit criteria:
+
+- original và reconstruction có cùng field semantics;
+- không mất hoặc nhân đôi media/relationship;
+- không có blank-page hoặc section-placement regression;
+- package validation và independent readback đều `PASS`.
+
+### P0 — Qualification và content build
+
+1. Trích nội dung gốc của template.
+2. Review semantic binding.
+3. Compile với `--self-reconstruction`.
+4. Execute đúng một atomic OfficeCLI batch.
+5. Diff paragraph, run, table, cell, equation, picture, field, section và preserved package parts.
+6. Render original và reconstruction, sau đó thực sự review cả hai.
+7. Chỉ sinh qualification khi mọi gate đều `PASS`.
+8. Chạy lại `style_noidung.md` bằng qualification vừa được chấp nhận.
+
+Exit criteria:
+
+- `template.qualification.json` có `qualified=true`;
+- content build không cần `--allow-unqualified`;
+- `fidelity-report.json` có verdict `PASS` và visual `accepted`;
+- V1 regression vẫn khớp baseline.
+
+### P1 — Holdout và performance
+
+- Chọn ít nhất một template một-section chưa được dùng khi phát triển để làm blind holdout.
+- Chạy cùng qualification, content build, readback và visual workflow.
+- Cache profile theo template SHA, OfficeCLI version và capability-probe hash.
+- Gom các query readback độc lập vào số lần mở tài liệu ít nhất có thể mà không làm yếu verifier.
+- Ghi riêng cold-run và warm-run performance.
+
+Mục tiêu performance ban đầu:
+
+- cold run dưới 12 giây cho fixture cỡ `style`;
+- warm run dưới 6 giây khi profile hợp lệ đã được cache;
+- parse, bind và compile không vượt 10% tổng thời gian;
+- mọi tối ưu phải giữ nguyên số lượng và kết quả critical gates.
+
+### P2 — Mở rộng support boundary
+
+Chỉ thực hiện sau khi `style` và holdout đạt `PASS`:
+
+- `no_style`: thêm recipe/probe cho `BlockQuote`, `CodeBlock`, list, heading level 3 và các role bị
+  thiếu; `\tag` vẫn phải bị từ chối cho tới khi OfficeCLI chứng minh được round-trip.
+- `test`: xây insertion-slot model cho multi-section/front matter và probe `widowControl`.
+- Thêm bookmark, content control hoặc marker paragraph theo từng fixture có bằng chứng, không
+  hardcode vị trí.
+
+## 21. Gói bằng chứng trước khi giao hoặc đánh giá
+
+Không tuyên bố V2 hoàn tất chỉ dựa trên một file DOCX nhìn có vẻ đúng. Gói đánh giá tối thiểu gồm:
+
+- strict-fidelity specification và capability matrix;
+- accepted `template.qualification.json`;
+- reviewed `content.binding.json`;
+- deterministic `officecli-plan.json` và atomic execution receipt;
+- `fidelity-report.json` có verdict `PASS`;
+- contact sheet của original, reconstruction và content output đã được review;
+- fault-injection report;
+- V1 regression result;
+- cold/warm performance report và command tái lập.
+
+Nếu chưa có self-reconstruction và holdout `PASS`, trạng thái phải được mô tả là
+`strict-fidelity prototype` hoặc `LIMITED`, không phải production-ready hay V1 replacement.
