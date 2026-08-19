@@ -8,13 +8,17 @@ import base64
 import json
 import platform
 import tempfile
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 
 from common import command, json_envelope, officecli_json, write_json
 
+W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
-ELEMENTS = ("paragraph", "run", "style", "table", "table-cell", "section", "picture", "equation")
+
+ELEMENTS = ("paragraph", "run", "style", "table", "table-cell", "section", "picture", "equation",
+            "field", "toc", "bookmark", "hyperlink", "instrtext", "fieldchar")
 
 
 def schema_for(element: str) -> dict:
@@ -115,7 +119,140 @@ def run_probe() -> dict:
                                    "matches": matches})
                 except Exception as exc:
                     checks.append({"name": name, "classification": "unsupported", "error": str(exc)})
+    checks.extend(field_probe())
+    checks.extend(placement_probe())
     return {"checks": checks}
+
+
+def field_readback(scratch: Path) -> dict:
+    """Field semantics as an independent reader sees them, without paths or ids."""
+    fields = officecli_json("query", str(scratch), "field").get("results", [])
+    return {
+        "count": len(fields),
+        "fields": [{"fieldType": item.get("format", {}).get("fieldType"),
+                    "instruction": item.get("format", {}).get("instruction"),
+                    "text": item.get("text")} for item in fields]
+    }
+
+
+def body_paragraph_xml(scratch: Path) -> tuple[str, int]:
+    """Raw body paragraphs, the unit a multi-paragraph field region is replayed as."""
+    for prefix, uri in (
+            ("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"),
+            ("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships"),
+            ("w14", "http://schemas.microsoft.com/office/word/2010/wordml")):
+        ET.register_namespace(prefix, uri)
+    document = command(["officecli", "raw", str(scratch), "/document"]).stdout
+    body = ET.fromstring(document).find(W + "body")
+    paragraphs = [child for child in (body if body is not None else [])
+                  if child.tag == W + "p" and child.find(W + "pPr/" + W + "sectPr") is None]
+    return "".join(ET.tostring(child, encoding="unicode") for child in paragraphs), len(paragraphs)
+
+
+def field_probe() -> list[dict]:
+    """Word field, TOC, bookmark and raw field-region capability, measured not assumed."""
+    checks: list[dict] = []
+    with tempfile.TemporaryDirectory(prefix="docx-fidelity-v2-field-") as folder:
+        scratch = Path(folder) / "field-probe.docx"
+        command(["officecli", "create", str(scratch)])
+        operations = [
+            {"command": "add", "parent": "/body", "type": "paragraph",
+             "props": {"text": "Alpha", "style": "Heading1", "outlineLvl": "0"}},
+            {"command": "add", "parent": "/body/p[1]", "type": "bookmark",
+             "props": {"name": "probeMark"}},
+            {"command": "add", "parent": "/body", "type": "toc",
+             "props": {"levels": "1-3", "hyperlinks": "true", "pagenumbers": "true"}},
+            {"command": "add", "parent": "/body", "type": "paragraph", "props": {"text": "Beta"}},
+            {"command": "add", "parent": "/body/p[3]", "type": "field",
+             "props": {"fieldType": "pageref", "name": "probeMark"}},
+            {"command": "set", "path": "/", "props": {"updateFields": "true"}}
+        ]
+        op_file = Path(folder) / "field-ops.json"
+        op_file.write_text(json.dumps(operations), encoding="utf-8")
+        proc = command(["officecli", "batch", str(scratch), "--input", str(op_file), "--json"],
+                       check=False)
+        checks.append({"name": "field-toc-bookmark-batch",
+                       "classification": "typed-roundtrip" if proc.returncode == 0 else "unsupported",
+                       "returnCode": proc.returncode,
+                       "evidence": (proc.stdout or proc.stderr).strip()[:800]})
+        command(["officecli", "close", str(scratch)], check=False)
+        if proc.returncode:
+            return checks
+        for name, selector, expected in (("toc-element", "toc", {"levels", "hyperlinks"}),
+                                         ("bookmark-element", "bookmark", {"name"})):
+            try:
+                results = officecli_json("query", str(scratch), selector).get("results", [])
+                fmt = results[0].get("format", {}) if results else {}
+                checks.append({"name": name, "matches": len(results),
+                               "classification": "typed-roundtrip"
+                               if results and expected.issubset(fmt) else "typed-lossy",
+                               "readback": fmt})
+            except Exception as exc:
+                checks.append({"name": name, "classification": "unsupported", "error": str(exc)})
+        before = field_readback(scratch)
+        checks.append({"name": "field-element",
+                       "classification": "typed-roundtrip" if before["count"] >= 2 else "typed-lossy",
+                       "readback": before})
+        try:
+            document = officecli_json("get", str(scratch), "/")
+            results = document.get("results", []) if isinstance(document, dict) else []
+            update = results[0].get("format", {}).get("updateFields") if results else None
+            checks.append({"name": "document-updateFields",
+                           "classification": "typed-roundtrip"
+                           if str(update).casefold() == "true" else "typed-lossy",
+                           "readback": update})
+        except Exception as exc:
+            checks.append({"name": "document-updateFields", "classification": "unsupported",
+                           "error": str(exc)})
+        xml, paragraph_count = body_paragraph_xml(scratch)
+        replay = [{"command": "remove", "path": f"/body/p[{index}]"}
+                  for index in range(paragraph_count, 0, -1)]
+        replay.append({"command": "raw-set", "part": "/document", "xpath": "//w:body",
+                       "action": "prepend", "xml": xml})
+        replay_file = Path(folder) / "replay-ops.json"
+        replay_file.write_text(json.dumps(replay), encoding="utf-8")
+        replay_proc = command(["officecli", "batch", str(scratch), "--input", str(replay_file), "--json"],
+                              check=False)
+        command(["officecli", "close", str(scratch)], check=False)
+        after = field_readback(scratch) if replay_proc.returncode == 0 else {}
+        checks.append({
+            "name": "raw-field-region-replay",
+            "classification": "raw-required" if replay_proc.returncode == 0 and after == before
+            else "unsupported",
+            "returnCode": replay_proc.returncode,
+            "paragraphs": paragraph_count,
+            "evidence": {"before": before, "after": after,
+                         "batch": (replay_proc.stdout or replay_proc.stderr).strip()[:400]}
+        })
+    return checks
+
+
+def placement_probe() -> list[dict]:
+    """Ordered insertion, the primitive a preserved region needs to keep its place."""
+    checks: list[dict] = []
+    with tempfile.TemporaryDirectory(prefix="docx-fidelity-v2-place-") as folder:
+        scratch = Path(folder) / "placement-probe.docx"
+        command(["officecli", "create", str(scratch)])
+        operations = [
+            {"command": "add", "parent": "/body", "type": "paragraph", "props": {"text": "A"}},
+            {"command": "add", "parent": "/body", "type": "paragraph", "props": {"text": "C"}},
+            {"command": "add", "parent": "/body", "type": "paragraph", "props": {"text": "B"},
+             "index": 1}
+        ]
+        op_file = Path(folder) / "placement-ops.json"
+        op_file.write_text(json.dumps(operations), encoding="utf-8")
+        proc = command(["officecli", "batch", str(scratch), "--input", str(op_file), "--json"],
+                       check=False)
+        command(["officecli", "close", str(scratch)], check=False)
+        order = []
+        if proc.returncode == 0:
+            order = [item.get("text") for item
+                     in officecli_json("query", str(scratch), "paragraph").get("results", [])
+                     if item.get("text")]
+        checks.append({"name": "batch-positional-insert",
+                       "classification": "typed-roundtrip" if order == ["A", "B", "C"] else "unsupported",
+                       "returnCode": proc.returncode, "order": order})
+    return checks
 
 
 def main() -> int:

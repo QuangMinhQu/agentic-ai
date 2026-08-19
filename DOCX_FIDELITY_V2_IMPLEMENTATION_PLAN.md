@@ -42,7 +42,7 @@ Quy ước trạng thái trong tài liệu:
 |---|---|---|---|
 | Milestone 0 — Đóng băng V1 | `COMPLETE` | Branch riêng, baseline manifest, V1 unit/build regression khớp 3/3 baseline | Giữ V1 nguyên trạng tới khi migration xong |
 | Milestone 1 — Strict spec | `COMPLETE` | `STRICT_FIDELITY_SPEC.md`, support matrix, status/tolerance/refusal rules | Chỉ cập nhật khi support boundary mở rộng |
-| Milestone 2 — Capability probe | `PARTIAL` | OfficeCLI 1.0.144, 9 runtime probes, typed/lossy classification, spill parser test | Thêm probe Word field/TOC và mọi raw OOXML fallback mới |
+| Milestone 2 — Capability probe | `COMPLETE` | OfficeCLI 1.0.144, 16 runtime probes gồm field/TOC/bookmark/`updateFields`/positional insert/raw field-region replay | Chỉ thêm probe khi xuất hiện raw OOXML fallback mới |
 | Milestone 3 — Analyzer V2 | `PARTIAL` | Full paragraph/table/cell/section measurement, base/direct/effective formatting, font slots, provenance | Account Word field/TOC/picture placement đầy đủ; chứng minh 100% original template elements |
 | Milestone 4 — Semantic binding | `PARTIAL` | Stable AST IDs, explicit states, duplicate/missing/role-recipe gates, 87/87 verified trên content `style` | Thay blanket `--confirm` bằng review từng binding; tạo self-binding đúng cho template gốc |
 | Milestone 5 — Compiler/executor | `PARTIAL` | Deterministic plan, 485 operations, atomic OfficeCLI batch, zero-op refusal | Field/TOC operations, picture assertions và insertion-slot model |
@@ -367,9 +367,18 @@ machine đã được version hóa.
 
 ## 7. Milestone 2 — OfficeCLI capability probes
 
-**Trạng thái: `PARTIAL`.** Probe hiện tại bao phủ paragraph, run, style, list, table, cell,
-equation, picture, atomic batch và output spill. Word field/TOC chưa được probe và là next action
-bắt buộc trước qualification của template `style`.
+**Trạng thái: `COMPLETE`.** 16 runtime check, 0 `unsupported`. Ngoài paragraph, run, style,
+list, table, cell, equation, picture, atomic batch và output spill, probe hiện đo thêm Word
+field, TOC, bookmark, `updateFields` (đường dẫn `/`, không phải `/document`), positional insert
+bằng `index` trong batch, và raw OOXML replay của một field region nhiều đoạn qua `raw-set`.
+
+Kết quả quyết định thiết kế:
+
+- `toc`, `field`, `bookmark` đều `typed-roundtrip`; instruction và cached result đọc lại được.
+- `refresh` cần Word trên Windows, nên page number của một TOC mới sinh không thể tính được ở
+  đây: build nào tự sinh TOC phải bật `updateFields` và báo field result là `LIMITED`.
+- Replay raw một field region nhiều đoạn giữ nguyên field readback (`raw-required`), nên đây là
+  cơ chế hợp lệ duy nhất để bảo toàn TOC gốc kèm cached page numbers.
 
 ### Công việc
 

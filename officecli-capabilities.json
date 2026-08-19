@@ -1,6 +1,6 @@
 {
   "schema": "officecli-capabilities-v1",
-  "measuredAt": "2026-08-18T17:04:25.579558+00:00",
+  "measuredAt": "2026-08-19T01:05:38.870032+00:00",
   "runtime": {
     "officecli": "1.0.144",
     "python": "3.13.12",
@@ -3077,6 +3077,267 @@
           "readback": "n/a in the shared base. pptx overrides to get:true (LaTeX reconstructed from <m:oMath>); docx does not surface a formula key on Get."
         }
       }
+    },
+    "field": {
+      "available": true,
+      "properties": {
+        "evaluated": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true|false (true ⇒ cached result run present)"
+        },
+        "fieldType": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "resolved instruction"
+        },
+        "name": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "n/a (embedded in instruction)"
+        },
+        "id": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "n/a (embedded in instruction)"
+        },
+        "expression": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": "n/a (embedded in instruction)"
+        },
+        "trueText": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": "n/a (embedded in instruction)"
+        },
+        "falseText": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": "n/a (embedded in instruction)"
+        },
+        "hyperlink": {
+          "add": true,
+          "set": true,
+          "get": false,
+          "enforcement": "report",
+          "readback": "n/a (embedded in instruction)"
+        },
+        "format": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "instruction switches"
+        },
+        "instruction": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "instrText element text content"
+        },
+        "vertAlign": {
+          "add": true,
+          "set": false,
+          "get": false,
+          "enforcement": "report",
+          "readback": "n/a (applied to the field's run properties)"
+        },
+        "fldLock": {
+          "add": true,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true (only emitted when the field is locked)"
+        }
+      }
+    },
+    "toc": {
+      "available": true,
+      "properties": {
+        "levels": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "levels string"
+        },
+        "title": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "caption text"
+        },
+        "hyperlinks": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true/false"
+        },
+        "pageNumbers": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true if TOC includes page numbers"
+        }
+      }
+    },
+    "bookmark": {
+      "available": true,
+      "properties": {
+        "name": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "strict",
+          "readback": "name as stored on BookmarkStart"
+        },
+        "text": {
+          "add": true,
+          "set": false,
+          "get": false,
+          "enforcement": "strict",
+          "readback": "not a distinct key — lives on wrapped runs"
+        },
+        "id": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "numeric bookmark id as stored on BookmarkStart"
+        }
+      }
+    },
+    "hyperlink": {
+      "available": true,
+      "properties": {
+        "url": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "URL string"
+        },
+        "anchor": {
+          "add": true,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "anchor name for internal links"
+        },
+        "tooltip": {
+          "add": true,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "tooltip text string"
+        },
+        "text": {
+          "add": true,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "concatenated run text"
+        },
+        "rStyle": {
+          "add": true,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "style id"
+        },
+        "color": {
+          "add": true,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "#-prefixed uppercase hex, or scheme color name (e.g. 'hyperlink', 'followedhyperlink') when using theme default"
+        },
+        "font": {
+          "add": true,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "font name"
+        },
+        "size": {
+          "add": true,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "unit-qualified pt"
+        },
+        "underline": {
+          "add": true,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "underline style name"
+        },
+        "bold": {
+          "add": true,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true/false"
+        },
+        "italic": {
+          "add": true,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "true/false"
+        },
+        "docLocation": {
+          "add": false,
+          "set": false,
+          "get": true,
+          "enforcement": "report",
+          "readback": "doc location string"
+        }
+      }
+    },
+    "instrtext": {
+      "available": true,
+      "properties": {
+        "instruction": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "instrText element text content"
+        }
+      }
+    },
+    "fieldchar": {
+      "available": true,
+      "properties": {
+        "fieldCharType": {
+          "add": false,
+          "set": true,
+          "get": true,
+          "enforcement": "report",
+          "readback": "fldChar fldCharType attribute"
+        }
+      }
     }
   },
   "runtimeProbe": {
@@ -3402,6 +3663,104 @@
         "name": "picture",
         "classification": "typed-roundtrip",
         "matches": 1
+      },
+      {
+        "name": "field-toc-bookmark-batch",
+        "classification": "typed-roundtrip",
+        "returnCode": 0,
+        "evidence": "{\n  \"success\": true,\n  \"data\": {\n    \"results\": [\n      {\n        \"index\": 0,\n        \"success\": true,\n        \"output\": \"Added paragraph at /body/p[@paraId=00100000]\"\n      },\n      {\n        \"index\": 1,\n        \"success\": true,\n        \"output\": \"Added bookmark at /body/p[1]/bookmarkStart[@name=probeMark]\"\n      },\n      {\n        \"index\": 2,\n        \"success\": true,\n        \"output\": \"Added toc at /toc[1]\"\n      },\n      {\n        \"index\": 3,\n        \"success\": true,\n        \"output\": \"Added paragraph at /body/p[@paraId=00100002]\"\n      },\n      {\n        \"index\": 4,\n        \"success\": true,\n        \"output\": \"Added field at /body/p[@paraId=00100002]/r[5]\"\n      },\n      {\n        \"index\": 5,\n        \"success\": true,\n        \"output\": \"Updated /: updateFields=true\"\n      }\n    ],\n    \"s"
+      },
+      {
+        "name": "toc-element",
+        "matches": 1,
+        "classification": "typed-roundtrip",
+        "readback": {
+          "levels": "1-3",
+          "hyperlinks": true,
+          "pageNumbers": true
+        }
+      },
+      {
+        "name": "bookmark-element",
+        "matches": 1,
+        "classification": "typed-roundtrip",
+        "readback": {
+          "name": "probeMark",
+          "id": "1"
+        }
+      },
+      {
+        "name": "field-element",
+        "classification": "typed-roundtrip",
+        "readback": {
+          "count": 2,
+          "fields": [
+            {
+              "fieldType": "toc",
+              "instruction": "TOC \\o \"1-3\" \\h \\u",
+              "text": "Update field to see table of contents"
+            },
+            {
+              "fieldType": "pageref",
+              "instruction": "PAGEREF probeMark",
+              "text": "1"
+            }
+          ]
+        }
+      },
+      {
+        "name": "document-updateFields",
+        "classification": "typed-roundtrip",
+        "readback": true
+      },
+      {
+        "name": "raw-field-region-replay",
+        "classification": "raw-required",
+        "returnCode": 0,
+        "paragraphs": 3,
+        "evidence": {
+          "before": {
+            "count": 2,
+            "fields": [
+              {
+                "fieldType": "toc",
+                "instruction": "TOC \\o \"1-3\" \\h \\u",
+                "text": "Update field to see table of contents"
+              },
+              {
+                "fieldType": "pageref",
+                "instruction": "PAGEREF probeMark",
+                "text": "1"
+              }
+            ]
+          },
+          "after": {
+            "count": 2,
+            "fields": [
+              {
+                "fieldType": "toc",
+                "instruction": "TOC \\o \"1-3\" \\h \\u",
+                "text": "Update field to see table of contents"
+              },
+              {
+                "fieldType": "pageref",
+                "instruction": "PAGEREF probeMark",
+                "text": "1"
+              }
+            ]
+          },
+          "batch": "{\n  \"success\": true,\n  \"data\": {\n    \"results\": [\n      {\n        \"index\": 0,\n        \"success\": true,\n        \"output\": \"Removed /body/p[3]\"\n      },\n      {\n        \"index\": 1,\n        \"success\": true,\n        \"output\": \"Removed /body/p[2]\"\n      },\n      {\n        \"index\": 2,\n        \"success\": true,\n        \"output\": \"Removed /body/p[1]\"\n      },\n      {\n        \"index\": 3,\n        \"success\": "
+        }
+      },
+      {
+        "name": "batch-positional-insert",
+        "classification": "typed-roundtrip",
+        "returnCode": 0,
+        "order": [
+          "A",
+          "B",
+          "C"
+        ]
       }
     ]
   },
