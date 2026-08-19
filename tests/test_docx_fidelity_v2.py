@@ -12,15 +12,16 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "docx_fidelity_v2"))
 
 from bind_content_v2 import apply_review, bind, review_index
-from common import json_envelope, stable_hash
+from common import json_envelope, stable_hash, xml_signature
 from compile_officecli_plan import binding_contract_issues
 from execute_officecli_plan import batch_summary
 from extract_content_blocks import extract
 from extract_profile_v2 import body_elements, field_regions
 from extract_self_content import escape, plain_of, recipe_score, render
 from qualify_template_v2 import fingerprint, inline_signature
-from verify_fidelity_v2 import (compare_cell, compare_paragraph, compare_run_formats,
-                                equivalent, package_readback)
+from verify_fidelity_v2 import (bookmark_names, compare_cell, compare_measured_cell,
+                                compare_paragraph, compare_preserved, compare_run_formats,
+                                equivalent, package_readback, verify_fields)
 
 
 class StableContentTests(unittest.TestCase):
@@ -342,6 +343,107 @@ class TemplateInventoryTests(unittest.TestCase):
         self.assertFalse(records[0]["empty"])
         self.assertTrue(records[1]["empty"])
         self.assertEqual(records[2]["path"], "/body/tbl[1]")
+
+
+class PreservedRegionFaultTests(unittest.TestCase):
+    """A replayed region is only preserved if an independent reader still finds it."""
+
+    def test_corrupted_preserved_text_is_rejected(self) -> None:
+        gates: list[dict] = []
+        expected = {"kind": "preserved", "blockId": "preserved-16-41#1",
+                    "path": "/body/p[16]", "sourceOrdinal": 16, "text": "Tóm tắt\t3"}
+        compare_preserved(gates, expected,
+                          {"children": [{"type": "run", "text": "Tóm tắt\t9"}]})
+        self.assertEqual([item["status"] for item in gates], ["REJECT"])
+
+    def test_intact_preserved_text_passes(self) -> None:
+        gates: list[dict] = []
+        expected = {"kind": "preserved", "blockId": "p#1", "path": "/body/p[16]",
+                    "sourceOrdinal": 16, "text": "Tóm tắt\t3"}
+        compare_preserved(gates, expected,
+                          {"children": [{"type": "run", "text": "Tóm tắt\t3"}]})
+        self.assertEqual([item["status"] for item in gates], ["PASS"])
+
+    def test_a_lost_bookmark_target_is_visible(self) -> None:
+        paragraphs = [{"children": [{"type": "bookmark", "format": {"name": "_Toc1"}},
+                                    {"type": "run", "text": "Heading"}]}]
+        self.assertEqual(bookmark_names(paragraphs), {"_Toc1"})
+        self.assertEqual(bookmark_names([{"children": []}]), set())
+
+
+class RawFallbackFaultTests(unittest.TestCase):
+    """A recorded raw operation without a readback test is a silent edit."""
+
+    W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+
+    def test_the_same_fragment_under_a_different_prefix_matches(self) -> None:
+        as_w = f'<w:rPr {self.W}><w:rStyle w:val="Hyperlink"/><w:sz w:val="26"/></w:rPr>'
+        as_ns0 = ('<ns0:rPr xmlns:ns0="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                  '<ns0:rStyle ns0:val="Hyperlink" /><ns0:sz ns0:val="26" /></ns0:rPr>')
+        self.assertEqual(xml_signature(as_w), xml_signature(as_ns0))
+
+    def test_a_changed_value_does_not_match(self) -> None:
+        original = f'<w:rPr {self.W}><w:rStyle w:val="Hyperlink"/></w:rPr>'
+        tampered = f'<w:rPr {self.W}><w:rStyle w:val="Emphasis"/></w:rPr>'
+        self.assertNotEqual(xml_signature(original), xml_signature(tampered))
+
+    def test_a_dropped_child_does_not_match(self) -> None:
+        original = f'<w:rPr {self.W}><w:rStyle w:val="Hyperlink"/><w:sz w:val="26"/></w:rPr>'
+        tampered = f'<w:rPr {self.W}><w:rStyle w:val="Hyperlink"/></w:rPr>'
+        self.assertNotEqual(xml_signature(original), xml_signature(tampered))
+
+
+class BreakKindFaultTests(unittest.TestCase):
+    """A page break is not a line break: swapping them moves every later page."""
+
+    def gates_for(self, want: list[str], have: list[str]) -> list[dict]:
+        gates: list[dict] = []
+        expected = {"blockId": "structural:/body/p[43]", "path": "/body/p[43]",
+                    "baseStyle": {"id": "Heading1", "name": "heading 1"},
+                    "paragraph": {}, "effective": {}, "runs": [], "breaks": want}
+        actual = {"style": "heading 1", "format": {},
+                  "children": [{"type": "break", "format": {"breakType": kind}}
+                               for kind in have]}
+        compare_paragraph(gates, expected, actual)
+        return [item for item in gates if item["name"].endswith(" breaks")]
+
+    def test_page_break_rebuilt_as_line_break_is_rejected(self) -> None:
+        self.assertEqual([item["status"] for item in self.gates_for(["page"], ["textWrapping"])],
+                         ["REJECT"])
+
+    def test_matching_break_kind_passes(self) -> None:
+        self.assertEqual([item["status"] for item in self.gates_for(["page"], ["page"])], ["PASS"])
+
+
+class MeasuredCellFaultTests(unittest.TestCase):
+    """A column-majority recipe cannot express one highlighted row; the per-cell gate can."""
+
+    def gates_for(self, have: dict) -> list[dict]:
+        gates: list[dict] = []
+        expected = {"row": 3, "column": 1, "text": "XGB",
+                    "measured": {"color": "#FF0000", "padding.left": 100,
+                                 "border.top": "single;8;000000"}}
+        compare_measured_cell(gates, "b-1", expected, {"text": "XGB", "format": have})
+        return gates
+
+    def test_lost_cell_colour_is_rejected(self) -> None:
+        statuses = [item["status"] for item in
+                    self.gates_for({"padding.left": 100, "border.top": "single",
+                                    "border.top.sz": 8, "border.top.color": "#000000"})]
+        self.assertIn("REJECT", statuses)
+
+    def test_lost_cell_padding_is_rejected(self) -> None:
+        statuses = [item["status"] for item in
+                    self.gates_for({"color": "#FF0000", "border.top": "single",
+                                    "border.top.sz": 8, "border.top.color": "#000000"})]
+        self.assertIn("REJECT", statuses)
+
+    def test_matching_cell_passes(self) -> None:
+        statuses = [item["status"] for item in
+                    self.gates_for({"color": "#FF0000", "padding.left": 100,
+                                    "border.top": "single", "border.top.sz": 8,
+                                    "border.top.color": "#000000"})]
+        self.assertEqual(set(statuses), {"PASS"})
 
 
 class RunFormattingGateTests(unittest.TestCase):
