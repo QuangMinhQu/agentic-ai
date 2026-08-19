@@ -16,6 +16,7 @@ from typing import Any
 from common import FidelityError, command, load_json, normalize_color, officecli_json, sha256, stable_hash, write_json
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+M = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
 
 PARAGRAPH_PROPERTIES = {
     "align", "spaceBefore", "spaceAfter", "spaceBeforeAuto", "spaceAfterAuto",
@@ -52,21 +53,96 @@ def styles_index(template: Path) -> tuple[dict[str, str], dict[str, str]]:
     return by_id, by_name
 
 
-def section_inventory(template: Path) -> dict:
+def body_elements(body: ET.Element) -> list[dict]:
+    """One record per body-level element, so nothing in the template goes uncounted."""
+    records: list[dict] = []
+    p_index = t_index = 0
+    for ordinal, child in enumerate(body, 1):
+        if child.tag == W + "p":
+            p_index += 1
+            path = f"/body/p[{p_index}]"
+            kind = "paragraph"
+        elif child.tag == W + "tbl":
+            t_index += 1
+            path = f"/body/tbl[{t_index}]"
+            kind = "table"
+        elif child.tag == W + "sectPr":
+            records.append({"ordinal": ordinal, "kind": "sectPr", "path": "/body/sectPr"})
+            continue
+        else:
+            records.append({"ordinal": ordinal, "kind": child.tag.replace(W, "w:"), "path": None})
+            continue
+        style = child.find(W + "pPr/" + W + "pStyle") if kind == "paragraph" else None
+        outline = child.find(W + "pPr/" + W + "outlineLvl") if kind == "paragraph" else None
+        records.append({
+            "ordinal": ordinal, "kind": kind, "path": path,
+            "style": style.get(W + "val") if style is not None else None,
+            "outlineLvl": outline.get(W + "val") if outline is not None else None,
+            "text": "".join(node.text or "" for node in child.iter(W + "t"))[:160],
+            "empty": not any((node.text or "").strip() for node in child.iter(W + "t"))
+            and not list(child.iter(W + "drawing")),
+            "fieldChars": [node.get(W + "fldCharType") for node in child.iter(W + "fldChar")],
+            "instructions": [(node.text or "").strip() for node in child.iter(W + "instrText")],
+            "bookmarks": [node.get(W + "name") for node in child.iter(W + "bookmarkStart")],
+            "hyperlinks": len(list(child.iter(W + "hyperlink"))),
+            "pictures": len(list(child.iter(W + "drawing"))),
+            "equations": len(list(child.iter(M + "oMath"))),
+            "carriesSection": kind == "paragraph"
+            and child.find(W + "pPr/" + W + "sectPr") is not None
+        })
+    return records
+
+
+def field_regions(records: list[dict]) -> list[dict]:
+    """A complex field spanning more than one body element cannot be rebuilt element by element."""
+    regions: list[dict] = []
+    depth = 0
+    start: dict | None = None
+    for record in records:
+        opened = record.get("fieldChars", []).count("begin")
+        closed = record.get("fieldChars", []).count("end")
+        if depth == 0 and opened:
+            start = record
+        depth += opened - closed
+        if start is not None and depth <= 0:
+            if record["ordinal"] > start["ordinal"]:
+                span = [item for item in records
+                        if start["ordinal"] <= item["ordinal"] <= record["ordinal"]]
+                regions.append({
+                    "startOrdinal": start["ordinal"], "endOrdinal": record["ordinal"],
+                    "elements": len(span),
+                    "paths": [item["path"] for item in span if item["path"]],
+                    "instructions": [text for item in span for text in item.get("instructions", []) if text],
+                    "bookmarkTargets": sorted({text.split()[1] for item in span
+                                               for text in item.get("instructions", [])
+                                               if text.startswith("PAGEREF ") and len(text.split()) > 1}),
+                    "reason": "multi-element Word field region; replayed as recorded raw OOXML"
+                })
+            start, depth = None, 0
+    return regions
+
+
+def package_inventory(template: Path) -> dict:
+    """Account for every body element, field, bookmark, picture and relationship."""
     with zipfile.ZipFile(template) as archive:
         root = ET.fromstring(archive.read("word/document.xml"))
+        names = archive.namelist()
+        relationships = []
+        if "word/_rels/document.xml.rels" in names:
+            rels = ET.fromstring(archive.read("word/_rels/document.xml.rels"))
+            relationships = sorted(
+                {node.get("Type", "").rsplit("/", 1)[-1] for node in rels})
+        media = sorted(name for name in names if name.startswith("word/media/"))
     body = root.find(W + "body")
+    if body is None:
+        raise FidelityError("template has no Word body", "UNSUPPORTED")
+    records = body_elements(body)
+    regions = field_regions(records)
+    inside = {ordinal for region in regions
+              for ordinal in range(region["startOrdinal"], region["endOrdinal"] + 1)}
+    paragraphs = [item for item in records if item["kind"] == "paragraph"]
+    tables = [item for item in records if item["kind"] == "table"]
     sections = list(root.iter(W + "sectPr"))
-    carrier_count = 0
-    top_paragraphs = top_tables = 0
-    if body is not None:
-        for child in body:
-            if child.tag == W + "p":
-                top_paragraphs += 1
-                if child.find(W + "pPr/" + W + "sectPr") is not None:
-                    carrier_count += 1
-            elif child.tag == W + "tbl":
-                top_tables += 1
     geometry = []
     for index, section in enumerate(sections, 1):
         size, margins = section.find(W + "pgSz"), section.find(W + "pgMar")
@@ -75,9 +151,35 @@ def section_inventory(template: Path) -> dict:
             "pageSize": dict(size.attrib) if size is not None else {},
             "pageMargins": dict(margins.attrib) if margins is not None else {}
         })
-    return {"count": len(sections), "carrierParagraphs": carrier_count,
-            "topLevelParagraphs": top_paragraphs, "topLevelTables": top_tables,
-            "geometry": geometry}
+    instructions = [text for item in records for text in item.get("instructions", []) if text]
+    return {
+        "sections": {
+            "count": len(sections),
+            "carrierParagraphs": sum(1 for item in paragraphs if item["carriesSection"]),
+            "topLevelParagraphs": len(paragraphs), "topLevelTables": len(tables),
+            "geometry": geometry
+        },
+        "body": {
+            "elements": len(records),
+            "paragraphs": len(paragraphs), "tables": len(tables),
+            "emptyParagraphs": sum(1 for item in paragraphs if item.get("empty")),
+            "insidePreservedRegions": len(inside),
+            "records": records
+        },
+        "fields": {
+            "instructions": instructions,
+            "kinds": dict(sorted(Counter(text.split()[0] for text in instructions
+                                         if text.split()).items())),
+            "fieldChars": sum(len(item.get("fieldChars", [])) for item in records)
+        },
+        "preservedRegions": regions,
+        "bookmarks": sorted({name for item in records for name in item.get("bookmarks", []) if name}),
+        "hyperlinks": sum(item.get("hyperlinks", 0) for item in records),
+        "pictures": sum(item.get("pictures", 0) for item in records),
+        "equations": sum(item.get("equations", 0) for item in records),
+        "media": media,
+        "relationshipTypes": relationships
+    }
 
 
 def unanimous(formats: list[dict], keys: set[str]) -> dict:
@@ -291,7 +393,8 @@ def extract(template: Path, role_map: Path | None, capabilities: Path | None,
     cells_data = officecli_json("query", str(template), "cell", timeout=600)
     cells = cells_data.get("results", []) if isinstance(cells_data, dict) else []
     by_id, by_name = styles_index(template)
-    sections = section_inventory(template)
+    package = package_inventory(template)
+    sections = package["sections"]
     spec = load_json(role_map) if role_map else {"styles": [], "roles": []}
     style_records = {style["id"]: style for style in spec.get("styles", [])}
     style_name_records = {style.get("name", style["id"]): style for style in spec.get("styles", [])}
@@ -354,16 +457,46 @@ def extract(template: Path, role_map: Path | None, capabilities: Path | None,
                                               "source": "measured-table-exemplar"}
         roles["table"] = {"recipe": "structural:table:1", "required": False,
                           "source": "default-table-exemplar; binding must confirm"}
+    preserved_ordinals = {ordinal for region in package["preservedRegions"]
+                          for ordinal in range(region["startOrdinal"], region["endOrdinal"] + 1)}
+    exclusions = [
+        {"ordinal": record["ordinal"], "path": record["path"], "kind": record["kind"],
+         "reason": next(region["reason"] for region in package["preservedRegions"]
+                        if region["startOrdinal"] <= record["ordinal"] <= region["endOrdinal"])}
+        for record in package["body"]["records"] if record["ordinal"] in preserved_ordinals
+    ]
+    # OfficeCLI returns top-level paragraphs and tables in document order but addresses them by
+    # paraId, so accounting pairs them with the OOXML body records positionally.
+    body_paragraphs = [record for record in package["body"]["records"] if record["kind"] == "paragraph"]
+    body_tables = [record for record in package["body"]["records"] if record["kind"] == "table"]
+    unaccounted = [record["path"] for record in body_paragraphs[len(paragraphs):]]
+    unaccounted += [record["path"] for record in body_tables[len(tables):]]
+    unaccounted += [record["path"] or record["kind"] for record in package["body"]["records"]
+                    if record["kind"] not in {"paragraph", "table", "sectPr"}]
+    accounting = {
+        "bodyElements": package["body"]["elements"],
+        "addressable": len(body_paragraphs) + len(body_tables),
+        "measuredParagraphs": len(paragraphs),
+        "measuredTables": len(tables),
+        "explicitlyExcluded": len(exclusions),
+        "unaccounted": unaccounted,
+        "complete": not unaccounted and len(paragraphs) == len(body_paragraphs)
+        and len(tables) == len(body_tables)
+    }
     unsupported = sorted({prop for recipe in recipes.values()
                           for prop in recipe.get("unsupportedProperties", [])})
     body_ok = "body" in roles
     single_flow = sections["count"] == 1
-    status = "SUPPORTED" if body_ok and single_flow and not unsupported else "UNSUPPORTED"
+    accounted = accounting["complete"]
+    status = "SUPPORTED" if body_ok and single_flow and accounted and not unsupported else "UNSUPPORTED"
     reasons = []
     if not body_ok:
         reasons.append("dominant body role is not assigned")
     if not single_flow:
         reasons.append(f"template has {sections['count']} sections and no insertion-slot model")
+    if not accounted:
+        reasons.append("body elements the analyzer cannot account for: "
+                       + ", ".join(accounting["unaccounted"][:10]))
     if unsupported:
         reasons.append("visually relevant properties not writable without fallback: " + ", ".join(unsupported))
     contact = {"generated": False, "path": None, "reviewed": False, "accepted": False}
@@ -391,7 +524,12 @@ def extract(template: Path, role_map: Path | None, capabilities: Path | None,
             "topLevelContentParagraphs": len([item for item in paragraphs if item.get("text", "").strip()]),
             "topLevelParagraphs": len(paragraphs),
             "tables": len(tables), "sections": sections,
-            "accounted": len(results), "explicitExclusions": []
+            "body": package["body"], "fields": package["fields"],
+            "preservedRegions": package["preservedRegions"],
+            "bookmarks": package["bookmarks"], "hyperlinks": package["hyperlinks"],
+            "pictures": package["pictures"], "equations": package["equations"],
+            "media": package["media"], "relationshipTypes": package["relationshipTypes"],
+            "accounting": accounting, "explicitExclusions": exclusions
         },
         "fontVocabulary": font_vocab,
         "contactSheet": contact,

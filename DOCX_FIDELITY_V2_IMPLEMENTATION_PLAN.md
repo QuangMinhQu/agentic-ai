@@ -43,7 +43,7 @@ Quy ước trạng thái trong tài liệu:
 | Milestone 0 — Đóng băng V1 | `COMPLETE` | Branch riêng, baseline manifest, V1 unit/build regression khớp 3/3 baseline | Giữ V1 nguyên trạng tới khi migration xong |
 | Milestone 1 — Strict spec | `COMPLETE` | `STRICT_FIDELITY_SPEC.md`, support matrix, status/tolerance/refusal rules | Chỉ cập nhật khi support boundary mở rộng |
 | Milestone 2 — Capability probe | `COMPLETE` | OfficeCLI 1.0.144, 16 runtime probes gồm field/TOC/bookmark/`updateFields`/positional insert/raw field-region replay | Chỉ thêm probe khi xuất hiện raw OOXML fallback mới |
-| Milestone 3 — Analyzer V2 | `PARTIAL` | Full paragraph/table/cell/section measurement, base/direct/effective formatting, font slots, provenance | Account Word field/TOC/picture placement đầy đủ; chứng minh 100% original template elements |
+| Milestone 3 — Analyzer V2 | `COMPLETE` | Full paragraph/table/cell/section measurement, base/direct/effective formatting, font slots, provenance, body/field/bookmark/picture/relationship inventory, accounting 139/139 trên `style` | Chỉ mở rộng khi support boundary đổi |
 | Milestone 4 — Semantic binding | `PARTIAL` | Stable AST IDs, explicit states, duplicate/missing/role-recipe gates, 87/87 verified trên content `style` | Thay blanket `--confirm` bằng review từng binding; tạo self-binding đúng cho template gốc |
 | Milestone 5 — Compiler/executor | `PARTIAL` | Deterministic plan, 485 operations, atomic OfficeCLI batch, zero-op refusal | Field/TOC operations, picture assertions và insertion-slot model |
 | Milestone 6 — Verifier | `PARTIAL` | 1.758 machine gates pass trên `style`; package/style/font/size/outline/table/equation/section checks | Field/picture/relationship-specific gates và self-reconstruction coordinate diff |
@@ -406,9 +406,18 @@ Kết quả quyết định thiết kế:
 
 ## 8. Milestone 3 — Analyzer V2
 
-**Trạng thái: `PARTIAL`.** Analyzer đã đo base/direct/effective formatting, mọi font slot,
-paragraph/table/cell/section inventory và provenance. Chưa account đầy đủ field/TOC và picture
-placement của self-reconstruction, nên exit criterion 100% original elements chưa đạt.
+**Trạng thái: `COMPLETE`.** Analyzer đo base/direct/effective formatting, mọi font slot,
+paragraph/table/cell/section inventory và provenance. Bổ sung `package_inventory`: một record cho
+mỗi body-level element (style, outline, text, field char, instruction, bookmark, hyperlink,
+picture, equation, sectPr carrier), cộng field/bookmark/picture/media/relationship census.
+
+`field_regions` phát hiện complex field trải trên nhiều body element và biến nó thành
+**preserved region** — đơn vị duy nhất có thể replay nguyên vẹn. Trên `style` nó tìm đúng một
+region, ordinal 16–41 (26 element, instruction `TOC \o "1-3" \h \z \u`, 25 PAGEREF target).
+
+Accounting hiện là điều kiện của `support.status`: nếu còn body element analyzer không giải
+thích được thì template là `UNSUPPORTED`. Kết quả: `style` 139/139 addressable, `complete=true`;
+`test` bị chặn đúng vì có `w:bookmarkEnd` ở body level chưa có writer path.
 
 ### Công việc
 

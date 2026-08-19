@@ -16,6 +16,7 @@ from common import json_envelope, stable_hash
 from compile_officecli_plan import binding_contract_issues
 from execute_officecli_plan import batch_summary
 from extract_content_blocks import extract
+from extract_profile_v2 import body_elements, field_regions
 from verify_fidelity_v2 import compare_cell, compare_paragraph, equivalent, package_readback
 
 
@@ -221,6 +222,53 @@ class RuntimeProtocolTests(unittest.TestCase):
             package = package_readback(path)
         self.assertFalse(package["hasBodyText"])
         self.assertEqual(package["sectionCount"], 2)
+
+
+class TemplateInventoryTests(unittest.TestCase):
+    """A field spanning several paragraphs cannot be rebuilt paragraph by paragraph."""
+
+    NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+
+    def body(self, inner: str):
+        import xml.etree.ElementTree as ET
+        return ET.fromstring(f"<w:body {self.NS}>{inner}</w:body>")
+
+    def test_multi_paragraph_field_becomes_one_preserved_region(self) -> None:
+        body = self.body(
+            '<w:p><w:r><w:t>before</w:t></w:r></w:p>'
+            '<w:p><w:r><w:fldChar w:fldCharType="begin"/></w:r>'
+            '<w:r><w:instrText> TOC \\o "1-3" </w:instrText></w:r>'
+            '<w:r><w:fldChar w:fldCharType="separate"/></w:r>'
+            '<w:r><w:t>entry one</w:t></w:r></w:p>'
+            '<w:p><w:r><w:instrText> PAGEREF _Toc1 \\h </w:instrText></w:r>'
+            '<w:r><w:t>3</w:t></w:r></w:p>'
+            '<w:p><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>'
+            '<w:p><w:r><w:t>after</w:t></w:r></w:p>')
+        regions = field_regions(body_elements(body))
+        self.assertEqual(len(regions), 1)
+        self.assertEqual((regions[0]["startOrdinal"], regions[0]["endOrdinal"]), (2, 4))
+        self.assertEqual(regions[0]["bookmarkTargets"], ["_Toc1"])
+
+    def test_field_inside_one_paragraph_is_not_a_region(self) -> None:
+        body = self.body(
+            '<w:p><w:r><w:fldChar w:fldCharType="begin"/></w:r>'
+            '<w:r><w:instrText> PAGE </w:instrText></w:r>'
+            '<w:r><w:fldChar w:fldCharType="separate"/></w:r>'
+            '<w:r><w:t>1</w:t></w:r>'
+            '<w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>')
+        self.assertEqual(field_regions(body_elements(body)), [])
+
+    def test_body_records_carry_bookmarks_pictures_and_emptiness(self) -> None:
+        body = self.body(
+            '<w:p><w:bookmarkStart w:name="_Toc1" w:id="1"/><w:r><w:t>Heading</w:t></w:r></w:p>'
+            '<w:p/>'
+            '<w:tbl><w:tr><w:tc><w:p><w:r><w:t>cell</w:t></w:r></w:p></w:tc></w:tr></w:tbl>')
+        records = body_elements(body)
+        self.assertEqual([item["kind"] for item in records], ["paragraph", "paragraph", "table"])
+        self.assertEqual(records[0]["bookmarks"], ["_Toc1"])
+        self.assertFalse(records[0]["empty"])
+        self.assertTrue(records[1]["empty"])
+        self.assertEqual(records[2]["path"], "/body/tbl[1]")
 
 
 if __name__ == "__main__":
