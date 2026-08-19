@@ -466,9 +466,19 @@ thích được thì template là `UNSUPPORTED`. Kết quả: `style` 139/139 ad
 
 ## 9. Milestone 4 — Semantic binding workflow
 
-**Trạng thái: `PARTIAL`.** Stable IDs, explicit state, role-to-recipe contract và compile refusal
-đã có. `style_noidung.md` đạt 87/87 binding, nhưng self-binding của template gốc chưa đúng và
-`--confirm` hiện xác nhận toàn bộ candidates cùng lúc thay vì lưu review từng block.
+**Trạng thái: `COMPLETE`.** Verification giờ đến từ artifact `binding-review-v1`: mỗi block một
+quyết định và một lý do viết ra. Blanket `--confirm` vẫn chạy được nhưng được ghi là
+`blanket-confirmed` và bị strict compile từ chối; nó chỉ sống sót trên đường
+`--allow-unqualified` vốn đã bị cap dưới `PASS`.
+
+Self-binding không còn dùng selector của manuscript khác: `extract_self_content.py` đi qua body
+của chính template, đề xuất role kèm bằng chứng, và review sửa lại chỗ nào sai. Trên template
+`style`, 9/102 đề xuất bị sửa — trong đó một reference bị chấm điểm thành author line và một
+caption `Hình 6` bị chấm thành table caption.
+
+`template.roles.v2.json` là overlay chỉ dành cho V2: nó thêm role mà template thật sự có nhưng
+map V1 chưa đặt tên (`abstract`, `figure`, `figure-caption-cont`) mà không đụng vào map V1 và
+các hash mà gate V1 vẫn kiểm. Role overlay không bao giờ tự claim bằng selector.
 
 ### Công việc
 
@@ -501,9 +511,17 @@ thích được thì template là `UNSUPPORTED`. Kết quả: `style` 139/139 ad
 
 ## 10. Milestone 5 — OfficeCLI plan compiler và executor
 
-**Trạng thái: `PARTIAL`.** Single-flow compiler/executor đã tạo deterministic plan, copy package,
-thực thi atomic batch và từ chối bằng zero operations. Chưa có field/TOC operation và
-multi-section insertion-slot model.
+**Trạng thái: `COMPLETE` trong scope single-flow.** Compiler nhận thêm một body sequence từ
+binding và phát ba loại phần tử: content block, structural element (đoạn rỗng hoặc chỉ có
+break, kèm đúng loại break), và preserved field region replay nguyên văn bằng một raw OOXML
+operation có provenance. Bookmark được khai báo lại để `PAGEREF` trong region giữ nguyên đích;
+picture dùng kích thước đo được thay cho 14cm đoán bừa.
+
+Ba raw fallback được ghi nhận, mỗi cái có readback test riêng: TOC field region, `tblPr`/
+`tblGrid` của bảng, và run properties của hyperlink. Trường `provenance` nằm trong plan chứ
+không đi ra wire — executor cắt nó trước khi gọi OfficeCLI và ghi lại số operation đã cắt.
+
+Multi-section insertion-slot model vẫn thuộc P2.
 
 ### Công việc
 
@@ -551,9 +569,17 @@ Sau khi single-flow đạt fidelity mới xây insertion model cho:
 
 ## 11. Milestone 6 — Fidelity verifier V2
 
-**Trạng thái: `PARTIAL`.** Verifier hiện bắt base/effective formatting, font slots, size,
-paragraph semantics, table/cell typography, equation count, section/package preservation,
-execution receipt và visual state. Field/picture/relationship-specific comparison vẫn còn thiếu.
+**Trạng thái: `COMPLETE` trong scope hiện tại.** 4.067 gate trên self-reconstruction. Bốn nhóm
+gate mới, mỗi nhóm ra đời từ một lỗi thật:
+
+- **run formatting theo từng ký tự** — writer gộp hay tách run thì không bị phạt, nhưng làm rơi
+  một property trên một phần dòng thì bị bắt. Gate này ra đời vì 2.690 gate cũ vẫn PASS trên bản
+  dựng lại đã mất `caps` của title.
+- **break kind** — page break khác line break, và nhầm hai cái làm lệch phân trang.
+- **per-cell comparison** — mọi property đo được trên ô nguồn phải đọc lại được trên ô dựng lại,
+  kể cả paragraph bên trong ô.
+- **field/TOC/bookmark readback và raw-fallback readback** — mọi raw operation phải có test đọc
+  lại, nếu không nó là một sửa đổi thầm lặng.
 
 ### Property-level verification
 
@@ -605,9 +631,14 @@ Phân biệt:
 
 ## 12. Milestone 7 — Self-reconstruction qualification
 
-**Trạng thái: `PENDING`.** Qualification code đã có, nhưng chưa template nào đạt
-`qualified=true`. Preflight `style` bị compiler từ chối đúng vì semantic binding chưa hợp lệ;
-chưa có reconstruction để chạy machine/visual comparison.
+**Trạng thái: `COMPLETE` cho `style_format_template.docx`.** `qualified=true`, 20/20 gate.
+
+Điểm thiết kế quan trọng: qualification so sánh **delivery-critical property scope** của spec
+chứ không phải mọi key trong readback. Word revision id, proofing language, paragraph-mark run
+properties và provenance key của OfficeCLI không có writer path nào, nên so sánh chúng là dựng
+một gate không writer nào qua được. Scope được khai báo ngay trong artifact, và mọi khác biệt
+nằm ngoài scope vẫn được đếm kèm mẫu trong `nonCriticalDivergences` — hiện có 9 key, lớn nhất
+là `bdr` (88 lần, đều là border `none`) và `tblLook` flags (giới hạn thật của OfficeCLI).
 
 Đây là test quan trọng nhất trước khi template được phép build content mới.
 
@@ -636,9 +667,9 @@ Nếu pipeline không dựng lại được chính template, không được s�
 
 ## 13. Milestone 8 — Regression, holdout và fault injection
 
-**Trạng thái: `PARTIAL`.** V2 unit/fault suite đạt 20/20, V1 regression khớp baseline và corpus
-benchmark đã bắt đầu. Chưa có accepted self-reconstruction, blind holdout PASS hoặc fault
-injection cho Word field/insertion-slot.
+**Trạng thái: `PARTIAL`.** V2 unit/fault suite đạt 41/41, V1 regression khớp baseline, corpus
+benchmark đầy đủ, và self-reconstruction đã được accept. Còn thiếu blind holdout PASS và fault
+injection cho preserved field region / insertion slot.
 
 ### Regression corpus
 
@@ -779,9 +810,9 @@ Biện pháp:
 
 ## 17. Definition of Done
 
-**Trạng thái tổng: `PARTIAL — CHƯA ĐƯỢC PHÉP THAY V1`.** Các mục còn chặn DoD là
-self-reconstruction PASS, accepted blind holdout và content build strict `PASS` dùng qualification
-thật. Không được dùng experimental `out.docx` hiện tại làm bằng chứng hoàn tất.
+**Trạng thái tổng: `PARTIAL — CHƯA ĐƯỢC PHÉP THAY V1`.** Self-reconstruction `PASS` đã có.
+Hai mục còn chặn DoD: accepted blind holdout, và một strict content-build `PASS` (hiện bị chặn
+bởi việc không template nào trong corpus có equation trong khi cả ba content file đều có).
 
 V2 chỉ được coi là sẵn sàng thay V1 khi:
 
@@ -856,8 +887,9 @@ khi mở rộng support sang các template phức tạp hơn.
 
 ### P0 — Self-reconstruction đúng semantics
 
-**Trạng thái: `PENDING`; đây là next action số 1.** Preflight đã xác định hai lỗi cụ thể:
-`Mục lục` bị nhận nhầm làm title và `keywords-vi` không được claim.
+**Trạng thái: `COMPLETE`.** `extract_self_content.py` đi qua body của chính template thay vì
+chạy selector của manuscript khác, nên `Mục lục` không còn bị nhận làm title. 102 khối markdown
+round-trip qua Pandoc với 0 sai lệch text hoặc kind, và toàn bộ 102 binding đều `reviewed`.
 
 - Tách TOC field khỏi heading thật để không nhận `Mục lục` làm title.
 - Tạo binding riêng cho nội dung gốc của template; không tái sử dụng mù quáng selector của một
@@ -878,8 +910,10 @@ Exit criteria:
 
 ### P0 — Word field, TOC và package fidelity
 
-**Trạng thái: `PENDING`; next action số 2.** Chưa có OfficeCLI field capability probe hoặc
-recorded raw OOXML fallback cho TOC.
+**Trạng thái: `COMPLETE`.** Probe đo `toc`/`field`/`bookmark` là `typed-roundtrip`, và đo được
+rằng replay raw một field region nhiều đoạn giữ nguyên field readback. TOC region của `style`
+(ordinal 16–41) được replay nguyên văn kèm provenance; 26 field và 71 bookmark khớp hoàn toàn.
+Package part được so bằng canonical XML, không phải byte hash.
 
 - Probe khả năng đọc/ghi field của OfficeCLI.
 - Nếu typed API không đủ, xây raw OOXML operation có provenance cho TOC field và field result.
@@ -896,8 +930,12 @@ Exit criteria:
 
 ### P0 — Qualification và content build
 
-**Trạng thái: `PENDING`; phụ thuộc hai P0 phía trên.** `qualify_template_v2.py` đã có nhưng chưa
-được cấp một reconstruction machine/visual PASS.
+**Trạng thái: `PARTIAL`.** Bảy bước đầu đã xong: qualification `PASS`. Bước 8 — chạy lại
+`style_noidung.md` bằng qualification vừa được chấp nhận — trả `UNSUPPORTED` với zero
+operations vì content có 16 khối equation còn template không có equation nào để đo. Đó là giới
+hạn thật của cặp content/template, và là kết quả fail-closed đúng, không phải lỗi engine.
+Muốn có một strict content-build `PASS` cần template có equation hoặc content không có
+equation.
 
 1. Trích nội dung gốc của template.
 2. Review semantic binding.
@@ -973,17 +1011,21 @@ Agent tiếp theo bắt đầu bằng cách đọc theo thứ tự:
 4. `docx_fidelity_v2/README.md`;
 5. performance/fault reports và các artifact `style_self` đã liệt kê ở trên.
 
-Thứ tự triển khai tiếp theo:
+Thứ tự triển khai tiếp theo (mục 1–7 của vòng trước đã xong):
 
-1. Probe OfficeCLI cho Word field/TOC; không suy đoán command hoặc property.
-2. Inventory TOC field, field result, picture và relationship trong
-   `style_format_template.docx`.
-3. Thiết kế self-content extraction/binding không nhận TOC entry làm manuscript heading.
-4. Thay blanket confirmation bằng danh sách block ID được review rõ ràng.
-5. Tạo self-reconstruction plan; yêu cầu zero implicit fallback và zero unverified binding.
-6. Execute, machine diff, render original/reconstruction và review visual.
-7. Chỉ sau khi qualification `PASS`, chạy content build không có `--allow-unqualified`.
-8. Sau đó mới chọn holdout và tối ưu performance.
+1. **Chọn holdout.** Một template một-section chưa dùng khi phát triển, qualify nó bằng đúng
+   workflow self-reconstruction, rồi build content vào. Đây là việc còn lại lớn nhất của DoD.
+2. **Tìm cặp content/template hỗ trợ equation** để có một strict content-build `PASS`. Hoặc lấy
+   một template có equation, hoặc dựng content không có equation. Không được nới gate equation.
+3. **Fault injection cho cơ chế mới**: hỏng preserved field region, mất bookmark target, đổi
+   break kind, đổi một property trên một phần dòng, sửa raw fallback XML. Mỗi cái phải bị bắt.
+4. **Cache và warm run**: cache profile theo template SHA + OfficeCLI version + capability hash.
+   Verifier chiếm 53,5% thời gian; gom readback lại mà không làm yếu gate.
+5. **`tblLook` flags**: hiện là non-critical divergence. Nếu một template phụ thuộc banded row
+   thì phải tìm đường ghi thật hoặc tuyên bố `UNSUPPORTED`.
+6. **Bookmark span nhiều đoạn**: V2 ghi point bookmark. Nếu cần span thật thì phải thêm
+   `bookmarkEnd` operation hoặc raw fallback có readback.
+7. Chỉ sau khi holdout đạt `PASS` mới mở rộng support boundary (P2).
 
 Các command kiểm tra bắt buộc trước mỗi commit:
 
@@ -993,6 +1035,22 @@ python3 experiments/skill-eval/scripts/run_evals.py --stage units
 python3 docx_fidelity_v2/validate_artifact.py <artifact...>
 git diff --check
 ```
+
+Tái lập self-reconstruction đã được qualify:
+
+```bash
+python3 docx_fidelity_v2/run_pipeline.py \
+  --template experiments/templates/style_format_template.docx \
+  --role-map experiments/templates/style_format_template.map.json \
+  --role-overlay experiments/templates/style_format_template.roles.v2.json \
+  --capabilities officecli-capabilities.json \
+  --review experiments/templates/style_format_template.self-review.json \
+  --workdir experiments/docx-fidelity-v2/runs/style_self \
+  --self-reconstruction --render --visual-review accepted
+```
+
+Lưu ý: `--visual-review accepted` là một lời khẳng định rằng có người đã thực sự so sánh hai
+bản render. Truyền nó mà không nhìn là làm hỏng đúng cái gate đã bắt được lỗi `caps` của title.
 
 Khi thay đổi writer, verifier, skills hoặc support boundary, phải chạy lại V1 build regression
 ngoài unit tests. Không được sửa/squash checkpoint `ddcdc3c`.
