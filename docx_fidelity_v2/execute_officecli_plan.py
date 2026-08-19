@@ -13,6 +13,17 @@ from typing import Any
 from common import FidelityError, command, json_envelope, load_json, sha256, stable_hash, write_json
 
 
+# Fields the plan records for provenance that OfficeCLI's batch schema rejects. They are
+# stripped on the way to the wire, never on the way into the plan.
+PLAN_ONLY_FIELDS = ("provenance",)
+
+
+def wire_operations(operations: list[dict]) -> tuple[list[dict], int]:
+    stripped = sum(1 for op in operations if any(key in op for key in PLAN_ONLY_FIELDS))
+    return [{key: value for key, value in op.items() if key not in PLAN_ONLY_FIELDS}
+            for op in operations], stripped
+
+
 def failures(value: Any) -> list[Any]:
     found: list[Any] = []
     if isinstance(value, dict):
@@ -69,7 +80,8 @@ def execute(plan_path: Path, output: Path, force: bool) -> tuple[dict, int]:
     shutil.copy2(template, output)
     copied_sha = sha256(output)
     operations_path = output.with_suffix(".officecli-ops.json")
-    write_json(operations_path, plan["operations"])
+    operations, stripped = wire_operations(plan["operations"])
+    write_json(operations_path, operations)
     proc = command(["officecli", "batch", str(output), "--input", str(operations_path), "--json"],
                    check=False, timeout=1200)
     parsed: Any = None
@@ -93,7 +105,8 @@ def execute(plan_path: Path, output: Path, force: bool) -> tuple[dict, int]:
         "plan": str(plan_path.resolve()), "planSha256": declared,
         "templateCopiedSha256": copied_sha, "output": str(output.resolve()),
         "outputSha256": sha256(output) if output.is_file() else None,
-        "operationCount": len(plan["operations"]), "atomic": True,
+        "operationCount": len(plan["operations"]),
+        "planOnlyFieldsStripped": stripped, "atomic": True,
         "returnCode": proc.returncode, "batchSummary": summary, "failedOperations": failed,
         "parseError": parse_error,
         "stdout": proc.stdout[-4000:], "stderr": proc.stderr[-4000:],

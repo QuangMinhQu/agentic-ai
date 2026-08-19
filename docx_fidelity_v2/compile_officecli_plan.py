@@ -60,6 +60,79 @@ def body_paths(template: Path) -> tuple[list[str], int, int]:
     return list(reversed(doomed)), carriers, 0
 
 
+NAMESPACES = (
+    ("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"),
+    ("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships"),
+    ("m", "http://schemas.openxmlformats.org/officeDocument/2006/math"),
+    ("wp", "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"),
+    ("a", "http://schemas.openxmlformats.org/drawingml/2006/main"),
+    ("pic", "http://schemas.openxmlformats.org/drawingml/2006/picture"),
+    ("w14", "http://schemas.microsoft.com/office/word/2010/wordml")
+)
+EFFECTIVE_FROM_DIRECT = {
+    "effective.size": "size", "effective.color": "color", "effective.font.cs": "font.cs",
+    "effective.font.eastAsia": "font.ea", "effective.font.ascii": "font.latin",
+    "effective.font.hAnsi": "font.latin"
+}
+
+
+def body_anchor(template: Path) -> dict:
+    """Where a raw region is inserted so it lands at the end of the content region."""
+    with zipfile.ZipFile(template) as archive:
+        body = ET.fromstring(archive.read("word/document.xml")).find(W + "body")
+    if body is not None and any(child.tag == W + "sectPr" for child in body):
+        return {"xpath": "//w:body/w:sectPr", "action": "insertbefore"}
+    return {"xpath": "//w:body", "action": "append"}
+
+
+def preserved_region(template: Path, start: int, end: int) -> dict:
+    """Capture a body element range verbatim; a multi-paragraph field has no typed writer."""
+    for prefix, uri in NAMESPACES:
+        ET.register_namespace(prefix, uri)
+    with zipfile.ZipFile(template) as archive:
+        body = ET.fromstring(archive.read("word/document.xml")).find(W + "body")
+    if body is None:
+        raise FidelityError("template has no Word body", "UNSUPPORTED")
+    children = list(body)
+    if not 1 <= start <= end <= len(children):
+        raise FidelityError(f"preserved region {start}-{end} is outside the body", "UNSUPPORTED")
+    span = children[start - 1:end]
+    if any(child.tag != W + "p" for child in span):
+        raise FidelityError("only paragraph runs of a field region are preserved in V2",
+                            "UNSUPPORTED")
+    xml = "".join(ET.tostring(child, encoding="unicode") for child in span)
+    texts = ["".join(node.text or "" for node in child.iter(W + "t")) for child in span]
+    instructions = [(node.text or "").strip() for child in span
+                    for node in child.iter(W + "instrText") if (node.text or "").strip()]
+    return {"startOrdinal": start, "endOrdinal": end, "paragraphs": len(span),
+            "xml": xml, "xmlSha256": hashlib.sha256(xml.encode("utf-8")).hexdigest(),
+            "texts": texts, "instructions": instructions}
+
+
+def expected_fields(template: Path, regions: list[dict]) -> dict:
+    """What an independent field readback of the output must find: the fields in the parts V2
+    never touches, plus the fields inside the regions it replays verbatim."""
+    untouched: list[str] = []
+    with zipfile.ZipFile(template) as archive:
+        for name in sorted(archive.namelist()):
+            if not name.startswith("word/") or not name.endswith(".xml") \
+                    or name == "word/document.xml":
+                continue
+            try:
+                root = ET.fromstring(archive.read(name))
+            except ET.ParseError:
+                continue
+            untouched += [(node.text or "").strip() for node in root.iter(W + "instrText")
+                          if (node.text or "").strip()]
+    preserved = [text for region in regions for text in region.get("instructions", [])]
+    every = untouched + preserved
+    return {
+        # OfficeCLI surfaces a table of contents through the `toc` selector, not `field`.
+        "fieldInstructions": sorted(text for text in every if not text.startswith("TOC ")),
+        "tocInstructions": sorted(text for text in every if text.startswith("TOC "))
+    }
+
+
 def preserved_part_hashes(template: Path) -> dict[str, str]:
     with zipfile.ZipFile(template) as archive:
         names = [name for name in archive.namelist()
@@ -180,18 +253,64 @@ def table_rows(block: dict) -> list[list[str]]:
 
 
 class Builder:
-    def __init__(self, p_base: int, t_base: int, content_dir: Path) -> None:
+    def __init__(self, p_base: int, t_base: int, content_dir: Path,
+                 anchor: dict | None = None) -> None:
         self.p = p_base
         self.t = t_base
         self.content_dir = content_dir
+        self.anchor = anchor or {"xpath": "//w:body", "action": "append"}
         self.operations: list[dict] = []
         self.expected: list[dict] = []
         self.unsupported: list[str] = []
 
-    def paragraph(self, block_id: str, recipe: dict, items: list[dict], extra: dict | None = None) -> None:
-        props = wire_props(recipe["write"]["paragraph"])
+    def preserved(self, region: dict) -> None:
+        """Replay a captured field region as one recorded raw operation."""
+        self.operations.append({"command": "raw-set", "part": "/document",
+                                "xpath": self.anchor["xpath"], "action": self.anchor["action"],
+                                "xml": region["xml"],
+                                "provenance": {
+                                    "sourceOrdinals": [region["startOrdinal"], region["endOrdinal"]],
+                                    "xmlSha256": region["xmlSha256"],
+                                    "reason": "multi-element Word field region has no typed writer"}})
+        for offset, text in enumerate(region["texts"], 1):
+            self.p += 1
+            self.expected.append({
+                "kind": "preserved", "blockId": f"preserved-{region['startOrdinal']}"
+                f"-{region['endOrdinal']}#{offset}",
+                "path": f"/body/p[{self.p}]", "paragraphOrdinal": self.p,
+                "sourceOrdinal": region["startOrdinal"] + offset - 1, "text": text})
+
+    def structural(self, source_path: str, write: dict, breaks: list[str]) -> None:
+        """An empty or break-only template paragraph is furniture, not content."""
+        props = wire_props(write.get("paragraph", {}))
+        props["style"] = write.get("baseStyle", {}).get("id") or "Normal"
+        self.operations.append({"command": "add", "parent": "/body", "type": "paragraph",
+                                "props": props})
+        self.p += 1
+        path = f"/body/p[{self.p}]"
+        for break_type in breaks:
+            self.operations.append({"command": "add", "parent": path, "type": "pagebreak",
+                                    "props": {"type": break_type}})
+        self.expected.append({
+            "kind": "paragraph", "blockId": f"structural:{source_path}", "path": path,
+            "paragraphOrdinal": self.p, "recipe": None,
+            "baseStyle": write.get("baseStyle", {"id": "Normal", "name": "Normal"}),
+            "paragraph": props, "effective": expected_effective(write), "runs": [],
+            "breaks": list(breaks)})
+
+    def bookmarks(self, path: str, names: list[str]) -> None:
+        for name in names:
+            self.operations.append({"command": "add", "parent": path, "type": "bookmark",
+                                    "props": {"name": name}})
+
+    def paragraph(self, block_id: str, recipe: dict, items: list[dict], extra: dict | None = None,
+                  write: dict | None = None, assets: list[dict] | None = None,
+                  bookmarks: list[str] | None = None) -> None:
+        source = write or recipe["write"]
+        props = wire_props(source["paragraph"])
         props.update(extra or {})
-        base_style = recipe["baseStyle"].get("id")
+        base = (write or recipe).get("baseStyle", {})
+        base_style = base.get("id")
         if not base_style:
             raise FidelityError(f"recipe {recipe['id']} has no base style", "UNSUPPORTED")
         props["style"] = base_style
@@ -200,9 +319,10 @@ class Builder:
         path = f"/body/p[{self.p}]"
         expected_runs = []
         hyperlink_index = 0
+        widths = {asset["file"]: asset for asset in (assets or []) if asset.get("widthCm")}
         for item in items:
             if item["type"] == "run":
-                run_props = wire_props(recipe["write"]["run"])
+                run_props = wire_props(source["run"])
                 run_props.update(item.get("props", {})); run_props["text"] = item["text"]
                 self.operations.append({"command": "add", "parent": path, "type": "run", "props": run_props})
                 expected_runs.append({"type": "run", "text": item["text"],
@@ -216,24 +336,37 @@ class Builder:
                 link_props = {key: item[key] for key in ("url", "anchor", "tooltip") if item.get(key)}
                 link_props["text"] = item["text"]
                 self.operations.append({"command": "add", "parent": path, "type": "hyperlink", "props": link_props})
-                run_props = wire_props(recipe["write"]["run"])
+                run_props = wire_props(source["run"])
                 run_props.update(item.get("props", {}))
                 self.operations.append({"command": "set", "path": f"{path}/hyperlink[{hyperlink_index}]/r[1]",
                                         "props": run_props})
                 expected_runs.append({"type": "hyperlink", "text": item["text"], "target": link_props,
                                       "format": run_props})
             elif item["type"] == "picture":
-                source = (self.content_dir / item["src"]).resolve()
-                if not source.is_file():
-                    raise FidelityError(f"image does not exist: {source}", "UNSUPPORTED")
+                asset_path = (self.content_dir / item["src"]).resolve()
+                if not asset_path.is_file():
+                    raise FidelityError(f"image does not exist: {asset_path}", "UNSUPPORTED")
+                asset = widths.get(Path(item["src"]).name)
+                if not asset:
+                    raise FidelityError(
+                        f"no measured display size for {item['src']}; strict mode refuses to guess",
+                        "UNSUPPORTED")
+                picture_props = {"src": str(asset_path), "alt": item.get("alt", ""),
+                                 "width": f"{asset['widthCm']}cm"}
+                if asset.get("heightCm"):
+                    picture_props["height"] = f"{asset['heightCm']}cm"
                 self.operations.append({"command": "add", "parent": path, "type": "picture",
-                                        "props": {"src": str(source), "alt": item.get("alt", ""), "width": "14cm"}})
-                expected_runs.append({"type": "picture", "src": str(source)})
+                                        "props": picture_props})
+                expected_runs.append({"type": "picture", "src": str(asset_path),
+                                      "width": picture_props["width"]})
+        if bookmarks:
+            self.bookmarks(path, bookmarks)
         self.expected.append({
             "kind": "paragraph", "blockId": block_id, "path": path,
             "paragraphOrdinal": self.p, "recipe": recipe["id"],
-            "baseStyle": recipe["baseStyle"], "paragraph": props,
-            "effective": recipe.get("effective", {}), "runs": expected_runs
+            "baseStyle": base, "paragraph": props,
+            "effective": expected_effective(write) if write else recipe.get("effective", {}),
+            "runs": expected_runs
         })
 
     def display_equation(self, block_id: str, formula: str) -> None:
@@ -276,6 +409,17 @@ class Builder:
                               "cells": expected_cells})
 
 
+def expected_effective(write: dict) -> dict:
+    """What the reconstruction must resolve to: the measured effective face, plus every
+    effective value the direct properties themselves establish."""
+    effective = dict(write.get("effective", {}))
+    run = write.get("run", {})
+    for key, direct in EFFECTIVE_FROM_DIRECT.items():
+        if key not in effective and run.get(direct) is not None:
+            effective[key] = run[direct]
+    return effective
+
+
 def list_items(block: dict, depth: int = 0) -> list[tuple[list, str, int, int | None]]:
     kind = block["t"]
     raw_items = block["c"] if kind == "BulletList" else block["c"][1]
@@ -316,7 +460,13 @@ def compile_plan(template: Path, content: Path, profile: dict, blocks_doc: dict,
     if mode == "strict-fidelity" and not qualified and not allow_unqualified and not self_reconstruction:
         issues.append({"type": "unqualified-template",
                        "reason": "strict delivery requires accepted self-reconstruction"})
-    issues.extend(binding_contract_issues(profile, blocks_doc, binding_doc))
+    binding_issues = binding_contract_issues(profile, blocks_doc, binding_doc)
+    if allow_unqualified:
+        # The experimental benchmark path is capped at LIMITED, so a blanket confirmation is
+        # recorded rather than fatal. Strict delivery still requires a per-block review.
+        binding_issues = [issue for issue in binding_issues
+                          if issue["type"] != "blanket-confirmed-binding"]
+    issues.extend(binding_issues)
     by_binding = {item["blockId"]: item for item in binding_doc["bindings"]}
     for block in blocks_doc["blocks"]:
         binding = by_binding.get(block["id"])
@@ -329,51 +479,81 @@ def compile_plan(template: Path, content: Path, profile: dict, blocks_doc: dict,
         return make_plan_shell(template, content, profile, blocks_doc, binding_doc, mode,
                                status, issues, [], [], qualified, allow_unqualified, self_reconstruction)
     doomed, p_base, t_base = body_paths(template)
-    builder = Builder(p_base, t_base, content.parent)
+    builder = Builder(p_base, t_base, content.parent, body_anchor(template))
     builder.operations.extend({"command": "remove", "path": path} for path in doomed)
-    for block in blocks_doc["blocks"]:
-        binding = by_binding[block["id"]]
-        if binding["state"] == "ignored":
-            continue
-        recipe = profile["recipes"][binding["recipe"]]
-        kind, ast = block["kind"], block["ast"]
-        if kind in {"Para", "Plain", "Header"}:
-            inlines = ast["c"][2] if kind == "Header" else ast["c"]
-            items, bad = inline_items(inlines)
-            if bad:
-                issues.extend({"type": "unsupported-inline", "blockId": block["id"], "reason": reason}
-                              for reason in bad)
-                continue
-            if len(items) == 1 and items[0]["type"] == "equation" and items[0]["mode"] == "display":
-                builder.display_equation(block["id"], items[0]["formula"])
+    regions: list[dict] = []
+    sequence = binding_doc.get("sequence")
+    if sequence:
+        by_id = {block["id"]: block for block in blocks_doc["blocks"]}
+        for item in sequence:
+            if item["kind"] == "preserved":
+                region = preserved_region(template, item["startOrdinal"], item["endOrdinal"])
+                regions.append({key: region[key] for key in
+                                ("startOrdinal", "endOrdinal", "paragraphs", "xmlSha256",
+                                 "instructions")})
+                builder.preserved(region)
+            elif item["kind"] == "structural":
+                builder.structural(item.get("sourcePath", "?"), item.get("write") or {},
+                                   list(item.get("breaks") or []))
             else:
-                builder.paragraph(block["id"], recipe, items)
-        elif kind in {"BulletList", "OrderedList"}:
-            for inlines, list_style, depth, start in list_items(ast):
-                items, bad = inline_items(inlines)
-                if bad:
-                    issues.extend({"type": "unsupported-inline", "blockId": block["id"], "reason": reason}
-                                  for reason in bad)
+                block = by_id.get(item["blockId"])
+                if block is None:
+                    issues.append({"type": "sequence-block-missing", "blockId": item["blockId"]})
                     continue
-                extra = {"listStyle": list_style, "numLevel": str(depth)}
-                if recipe.get("write", {}).get("paragraph", {}).get("numId") is not None:
-                    # Reuse the template's measured numbering instance. listStyle would create
-                    # a fresh numId and discard the exemplar geometry.
-                    extra.pop("listStyle", None)
-                if start is not None:
-                    extra["start"] = str(start)
-                builder.paragraph(block["id"], recipe, items, extra)
-        elif kind == "Table":
-            builder.table(block["id"], recipe, table_rows(ast))
-        else:
-            issues.append({"type": "unsupported-block", "blockId": block["id"], "reason": kind})
+                emit_block(builder, block, by_binding[block["id"]], profile, issues)
+    else:
+        for block in blocks_doc["blocks"]:
+            emit_block(builder, block, by_binding[block["id"]], profile, issues)
     if issues:
         return make_plan_shell(template, content, profile, blocks_doc, binding_doc, mode,
                                "UNSUPPORTED", issues, [], [], qualified, allow_unqualified,
                                self_reconstruction)
     return make_plan_shell(template, content, profile, blocks_doc, binding_doc, mode,
                            "READY", [], builder.operations, builder.expected, qualified,
-                           allow_unqualified, self_reconstruction)
+                           allow_unqualified, self_reconstruction, regions)
+
+
+def emit_block(builder: Builder, block: dict, binding: dict, profile: dict,
+               issues: list[dict]) -> None:
+    """Turn one bound content block into operations, using the block's measured formatting
+    when the binding carries it and the reusable recipe otherwise."""
+    if binding["state"] == "ignored":
+        return
+    recipe = profile["recipes"][binding["recipe"]]
+    write = binding.get("write")
+    assets, bookmarks = binding.get("assets") or [], binding.get("bookmarks") or []
+    kind, ast = block["kind"], block["ast"]
+    if kind in {"Para", "Plain", "Header"}:
+        inlines = ast["c"][2] if kind == "Header" else ast["c"]
+        items, bad = inline_items(inlines)
+        if bad:
+            issues.extend({"type": "unsupported-inline", "blockId": block["id"], "reason": reason}
+                          for reason in bad)
+            return
+        if len(items) == 1 and items[0]["type"] == "equation" and items[0]["mode"] == "display":
+            builder.display_equation(block["id"], items[0]["formula"])
+        else:
+            builder.paragraph(block["id"], recipe, items, None, write, assets, bookmarks)
+    elif kind in {"BulletList", "OrderedList"}:
+        for inlines, list_style, depth, start in list_items(ast):
+            items, bad = inline_items(inlines)
+            if bad:
+                issues.extend({"type": "unsupported-inline", "blockId": block["id"],
+                               "reason": reason} for reason in bad)
+                continue
+            extra = {"listStyle": list_style, "numLevel": str(depth)}
+            source = write or recipe.get("write", {})
+            if source.get("paragraph", {}).get("numId") is not None:
+                # Reuse the template's measured numbering. listStyle would create
+                # a fresh numId and discard the exemplar geometry.
+                extra.pop("listStyle", None)
+            if start is not None:
+                extra["start"] = str(start)
+            builder.paragraph(block["id"], recipe, items, extra, write, assets, bookmarks)
+    elif kind == "Table":
+        builder.table(block["id"], recipe, table_rows(ast))
+    else:
+        issues.append({"type": "unsupported-block", "blockId": block["id"], "reason": kind})
 
 
 def binding_contract_issues(profile: dict, blocks_doc: dict, binding_doc: dict) -> list[dict]:
@@ -396,6 +576,9 @@ def binding_contract_issues(profile: dict, blocks_doc: dict, binding_doc: dict) 
             continue
         if not binding.get("verified"):
             issues.append({"type": "unverified-binding", "blockId": block_id})
+        elif binding.get("verification") != "reviewed":
+            issues.append({"type": "blanket-confirmed-binding", "blockId": block_id,
+                           "verification": binding.get("verification")})
         recipe_id = binding.get("recipe")
         role_id = binding.get("role")
         if recipe_id not in profile.get("recipes", {}):
@@ -417,7 +600,8 @@ def binding_contract_issues(profile: dict, blocks_doc: dict, binding_doc: dict) 
 def make_plan_shell(template: Path, content: Path, profile: dict, blocks_doc: dict,
                     binding_doc: dict, mode: str, status: str, issues: list,
                     operations: list, expected: list, qualified: bool,
-                    allow_unqualified: bool, self_reconstruction: bool) -> dict:
+                    allow_unqualified: bool, self_reconstruction: bool,
+                    regions: list | None = None) -> dict:
     value = {
         "schema": "officecli-plan-v1", "mode": mode, "compileStatus": status,
         "inputs": {
@@ -434,7 +618,9 @@ def make_plan_shell(template: Path, content: Path, profile: dict, blocks_doc: di
                           "deliveryEligible": bool(qualified or mode != "strict-fidelity")},
         "expectedPackage": {
             "sections": profile.get("inventory", {}).get("sections", {}),
-            "preservedPartSha256": preserved_part_hashes(template)
+            "preservedPartSha256": preserved_part_hashes(template),
+            "preservedRegions": regions or [],
+            **expected_fields(template, regions or [])
         },
         "operations": operations, "expectedReadback": expected, "issues": issues
     }

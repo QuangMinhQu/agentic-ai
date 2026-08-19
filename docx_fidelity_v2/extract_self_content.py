@@ -17,7 +17,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from common import FidelityError, load_json, normalize_color, officecli_json, sha256, write_json
-from extract_profile_v2 import ALIASES, PARAGRAPH_PROPERTIES, RUN_PROPERTIES, normalized_format
+from extract_profile_v2 import (ALIASES, PARAGRAPH_PROPERTIES, RUN_PROPERTIES,
+                                normalized_format, unanimous)
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 R = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
@@ -108,7 +109,10 @@ def segments(paragraph: ET.Element, targets: dict[str, str], media_dir: Path,
             elif child.tag == W + "tab":
                 add_text("\t", bold, italic, link)
             elif child.tag == W + "br":
-                items.append({"type": "break"})
+                # A page break is not a line break: it moves the following content to a new
+                # page, so the reconstruction has to reproduce the type, not just the break.
+                items.append({"type": "break",
+                              "breakType": child.get(W + "type") or "textWrapping"})
             elif child.tag == W + "drawing":
                 asset = picture_asset(child, targets, media_dir, archive)
                 assets.append(asset)
@@ -213,11 +217,22 @@ def measured_write(measured: dict) -> dict:
     """The direct formatting this very paragraph carries -- never a cluster majority."""
     raw = measured.get("format", {})
     fmt = normalized_format(raw)
+    # OfficeCLI's paragraph-level rollup does not surface every run property it could -- caps
+    # is one it drops -- so the run set is taken from the text runs themselves as well.
+    run_formats = [normalized_format(child.get("format", {}))
+                   for child in measured.get("children", [])
+                   if child.get("type") == "run" and child.get("text", "")]
+    run = {key: value for key, value in fmt.items() if key in RUN_PROPERTIES}
+    run.update(unanimous(run_formats, RUN_PROPERTIES))
     return {
         "baseStyle": {"id": raw.get("styleId") or measured.get("style") or "Normal",
                       "name": raw.get("styleName") or measured.get("style") or "Normal"},
         "paragraph": {key: value for key, value in fmt.items() if key in PARAGRAPH_PROPERTIES},
-        "run": {key: value for key, value in fmt.items() if key in RUN_PROPERTIES}
+        "run": run,
+        # The resolved face the reconstruction has to land on, whether the source wrote it
+        # directly or inherited it from the style chain.
+        "effective": {key: normalize_color(value) for key, value in raw.items()
+                      if key.startswith("effective.") and not key.endswith(".src")}
     }
 
 
@@ -345,9 +360,17 @@ def extract(template: Path, profile: dict, content_out: Path, media_dir: Path) -
                 "unsupported": unsupported
             }
             has_text = any(item["type"] == "text" and item["text"].strip() for item in items)
+            if has_text or assets:
+                # A structural paragraph reproduces its breaks with a typed operation. Inside a
+                # text paragraph only a soft line break survives the Markdown round trip.
+                unsupported.extend(
+                    f"break-in-text-paragraph:{item.get('breakType')}" for item in items
+                    if item["type"] == "break"
+                    and item.get("breakType") not in {"textWrapping", "line"})
             if not has_text and not assets:
                 sequence.append({**entry, "kind": "structural", "blockKind": "EmptyParagraph",
-                                 "breaks": sum(item["type"] == "break" for item in items),
+                                 "breaks": [item.get("breakType", "textWrapping")
+                                            for item in items if item["type"] == "break"],
                                  "plainText": ""})
                 continue
             markdown = render(items, media_prefix)

@@ -76,6 +76,7 @@ class BindingTests(unittest.TestCase):
                              "reference": {"recipe": "reference"}}}
         blocks = {"blocks": [{"id": "ref-1"}]}
         binding = {"bindings": [{"blockId": "ref-1", "state": "bound", "verified": True,
+                                  "verification": "reviewed",
                                   "role": "reference", "recipe": "caption"}], "issues": []}
         issues = binding_contract_issues(profile, blocks, binding)
         self.assertEqual(issues[0]["type"], "semantic-recipe-mismatch")
@@ -86,6 +87,7 @@ class BindingTests(unittest.TestCase):
                              "caption": {"recipe": "caption"}}}
         blocks = {"blocks": [{"id": "caption-1"}]}
         binding = {"bindings": [{"blockId": "caption-1", "state": "bound", "verified": True,
+                                  "verification": "reviewed",
                                   "role": "caption", "recipe": "body"}], "issues": []}
         issues = binding_contract_issues(profile, blocks, binding)
         self.assertEqual(issues[0]["type"], "semantic-recipe-mismatch")
@@ -94,10 +96,20 @@ class BindingTests(unittest.TestCase):
         profile = {"recipes": {"body": {}}, "roles": {"body": {"recipe": "body"}}}
         blocks = {"blocks": [{"id": "body-1"}]}
         binding = {"bindings": [{"blockId": "body-1", "state": "bound", "verified": True,
+                                  "verification": "reviewed",
                                   "role": "body", "recipe": "body"}],
                    "issues": [{"type": "required-role-unclaimed", "role": "abstract"}]}
         issues = binding_contract_issues(profile, blocks, binding)
         self.assertEqual(issues[0]["type"], "binding-artifact-issue")
+
+    def test_blanket_confirmation_is_not_a_review(self) -> None:
+        profile = {"recipes": {"body": {}}, "roles": {"body": {"recipe": "body"}}}
+        blocks = {"blocks": [{"id": "body-1"}]}
+        binding = {"bindings": [{"blockId": "body-1", "state": "bound", "verified": True,
+                                  "verification": "blanket-confirmed",
+                                  "role": "body", "recipe": "body"}], "issues": []}
+        issues = binding_contract_issues(profile, blocks, binding)
+        self.assertEqual(issues[0]["type"], "blanket-confirmed-binding")
 
     def test_claim_count_without_semantic_confirmation_is_rejected(self) -> None:
         profile = {"recipes": {"reference": {}},

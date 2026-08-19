@@ -104,11 +104,19 @@ def compare_paragraph(gates: list[dict], expected: dict, actual: dict) -> None:
         gate(gates, prefix + f" paragraph.{key}", have is not None and equivalent(want, have, key),
              {"want": want, "have": have})
     actual_runs = text_runs(actual)
+    expected_breaks = expected.get("breaks") or []
+    if expected_breaks:
+        have_breaks = [child.get("format", {}).get("breakType", "textWrapping")
+                       for child in actual.get("children", []) if child.get("type") == "break"]
+        gate(gates, prefix + " breaks", expected_breaks == have_breaks,
+             {"want": expected_breaks, "have": have_breaks})
     expected_text = "".join(item.get("text", "") for item in expected.get("runs", [])
                             if item.get("type") in {"run", "hyperlink"})
     actual_text = "".join(item.get("text", "") for item in actual_runs)
     gate(gates, prefix + " text", expected_text == actual_text,
          {"want": expected_text[:300], "have": actual_text[:300]})
+    if expected_text == actual_text:
+        compare_run_formats(gates, prefix, expected.get("runs", []), actual_runs)
     effective = expected.get("effective", {})
     critical_map = {
         "effective.font.ascii": "effective.font.ascii",
@@ -121,6 +129,12 @@ def compare_paragraph(gates: list[dict], expected: dict, actual: dict) -> None:
     for key, actual_key in critical_map.items():
         if key not in effective:
             continue
+        if not expected_text:
+            # An empty or break-only paragraph carries its face on the paragraph mark, not on
+            # a run. There is no run-level value to compare, and inventing one would be a
+            # gate that always fails.
+            gate(gates, prefix + " " + key, True, "paragraph has no text runs")
+            continue
         bad = []
         for index, run in enumerate(actual_runs, 1):
             have = resolved_actual(run.get("format", {}), actual_key)
@@ -128,6 +142,50 @@ def compare_paragraph(gates: list[dict], expected: dict, actual: dict) -> None:
                 bad.append({"run": index, "text": run.get("text", "")[:60],
                             "want": effective[key], "have": have})
         gate(gates, prefix + " " + key, bool(actual_runs) and not bad, bad or {"runs": len(actual_runs)})
+
+
+def by_character(runs: list[dict], key: str = "text") -> list[dict]:
+    """One entry per character, so a writer that splits or merges runs cannot hide a property."""
+    spread: list[dict] = []
+    for run in runs:
+        spread.extend([run] * len(run.get(key, "") or ""))
+    return spread
+
+
+def compare_run_formats(gates: list[dict], prefix: str, expected_runs: list[dict],
+                        actual_runs: list[dict]) -> None:
+    """Direct run formatting is delivery-critical: caps, emphasis and colour live only here."""
+    wanted = by_character([run for run in expected_runs
+                           if run.get("type") in {"run", "hyperlink"}])
+    have = by_character(actual_runs)
+    keys = sorted({key for run in expected_runs for key in (run.get("format") or {})
+                   if key != "text"})
+    if not keys:
+        return
+    if len(wanted) != len(have):
+        gate(gates, prefix + " run formatting", False,
+             {"reason": "text length differs", "want": len(wanted), "have": len(have)})
+        return
+    for key in keys:
+        bad = []
+        for index, (want_run, have_run) in enumerate(zip(wanted, have)):
+            want = (want_run.get("format") or {}).get(key)
+            if want is None:
+                continue
+            actual = have_run.get("format", {}).get(key)
+            if actual is None or not equivalent(want, actual, key):
+                bad.append({"character": index, "text": have_run.get("text", "")[:40],
+                            "want": want, "have": actual})
+        gate(gates, prefix + f" run.{key}", not bad, bad[:3] or {"characters": len(wanted)})
+
+
+def compare_preserved(gates: list[dict], expected: dict, actual: dict) -> None:
+    """A preserved region is replayed verbatim, so its text is the assertion that it landed."""
+    prefix = f"{expected['blockId']} {expected['path']}"
+    have = "".join(item.get("text", "") for item in text_runs(actual)) or actual.get("text", "")
+    gate(gates, prefix + " preserved text", expected.get("text", "") == have,
+         {"want": expected.get("text", "")[:200], "have": have[:200],
+          "sourceOrdinal": expected.get("sourceOrdinal")})
 
 
 def compare_cell(gates: list[dict], block_id: str, expected: dict, actual: dict) -> None:
@@ -227,13 +285,18 @@ def verify(plan: dict, output: Path, report_path: Path, screenshot: Path | None,
     equations_data = officecli_json("query", str(output), "equation", timeout=600)
     paragraphs = top_level(paragraphs_data.get("results", []), "paragraph")
     tables = top_level(tables_data.get("results", []), "table")
-    expected_paragraphs = [item for item in plan["expectedReadback"] if item["kind"] == "paragraph"]
+    expected_paragraphs = [item for item in plan["expectedReadback"]
+                           if item["kind"] in {"paragraph", "preserved"}]
     expected_tables = [item for item in plan["expectedReadback"] if item["kind"] == "table"]
     expected_equations = [item for item in plan["expectedReadback"] if item["kind"] == "equation"]
     gate(gates, "generated paragraph count", len(paragraphs) == len(expected_paragraphs),
          {"want": len(expected_paragraphs), "have": len(paragraphs)})
     for expected, actual in zip(expected_paragraphs, paragraphs):
-        compare_paragraph(gates, expected, actual)
+        if expected["kind"] == "preserved":
+            compare_preserved(gates, expected, actual)
+        else:
+            compare_paragraph(gates, expected, actual)
+    verify_fields(gates, plan, output, paragraphs)
     gate(gates, "generated table count", len(tables) == len(expected_tables),
          {"want": len(expected_tables), "have": len(tables)})
     all_cells = cells_data.get("results", [])
@@ -295,6 +358,52 @@ def verify(plan: dict, output: Path, report_path: Path, screenshot: Path | None,
     gate(gates, "visual review accepted", visual["accepted"], visual,
          "REJECT" if visual_review == "rejected" else "LIMITED")
     return finish(gates, output, report_path, visual)
+
+
+def bookmark_names(paragraphs: list[dict]) -> set[str]:
+    """OfficeCLI surfaces bookmarks as paragraph children, not through a document selector."""
+    names: set[str] = set()
+
+    def walk(node: Any) -> None:
+        if isinstance(node, dict):
+            if node.get("type") == "bookmark":
+                names.add(node.get("format", {}).get("name"))
+            for child in node.get("children", []):
+                walk(child)
+
+    for paragraph in paragraphs:
+        walk(paragraph)
+    return names
+
+
+def verify_fields(gates: list[dict], plan: dict, output: Path, paragraphs: list[dict]) -> None:
+    """Field semantics are only preserved if an independent readback finds the same
+    instructions, and if the bookmarks the references point at still exist."""
+    expected = plan.get("expectedPackage", {})
+    want = expected.get("fieldInstructions")
+    if want is None:
+        return
+    fields = officecli_json("query", str(output), "field", timeout=600).get("results", [])
+    have = sorted((item.get("format", {}).get("instruction") or "").strip() for item in fields)
+    gate(gates, "field instructions", sorted(want) == have,
+         {"wantCount": len(want), "haveCount": len(have),
+          "missing": sorted(set(want) - set(have))[:6],
+          "unexpected": sorted(set(have) - set(want))[:6]})
+    want_toc = expected.get("tocInstructions") or []
+    toc = officecli_json("query", str(output), "toc", timeout=600).get("results", [])
+    have_toc = sorted((item.get("text") or "").strip() for item in toc)
+    gate(gates, "table of contents field", len(want_toc) == len(have_toc)
+         and all(any(text.startswith(item.split(" \\")[0]) for text in have_toc)
+                 for item in want_toc),
+         {"want": want_toc, "have": have_toc})
+    targets = sorted({text.split()[1] for text in want
+                      if text.startswith("PAGEREF ") and len(text.split()) > 1})
+    if not targets:
+        return
+    names = bookmark_names(paragraphs)
+    missing = [name for name in targets if name not in names]
+    gate(gates, "field bookmark targets", not missing,
+         {"missing": missing[:10], "targets": len(targets), "bookmarks": len(names)})
 
 
 def finish(gates: list[dict], output: Path, report_path: Path, visual: dict) -> dict:
