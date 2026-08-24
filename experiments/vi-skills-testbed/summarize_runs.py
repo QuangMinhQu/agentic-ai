@@ -20,9 +20,12 @@ VERDICTS = [
     "FORMALLY VERIFIED", "QA VERIFIED", "UNSUPPORTED", "REJECT",
     "BLOCKED — VISUAL BACKEND", "NOT RUN",
 ]
-GATE_RE = re.compile(r"^\|\s*([0-8])\s+([^|]+?)\s*\|.*?\|\s*(PASS|FAIL|NOT RUN|REJECT|"
-                     r"QA VERIFIED|FORMALLY VERIFIED|UNSUPPORTED|BLOCKED[^|]*?)\s*\|?\s*$",
-                     re.M)
+# The gate state is the SECOND cell. Runs qualify it in practice — "PASS WITH
+# WARNINGS", "PASS WITH REVIEW" — so match the whole cell rather than a fixed
+# vocabulary, or every qualified gate silently reads as unparsed.
+GATE_RE = re.compile(r"^\|\s*([0-8])\s+([^|]+?)\s*\|\s*([^|]+?)\s*\|", re.M)
+# A run in strict-slot needs no policy; only hybrid/managed do.
+POLICY_MODES = ("hybrid-scaffold", "managed-manuscript")
 
 
 def sha(p: Path) -> str:
@@ -38,6 +41,11 @@ def summarize(run: Path) -> None:
     print(f"\n{'=' * 72}\n{run.name}")
     present = [a for a in ARTIFACTS if find(run, a)]
     missing = [a for a in ARTIFACTS if a not in present]
+    profile = find(run, "template-profile.md")
+    mode_text = profile.read_text(encoding="utf-8") if profile else ""
+    needs_policy = any(m in mode_text for m in POLICY_MODES)
+    if "template-policy.md" in missing and not needs_policy:
+        missing.remove("template-policy.md")  # strict-slot: correctly absent
     print(f"  artifacts present ({len(present)}/8): {', '.join(present) or 'none'}")
     if missing:
         print(f"  missing            : {', '.join(missing)}")
