@@ -43,8 +43,7 @@ Hai ngoại lệ, và chúng thắng quy tắc trên:
    không dịch. Dịch một bằng chứng đáng lẽ phải nguyên văn là làm hỏng bằng chứng đó.
 2. **Token đóng băng giữ nguyên tiếng Anh**, vì các file khác kiểm tra đúng chuỗi ký tự đó:
    - verdict và trạng thái: `PROFILED`, `QUALIFIED`, `REPAIRABLE`, `UNSUPPORTED`, `SUPPORTED`,
-     `SUPPORTED WITH REVIEW`, `MATCHED`, `VISUAL BACKEND BLOCKED`, `BLOCKED — VISUAL BACKEND`,
-     `PASS`, `FAIL`, `NOT RUN`;
+     `SUPPORTED WITH REVIEW`, `MATCHED`, `BLOCKED — VISUAL BACKEND`, `PASS`, `FAIL`, `NOT RUN`;
    - trạng thái phê duyệt: `DRAFT`, `READY`, `BLOCKED`, `PROPOSED`, `APPROVED`, `SUPERSEDED`, `NONE`;
    - authority mode: `strict-slot`, `hybrid-scaffold`, `managed-manuscript`;
    - khoá và enum YAML trong policy, tên file artifact, số hiệu gate, lệnh OfficeCLI, và tên phần tử OOXML.

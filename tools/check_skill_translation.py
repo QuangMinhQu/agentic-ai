@@ -42,6 +42,16 @@ FROZEN = [
     "REJECTED", "ACCEPTED", "DRAFT", "READY", "BLOCKED", "NONE",
 ]
 
+# Deliberate token migrations. The English originals spelled one status three
+# different ways (8x "BLOCKED — VISUAL BACKEND", 2x "VISUAL BACKEND BLOCKED",
+# 1x a bare "BLOCKED"), which made a live agent answer with the wrong one. The
+# Vietnamese version consolidates onto the canonical spelling, so the retired
+# spellings are expected to be absent and their occurrences are credited to the
+# canonical token instead.
+MIGRATED = {
+    "VISUAL BACKEND BLOCKED": "BLOCKED — VISUAL BACKEND",
+}
+
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 HEADING_RE = re.compile(r"^#{1,6} ", re.M)
 FENCE_RE = re.compile(r"^```", re.M)
@@ -83,6 +93,10 @@ def check(rel: str) -> list[str]:
         # artifact-language section that lists them). Losing one is the defect.
         for tok in FROZEN:
             n_old, n_new = old.count(tok), new.count(tok)
+            if tok in MIGRATED:
+                continue  # retired spelling; its successor is counted below
+            successor_of = [k for k, v in MIGRATED.items() if v == tok]
+            n_old += sum(old.count(k) for k in successor_of)
             if n_new < n_old:
                 problems.append(f"LOST token {tok!r}: {n_old} -> {n_new}")
         for label, rx in (("headings", HEADING_RE), ("code fences", FENCE_RE)):

@@ -36,12 +36,12 @@ ngoại lệ đã được duyệt, hãy ghi:
 | Vai trò ngữ nghĩa | Vì sao exemplar này là mục tiêu đối chiếu đúng |
 | Mục tiêu cấu trúc | Đường dẫn template ổn định và phạm vi mục tiêu đầu ra dự kiến |
 | Chuẩn có kiểu | Font ở mọi slot liên quan, cỡ chữ, màu, nhấn mạnh, canh lề, giãn dòng, thụt lề, cờ phân trang, và property của bảng/cell nếu áp dụng |
-| Chuẩn thị giác | Trang render hoặc vùng cắt, hoặc `VISUAL BACKEND BLOCKED` kèm lỗi môi trường chính xác |
+| Chuẩn thị giác | Trang render hoặc vùng cắt, hoặc `BLOCKED — VISUAL BACKEND` kèm lỗi môi trường chính xác |
 | Công thức sửa chữa | Thao tác OfficeCLI đã đo và readback sau khi sửa đổi |
 
 Nếu không có bộ render, hãy ghi lại chuẩn có kiểu và tiếp tục phần việc năng lực/diễn tập. Trạng
-thái thị giác của hồ sơ khi đó là `BLOCKED`, không phải `UNSUPPORTED`; một môi trường xem được bằng
-mắt sau này phải hoàn tất việc đối chiếu thị giác trước mọi tuyên bố bàn giao.
+thái thị giác của hồ sơ khi đó là `BLOCKED — VISUAL BACKEND`, không phải `UNSUPPORTED`; một môi
+trường xem được bằng mắt sau này phải hoàn tất việc đối chiếu thị giác trước mọi tuyên bố bàn giao.
 
 ## Phân loại
 

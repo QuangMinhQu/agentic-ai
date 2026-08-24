@@ -21,5 +21,5 @@ khớp, thiếu anchor, xuất hiện trang trắng ngoài dự kiến, hoặc �
 
 Nếu một vai trò khác biệt về mặt thị giác nhưng phạm vi mục tiêu và công thức gõ tay của nó vẫn an
 toàn, hãy ghi `REPAIRABLE` kèm delta của vai trò đó, thay vì từ chối trước khi builder kịp sửa. Nếu
-không có bộ render, ghi `VISUAL BACKEND BLOCKED`; đó là một lần bàn giao sang môi trường khác,
+không có bộ render, ghi `BLOCKED — VISUAL BACKEND`; đó là một lần bàn giao sang môi trường khác,
 không bao giờ là `PASS` thị giác. `PROFILED` không phải là giấy phép dựng tài liệu.
