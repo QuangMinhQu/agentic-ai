@@ -1,37 +1,45 @@
-# OpenCode DOCX Fidelity V3 setup
+# Cấu hình OpenCode cho DOCX Fidelity V3
 
-OpenCode is intentionally restricted to the V3 DOCX skill pair. The canonical source lives in
-`.claude/skills/`; `.opencode/skills/` contains symlinks to those exact directories, so there is
-one source of truth and no copy step after a V3 skill update.
+OpenCode được giới hạn có chủ ý vào đúng cặp skill DOCX V3. Nguồn chính thức nằm ở
+`.claude/skills/`; `.opencode/skills/` chỉ chứa symlink trỏ tới đúng các thư mục đó, nên chỉ có một
+nơi để sửa và không cần bước copy nào sau khi cập nhật skill V3.
 
-| OpenCode skill | Canonical source |
+| Skill trong OpenCode | Nguồn chính thức |
 |---|---|
 | `analyzing-docx-template` | `.claude/skills/analyzing-docx-template/` |
 | `building-docx-from-template` | `.claude/skills/building-docx-from-template/` |
 
-`opencode.json` and `agent/docx.md` deliberately whitelist only these two names. Keep wildcard
-deny **before** the two explicit allows: OpenCode evaluates the later specific rules as overrides.
-This prevents unrelated `.claude`, global OpenCode, and OfficeCLI-bundled skills from entering the
-DOCX operator's skill tool.
+`opencode.json` và `agent/docx.md` cố tình chỉ whitelist đúng hai tên này. Giữ luật deny wildcard
+**trước** hai luật allow cụ thể: OpenCode coi các luật cụ thể đứng sau là luật ghi đè. Điều này ngăn
+các skill `.claude` không liên quan, skill OpenCode toàn cục, và skill do OfficeCLI đóng gói lọt vào
+tool `skill` của vận hành viên DOCX.
 
-## V3 contract
+## Ngôn ngữ
 
-The operator follows the V3 Markdown-and-OfficeCLI workflow:
+Hai skill, file agent, và mọi artifact mà skill sinh ra đều viết bằng **tiếng Việt**. Các token đóng
+băng vẫn giữ tiếng Anh — verdict, authority mode, khoá và enum YAML trong policy, tên file artifact,
+lệnh OfficeCLI, tên phần tử OOXML — vì chúng có consumer bên ngoài: chính khối `permission` ở trên,
+`opencode.json`, và toàn bộ log thực nghiệm đã ghi. Bảng thuật ngữ đầy đủ ở `SKILLS_VI_GLOSSARY.md`;
+kiểm tra bằng `tools/check_skill_translation.py`.
 
-1. profile a template into Markdown evidence and a rehearsed template profile;
-2. require policy authority for hybrid or managed-manuscript work;
-3. write content/build plans before mutation;
-4. mutate only a copy with OfficeCLI, then independently read it back;
-5. record scoped visual/format deltas and complete the bounded repair loop;
-6. render and review the result before claiming `QA VERIFIED`.
+## Hợp đồng V3
 
-V2 scripts, Pandoc DOCX writing, Python/OOXML manipulation, LibreOffice, and Word automation are
-not part of the OpenCode default path. V2 may be used only as separately-labelled formal comparison
-evidence outside these two skills.
+Vận hành viên đi theo workflow Markdown và OfficeCLI của V3:
 
-## Verify discovery and configuration
+1. lập hồ sơ template thành bằng chứng Markdown và một hồ sơ template đã diễn tập;
+2. đòi hỏi thẩm quyền từ policy cho công việc dạng hybrid hoặc managed-manuscript;
+3. viết kế hoạch nội dung và kế hoạch dựng trước khi sửa đổi;
+4. chỉ sửa đổi trên một bản copy bằng OfficeCLI, rồi đọc lại một cách độc lập;
+5. ghi lại các delta thị giác/định dạng có phạm vi rõ và hoàn tất vòng lặp sửa chữa có giới hạn;
+6. render và xem lại kết quả trước khi tuyên bố `QA VERIFIED`.
 
-Run from the repository root after changing OpenCode config or the symlinks:
+Script V2, việc dùng Pandoc để ghi DOCX, thao tác Python/OOXML, LibreOffice, và tự động hoá Word đều
+không thuộc đường mặc định của OpenCode. V2 chỉ được dùng làm bằng chứng đối chiếu hình thức, gán
+nhãn riêng, và nằm ngoài hai skill này.
+
+## Kiểm chứng việc phát hiện skill và cấu hình
+
+Chạy từ thư mục gốc của repo sau khi đổi cấu hình OpenCode hoặc đổi symlink:
 
 ```bash
 readlink -f .opencode/skills/analyzing-docx-template
@@ -40,14 +48,14 @@ opencode debug agent docx
 opencode run --agent docx "Do not mutate files. List the exact skills available through your skill tool."
 ```
 
-The resolved target paths must be the two `.claude/skills/...` directories, and the live agent must
-list exactly `analyzing-docx-template` and `building-docx-from-template`.
+Các đường dẫn phân giải ra phải là đúng hai thư mục `.claude/skills/...`, và agent đang chạy phải
+liệt kê đúng `analyzing-docx-template` và `building-docx-from-template`.
 
-## Visual validation environment
+## Môi trường kiểm chứng bằng mắt
 
-OfficeCLI screenshot uses Playwright Chromium. Chromium can be installed correctly while an
-agent's sandbox still prevents its child browser process from launching, which OfficeCLI reports as
-`no_screenshot_backend`. In that case a host visual-review runner must execute the same screenshot
-command with browser permission. It is an environment blocker, not proof that the template or
-output is unsupported. Preserve the contact-sheet path, exact error, QA report, and delta ledger
-for that handoff.
+Thao tác screenshot của OfficeCLI dùng Playwright Chromium. Chromium có thể đã được cài đúng mà
+sandbox của agent vẫn chặn tiến trình trình duyệt con khởi động, và OfficeCLI báo việc đó là
+`no_screenshot_backend`. Khi đó, một trình chạy rà soát thị giác trên máy chủ phải thực hiện đúng
+lệnh screenshot ấy với quyền chạy trình duyệt. Đây là rào cản môi trường, không phải bằng chứng rằng
+template hay đầu ra không được hỗ trợ. Hãy giữ lại đường dẫn contact sheet, lỗi chính xác, báo cáo
+QA, và sổ ghi delta cho lần bàn giao đó.

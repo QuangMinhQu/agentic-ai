@@ -12,6 +12,7 @@ assurance: draft          # raise to submission only right before a real deadlin
 AUTO_PROCEED: true        # do not stop at gates; keep going unattended
 human checkpoint: false
 language: en              # ALL artifacts (reports, wiki, LaTeX, JSON) in English
+                          # EXCEPT the DOCX/PowerPoint skill families — see below
 reviewer: codex           # default gate = codex; Perplexity = human gate; Gemini = fallback
 ```
 
@@ -21,6 +22,25 @@ now reserved for judgements that need a view from outside this repo.
 
 Conversational explanation to the user is in **Vietnamese**; every file written to
 disk is in **English**. Never mix the two inside an artifact.
+
+### Exception — the office-document skill families are Vietnamese
+
+Written 2026-08-25. `skills/powerpoint/`, `.claude/skills/analyzing-docx-template/`,
+`.claude/skills/building-docx-from-template/`, their agent files
+(`.claude/agents/docx.md`, `.opencode/agent/docx.md`), `.opencode/README.md`, and
+**every artifact those skills produce** are written in **Vietnamese**. Do not
+"fix" them back to English.
+
+The frozen tokens inside them stay ASCII English because they have consumers
+outside the prose: skill ids and directory names, artifact filenames, verdict
+tokens (`QUALIFIED`, `UNSUPPORTED`, `QA VERIFIED`, `NOT RUN`, …), authority modes
+(`strict-slot`, `hybrid-scaffold`, `managed-manuscript`), policy YAML keys and
+enums, gate numbers, and the OfficeCLI/OOXML surface. The full table is
+`SKILLS_VI_GLOSSARY.md`; `tools/check_skill_translation.py` fails the build when
+a translation drops one.
+
+The rest of the repo — research reports, plans, experiment logs, LaTeX — is
+unaffected and stays English.
 
 ## Reviewer Routing — CODEX IS INSTALLED (supersedes the ARIS block below)
 
