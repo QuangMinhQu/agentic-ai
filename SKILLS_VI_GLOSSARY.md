@@ -85,7 +85,6 @@ cách `skills/powerpoint/` đang làm với `shape`, `placeholder`, `layout`, `t
 | `support matrix` | bảng liệt kê thành phần nào được hỗ trợ | 3 |
 | `sentinel` | chuỗi đánh dấu tạm, phải xoá trước khi bàn giao | 4 |
 | `orphan` | khối nội dung không thuộc nhóm nào | 2 |
-| `claim` | phát biểu cần bằng chứng | 14 |
 | `gate` | chốt kiểm tra bắt buộc | 15 |
 | `batch` | cụm thao tác chạy nguyên khối | 16 |
 | `render`, `screenshot` | — | 32 / 12 |
@@ -93,8 +92,12 @@ cách `skills/powerpoint/` đang làm với `shape`, `placeholder`, `layout`, `t
 | `scaffold` | khung tài liệu (gắn với mode `hybrid-scaffold`) | 13 |
 | `policy` | bản giao quyền sửa đổi, tức `template-policy.md` | 74 |
 
-`policy` giữ tiếng Anh vì nó gắn trực tiếp với tên file `template-policy.md` và trường `mode:`.
-Không dùng "chính sách" xen kẽ.
+`policy` có hai nghĩa và phải phân biệt:
+
+- **Bản giao quyền sửa đổi** — tức `template-policy.md` và trường `mode:` của nó. Giữ tiếng Anh:
+  "policy đã được duyệt", "thao tác thuộc quyền policy", "mode thẩm quyền".
+- **Nghĩa chung chung**, như "default group policy" hay "default role policy" — không phải artifact
+  nào cả. Dịch: "chính sách nhóm mặc định", "chính sách vai trò mặc định".
 
 ---
 
@@ -129,7 +132,8 @@ Không dùng "chính sách" xen kẽ.
 | placement | đặt nội dung | |
 | normalize | chuẩn hoá | |
 | front matter | phần đầu tài liệu | Không dịch thành "front matter" |
-| readback (động từ) | đọc lại xác nhận | Danh từ vẫn giữ `readback` |
+| readback (động từ) | đọc lại | "đọc lại xác nhận" khi câu cần nhấn mục đích. Danh từ vẫn giữ `readback` |
+| claim | tuyên bố | Nghĩa ở đây là tuyên bố bàn giao. Khác `skills/powerpoint/`, nơi `claim` giữ tiếng Anh vì mang nghĩa phát biểu cần citation |
 
 ---
 
@@ -195,3 +199,8 @@ trừ các token đóng băng ở mục 1.
 Trước đây không file nào trong skill quy định điều này; artifact ra tiếng Anh chỉ vì `CLAUDE.md`
 ép, mà `CLAUDE.md` thì không áp dụng cho agent OpenCode. Quy tắc phải nằm trong `RULE.md` của
 cả hai skill.
+
+**Phần trích nguyên văn thắng quy tắc ngôn ngữ.** Yêu cầu gốc của người dùng, text đọc ra từ tài
+liệu, lệnh đã chạy, thông báo lỗi, và mọi bản ghi trước/sau đều chép đúng ngôn ngữ gốc của chúng.
+`request.md` yêu cầu chép nguyên văn yêu cầu của người dùng; nếu yêu cầu đó bằng tiếng Anh thì nó ở
+lại tiếng Anh. Dịch một thứ đáng lẽ phải nguyên văn là phá chính bằng chứng đó.

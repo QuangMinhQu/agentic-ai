@@ -1,6 +1,6 @@
 # Chuẩn hoá đầu vào
 
-Đọc file Markdown gốc trước và giữ nguyên nó. Chỉ tạo một file Markdown tương thích khi thật sự cần;
+Đọc file Markdown gốc trước và bảo toàn nó. Chỉ tạo một file Markdown tương thích khi thật sự cần;
 liên kết nó từ `content-plan.md`, liệt kê mọi phép biến đổi, và tuyệt đối không coi nó là một bản
 viết lại lén lút.
 

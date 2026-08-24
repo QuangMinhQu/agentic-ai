@@ -34,10 +34,24 @@
 ## Ngôn ngữ của artifact
 
 Mọi file Markdown do skill này sinh ra — `request.md`, `template-policy.md`, `template-profile.md` —
-phải viết bằng **tiếng Việt** kỹ thuật, trung tính. Giữ nguyên tiếng Anh các token đóng băng: verdict
-(`PROFILED`, `QUALIFIED`, `REPAIRABLE`, `UNSUPPORTED`), authority mode (`strict-slot`,
-`hybrid-scaffold`, `managed-manuscript`), khoá và enum YAML trong policy, tên file artifact, lệnh
-OfficeCLI, và tên phần tử OOXML. Không dùng emoji hay giọng hội thoại trong artifact.
+phải viết bằng **tiếng Việt** kỹ thuật, trung tính. Không dùng emoji hay giọng hội thoại trong artifact.
+
+Hai ngoại lệ, và chúng thắng quy tắc trên:
+
+1. **Phần trích nguyên văn giữ nguyên ngôn ngữ gốc.** Yêu cầu gốc của người dùng, text lấy ra từ
+   template, thông báo lỗi, và mọi thứ mà artifact yêu cầu chép nguyên văn thì chép đúng như nó có,
+   không dịch. Dịch một bằng chứng đáng lẽ phải nguyên văn là làm hỏng bằng chứng đó.
+2. **Token đóng băng giữ nguyên tiếng Anh**, vì các file khác kiểm tra đúng chuỗi ký tự đó:
+   - verdict và trạng thái: `PROFILED`, `QUALIFIED`, `REPAIRABLE`, `UNSUPPORTED`, `SUPPORTED`,
+     `SUPPORTED WITH REVIEW`, `MATCHED`, `VISUAL BACKEND BLOCKED`, `BLOCKED — VISUAL BACKEND`,
+     `PASS`, `FAIL`, `NOT RUN`;
+   - trạng thái phê duyệt: `DRAFT`, `READY`, `BLOCKED`, `PROPOSED`, `APPROVED`, `SUPERSEDED`, `NONE`;
+   - authority mode: `strict-slot`, `hybrid-scaffold`, `managed-manuscript`;
+   - khoá và enum YAML trong policy, tên file artifact, số hiệu gate, lệnh OfficeCLI, và tên phần tử OOXML.
+
+`APPROVED` là trường hợp quan trọng nhất: skill dựng tài liệu chỉ chấp nhận một policy khi nó mang
+đúng chữ `APPROVED`. Viết "ĐÃ DUYỆT" thay vào đó sẽ làm mọi lần dựng `hybrid-scaffold` và
+`managed-manuscript` bị chặn.
 
 ## Bằng chứng và tuyên bố
 

@@ -19,7 +19,7 @@
 6. Pandoc chỉ là công cụ khảo sát Markdown tuỳ chọn. Không dùng Pandoc, LibreOffice, tự động hoá Word,
    python-docx, script riêng của dự án, hay sửa ZIP/XML để ghi file DOCX bàn giao.
 7. Tuyệt đối không âm thầm bỏ bớt, làm phẳng, hay viết lại nội dung về mặt ngữ nghĩa. Việc biến đổi
-   phương trình hoặc thành phần đặc biệt đòi hỏi người dùng cho phép tường minh, kèm một bản ghi
+   phương trình hoặc thành phần đòi hỏi người dùng cho phép tường minh, kèm một bản ghi
    trước/sau trong `content-plan.md`.
 8. Truy vấn độc lập file đầu ra đã lưu, render nó, xem bản render, và chạy lại các gate bị ảnh hưởng
    sau mỗi lần sửa. Một lệnh chạy thành công hay một lần validate schema đạt, tự nó không phải là
@@ -39,12 +39,25 @@
 ## Ngôn ngữ của artifact
 
 Mọi file Markdown do skill này sinh ra — `content-plan.md`, `build-plan.md`, `run-log.md`,
-`fidelity-delta.md`, `qa-report.md` — phải viết bằng **tiếng Việt** kỹ thuật, trung tính. Giữ nguyên
-tiếng Anh các token đóng băng: verdict (`QA VERIFIED`, `FORMALLY VERIFIED`, `REPAIRING`, `REJECT`,
-`UNSUPPORTED`, `NOT RUN`, `BLOCKED — VISUAL BACKEND`, `PASS`, `FAIL`), authority mode
-(`strict-slot`, `hybrid-scaffold`, `managed-manuscript`), khoá và enum YAML trong policy, tên file
-artifact, số hiệu gate, lệnh OfficeCLI, và tên phần tử OOXML. Không dùng emoji hay giọng hội thoại
-trong artifact.
+`fidelity-delta.md`, `qa-report.md` — phải viết bằng **tiếng Việt** kỹ thuật, trung tính. Không dùng
+emoji hay giọng hội thoại trong artifact.
+
+Hai ngoại lệ, và chúng thắng quy tắc trên:
+
+1. **Phần trích nguyên văn giữ nguyên ngôn ngữ gốc.** Nội dung nguồn được trích dẫn, text đọc ra từ
+   tài liệu, lệnh đã chạy, và thông báo lỗi thì ghi đúng như nó có, không dịch. Một bản ghi
+   trước/sau mà đem dịch thì không còn là bằng chứng.
+2. **Token đóng băng giữ nguyên tiếng Anh**, vì các file khác kiểm tra đúng chuỗi ký tự đó:
+   - verdict và trạng thái: `QA VERIFIED`, `FORMALLY VERIFIED`, `REPAIRING`, `REJECT`,
+     `UNSUPPORTED`, `NOT RUN`, `BLOCKED — VISUAL BACKEND`, `PASS`, `FAIL`, `MATCHED`;
+   - trạng thái của kế hoạch và sổ ghi: `PLANNED`, `EXECUTING`, `EXECUTED`, `ACCEPTED`, `REJECTED`;
+   - trạng thái phê duyệt policy: `APPROVED`, `PROPOSED`, `SUPERSEDED`, `NONE`;
+   - authority mode: `strict-slot`, `hybrid-scaffold`, `managed-manuscript`;
+   - khoá và enum YAML trong policy, tên file artifact, số hiệu gate, lệnh OfficeCLI, và tên phần tử OOXML.
+
+`APPROVED` là trường hợp quan trọng nhất: điều kiện tiên quyết ở
+[mutation-authority-execution.md](references/mutation-authority-execution.md) đòi hỏi
+`template-policy.md` mang đúng chữ `APPROVED`. Một policy ghi "ĐÃ DUYỆT" sẽ không được chấp nhận.
 
 ## Tuyên bố
 
