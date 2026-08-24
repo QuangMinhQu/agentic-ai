@@ -104,3 +104,9 @@ experiments/skill-eval/.work/
 
 # Evidence ledger written when a script was run from the repo root by mistake.
 /template.evidence/
+
+# V3 Vietnamese-skill testbed: keep the Markdown evidence, drop the regenerable
+# binaries and the copied inputs.
+experiments/vi-skills-testbed/runs/**/inputs/
+experiments/vi-skills-testbed/runs/**/*.docx
+experiments/vi-skills-testbed/runs/**/*.png
