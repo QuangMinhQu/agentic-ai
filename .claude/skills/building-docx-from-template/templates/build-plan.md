@@ -1,57 +1,57 @@
-# Build plan
+# Kế hoạch dựng
 
-Status: PLANNED | EXECUTING | EXECUTED | REJECTED
-Last updated: YYYY-MM-DD
+Trạng thái: PLANNED | EXECUTING | EXECUTED | REJECTED
+Cập nhật lần cuối: YYYY-MM-DD
 
-## Inputs and output
+## Đầu vào và đầu ra
 
 - Template:
-- Template profile:
-- Template policy/approval:
-- Authority mode:
-- Content plan:
-- Output copy:
+- Hồ sơ template:
+- Policy template/phê duyệt:
+- Mode thẩm quyền:
+- Kế hoạch nội dung:
+- Bản copy đầu ra:
 
-## Preconditions
+## Điều kiện tiên quyết
 
-## Preserved invariants
+## Các bất biến được bảo toàn
 
-## Managed ownership and expected post-state
+## Quyền sở hữu managed và trạng thái dự kiến sau khi dựng
 
-| Zone/structure | Policy action | Before inventory | Expected post-build state | Evidence checkpoint |
+| Zone/cấu trúc | Hành động của policy | Kiểm kê trước | Trạng thái dự kiến sau khi dựng | Điểm kiểm tra bằng chứng |
 |---|---|---|---|---|
 
-## Fidelity repair authority
+## Thẩm quyền sửa chữa độ trung thực
 
-- Scoped role formatting repair allowed by policy: yes | no
-- Maximum distinct repair iterations per role/issue class: 3
-- Visual-review environment and handoff path:
+- Policy cho phép sửa định dạng vai trò có phạm vi: có | không
+- Số vòng lặp sửa chữa khác biệt tối đa cho mỗi vai trò/lớp vấn đề: 3
+- Môi trường xem bằng mắt và đường bàn giao:
 
-| Role/issue class | Template exemplar | Authorized output target scope | Expected typed/visual result |
+| Vai trò/lớp vấn đề | Exemplar template | Phạm vi mục tiêu đầu ra được phép | Kết quả có kiểu/thị giác dự kiến |
 |---|---|---|---|
 
-## Anchors
+## Anchor
 
-| Slot | Anchor | Resolution check | Valid until |
+| Slot | Anchor | Phép kiểm phân giải | Có hiệu lực tới |
 |---|---|---|---|
 
-## Ordered mutation phases
+## Các pha sửa đổi theo thứ tự
 
-| Phase | Intent | Stable selectors | Re-query after? | Expected readback |
+| Pha | Ý định | Selector ổn định | Truy vấn lại sau đó? | Readback dự kiến |
 |---:|---|---|---|---|
 
-## OfficeCLI batches
+## Các batch OfficeCLI
 
-<!-- Embed each atomic batch as fenced JSON or describe the MCP operation precisely. -->
+<!-- Nhúng từng batch nguyên khối dưới dạng JSON trong code fence, hoặc mô tả chính xác thao tác MCP. -->
 
-## Rollback/retry rule
+## Quy tắc rollback/thử lại
 
-<!-- Discard the output copy on failed rehearsal/batch; amend this plan before retrying. -->
+<!-- Huỷ bản copy đầu ra khi một lần diễn tập hoặc một batch thất bại; sửa kế hoạch này trước khi thử lại. -->
 
-## Repair iterations
+## Các vòng lặp sửa chữa
 
-<!-- Link each iteration to fidelity-delta.md, its bounded hypothesis, readback, visual result, and rollback if any. -->
+<!-- Liên kết mỗi vòng lặp với fidelity-delta.md, với giả thuyết có giới hạn của nó, readback, kết quả thị giác, và phần rollback nếu có. -->
 
-## Execution result
+## Kết quả thực thi
 
-<!-- Fill only after execution. -->
+<!-- Chỉ điền sau khi đã thực thi. -->

@@ -1,55 +1,55 @@
-# Template mutation policy
+# Policy sửa đổi template
 
-Status: PROPOSED | APPROVED | SUPERSEDED
-Policy owner/approval: `…`
-Template identity/version: `…`
-Last updated: YYYY-MM-DD
+Trạng thái: PROPOSED | APPROVED | SUPERSEDED
+Chủ sở hữu/người duyệt policy: `…`
+Danh tính/phiên bản template: `…`
+Cập nhật lần cuối: YYYY-MM-DD
 
-## Authority mode
+## Mode thẩm quyền
 
 `strict-slot` | `hybrid-scaffold` | `managed-manuscript`
 
-## Preserved surfaces
+## Các bề mặt được bảo toàn
 
-| Surface | Anchor or inventory identity | Required post-build invariant |
+| Bề mặt | Anchor hoặc danh tính trong bản kiểm kê | Bất biến bắt buộc sau khi dựng |
 |---|---|---|
-| Section geometry/carriers | | |
-| Headers/footers | | |
-| Cover/front matter | | |
-| Theme/styles/numbering | | |
-| Other | | |
+| Hình học/carrier của section | | |
+| Header/footer | | |
+| Bìa và phần đầu tài liệu | | |
+| Theme/style/numbering | | |
+| Khác | | |
 
-## Managed zones
+## Các managed zone
 
-| Zone | Start/end anchors | Operation: replace/remove/append/fill | Allowed components | Expected post-build state |
+| Zone | Anchor đầu/cuối | Thao tác: replace/remove/append/fill | Thành phần được phép | Trạng thái dự kiến sau khi dựng |
 |---|---|---|---|---|
 
-## Owned template structures
+## Cấu trúc template thuộc quyền sở hữu
 
-| Structure | Existing ownership | Policy action | Recipe/rehearsal required | Expected post-build state |
+| Cấu trúc | Quyền sở hữu hiện tại | Hành động của policy | Cần công thức/diễn tập | Trạng thái dự kiến sau khi dựng |
 |---|---|---|---|---|
-| TOC fields | | preserve / regenerate / remove | | |
-| Heading bookmarks | | preserve / regenerate / remove | | |
-| Other bookmarks | | preserve / regenerate / remove | | |
-| Content-owned media/captions | | preserve / replace / remove | | |
-| Template-only sections/components absent from source | | preserve / remove / generate | | |
+| Field của TOC | | preserve / regenerate / remove | | |
+| Bookmark của heading | | preserve / regenerate / remove | | |
+| Bookmark khác | | preserve / regenerate / remove | | |
+| Media/caption thuộc quyền nội dung | | preserve / replace / remove | | |
+| Section/thành phần chỉ có trong template, không có ở nguồn | | preserve / remove / generate | | |
 
-## Source absences and generation authority
+## Phần khuyết ở nguồn và thẩm quyền sinh mới
 
-| Missing source component | Preserve, remove, or generate? | Approved source/wording | Evidence required |
+| Thành phần nguồn bị thiếu | Bảo toàn, xoá, hay sinh mới? | Nguồn/câu chữ đã được duyệt | Bằng chứng bắt buộc |
 |---|---|---|---|
 
-## Rehearsal and acceptance
+## Diễn tập và chấp nhận
 
-| Policy operation | Stable recipe | Readback/visual evidence | Qualified? |
+| Thao tác của policy | Công thức ổn định | Bằng chứng readback/thị giác | Đã thẩm định? |
 |---|---|---|---|
 
-## Fidelity repair authority
+## Thẩm quyền sửa chữa độ trung thực
 
-| Scope | Allowed repair | Forbidden repair | Maximum distinct iterations per role/issue class |
+| Phạm vi | Được phép sửa | Cấm sửa | Số vòng lặp khác biệt tối đa cho mỗi vai trò/lớp vấn đề |
 |---|---|---|---:|
-| | Measured typed formatting on imported targets inside the named slot/managed zone | Global shared-style changes or preserved surfaces | 3 |
+| | Định dạng có kiểu đã đo, trên các mục tiêu đã nhập nằm trong slot/managed zone được nêu tên | Thay đổi style dùng chung toàn cục, hoặc chạm vào bề mặt được bảo toàn | 3 |
 
-## Approval record
+## Hồ sơ phê duyệt
 
-<!-- An analyzer may propose this document. Only an explicit user/reviewer approval makes it build authority. -->
+<!-- Người khảo sát có thể đề xuất tài liệu này. Chỉ một lần phê duyệt tường minh của người dùng hoặc người rà soát mới biến nó thành thẩm quyền để dựng. -->

@@ -1,47 +1,47 @@
-# Content plan
+# Kế hoạch nội dung
 
-Content: `../inputs/content.md`
-Last updated: YYYY-MM-DD
+Nội dung: `../inputs/content.md`
+Cập nhật lần cuối: YYYY-MM-DD
 
-## Content outline
+## Dàn ý nội dung
 
-<!-- Heading tree plus preamble boundaries. -->
+<!-- Cây heading, cùng ranh giới của phần mở đầu. -->
 
-## Semantic groups
+## Các nhóm ngữ nghĩa
 
-| Group | Boundary/order | Default role policy | Child groups | Review basis |
+| Nhóm | Ranh giới/thứ tự | Chính sách vai trò mặc định | Nhóm con | Căn cứ rà soát |
 |---|---|---|---|---|
 
-## Group-to-placement mapping
+## Ánh xạ nhóm vào vị trí đặt
 
-| Group | Primary target slot/managed zone | Physical section | Policy action | Rationale |
+| Nhóm | Slot/managed zone mục tiêu chính | Section vật lý | Hành động của policy | Lý do |
 |---|---|---:|---|---|
 
-## Default role policy
+## Chính sách vai trò mặc định
 
-| Group | Heading | Body | List | Table | Reference |
+| Nhóm | Heading | Body | Danh sách | Bảng | Tài liệu tham khảo |
 |---|---|---|---|---|---|
 
-## Exceptions
+## Các ngoại lệ
 
-| Content boundary | Role/component | Slot/exemplar | Placement/review basis |
+| Ranh giới nội dung | Vai trò/thành phần | Slot/exemplar | Căn cứ đặt nội dung/rà soát |
 |---|---|---|---|
 
-## Unsupported components
+## Thành phần không được hỗ trợ
 
-| Content boundary | Component | Reason | User decision required |
+| Ranh giới nội dung | Thành phần | Lý do | Cần người dùng quyết định |
 |---|---|---|---|
 
-## Source absences covered by policy
+## Phần khuyết ở nguồn được policy xử lý
 
-| Template component absent from source | Policy decision | Approved source if generated | Placement/check |
+| Thành phần template không có ở nguồn | Quyết định của policy | Nguồn đã duyệt nếu sinh mới | Vị trí đặt/phép kiểm |
 |---|---|---|---|
 
-## Approved transformations
+## Các phép biến đổi đã được duyệt
 
-| Source | Before | After | Authorization |
+| Nguồn | Trước | Sau | Thẩm quyền cho phép |
 |---|---|---|---|
 
-## Coverage check
+## Kiểm tra độ phủ
 
-<!-- Prove every top-level block is covered by a group/exception or explicitly unsupported. -->
+<!-- Chứng minh mọi khối cấp cao đều được phủ bởi một nhóm hoặc một ngoại lệ, hoặc được đánh dấu không hỗ trợ một cách tường minh. -->

@@ -1,36 +1,36 @@
-# DOCX request
+# Yêu cầu DOCX
 
-Status: DRAFT | READY | BLOCKED
-Last updated: YYYY-MM-DD
+Trạng thái: DRAFT | READY | BLOCKED
+Cập nhật lần cuối: YYYY-MM-DD
 
-## Original request
+## Yêu cầu gốc
 
-<!-- Copy the request verbatim. -->
+<!-- Chép nguyên văn yêu cầu của người dùng. -->
 
-## Intended output
+## Đầu ra mong muốn
 
-- Reader and purpose:
-- Fidelity target:
-- Output path:
+- Người đọc và mục đích:
+- Mức độ trung thực nhắm tới:
+- Đường dẫn đầu ra:
 
-## Authorized inputs
+## Đầu vào được phép dùng
 
 - Template: `../inputs/template.docx`
-- Template mutation policy, if supplied: `template-policy.md`
-- Content, if known:
+- Policy sửa đổi template, nếu có: `template-policy.md`
+- Nội dung, nếu đã biết:
 
-## Content and research policy
+## Chính sách về nội dung và tra cứu
 
-- Rewrite allowed: no | yes, scope:
-- Omission allowed: no | yes, scope:
-- Research allowed: no | yes, scope:
+- Được phép viết lại: không | có, phạm vi:
+- Được phép bỏ bớt: không | có, phạm vi:
+- Được phép tra cứu: không | có, phạm vi:
 
-## Decisions and ambiguities
+## Quyết định và điểm còn nhập nhằng
 
-<!-- Record user decisions needed before a semantic change or an equally plausible slot choice. -->
+<!-- Ghi những quyết định cần người dùng đưa ra, trước một thay đổi ngữ nghĩa hoặc trước một lựa chọn slot mà hai phương án đều hợp lý ngang nhau. -->
 
-## Mutation authority
+## Thẩm quyền sửa đổi
 
-- Requested mode: strict-slot | hybrid-scaffold | managed-manuscript | undecided
-- Policy approval/owner:
-- Explicit permission for TOC/bookmark/media actions:
+- Mode yêu cầu: strict-slot | hybrid-scaffold | managed-manuscript | chưa quyết định
+- Người duyệt/chủ sở hữu policy:
+- Cho phép tường minh với thao tác TOC/bookmark/media:

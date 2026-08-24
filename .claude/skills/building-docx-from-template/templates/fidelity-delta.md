@@ -1,21 +1,21 @@
-# Fidelity delta ledger
+# Sổ ghi delta độ trung thực
 
-Output/rehearsal: `…`
-Template profile: `…`
-Last updated: YYYY-MM-DD
+Đầu ra/bản diễn tập: `…`
+Hồ sơ template: `…`
+Cập nhật lần cuối: YYYY-MM-DD
 
-## Repair state
+## Trạng thái sửa chữa
 
 PLANNED | REPAIRING | BLOCKED — VISUAL BACKEND | ACCEPTED | REJECTED
 
-| Role/target | Template exemplar and typed baseline | Output readback/visual observation | Delta/root cause | Scoped repair hypothesis | Iteration | Result |
+| Vai trò/mục tiêu | Exemplar template và chuẩn có kiểu | Readback/quan sát thị giác của đầu ra | Delta/nguyên nhân gốc | Giả thuyết sửa chữa có phạm vi | Vòng | Kết quả |
 |---|---|---|---|---|---:|---|
 
-## Iteration evidence
+## Bằng chứng theo từng vòng
 
-| Iteration | OfficeCLI operation | Target-scope proof | Before/after readback | Structural recheck | Visual specimen | Kept or rolled back |
+| Vòng | Thao tác OfficeCLI | Chứng minh phạm vi mục tiêu | Readback trước/sau | Kiểm lại cấu trúc | Mẫu thị giác | Giữ lại hay rollback |
 |---:|---|---|---|---|---|---|
 
-## Termination evidence
+## Bằng chứng kết thúc
 
-<!-- Required for REJECT. State the absent authority/recipe, protected-invariant regression, or distinct exhausted repair attempts. -->
+<!-- Bắt buộc với REJECT. Nêu rõ thẩm quyền/công thức còn thiếu, bất biến được bảo vệ bị hỏng, hoặc các lần sửa khác biệt đã dùng hết. -->

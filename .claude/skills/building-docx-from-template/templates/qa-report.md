@@ -1,41 +1,41 @@
-# QA report
+# Báo cáo QA
 
-Output: `../output/document.docx`
-Last updated: YYYY-MM-DD
+Đầu ra: `../output/document.docx`
+Cập nhật lần cuối: YYYY-MM-DD
 
-| Gate | Status | Evidence command/review | Result and fixes |
+| Gate | Trạng thái | Lệnh làm bằng chứng/lượt rà soát | Kết quả và các lần sửa |
 |---:|---|---|---|
-| 0 Scope/content integrity | NOT RUN | | |
-| 1 Capability/preconditions | NOT RUN | | |
-| 2 Execution integrity | NOT RUN | | |
-| 3 Schema/issues | NOT RUN | | |
-| 4 Structural policy conformance | NOT RUN | | |
-| 5 Semantic structure | NOT RUN | | |
-| 6 Formatting readback | NOT RUN | | |
-| 7 Visual audit | NOT RUN | | |
-| 8 Delivery claim | NOT RUN | | |
+| 0 Phạm vi và toàn vẹn nội dung | NOT RUN | | |
+| 1 Năng lực và điều kiện tiên quyết | NOT RUN | | |
+| 2 Toàn vẹn thực thi | NOT RUN | | |
+| 3 Schema và issue | NOT RUN | | |
+| 4 Tuân thủ policy về cấu trúc | NOT RUN | | |
+| 5 Cấu trúc ngữ nghĩa | NOT RUN | | |
+| 6 Readback định dạng | NOT RUN | | |
+| 7 Soi bằng mắt | NOT RUN | | |
+| 8 Tuyên bố bàn giao | NOT RUN | | |
 
-## Delivery claim
+## Tuyên bố bàn giao
 
 `REJECT` | `UNSUPPORTED` | `BLOCKED — VISUAL BACKEND` | `QA VERIFIED` | `FORMALLY VERIFIED`
 
-## Limits and transformations
+## Giới hạn và các phép biến đổi
 
-## Policy conformance
+## Mức tuân thủ policy
 
-| Managed action | Required post-state | Observed post-state | Status |
+| Hành động managed | Trạng thái sau bắt buộc | Trạng thái sau quan sát được | Trạng thái |
 |---|---|---|---|
 
-## Fidelity deltas and repair loop
+## Delta độ trung thực và vòng lặp sửa chữa
 
-Ledger: `fidelity-delta.md`
+Sổ ghi: `fidelity-delta.md`
 
-| Role/issue | Initial delta | Repair iterations | Final typed/visual state | Result |
+| Vai trò/vấn đề | Delta ban đầu | Các vòng sửa chữa | Trạng thái có kiểu/thị giác cuối cùng | Kết quả |
 |---|---|---:|---|---|
 
-## Output facts
+## Dữ kiện của đầu ra
 
-- Pages/sections:
-- Visual review status:
-- Original template unchanged: yes | no
-- Original content unchanged: yes | no
+- Số trang/section:
+- Trạng thái xem bằng mắt:
+- Template gốc không đổi: có | không
+- Nội dung gốc không đổi: có | không

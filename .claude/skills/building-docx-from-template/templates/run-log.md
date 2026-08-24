@@ -1,21 +1,21 @@
-# Run log
+# Nhật ký chạy
 
-Output: `../output/document.docx`
-Last updated: YYYY-MM-DD
+Đầu ra: `../output/document.docx`
+Cập nhật lần cuối: YYYY-MM-DD
 
-| Sequence/time | Action or command | Result/IDs | Warnings, rollback, or deviation |
+| Thứ tự/thời điểm | Hành động hoặc lệnh | Kết quả/ID | Cảnh báo, rollback, hoặc sai lệch |
 |---|---|---|---|
 
-## Deviations from build plan
+## Sai lệch so với kế hoạch dựng
 
-<!-- None, or link every deviation to the amended build-plan rationale. -->
+<!-- Ghi None, hoặc liên kết mỗi sai lệch với lý do đã được bổ sung vào kế hoạch dựng. -->
 
-## Policy-owned actions
+## Các hành động thuộc quyền policy
 
-| Structure | Policy action | Before/after evidence | Result |
+| Cấu trúc | Hành động của policy | Bằng chứng trước/sau | Kết quả |
 |---|---|---|---|
 
-## Fidelity repair iterations
+## Các vòng lặp sửa chữa độ trung thực
 
-| Iteration | Role/issue | Hypothesis and scoped targets | Before/after readback | Visual result | Kept or rolled back |
+| Vòng | Vai trò/vấn đề | Giả thuyết và các mục tiêu có phạm vi | Readback trước/sau | Kết quả thị giác | Giữ lại hay rollback |
 |---:|---|---|---|---|---|

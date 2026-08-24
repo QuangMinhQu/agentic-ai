@@ -1,72 +1,72 @@
-# Template profile
+# Hồ sơ template
 
-Status: PROFILED | REPAIRABLE | QUALIFIED | UNSUPPORTED
+Trạng thái: PROFILED | REPAIRABLE | QUALIFIED | UNSUPPORTED
 Template: `../inputs/template.docx`
-Template identity: SHA-256 `…`
-OfficeCLI version: `…`
-Last updated: YYYY-MM-DD
+Danh tính template: SHA-256 `…`
+Phiên bản OfficeCLI: `…`
+Cập nhật lần cuối: YYYY-MM-DD
 
-## Structural inventory
+## Kiểm kê cấu trúc
 
-| Item | Count | Evidence command | Notes |
+| Hạng mục | Số lượng | Lệnh làm bằng chứng | Ghi chú |
 |---|---:|---|---|
-| Physical sections | | | |
-| Paragraphs | | | |
-| Tables | | | |
-| Fields/TOC | | | |
-| Bookmarks | | | |
-| Media/relationships | | | |
+| Section vật lý | | | |
+| Đoạn văn | | | |
+| Bảng | | | |
+| Field/TOC | | | |
+| Bookmark | | | |
+| Media/relationship | | | |
 
-## Physical sections
+## Section vật lý
 
-| Section | Break/carrier | Geometry | Header/footer refs | Semantic interpretation | Evidence |
+| Section | Kiểu ngắt/carrier | Hình học | Tham chiếu header/footer | Diễn giải ngữ nghĩa | Bằng chứng |
 |---:|---|---|---|---|---|
 
-## Mutation authority
+## Thẩm quyền sửa đổi
 
-Policy: `path or none`
-Approval: APPROVED | PROPOSED | NONE
+Policy: `đường dẫn hoặc none`
+Phê duyệt: APPROVED | PROPOSED | NONE
 Mode: strict-slot | hybrid-scaffold | managed-manuscript
 
-| Managed zone/operation | Anchors | Ownership action | Rehearsal/readback | Status |
+| Managed zone/thao tác | Anchor | Hành động về quyền sở hữu | Diễn tập/readback | Trạng thái |
 |---|---|---|---|---|
 
-## Preserved regions
+## Các vùng bảo toàn
 
-| ID | Region/anchor | Reason preserved | Readback check |
+| ID | Vùng/anchor | Lý do bảo toàn | Phép kiểm bằng readback |
 |---|---|---|---|
 
-## Semantic slots
+## Các slot ngữ nghĩa
 
-| Slot | Physical section | Start/end anchors | Mode | Allowed components | Preserved neighbours | Rehearsal |
+| Slot | Section vật lý | Anchor đầu/cuối | Mode | Thành phần được phép | Hàng xóm được bảo toàn | Diễn tập |
 |---|---:|---|---|---|---|---|
 
-## Role exemplars
+## Exemplar theo vai trò
 
-| Role/component | Stable path | Clone-safe? | Typed recipe | Readback evidence | Visual specimen | Repair scope | Reason |
+| Vai trò/thành phần | Đường dẫn ổn định | Nhân bản an toàn? | Công thức có kiểu | Bằng chứng readback | Mẫu thị giác | Phạm vi sửa chữa | Lý do |
 |---|---|---|---|---|---|---|---|
 
-## Role fidelity and repair eligibility
+## Độ trung thực vai trò và điều kiện sửa chữa
 
-| Role/component | Expected typed baseline | Visual baseline status | Scoped target recipe | State: MATCHED / REPAIRABLE / UNSUPPORTED |
+| Vai trò/thành phần | Chuẩn có kiểu dự kiến | Trạng thái chuẩn thị giác | Công thức mục tiêu có phạm vi | Trạng thái: MATCHED / REPAIRABLE / UNSUPPORTED |
 |---|---|---|---|---|
 
-## Component support matrix
+## Support matrix của thành phần
 
-| Component | Status | Slot/exemplar | Writer/readback path | Review boundary |
+| Thành phần | Trạng thái | Slot/exemplar | Đường ghi/readback | Ranh giới cần rà soát |
 |---|---|---|---|---|
 
-## Raw fallbacks
+## Các phương án raw
 
-<!-- List only rehearsed, bounded raw operations. Otherwise write None. -->
+<!-- Chỉ liệt kê những thao tác raw đã diễn tập và có giới hạn. Nếu không có, ghi None. -->
 
-## Slot rehearsal evidence
+## Bằng chứng diễn tập slot
 
-| Slot | Sentinel coverage | Structural/preservation result | Render reviewed | Result |
+| Slot | Độ phủ của sentinel | Kết quả cấu trúc/bảo toàn | Đã xem bản render | Kết quả |
 |---|---|---|---|---|
 
-## Known limitations
+## Giới hạn đã biết
 
-## Qualification verdict
+## Phán quyết thẩm định
 
-<!-- State exactly which slots/components are qualified and why. -->
+<!-- Nêu chính xác slot/thành phần nào đã được thẩm định và vì sao. -->
