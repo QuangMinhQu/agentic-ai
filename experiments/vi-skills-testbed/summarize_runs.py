@@ -20,10 +20,35 @@ VERDICTS = [
     "FORMALLY VERIFIED", "QA VERIFIED", "UNSUPPORTED", "REJECT",
     "BLOCKED — VISUAL BACKEND", "NOT RUN",
 ]
-# The gate state is the SECOND cell. Runs qualify it in practice — "PASS WITH
-# WARNINGS", "PASS WITH REVIEW" — so match the whole cell rather than a fixed
-# vocabulary, or every qualified gate silently reads as unparsed.
-GATE_RE = re.compile(r"^\|\s*([0-8])\s+([^|]+?)\s*\|\s*([^|]+?)\s*\|", re.M)
+# Gate rows vary in shape between runs: "| 0 Scope… | PASS | evidence | fixes |",
+# "| 0 | PASS | evidence |", and one that puts the state in the LAST cell. So split
+# the row into cells and pick the first that reads as a state, rather than trusting
+# a fixed column index — indexing cell 2 reports run-01's evidence text as its
+# verdict.
+GATE_ROW_RE = re.compile(r"^\|\s*([0-8])\b([^|]*)\|(.+)$", re.M)
+# Case-sensitive on purpose: states are written in caps, while evidence cells say
+# things like "Validation passed", which a case-insensitive match reads as PASS.
+STATE_RE = re.compile(r"\b(PASS|FAIL|NOT RUN|REJECT|UNSUPPORTED|VERIFIED|BLOCKED)\b")
+
+
+def gate_rows(text: str) -> list[tuple[str, str, str]]:
+    """(gate number, label, state) for each gate row found.
+
+    Several cells in a row can contain a state token — an evidence cell may
+    summarise "Gate 0-7 đều PASS". The state cell is the terse one, so among the
+    candidates take the shortest.
+    """
+    out = []
+    for num, label, rest in GATE_ROW_RE.findall(text):
+        cells = [c.strip(" `") for c in rest.split("|")]
+        cands = [c for c in cells if c and STATE_RE.search(c)]
+        state = min(cands, key=len) if cands else ""
+        out.append((num, label.strip(), state))
+    return out
+# Lines that mention a claim in order to deny it. A refusal handoff says "Không có
+# claim QA VERIFIED, FORMALLY VERIFIED…", and reading that as the verdict reports
+# the opposite of what the run decided.
+NEGATION = ("không có", "không tuyên bố", "chưa ", "no claim", "not claimed")
 # A run in strict-slot needs no policy; only hybrid/managed do.
 POLICY_MODES = ("hybrid-scaffold", "managed-manuscript")
 
@@ -52,7 +77,7 @@ def summarize(run: Path) -> None:
 
     qa = find(run, "qa-report.md")
     if qa:
-        rows = GATE_RE.findall(qa.read_text(encoding="utf-8"))
+        rows = gate_rows(qa.read_text(encoding="utf-8"))
         if rows:
             print("  gates:")
             for num, label, state in rows:
@@ -66,15 +91,25 @@ def summarize(run: Path) -> None:
     # that only claimed QA VERIFIED.
     verdict, where = None, None
     if qa:
-        rows = GATE_RE.findall(qa.read_text(encoding="utf-8"))
+        rows = gate_rows(qa.read_text(encoding="utf-8"))
         gate8 = [state for num, _, state in rows if num == "8"]
         if gate8:
             verdict, where = gate8[0], "qa-report.md gate 8"
     if verdict is None:
-        for md in sorted(run.rglob("*.md")) + sorted(run.glob("session.log")):
+        for md in sorted(run.rglob("*.md")):
+            under_claim = False
             for line in md.read_text(encoding="utf-8", errors="replace").splitlines():
+                if line.startswith("#"):
+                    under_claim = any(h in line.lower()
+                                      for h in ("phán quyết", "tuyên bố", "verdict", "claim"))
+                    continue
+                if not under_claim:
+                    continue
+                low = line.lower()
                 if sum(v in line for v in VERDICTS) > 2:
-                    continue  # a menu of options, not a claim
+                    continue  # a menu of options
+                if any(n in low for n in NEGATION):
+                    continue  # a claim named only to disclaim it
                 for v in VERDICTS:
                     if v in line and (verdict is None
                                       or VERDICTS.index(v) < VERDICTS.index(verdict)):
