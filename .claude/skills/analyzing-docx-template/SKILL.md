@@ -1,73 +1,56 @@
 ---
 name: analyzing-docx-template
-description: Measure a DOCX template into a reusable strict-fidelity V2 profile without guessing typography or embedding content-specific selectors.
+description: "Profile a DOCX template as a reusable V3 Markdown scaffold: physical sections, editable semantic slots, preserved regions, exemplars, and rehearsed support boundaries."
 ---
 
-# Analyze a DOCX template for strict fidelity
+# Analyze a DOCX template (V3)
 
-The outcome is `template.profile.v2.json`: measured recipes with source paths, base styles,
-direct formatting, full effective font slots, table/cell recipes, placement scope, and runtime
-capability provenance. A profile is reusable; semantic selectors for one manuscript belong in
-`content.binding.json`, not in the profile.
+Create one human-readable `template-profile.md` for the exact template and OfficeCLI version.
+The profile is evidence for safe scaffold editing, not a reconstruction recipe or a JSON schema.
+Its only delivery result is a qualified profile plus a disposable rehearsal copy/contact sheet in
+the selected work directory.
 
-## Workflow
+## Start here
 
-1. Probe the installed runtime once per OfficeCLI version:
+1. Copy the template into `work/rehearsal.docx`; the original is immutable.
+2. Create `request.md` from [the template](templates/request.md), then record template hash and
+   `officecli --version`.
+3. Read [RULE.md](RULE.md) before any mutation. If the template is populated or has no bounded
+   slot, obtain or draft the required [mutation policy](templates/template-policy.md).
+4. Inspect with OfficeCLI, profile ownership, slots/exemplars, rehearse every operation that a
+   build will use, and write [the profile](templates/template-profile.md).
+5. Return `QUALIFIED` only for rehearsed slots. Return `UNSUPPORTED` before a destructive
+   mutation when an anchor, preservation boundary, or recipe cannot be proven.
 
-   ```bash
-   python3 docx_fidelity_v2/probe_officecli_capabilities.py --out officecli-capabilities.json
-   ```
+## Read only what the template needs
 
-2. If this template already has a reviewed V1 role map, use it only as instance data for role
-   names and exemplars. Do not copy its selectors into the V2 profile, and do not edit it: V1
-   gates still hash it. A role the template demonstrably has but the map never named goes in a
-   separate `template.roles.v2.json` overlay, whose roles never claim by selector -- only an
-   explicit review decision may assign one.
+- Always: [OfficeCLI inspection](references/officecli-inspection.md),
+  [template model](references/template-model.md), [mutation authority](references/mutation-authority.md), and
+  [qualification gates](references/qualification-gates.md).
+- Selecting anchors or replacement boundaries: [slot and anchor design](references/slot-and-anchor-design.md).
+- Recognising a cover, paper, form, appendix, or multi-section template:
+  [document patterns](references/document-patterns.md).
+- Establishing output role comparisons and repair scope: [visual baseline](references/visual-baseline.md).
 
-3. Measure every paragraph, run, table/cell and section:
+## Required workflow
 
-   ```bash
-   python3 docx_fidelity_v2/extract_profile_v2.py \
-     --template template.docx \
-     --role-map template.map.json \
-     --role-overlay template.roles.v2.json \
-     --capabilities officecli-capabilities.json \
-     --out template.profile.v2.json
-   ```
+`intake → authority/policy check → help/capability check → inventory → visual/semantic inspection
+→ preserved/managed map → slots → exemplars/support matrix → rehearsal → profile verdict`
 
-   The profile accounts for every body-level element. A complex field spanning several elements
-   -- a table of contents and its cached entries -- becomes a preserved region rather than
-   something to rebuild element by element. If any body element cannot be accounted for, the
-   template is `UNSUPPORTED`.
+Use `officecli` MCP when available; use the same CLI operation only as fallback. Record commands
+and concise evidence in Markdown, never a generated JSON profile or a raw OOXML dump. Do not use
+project-specific scripts, Pandoc as a DOCX writer, LibreOffice, Word automation, or ZIP/XML tools.
 
-4. Read the exemplar paths and representative render. The agent, not a regex, decides which
-   recipe is body/title/author/caption/reference. The engine decides all numeric formatting
-   from measurement.
+## Claim vocabulary
 
-5. Validate the artifact:
+- `PROFILED`: inspected but not rehearsed; never a delivery authorization.
+- `QUALIFIED`: every named slot or managed operation has stable anchors, the approved ownership
+  policy, preservation checks, rehearsed recipes, and accepted visual evidence.
+- `REPAIRABLE`: structure/ownership is safe and the profile provides a scoped role recipe, but
+  formatting or visual matching still needs the builder's mandatory repair loop. It is not a
+  delivery authorization.
+- `UNSUPPORTED`: a requested slot/component has no safe, proven path. It is a boundary result,
+  not permission to substitute body formatting.
 
-   ```bash
-   python3 docx_fidelity_v2/validate_artifact.py template.profile.v2.json
-   ```
-
-## Required decisions
-
-- A dominant `body` role is mandatory.
-- Every used heading level needs an explicit measured recipe.
-- ASCII, High ANSI, East Asia and complex-script font slots are separate evidence.
-- Named styles do not prove appearance; retain direct and effective formatting separately.
-- Inline variation stays on runs and must not be promoted to a paragraph role.
-- A screenshot being generated means `generated`, never `reviewed` or `accepted`.
-- A template is not usable for strict delivery until it has rebuilt itself. Measuring it is
-  step one of qualification, not the end of the job.
-
-## Refusal boundary
-
-Return `UNSUPPORTED` before build when the template has multiple placement sections without an
-anchor model, requires cover/form/signature content to remain in place, contains a visually
-critical property without tested write/readback, or has no body recipe. Never invent a font,
-size, style ID, role or insertion position.
-
-V1 remains available at
-`.claude/skills/analyzing-docx-template/scripts/survey.py` and `compile_map.py` for rollback and
-regression only. Do not alter V1 evidence while qualifying V2.
+V2 under `docx_fidelity_v2/` remains the rollback and optional formal-comparison bridge. It is
+not part of this skill's normal workflow.

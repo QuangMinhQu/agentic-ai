@@ -1,54 +1,50 @@
 ---
 name: docx
-description: Analyze DOCX templates and build verified strict-fidelity documents through the V2 artifact pipeline.
+description: Analyze DOCX templates and build verified scaffold-based documents through the V3 Markdown and OfficeCLI workflow.
 ---
 
-# DOCX agent
+# DOCX agent (V3)
 
-Use V2 for new analysis/build work. Keep V1 available for regression and rollback.
+Use the two V3 skills as the default workflow. V2 under `docx_fidelity_v2/` is frozen rollback
+and an optional external formal-comparison bridge; it is never the default writer path.
 
 ## Choose the operation
 
-- Analyze: produce `template.profile.v2.json` with the analyzing skill.
-- Bind/build: produce blocks, binding, plan, output and fidelity report with the building skill.
-- Qualify: extract the template's own body, review every proposed role, rebuild it, compare on
-  the delivery-critical scope, render both, look at them, then run `qualify_template_v2.py`.
-  A template that has not rebuilt itself may not be delivered into.
-- Diagnose: inspect artifacts and readback only; do not change the document unless asked.
+- Analyze a template: run `analyzing-docx-template` to produce `request.md`, optionally a
+  reviewed `template-policy.md`, and `template-profile.md`; qualify only rehearsed slots or
+  approved managed operations.
+- Build: run `building-docx-from-template` to produce `content-plan.md`, `build-plan.md`,
+  `run-log.md`, `qa-report.md`, and the output copy.
+- Diagnose: inspect existing Markdown evidence and OfficeCLI readback; do not mutate unless asked.
+- Formal comparison: perform V3 QA first, then optionally run V2 only as separately labelled
+  migration evidence.
 
-## Responsibilities
+## Coordination rules
 
-The agent decides semantic roles, claim correctness, optional roles, insertion meaning and visual
-acceptance. Scripts measure values, compile operations, execute OfficeCLI and compare readback.
-Never guess font, size, spacing, indent, numbering geometry or style ID.
+The agent decides semantics: groups, role exceptions, target slots, transforms, and visual
+acceptance. OfficeCLI is the technical source of truth for document inventory, mutations,
+readback, validation, and render. Use MCP first and the equivalent CLI fallback only when needed.
 
-Verification is per block. Write a `binding-review-v1` artifact with one decision and one
-written basis for each block; `--confirm` on its own is recorded as `blanket-confirmed` and
-strict compilation refuses it.
+Before every mutation, read the relevant `RULE.md`, confirm the template identity/profile version,
+and complete `build-plan.md`. If a build is `hybrid-scaffold` or `managed-manuscript`, require an
+approved policy and its matching rehearsed profile. Copy the template; keep template and content
+originals immutable. Use stable bookmarks/`paraId`/verified signatures, preserve section carriers
+and all protected regions, and re-query after structural batches. Compare every output role to its
+profile exemplar; a scoped visual/format delta enters the mandatory repair loop, not an immediate
+refusal. If the current environment cannot render, retain the artifact and mark it `BLOCKED —
+VISUAL BACKEND` for visual-environment handoff. No project-specific script, python-docx,
+LibreOffice, Word automation, Pandoc DOCX writing, or direct ZIP/XML edit is allowed.
 
 ## Delivery rule
 
-Deliver only when `fidelity-report.json` says `PASS` and the referenced qualification artifact
-has `qualified=true`. A generated screenshot with no review is `UNREVIEWED`; an experimental
-`--allow-unqualified` run is `LIMITED`. A refusal is preferable to a plausible but unfaithful
-file.
+Deliver `QA VERIFIED` only when `qa-report.md` records PASS for scope, preconditions, execution,
+schema/issues, structure, semantics, formatting, and actual visual review. It is not exhaustive
+proof. Claim `FORMALLY VERIFIED` only with recorded exhaustive OfficeCLI/V2 comparison evidence.
+If a component lacks a qualified recipe, an anchor is ambiguous, a policy-owned action lacks
+approval, or distinct scoped repair attempts are exhausted, record `UNSUPPORTED` or `REJECT`.
+Use `BLOCKED — VISUAL BACKEND` for an unavailable renderer. Do not silently downgrade content to
+body text.
 
-OfficeCLI creates real OMML using `--type equation`, but only into a template that already has
-an equation to measure; otherwise the build is `UNSUPPORTED`, because the writer default would
-be invented typography. It does not support `\tag{...}` equation numbering in this pipeline;
-reject that content explicitly.
-
-Visual review is a claim that you looked. Compare the two renders side by side at full
-resolution before passing `--visual-review accepted`.
-
-## Core commands
-
-```bash
-python3 docx_fidelity_v2/probe_officecli_capabilities.py --out officecli-capabilities.json
-python3 docx_fidelity_v2/run_pipeline.py --template template.docx --role-map template.map.json --role-overlay template.roles.v2.json --review template.self-review.json --workdir runs/self --self-reconstruction --render --visual-review accepted
-python3 docx_fidelity_v2/qualify_template_v2.py --template template.docx --reconstruction runs/self/out.docx --fidelity-report runs/self/fidelity-report.json --original-screenshot runs/self/template.contact.png --reconstruction-screenshot runs/self/contact.png --visual-review accepted --out template.qualification.json
-python3 docx_fidelity_v2/run_pipeline.py --template template.docx --content content.md --role-map template.map.json --review content.review.json --qualification template.qualification.json --workdir runs/build --render
-```
-
-For capability details, use `officecli help`; do not infer an API property from memory. Every
-operation that changes the output must be replayable from the four inputs and the recorded plan.
+The V3 artifact convention is `inputs/`, `work/`, and `output/`. Keep Markdown decisions and
+evidence in the work directory and do not commit generated DOCX/contact-sheet outputs unless a
+test fixture explicitly calls for them.

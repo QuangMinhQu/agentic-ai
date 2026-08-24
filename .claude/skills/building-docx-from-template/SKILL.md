@@ -1,91 +1,55 @@
 ---
 name: building-docx-from-template
-description: Bind Markdown semantics to measured DOCX recipes, compile an atomic OfficeCLI plan, execute it, and verify strict fidelity independently.
+description: "Build a DOCX by placing semantic Markdown content groups into qualified template slots through OfficeCLI, with Markdown plans and evidence-based QA."
 ---
 
-# Build DOCX from a template with V2 strict fidelity
+# Build DOCX from a template (V3)
 
-Strict mode is the default. A file is deliverable only when the template is self-reconstruction
-qualified, every block has a verified binding, atomic execution succeeds, independent readback
-passes, and visual review is accepted.
+Build on a copy of a qualified template. The source of truth is a reviewed set of Markdown
+artifacts: `request.md`, `template-profile.md`, `content-plan.md`, `build-plan.md`, `run-log.md`,
+`fidelity-delta.md`, and `qa-report.md`. OfficeCLI is the sole DOCX engine.
 
-## Workflow
+## Start here
 
-1. Parse Markdown into stable blocks:
+1. Read the request, exact template profile, content, and [RULE.md](RULE.md).
+   For `hybrid-scaffold` or `managed-manuscript`, also require an approved `template-policy.md`.
+2. Create a group-level [content plan](templates/content-plan.md); do not default to a decision
+   for every paragraph.
+3. Check each component against the profile's support matrix before copying or opening the output.
+4. Write a complete [build plan](templates/build-plan.md) before every mutation.
+5. Execute only the plan on a template copy, then complete the run log and [QA report](templates/qa-report.md).
 
-   ```bash
-   python3 docx_fidelity_v2/extract_content_blocks.py \
-     --content content.md --out content.blocks.json
-   ```
+## Read only what the input needs
 
-2. Review the block preview beside template exemplars, then write a `binding-review-v1`
-   artifact with one decision and one written basis per block. A block the reviewer never read
-   is not verified, and `--confirm` alone is recorded as `blanket-confirmed`, which strict
-   compilation refuses:
+- Always before a build: [input normalization](references/input-normalization.md),
+  [content grouping](references/content-grouping.md),
+  [placement and mutation](references/placement-and-mutation.md), and [QA gates](references/qa-gates.md).
+- When authority exceeds strict slots: [mutation-authority execution](references/mutation-authority-execution.md).
+- When output formatting or visual review differs from an exemplar: [mandatory repair loop](references/repair-loop.md).
+- When selecting or executing an OfficeCLI mutation: [OfficeCLI recipes](references/officecli-recipes.md).
+- When content includes a special component: [component support](references/component-support.md).
 
-   ```bash
-   python3 docx_fidelity_v2/bind_content_v2.py \
-     --blocks content.blocks.json --profile template.profile.v2.json \
-     --role-map template.map.json --review content.review.json \
-     --out content.binding.json
-   ```
+## Required workflow
 
-   Expect to correct some claims. A selector that keys on `index: 1` can only ever claim the
-   first match, so a second title arrives as a heading; a role the map never named arrives as
-   whatever scored closest.
+`read contract/policy → inspect/normalize content → group → map groups to slots or managed zones
+→ compatibility gate → plan → mutate copy → independent readback → render/audit → diagnose delta
+→ mandatory scoped repair loop → re-check → deliver`
 
-3. Compile. Strict delivery requires an accepted qualification artifact, which means the
-   template has already rebuilt itself:
+Use OfficeCLI MCP first and the matching CLI fallback second. Keep one resident document session
+when practical; use 1–3 coherent atomic batches, re-query anchors after structural changes, and
+save/close before outside tools inspect the output. Pandoc may inspect or normalize Markdown; it
+must never write the delivery DOCX.
 
-   ```bash
-   python3 docx_fidelity_v2/compile_officecli_plan.py \
-     --template template.docx --content content.md \
-     --profile template.profile.v2.json --blocks content.blocks.json \
-     --binding content.binding.json --qualification template.qualification.json \
-     --out officecli-plan.json
-   ```
+## Delivery claims
 
-4. Execute exactly the recorded plan. The executor copies the template, then performs one
-   atomic OfficeCLI batch:
+- `QA VERIFIED`: Gates 0–7 in `qa-report.md` pass, including actual visual review. This is
+  representative formatting/readback assurance, not exhaustive proof.
+- `FORMALLY VERIFIED`: `QA VERIFIED` plus recorded exhaustive machine evidence from OfficeCLI or
+  the V2 bridge.
+- Otherwise, use `REJECT`, `UNSUPPORTED`, or `NOT RUN` honestly. Never silently omit, rewrite,
+  flatten, or move content merely to make a document build.
+- Use `BLOCKED — VISUAL BACKEND` when a renderer is unavailable. Preserve the repair artifact for
+  a visual-review environment; do not mislabel an environment failure as template unsupported.
 
-   ```bash
-   python3 docx_fidelity_v2/execute_officecli_plan.py \
-     --plan officecli-plan.json --out out.docx
-   ```
-
-5. Verify package parts, section placement, base styles, all font slots, size/emphasis,
-   paragraph geometry, outline/numbering, per-character run formatting, break kind, per-cell
-   typography, field/TOC/bookmark readback, every recorded raw fallback, and the execution
-   receipt:
-
-   ```bash
-   python3 docx_fidelity_v2/verify_fidelity_v2.py \
-     --plan officecli-plan.json --output out.docx \
-     --report fidelity-report.json --screenshot contact.png
-   ```
-
-6. Read the screenshot, side by side with the template's own. Re-run verification with
-   `--use-existing-screenshot --visual-review accepted` only after inspection finds no defect.
-   This step is not ceremony: a reconstruction that had lost its title's capitals passed 2,690
-   machine gates, and only the two renders next to each other showed it.
-
-## Non-negotiable gates
-
-- No implicit fallback to Normal/body.
-- No unverified or duplicate block binding.
-- Font or size mismatch is `REJECT`, including table cells.
-- Correct-looking heading text without `outlineLvl` is `REJECT`.
-- Reference/caption roles are explicit semantic decisions, never count-based inference.
-- No post-build edit outside `officecli-plan.json`.
-- `--allow-unqualified` is for performance experiments only and can never produce delivery
-  `PASS`.
-- Strict mode copies typography, it never invents it. Content whose block kind the template has
-  no exemplar for is `UNSUPPORTED` before any operation runs.
-
-OfficeCLI writes real OMML through `--type equation`, but only into a template that carries an
-equation of its own: without one there is no equation typography to measure and the writer
-default would be a guess, so the build is `UNSUPPORTED`. `\tag{...}` remains unsupported
-regardless and must be rejected rather than stripped as cosmetic text.
-
-V1 remains at `scripts/build_docx.py` and `scripts/gates.py` as the rollback path until V2
-qualification and holdout coverage are complete.
+V2 remains available at `docx_fidelity_v2/` for migration comparison only; no V2 script belongs
+in the default V3 build path.

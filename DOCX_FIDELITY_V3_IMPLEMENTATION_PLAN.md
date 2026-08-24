@@ -1,9 +1,23 @@
 # DOCX Fidelity V3 — Agent-native implementation plan
 
-Trạng thái: `DRAFT — CHƯA TRIỂN KHAI`  
+Trạng thái: `IMPLEMENTED — DOCUMENTATION/WORKFLOW COMPLETE; RUNTIME QUALIFICATION ENVIRONMENT-GATED`
 Cập nhật: 2026-08-19  
 Nhánh tham chiếu hiện tại: `feat/docx-fidelity-v2`  
 V2 checkpoint gần nhất: `f3e3ee6`
+
+## 0.3 Implementation record (2026-08-19)
+
+The V3 production workflow is now implemented in the two Markdown-only skill packages and the
+DOCX coordinator. V1 skill-local scripts and stale V1 references were archived under
+`experiments/retired-scripts/docx-v1-skill-legacy/`; the root `docx_fidelity_v2/` package remains
+the rollback/formal bridge.
+
+The initial style compatibility run is recorded in `experiments/docx-fidelity-v3/style-compat/`.
+It produced a Markdown profile and group-level content plan but correctly stopped before mutation:
+the environment has no OfficeCLI screenshot backend, required slot rehearsals cannot reach visual
+acceptance, and the fixture supplies figure placeholders without image assets. Its `qa-report.md`
+therefore records `REJECT`, not a fabricated `QA VERIFIED` claim. Complete runtime qualification,
+multi-section/holdout execution, and retirement decisions remain gated on that evidence.
 
 ## 0. Quyết định kiến trúc
 

@@ -59,6 +59,12 @@ wandb/
 # Inputs live in experiments/templates and experiments/content and ARE tracked.
 experiments/output/
 
+# V3 DOCX run directories retain Markdown decisions beside source fixtures, but their copied
+# inputs, temporary OfficeCLI query captures, renders, and delivery binaries are regenerable.
+experiments/docx-fidelity-v3/**/inputs/
+experiments/docx-fidelity-v3/**/work/
+experiments/docx-fidelity-v3/**/output/
+
 # --- Regenerable artefacts of a recorded run ---------------------------------
 # The rule below: a run's *inputs* (noidung.md, the map, the contract) and its
 # *unique products* (ketqua.docx / out.docx, ops.json, logs, gates.txt, the
