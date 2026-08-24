@@ -1,62 +1,65 @@
-# Mandatory fidelity repair loop
+# Vòng lặp sửa chữa độ trung thực bắt buộc
 
-## When it runs
+## Khi nào nó chạy
 
-After every structural build, compare each created role against its profile exemplar. If formatting
-or visual output differs and the profile marks the role `REPAIRABLE`, enter `REPAIRING`; do not
-return `REJECT` merely because the first output is visually wrong.
+Sau mỗi lần dựng cấu trúc, hãy đối chiếu từng vai trò vừa tạo với exemplar tương ứng trong hồ sơ.
+Nếu định dạng hoặc kết quả thị giác khác biệt, và hồ sơ đánh dấu vai trò đó là `REPAIRABLE`, hãy vào
+trạng thái `REPAIRING`; không trả về `REJECT` chỉ vì bản đầu ra đầu tiên trông sai.
 
-The loop is mandatory for mismatches inside an approved managed zone or strict slot. It does not
-authorize changes to preserved surfaces, global shared styles, or undefined source content.
+Vòng lặp này là bắt buộc với các sai lệch nằm bên trong một managed zone đã được duyệt, hoặc một
+strict slot. Nó không cho phép thay đổi các bề mặt được bảo toàn, các style dùng chung toàn cục, hay
+nội dung nguồn chưa được định nghĩa.
 
-## Delta ledger
+## Sổ ghi delta
 
-Create `fidelity-delta.md` before the first repair and update it after every iteration.
+Tạo `fidelity-delta.md` trước lần sửa đầu tiên, và cập nhật nó sau mỗi vòng lặp.
 
-| Role/target | Template exemplar and typed baseline | Output readback/visual observation | Delta/reason | Scoped repair | Iteration | Result |
+| Vai trò/mục tiêu | Exemplar template và chuẩn có kiểu | Readback/quan sát thị giác của đầu ra | Delta và lý do | Sửa chữa có phạm vi | Vòng | Kết quả |
 |---|---|---|---|---|---:|---|
 
-Compare the relevant properties, not a style name: font slots, size, color, weight, emphasis,
-alignment, spacing, line rule, indents, keep/widow settings, numbering/list geometry, and table
-or cell dimensions/formatting. Cite visual evidence for wrapping, clipping, hierarchy, spacing,
-and pagination.
+Đối chiếu các property liên quan, không đối chiếu tên style: các slot font, cỡ chữ, màu, độ đậm,
+nhấn mạnh, canh lề, giãn cách, quy tắc dòng, thụt lề, thiết lập keep/widow, hình học
+numbering/danh sách, và kích thước/định dạng của bảng hoặc cell. Dẫn bằng chứng thị giác cho việc
+xuống dòng, cắt xén, phân cấp, giãn cách và phân trang.
 
-## Repair cycle
+## Chu trình sửa chữa
 
-1. Re-query the output target IDs and prove every target is inside the authorized zone.
-2. Compare target readback and rendered specimen to the recorded template exemplar.
-3. Classify the root cause: wrong imported role, missing typed property, unsafe shared-style
-   inheritance, list/table geometry, placement/pagination, or render/environment problem.
-4. Amend `build-plan.md` with one bounded hypothesis and expected post-readback. Never issue an
-   unplanned bulk formatting command.
-5. Apply the measured typed recipe only to the identified output targets, then save and re-query.
-6. Re-run structural policy conformance, affected semantic/formatting checks, and visual review.
-7. Keep the change only if it reduces the recorded delta without regressing a preserved invariant;
-   otherwise discard the output copy or roll back the atomic batch and record the result.
+1. Truy vấn lại các ID mục tiêu ở đầu ra, và chứng minh mọi mục tiêu đều nằm trong zone được cho phép.
+2. Đối chiếu readback của mục tiêu và mẫu đã render với exemplar template đã ghi.
+3. Phân loại nguyên nhân gốc: sai vai trò khi nhập, thiếu property có kiểu, thừa kế style dùng chung
+   không an toàn, hình học danh sách/bảng, vấn đề vị trí/phân trang, hoặc vấn đề render/môi trường.
+4. Bổ sung vào `build-plan.md` đúng một giả thuyết có giới hạn cùng kết quả readback dự kiến sau đó.
+   Tuyệt đối không phát ra một lệnh định dạng hàng loạt ngoài kế hoạch.
+5. Chỉ áp dụng công thức có kiểu đã đo lên đúng các mục tiêu đầu ra đã xác định, rồi save và truy vấn lại.
+6. Chạy lại phần tuân thủ policy về cấu trúc, các phép kiểm ngữ nghĩa/định dạng bị ảnh hưởng, và
+   phần xem bằng mắt.
+7. Chỉ giữ lại thay đổi nếu nó làm giảm delta đã ghi mà không làm hỏng một bất biến được bảo toàn;
+   nếu không, huỷ bản copy đầu ra hoặc rollback batch nguyên khối đó, và ghi lại kết quả.
 
-Use up to three evidence-based iterations per role/issue class by default. A policy may set a
-smaller or larger explicit limit. Repeating the same unsuccessful command is not another
-iteration.
+Mặc định dùng tối đa ba vòng lặp dựa trên bằng chứng, cho mỗi vai trò hoặc mỗi lớp vấn đề. Một policy
+có thể đặt giới hạn tường minh nhỏ hơn hoặc lớn hơn. Lặp lại đúng một lệnh đã thất bại không tính là
+một vòng lặp mới.
 
-## Termination
+## Điều kiện kết thúc
 
-Delivery may be `REJECT` only after the ledger proves one of these:
+Chỉ được bàn giao ở mức `REJECT` sau khi sổ ghi chứng minh được một trong các điều sau:
 
-- no policy-authorized target scope exists;
-- no measured OfficeCLI write/readback recipe exists;
-- every bounded repair candidate regresses a protected invariant;
-- the allowed, distinct repair iterations are exhausted without an accepted delta.
+- không tồn tại phạm vi mục tiêu nào được policy cho phép;
+- không tồn tại công thức ghi/readback OfficeCLI nào đã được đo;
+- mọi ứng viên sửa chữa có giới hạn đều làm hỏng một bất biến được bảo vệ;
+- đã dùng hết số vòng lặp sửa chữa khác biệt được phép mà vẫn không có delta nào được chấp nhận.
 
-First attempt `officecli view <output.docx> screenshot --grid auto --out <path> --json`; an
-unknown generic `render` command is not a visual-backend check. If the screenshot operation itself
-is unavailable, mark the run `BLOCKED — VISUAL BACKEND` and preserve the output plus ledger for a
-permitted visual-review environment. Continue typed/readback repairs that do not need pixels, but
-never claim visual PASS or `UNSUPPORTED` solely because a sandbox lacks a browser.
+Trước hết hãy thử `officecli view <output.docx> screenshot --grid auto --out <path> --json`; một
+lệnh `render` chung chung không tồn tại thì không phải là một phép kiểm tra backend thị giác. Nếu
+chính thao tác screenshot không khả dụng, đánh dấu lần chạy đó là `BLOCKED — VISUAL BACKEND`, và giữ
+lại file đầu ra cùng sổ ghi cho một môi trường xem bằng mắt được cho phép. Vẫn tiếp tục các lần sửa
+có kiểu/readback không cần tới pixel, nhưng tuyệt đối không tuyên bố `PASS` thị giác hay
+`UNSUPPORTED` chỉ vì một sandbox thiếu trình duyệt.
 
-## Example: a mismatched H2
+## Ví dụ: một H2 bị lệch
 
-If imported Markdown H2 is black, 14pt, or the wrong font while the template H2 is blue, 13pt,
-bold, and has measured spacing, select only imported H2 paragraph IDs in the managed zone. Apply
-the measured typed H2 recipe, read those IDs back, and inspect their specimen render. Do not alter
-the shared `Normal` style or a template-wide heading style if it could affect cover or preserved
-TOC material.
+Nếu H2 nhập từ Markdown đang là màu đen, 14pt, hoặc sai font, trong khi H2 của template là màu xanh,
+13pt, đậm, và có giãn cách đã đo, thì hãy chọn riêng các ID đoạn H2 đã nhập nằm trong managed zone.
+Áp dụng công thức H2 có kiểu đã đo, đọc lại chính các ID đó, và soi bản render mẫu của chúng. Không
+được sửa style `Normal` dùng chung, hay một style heading áp cho toàn template, nếu điều đó có thể
+ảnh hưởng tới trang bìa hoặc tới phần TOC được bảo toàn.

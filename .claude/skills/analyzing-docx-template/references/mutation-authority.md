@@ -1,29 +1,30 @@
-# Mutation authority
+# Thẩm quyền sửa đổi
 
-## Purpose
+## Mục đích
 
-Mutation authority is an explicit contract that says which template structures are protected and
-which the builder owns. It prevents two opposite failures: rejecting a reusable populated
-manuscript merely because it has live Word infrastructure, and deleting that infrastructure
-without authority.
+Thẩm quyền sửa đổi là một hợp đồng tường minh, nói rõ cấu trúc nào của template được bảo vệ và cấu
+trúc nào thuộc quyền của builder. Nó ngăn hai thất bại đối nghịch: từ chối một bản thảo đã có nội
+dung dùng lại được chỉ vì nó mang hạ tầng Word đang sống, và xoá chính hạ tầng đó khi không có
+thẩm quyền.
 
-The authority comes from the request or a reviewed `template-policy.md` supplied with the
-template. An analyzer may draft a proposed policy from evidence, but it is not build authority
-until the user accepts it. Absence of a complete policy means `strict-slot` only.
+Thẩm quyền đến từ yêu cầu của người dùng, hoặc từ một `template-policy.md` đã được rà soát và đi kèm
+template. Người khảo sát có thể soạn một policy đề xuất dựa trên bằng chứng, nhưng nó chưa phải thẩm
+quyền để dựng cho tới khi người dùng chấp nhận. Thiếu một policy hoàn chỉnh thì mặc định chỉ có
+`strict-slot`.
 
-## Authority modes
+## Các mode thẩm quyền
 
-| Mode | Builder may mutate | Required boundary |
+| Mode | Builder được sửa | Ranh giới bắt buộc |
 |---|---|---|
-| `strict-slot` | Only named semantic slots | Start/end anchors for every slot |
-| `hybrid-scaffold` | Named managed zones; every other region stays preserved | Anchors and ownership for each zone |
-| `managed-manuscript` | The declared manuscript body, including stale body-owned structures | Body start/end anchors plus an explicit preserved surface map |
+| `strict-slot` | Chỉ các slot ngữ nghĩa được nêu tên | Anchor đầu và cuối cho mọi slot |
+| `hybrid-scaffold` | Các managed zone được nêu tên; mọi vùng khác vẫn được bảo toàn | Anchor và quyền sở hữu cho từng zone |
+| `managed-manuscript` | Phần thân bản thảo đã khai báo, kể cả các cấu trúc tồn đọng thuộc quyền body | Anchor đầu/cuối của body, cộng một bản đồ tường minh các bề mặt được bảo toàn |
 
-`managed-manuscript` is not whole-file permission. Section carriers/properties, geometry,
-headers/footers, theme, and any item listed as preserved remain infrastructure unless the policy
-explicitly transfers ownership.
+`managed-manuscript` không phải giấy phép trên toàn file. Section carrier và thuộc tính section,
+hình học trang, header/footer, theme, và mọi hạng mục được liệt kê là bảo toàn, vẫn là hạ tầng, trừ
+khi policy chuyển giao quyền sở hữu một cách tường minh.
 
-## Required policy fields
+## Các trường bắt buộc của policy
 
 ```yaml
 mode: strict-slot | hybrid-scaffold | managed-manuscript
@@ -64,22 +65,22 @@ acceptance:
   required_checks: [validate, structural_readback, visual_qa]
 ```
 
-Every non-preserved structure must have an ownership decision: `preserve`, `replace`,
-`regenerate`, `remove`, or `generate`. `generate` requires an approved source of content and a
-qualified recipe. A policy may list component-specific exceptions, but vague phrases such as
-"clean up the old paper" are invalid.
+Mọi cấu trúc không được bảo toàn đều phải có một quyết định về quyền sở hữu: `preserve`, `replace`,
+`regenerate`, `remove`, hoặc `generate`. `generate` đòi hỏi một nguồn nội dung đã được duyệt và một
+công thức đã thẩm định. Policy có thể liệt kê ngoại lệ theo từng thành phần, nhưng những câu mơ hồ
+kiểu "dọn dẹp cái paper cũ đi" là không hợp lệ.
 
-## Qualification rules
+## Quy tắc thẩm định
 
-1. Resolve each managed-zone boundary on a rehearsal copy and prove it is unique.
-2. Inventory protected and managed fields, bookmarks, relationships, media, and section carriers
-   before any operation.
-3. Rehearse the policy's actual operation: remove stale managed material, insert sentinels, and
-   execute every required regeneration/removal recipe.
-4. Re-query the copy. Preserved inventory must match its permitted invariant; managed inventory
-   must match the policy's expected post-state.
-5. Render and inspect the transition at each managed-zone boundary and every regenerated surface.
+1. Phân giải từng ranh giới managed zone trên một bản diễn tập và chứng minh nó là duy nhất.
+2. Kiểm kê các field, bookmark, relationship, media và section carrier — cả loại được bảo vệ lẫn
+   loại managed — trước mọi thao tác.
+3. Diễn tập đúng thao tác thật của policy: xoá phần nội dung managed tồn đọng, chèn sentinel, và
+   chạy mọi công thức tái sinh/xoá bỏ được yêu cầu.
+4. Truy vấn lại bản copy. Bản kiểm kê phần bảo toàn phải khớp với bất biến được phép của nó; bản
+   kiểm kê phần managed phải khớp với trạng thái sau mà policy dự kiến.
+5. Render và xem điểm chuyển tiếp tại từng ranh giới managed zone và tại mọi bề mặt được tái sinh.
 
-Stop as `UNSUPPORTED` when a policy is incomplete, a zone conflicts with a preserved structure,
-or an owned operation has no rehearsed OfficeCLI/readback path. Never convert a proposed policy
-into permission during a build.
+Dừng lại với `UNSUPPORTED` khi policy không hoàn chỉnh, khi một zone xung đột với một cấu trúc được
+bảo toàn, hoặc khi một thao tác thuộc quyền sở hữu không có đường OfficeCLI/readback nào đã được
+diễn tập. Tuyệt đối không biến một policy đề xuất thành giấy phép ngay trong lúc dựng.

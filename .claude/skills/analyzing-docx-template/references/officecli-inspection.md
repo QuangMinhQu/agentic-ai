@@ -1,9 +1,9 @@
-# OfficeCLI inspection
+# Khảo sát bằng OfficeCLI
 
-Run `officecli help docx`, then query help for the actual elements used by the template. Record the
-OfficeCLI version with the profile. Do not reuse capability claims from an earlier version.
+Chạy `officecli help docx`, rồi tra help cho đúng những element mà template thật sự dùng. Ghi phiên
+bản OfficeCLI cùng với hồ sơ. Không dùng lại tuyên bố về năng lực lấy từ một phiên bản cũ.
 
-## Minimum inventory
+## Kiểm kê tối thiểu
 
 ```bash
 officecli view template.docx outline
@@ -15,31 +15,34 @@ officecli query template.docx field --json
 officecli query template.docx bookmark --json
 ```
 
-Inspect pictures, headers, footers, equations, and other components only when they exist. Query
-specific elements before using `dump`; use `raw` only for a bounded, documented investigation.
+Chỉ khảo sát hình ảnh, header, footer, phương trình và các thành phần khác khi chúng thật sự tồn
+tại. Truy vấn từng element cụ thể trước khi dùng `dump`; chỉ dùng `raw` cho một cuộc điều tra có
+giới hạn và có ghi chép.
 
-## What to record
+## Những gì phải ghi lại
 
-- Structural counts and stable paths/`paraId` values.
-- Section geometry, break type, page numbering, and header/footer reference paths.
-- Field/TOC/bookmark and media inventories.
-- The exact `get` readback for each candidate exemplar and its representative runs/cells.
-- Render command/path and pages actually inspected.
+- Số đếm cấu trúc, cùng các đường dẫn ổn định và giá trị `paraId`.
+- Hình học section, kiểu ngắt, cách đánh số trang, và đường dẫn tham chiếu header/footer.
+- Bản kiểm kê field/TOC/bookmark và media.
+- Chính xác kết quả `get` readback cho từng exemplar ứng viên, cùng các run/cell đại diện của nó.
+- Lệnh render, đường dẫn, và những trang đã thật sự được xem.
 
-## Visual rendering
+## Render để xem bằng mắt
 
-Use the screenshot operation, not a guessed `render` command:
+Dùng thao tác screenshot, không đoán ra một lệnh `render`:
 
 ```bash
 officecli view template.docx screenshot --grid auto --out work/template-contact.png --json
 ```
 
-Run `officecli view --help` or screenshot help for page/grid options before varying it. If the
-operation returns `no_screenshot_backend` or an equivalent browser error, record the exact
-command/error as `BLOCKED — VISUAL BACKEND`; only then hand off the saved artifact to a permitted
-visual environment. An unknown `officecli render` command is not renderer capability evidence.
+Chạy `officecli view --help` hoặc help của screenshot để biết các tuỳ chọn trang/lưới trước khi
+thay đổi chúng. Nếu thao tác trả về `no_screenshot_backend` hoặc một lỗi trình duyệt tương đương,
+hãy ghi chính xác lệnh và lỗi đó dưới dạng `BLOCKED — VISUAL BACKEND`; chỉ khi đó mới chuyển
+artifact đã lưu sang một môi trường xem bằng mắt được cho phép. Một lệnh `officecli render` không
+tồn tại không phải là bằng chứng về năng lực render.
 
-OfficeCLI 1.0.144 exposes `open`, `save`, `close`, `batch`, `view`, `get`, `query`, `add`, `set`,
-`remove`, `move`, `validate`, `raw`, and `raw-set`. It supports typed section readback including
-geometry, page numbering, and header/footer references. These facts do not prove clone behavior,
-bookmark spans, or any unqueried property; rehearse those separately.
+OfficeCLI 1.0.144 cung cấp `open`, `save`, `close`, `batch`, `view`, `get`, `query`, `add`, `set`,
+`remove`, `move`, `validate`, `raw`, và `raw-set`. Nó hỗ trợ readback có kiểu cho section, bao gồm
+hình học, cách đánh số trang, và tham chiếu header/footer. Những dữ kiện này không chứng minh được
+hành vi nhân bản, phạm vi của bookmark, hay bất kỳ property nào chưa được truy vấn; hãy diễn tập
+riêng cho từng thứ đó.

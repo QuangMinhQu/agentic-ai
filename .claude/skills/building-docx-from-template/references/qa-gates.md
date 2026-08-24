@@ -1,21 +1,22 @@
-# QA gates
+# Gate QA
 
-| Gate | Required evidence |
+| Gate | Bằng chứng bắt buộc |
 |---:|---|
-| 0 Scope/content integrity | Correct inputs, originals unchanged, coverage, authorized transforms, no sentinels/placeholders. |
-| 1 Preconditions | Correct profile/version, qualified slots/zones, approved policy when needed, unique anchors, supported components, no untested raw. |
-| 2 Execution integrity | Output is a copy, actions match plan, warnings/rollback recorded, save/close completed. |
-| 3 Schema/issues | `officecli validate` and `officecli view … issues --json`; schema/critical issue rejects. |
-| 4 Structural policy conformance | Preserved sections/geometry/header-footer/styles/numbering/theme and their invariants; policy-owned fields/TOC/bookmarks/media match the declared regenerated/removed/preserved post-state; no unexpected blanks. |
-| 5 Semantic structure | Text/order/outline/group boundaries and special-role/list/table/image/equation placement. |
-| 6 Formatting readback | Every special role/exception, heading, table header, and raw target; role-fidelity delta ledger and representative repeated body sampling. A repairable delta must enter the repair loop. |
-| 7 Visual audit | Render review for hierarchy, wrapping, clipping, pagination, lists, tables, captions, references, headers/footers, section transitions, and every repaired role specimen. A repairable mismatch must enter the repair loop. |
-| 8 Delivery claim | `QA VERIFIED` only after 0–7 pass; `FORMALLY VERIFIED` needs extra exhaustive evidence. |
+| 0 Phạm vi và toàn vẹn nội dung | Đúng đầu vào, bản gốc không đổi, đủ độ phủ, các phép biến đổi đều được cho phép, không còn sentinel hay placeholder. |
+| 1 Điều kiện tiên quyết | Đúng hồ sơ và phiên bản, slot/zone đã thẩm định, có policy đã duyệt khi cần, anchor là duy nhất, thành phần được hỗ trợ, không có raw chưa kiểm thử. |
+| 2 Toàn vẹn thực thi | File đầu ra là một bản copy, các hành động khớp kế hoạch, cảnh báo/rollback đã được ghi, đã save/close. |
+| 3 Schema và issue | `officecli validate` và `officecli view … issues --json`; lỗi schema hoặc issue nghiêm trọng là từ chối. |
+| 4 Tuân thủ policy về cấu trúc | Section/hình học/header-footer/style/numbering/theme được bảo toàn cùng các bất biến của chúng; field/TOC/bookmark/media thuộc quyền policy khớp với trạng thái sau đã khai báo là tái sinh/xoá bỏ/bảo toàn; không có trang trắng ngoài dự kiến. |
+| 5 Cấu trúc ngữ nghĩa | Text, thứ tự, outline, ranh giới nhóm, và vị trí đặt của vai trò đặc biệt/danh sách/bảng/ảnh/phương trình. |
+| 6 Readback định dạng | Mọi vai trò đặc biệt và ngoại lệ, mọi heading, header của bảng, và mọi mục tiêu raw; sổ ghi delta độ trung thực vai trò, cùng việc lấy mẫu đại diện phần body lặp lại. Một delta sửa chữa được thì bắt buộc phải vào vòng lặp sửa chữa. |
+| 7 Soi bằng mắt | Xem bản render để kiểm phân cấp, xuống dòng, cắt xén, phân trang, danh sách, bảng, caption, tài liệu tham khảo, header/footer, điểm chuyển section, và mọi mẫu vai trò đã sửa. Một sai lệch sửa chữa được thì bắt buộc phải vào vòng lặp sửa chữa. |
+| 8 Tuyên bố bàn giao | `QA VERIFIED` chỉ sau khi Gate 0–7 đều đạt; `FORMALLY VERIFIED` cần thêm bằng chứng vét cạn. |
 
-For every managed-zone boundary, regenerated surface, and repaired role, include a targeted visual
-inspection using `officecli view <output.docx> screenshot`. If that screenshot operation is
-unavailable, record `BLOCKED — VISUAL BACKEND`, retain output plus `fidelity-delta.md`, and
-dispatch it to an approved visual environment. This is neither PASS nor template `UNSUPPORTED`.
-Render all pages full-size for short documents; otherwise inspect a contact sheet, representative
-full-size pages, and all section transitions. After a visual fix, rerun every affected structural,
-formatting, and visual gate. `NOT RUN` never implies `PASS`.
+Với mọi ranh giới managed zone, mọi bề mặt được tái sinh, và mọi vai trò đã sửa, hãy kèm một lần soi
+bằng mắt có mục tiêu, dùng `officecli view <output.docx> screenshot`. Nếu thao tác screenshot đó
+không khả dụng, ghi `BLOCKED — VISUAL BACKEND`, giữ lại file đầu ra cùng `fidelity-delta.md`, và
+chuyển sang một môi trường xem bằng mắt được cho phép. Đây không phải `PASS`, cũng không phải
+template `UNSUPPORTED`. Render toàn bộ trang ở cỡ đầy đủ với tài liệu ngắn; nếu không thì soi một
+contact sheet, các trang đại diện ở cỡ đầy đủ, và mọi điểm chuyển section. Sau một lần sửa về thị
+giác, chạy lại mọi gate cấu trúc, định dạng và thị giác bị ảnh hưởng. `NOT RUN` không bao giờ hàm ý
+`PASS`.

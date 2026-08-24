@@ -1,22 +1,23 @@
-# Placement and mutation
+# Đặt nội dung và sửa đổi
 
-Map every semantic group to one primary qualified slot or managed zone. Record section, mode,
-anchor, ownership policy, and reason.
-Physical section count does not determine group count. Do not reject a multi-section template just
-because it has more than one section; reject only when the needed slot or preservation proof is
-not stable.
+Ánh xạ mỗi nhóm ngữ nghĩa vào đúng một slot chính đã thẩm định, hoặc một managed zone. Ghi lại
+section, mode, anchor, policy quyền sở hữu, và lý do.
 
-Order mutations to limit path drift:
+Số lượng section vật lý không quyết định số lượng nhóm. Không từ chối một template nhiều section chỉ
+vì nó có hơn một section; chỉ từ chối khi slot cần thiết hoặc bằng chứng bảo toàn không ổn định.
 
-1. Copy/open the template output, resolve profile anchors, and snapshot policy inventory.
-2. Add rehearsed V3 anchor bookmarks if required.
-3. Remove replaceable ranges from the end backwards.
-4. Insert front matter/special components, then main groups, then exceptions.
-5. Re-query sections, anchors, and affected elements after the structural batch.
-6. Apply measured formatting/component batches.
-7. Execute only policy-owned TOC/bookmark/media regeneration or removal after the body is final,
-   save, and independently read back.
+Sắp thứ tự các thao tác sửa đổi để hạn chế trôi đường dẫn:
 
-If two plausible slots would materially change meaning, stop for a user decision. If an anchor no
-longer resolves, stop; old indices are invalid after structure changes. For detailed owned-action
-execution, read [mutation-authority execution](mutation-authority-execution.md).
+1. Copy/mở file đầu ra từ template, phân giải các anchor trong hồ sơ, và chụp lại bản kiểm kê theo policy.
+2. Thêm các bookmark anchor V3 đã diễn tập, nếu cần.
+3. Xoá các dải thay thế được, xoá từ cuối ngược lên.
+4. Chèn phần đầu tài liệu và các thành phần đặc biệt, rồi tới các nhóm chính, rồi tới các ngoại lệ.
+5. Truy vấn lại section, anchor và các phần tử bị ảnh hưởng sau batch cấu trúc.
+6. Áp dụng các batch định dạng/thành phần đã đo.
+7. Chỉ thực hiện việc tái sinh hoặc xoá bỏ TOC/bookmark/media thuộc quyền policy sau khi thân tài
+   liệu đã chốt, rồi save, rồi readback một cách độc lập.
+
+Nếu hai slot đều hợp lý và việc chọn khác nhau sẽ làm đổi nghĩa một cách đáng kể, hãy dừng lại chờ
+người dùng quyết định. Nếu một anchor không còn phân giải được, hãy dừng; các chỉ số cũ là vô hiệu
+sau khi cấu trúc thay đổi. Chi tiết cách thực thi các hành động thuộc quyền sở hữu, đọc
+[thực thi thẩm quyền sửa đổi](mutation-authority-execution.md).

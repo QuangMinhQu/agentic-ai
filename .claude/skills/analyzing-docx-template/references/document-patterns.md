@@ -1,16 +1,16 @@
-# Document patterns
+# Mẫu hình tài liệu
 
-Patterns guide inspection; they never auto-classify content.
+Mẫu hình chỉ để định hướng việc khảo sát; chúng không bao giờ tự động phân loại nội dung.
 
-| Pattern | Common slots | Preserve carefully |
+| Mẫu hình | Slot thường gặp | Cần bảo toàn cẩn thận |
 |---|---|---|
-| Academic paper | title/author, abstract, main body, references | TOC, headers, section carrier |
-| Cover plus report | cover fields, main body, references/appendix | cover layout, page-number restart |
-| Thesis | front matter, chapters, references, appendix | TOC, distinct first/even headers, landscape sections |
-| Form/signature | named fill fields only | controls, signatures, legal text, protection |
-| Landscape appendix | main body, appendix table | orientation break and its carrier |
+| Paper học thuật | title/tác giả, abstract, thân bài, tài liệu tham khảo | TOC, header, section carrier |
+| Bìa kèm báo cáo | các field trên bìa, thân bài, tham khảo/phụ lục | bố cục bìa, việc đánh số trang lại từ đầu |
+| Luận văn | phần đầu tài liệu, các chương, tham khảo, phụ lục | TOC, header khác nhau cho trang đầu/trang chẵn, section nằm ngang |
+| Biểu mẫu/chữ ký | chỉ các field điền có tên | control, chữ ký, text pháp lý, chế độ bảo vệ |
+| Phụ lục nằm ngang | thân bài, bảng phụ lục | điểm ngắt đổi hướng trang và carrier của nó |
 
-Confirm the interpretation with outline/text, physical-section readback, and rendered pages. TOC
-cached headings, running headers, and decorative text are not manuscript headings. If the desired
-slot intersects an unseparable field/form/signature region or a section carrier, report it
-`UNSUPPORTED` rather than rebuilding the template.
+Xác nhận cách diễn giải bằng outline/text, bằng readback của section vật lý, và bằng các trang đã
+render. Heading được TOC cache lại, running header, và text trang trí đều không phải heading của
+bản thảo. Nếu slot mong muốn cắt vào một vùng field/biểu mẫu/chữ ký không tách rời được, hoặc cắt
+vào một section carrier, hãy báo `UNSUPPORTED` thay vì dựng lại template.

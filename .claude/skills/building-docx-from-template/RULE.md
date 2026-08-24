@@ -34,7 +34,7 @@
     một style dùng chung trên diện rộng chỉ để bản render đầu tiên trông đẹp hơn.
 11. Thiếu backend chụp ảnh là `BLOCKED — VISUAL BACKEND`. Vẫn tiếp tục các bước sửa an toàn bằng gõ
     tay và readback, rồi chuyển artifact sang một môi trường xem được bằng mắt; không được tuyên bố
-    đã đạt phần thị giác, cũng không được gọi template là không hỗ trợ chỉ vì lỗi thuộc về môi trường.
+    `PASS` thị giác, cũng không được gọi template là không hỗ trợ chỉ vì lỗi thuộc về môi trường.
 
 ## Ngôn ngữ của artifact
 

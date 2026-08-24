@@ -1,55 +1,58 @@
-# Execute an approved mutation policy
+# Thực thi một policy sửa đổi đã được duyệt
 
-## Preconditions
+## Điều kiện tiên quyết
 
-The builder may use `hybrid-scaffold` or `managed-manuscript` only when all of these are true:
+Builder chỉ được dùng `hybrid-scaffold` hoặc `managed-manuscript` khi hội đủ tất cả các điều sau:
 
-1. `template-policy.md` is explicitly `APPROVED` for the exact template identity/version.
-2. The template profile records a `QUALIFIED` rehearsal for every managed zone and policy-owned
-   operation on the same OfficeCLI version.
-3. `content-plan.md` maps every source group and every source absence to the policy.
-4. `build-plan.md` records the policy path, approval, mode, and expected post-build inventory.
+1. `template-policy.md` được đánh dấu `APPROVED` một cách tường minh, cho đúng danh tính và phiên
+   bản template đó.
+2. Hồ sơ template ghi nhận một lần diễn tập `QUALIFIED` cho mọi managed zone và mọi thao tác thuộc
+   quyền policy, trên cùng phiên bản OfficeCLI.
+3. `content-plan.md` ánh xạ mọi nhóm nguồn và mọi phần khuyết ở nguồn vào policy.
+4. `build-plan.md` ghi lại đường dẫn policy, việc phê duyệt, mode, và bản kiểm kê dự kiến sau khi dựng.
 
-Otherwise execute only `strict-slot`; never treat a populated template as an implied
-whole-document replacement.
+Nếu không, chỉ được thực thi `strict-slot`; tuyệt đối không coi một template đã có nội dung là giấy
+phép ngầm để thay thế toàn bộ tài liệu.
 
-## Ownership model
+## Mô hình quyền sở hữu
 
-The policy gives each structure exactly one owner and action:
+Policy giao cho mỗi cấu trúc đúng một chủ sở hữu và một hành động:
 
-| Owner | Allowed action | Required check |
+| Chủ sở hữu | Hành động được phép | Kiểm tra bắt buộc |
 |---|---|---|
-| Preserved surface | Read only | Inventory/format invariant matches preflight |
-| Managed zone | Replace/append/fill as declared | Boundaries resolve; source coverage and order match |
-| Managed infrastructure | Regenerate or remove as declared | Expected post-state inventory/readback matches |
-| Content-owned media | Preserve, replace from input, or remove as declared | Relationships/captions and visual audit match policy |
-| Source absence | Preserve, remove, or generate as declared | The content plan cites the policy and approved source |
+| Bề mặt được bảo toàn | Chỉ đọc | Bản kiểm kê/bất biến định dạng khớp với lúc tiền kiểm |
+| Managed zone | Thay thế/nối thêm/điền, đúng như đã khai báo | Ranh giới phân giải được; độ phủ và thứ tự của nguồn khớp |
+| Hạ tầng managed | Tái sinh hoặc xoá bỏ, đúng như đã khai báo | Bản kiểm kê/readback ở trạng thái sau khớp dự kiến |
+| Media thuộc quyền nội dung | Bảo toàn, thay từ đầu vào, hoặc xoá, đúng như đã khai báo | Relationship/caption và kết quả soi bằng mắt khớp policy |
+| Phần khuyết ở nguồn | Bảo toàn, xoá, hoặc sinh mới, đúng như đã khai báo | Kế hoạch nội dung dẫn chiếu policy và nguồn đã được duyệt |
 
-`generate` is never permission to invent prose, figures, or data. It needs approved supplied
-content and a qualified recipe.
+`generate` không bao giờ là giấy phép bịa ra văn xuôi, hình vẽ, hay dữ liệu. Nó cần nội dung được
+cung cấp và đã được duyệt, cùng một công thức đã thẩm định.
 
-## Ordered execution
+## Thực thi theo thứ tự
 
-1. Copy/open the qualified template output and resolve every zone and preserved anchor.
-2. Snapshot policy-relevant inventory: sections/carriers, headers/footers, fields, bookmarks,
-   media, tables, and required formatting exemplars.
-3. Install only the rehearsed V3 anchor bookmarks, when the profile calls for them.
-4. Remove stale content from managed zones in the planned end-to-start order. Do not remove a
-   section carrier or preserved neighbour.
-5. Insert source groups and supported components; re-query all affected paths.
-6. Apply qualified formatting recipes and read them back.
-7. Execute policy-owned regeneration/removal only after body structure is final: for example,
-   recreate a TOC, refresh/recreate heading bookmarks, or remove stale content-owned media.
-8. Save/close, then run independent structural, semantic, formatting, and visual QA. Any
-   repairable role delta enters the mandatory repair loop before a delivery verdict.
+1. Copy/mở file đầu ra từ template đã thẩm định, rồi phân giải mọi zone và mọi anchor được bảo toàn.
+2. Chụp lại bản kiểm kê liên quan tới policy: section/carrier, header/footer, field, bookmark,
+   media, bảng, và các exemplar định dạng bắt buộc.
+3. Chỉ cài đặt những bookmark anchor V3 đã diễn tập, khi hồ sơ yêu cầu.
+4. Xoá nội dung tồn đọng khỏi các managed zone, theo đúng thứ tự từ cuối lên đầu đã dự tính. Không
+   xoá section carrier hay hàng xóm được bảo toàn.
+5. Chèn các nhóm nguồn và các thành phần được hỗ trợ; truy vấn lại mọi đường dẫn bị ảnh hưởng.
+6. Áp dụng các công thức định dạng đã thẩm định và đọc lại kết quả.
+7. Chỉ thực hiện việc tái sinh/xoá bỏ thuộc quyền policy sau khi cấu trúc thân tài liệu đã chốt: ví
+   dụ tạo lại TOC, refresh hoặc tạo lại bookmark của heading, hoặc xoá media tồn đọng thuộc quyền
+   nội dung.
+8. Save/close, rồi chạy QA độc lập về cấu trúc, ngữ nghĩa, định dạng và thị giác. Mọi delta vai trò
+   sửa chữa được đều phải vào vòng lặp sửa chữa bắt buộc, trước khi có phán quyết bàn giao.
 
-If an expected action cannot be performed exactly, discard the output copy and return `REJECT` or
-`UNSUPPORTED`. Do not retain stale contradictory template material merely to avoid the operation.
+Nếu một hành động dự kiến không thể thực hiện chính xác, hãy huỷ bản copy đầu ra và trả về `REJECT`
+hoặc `UNSUPPORTED`. Không giữ lại phần nội dung template tồn đọng mâu thuẫn chỉ để né thao tác đó.
 
-## Required evidence
+## Bằng chứng bắt buộc
 
-For every policy-owned action, record the input inventory, selector/recipe, resulting inventory,
-and visual location. For every preserved surface, record the before/after invariant. The final QA
-claim must say whether the policy was fully conformed to; a general `validate` pass is not enough.
-For policy-authorized body targets, record repair authority and the iteration limit in the build
-plan; never use policy ownership as authority for an unbounded global style change.
+Với mọi hành động thuộc quyền policy, ghi lại bản kiểm kê đầu vào, selector/công thức, bản kiểm kê
+kết quả, và vị trí thị giác. Với mọi bề mặt được bảo toàn, ghi lại bất biến trước/sau. Tuyên bố QA
+cuối cùng phải nói rõ policy đã được tuân thủ đầy đủ hay chưa; một lần `validate` chung chung là
+không đủ. Với các mục tiêu trong thân tài liệu được policy cho phép, hãy ghi thẩm quyền sửa chữa và
+giới hạn số vòng lặp vào kế hoạch dựng; tuyệt đối không dùng quyền sở hữu theo policy làm thẩm quyền
+để đổi style toàn cục một cách không giới hạn.

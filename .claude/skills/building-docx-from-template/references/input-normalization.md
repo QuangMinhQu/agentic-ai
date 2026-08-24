@@ -1,15 +1,17 @@
-# Input normalization
+# Chuẩn hoá đầu vào
 
-Read the original Markdown first and preserve it. Create a compatibility Markdown file only when
-needed; link it from `content-plan.md`, list every transform, and never treat it as a secret
-rewrite.
+Đọc file Markdown gốc trước và giữ nguyên nó. Chỉ tạo một file Markdown tương thích khi thật sự cần;
+liên kết nó từ `content-plan.md`, liệt kê mọi phép biến đổi, và tuyệt đối không coi nó là một bản
+viết lại lén lút.
 
-OfficeCLI's Markdown import supports headings, paragraphs, ordered/unordered lists, fenced code,
-GFM pipe tables, blockquotes, thematic breaks, and common inline emphasis. At 1.0.144, links and
-images degrade to visible text, table cells lose inline formatting, nested blockquotes flatten,
-and some loose-list forms are not item content. Therefore inspect Markdown directly by default.
+Phần nhập Markdown của OfficeCLI hỗ trợ heading, đoạn văn, danh sách có thứ tự và không thứ tự, code
+fence, bảng dạng pipe của GFM, blockquote, đường kẻ ngang, và các kiểu nhấn mạnh inline thông dụng.
+Ở phiên bản 1.0.144, link và ảnh bị hạ xuống thành text hiển thị, các ô bảng mất định dạng inline,
+blockquote lồng nhau bị làm phẳng, và một số dạng danh sách thưa không được nhận là nội dung của
+item. Vì vậy, mặc định hãy khảo sát Markdown một cách trực tiếp.
 
-Use Pandoc only to inspect/canonicalize complex inline ASTs, display math, citations, raw blocks,
-or ambiguous Markdown. It may produce temporary evidence or reviewed Markdown; it must never
-write the delivery `.docx`. Equations, image relationships, or another construct beyond the
-qualified profile are `UNSUPPORTED` unless a user-authorized compatibility transform is recorded.
+Chỉ dùng Pandoc để khảo sát hoặc chuẩn tắc hoá các AST inline phức tạp, công thức toán hiển thị,
+citation, khối raw, hoặc Markdown còn nhập nhằng. Nó có thể sinh ra bằng chứng tạm thời hoặc Markdown
+đã được rà soát; nó tuyệt đối không được ghi file `.docx` bàn giao. Phương trình, relationship của
+ảnh, hay bất kỳ cấu trúc nào khác nằm ngoài hồ sơ đã thẩm định đều là `UNSUPPORTED`, trừ khi có một
+phép biến đổi tương thích được người dùng cho phép và được ghi lại.

@@ -1,15 +1,16 @@
-# Content grouping
+# Gom nhóm nội dung
 
-Build a heading tree: a heading owns following blocks until a same-or-higher heading closes it;
-lower headings are children. Preamble before the first heading is a candidate front-matter group,
-not default body. Labels such as Abstract, References, and Appendix are semantic candidates to
-confirm from context.
+Dựng một cây heading: một heading sở hữu các khối theo sau nó, cho tới khi gặp một heading cùng cấp
+hoặc cao hơn; các heading thấp hơn là con của nó. Phần mở đầu nằm trước heading đầu tiên là một nhóm
+ứng viên cho phần đầu tài liệu, không phải body mặc định. Các nhãn như Abstract, References,
+Appendix là ứng viên ngữ nghĩa, cần xác nhận lại từ ngữ cảnh.
 
-Group adjacent nodes that share purpose, slot, and default role policy. Typical groups are
-front-matter, abstract, main-manuscript, references, and appendix. Do not create per-paragraph
-decisions for repeated body text. Keep special roles—title, author, abstract/keywords, captions,
-tables, images, equations, code/quotes, and references—as explicit exceptions.
+Gom các nút liền kề có chung mục đích, chung slot, và chung chính sách vai trò mặc định. Các nhóm
+điển hình là phần đầu tài liệu, abstract, thân bản thảo, tài liệu tham khảo, và phụ lục. Không tạo
+quyết định riêng cho từng đoạn với phần text body lặp lại. Giữ các vai trò đặc biệt — title, tác
+giả, abstract/từ khoá, caption, bảng, ảnh, phương trình, code/trích dẫn, và tài liệu tham khảo — ở
+dạng ngoại lệ tường minh.
 
-The coverage check must show that every visible top-level block belongs to a group or exception,
-and that each has a target slot and supported recipe. An orphan needs review or `UNSUPPORTED`; it
-may not become body by accident.
+Phép kiểm tra độ phủ phải cho thấy mọi khối cấp cao nhìn thấy được đều thuộc về một nhóm hoặc một
+ngoại lệ, và mỗi thứ đó đều có một slot mục tiêu và một công thức được hỗ trợ. Một orphan thì cần
+được rà soát, hoặc là `UNSUPPORTED`; nó không được phép trở thành body một cách vô tình.

@@ -1,9 +1,9 @@
-# OfficeCLI recipes
+# Công thức OfficeCLI
 
-Run `officecli help docx` and element-specific help before using a recipe. Prefer MCP responses;
-the CLI equivalents below are fallback examples.
+Chạy `officecli help docx` và help của từng element cụ thể trước khi dùng một công thức. Ưu tiên
+phản hồi từ MCP; các lệnh CLI tương đương dưới đây là ví dụ cho phương án fallback.
 
-## Resident session and batch
+## Phiên resident và batch
 
 ```bash
 officecli open output.docx
@@ -12,34 +12,38 @@ officecli save output.docx
 officecli close output.docx
 ```
 
-Keep an atomic batch to one purpose, such as replacing a main slot or formatting references. Record
-batch commit/rollback and warnings in `run-log.md`. Re-query after it alters structure.
+Giữ mỗi batch nguyên khối cho đúng một mục đích, ví dụ thay thế một slot chính, hoặc định dạng phần
+tài liệu tham khảo. Ghi lại việc commit/rollback của batch cùng các cảnh báo vào `run-log.md`. Truy
+vấn lại sau khi batch đó làm đổi cấu trúc.
 
-## Markdown group
+## Nhóm nội dung Markdown
 
 ```bash
 officecli add output.docx /body --type markdown --prop src=work/main-manuscript.md
 ```
 
-The import creates native blocks and returns only the first block path. Use it for a pre-probed,
-supported group; then query inserted blocks before formatting. Before relying on `--before` or
-`--after` for a multi-block import, rehearse that exact behavior on the template copy. Otherwise
-use typed insertion/move through stable IDs.
+Thao tác nhập này tạo ra các khối gốc của Word và chỉ trả về đường dẫn của khối đầu tiên. Dùng nó
+cho một nhóm đã được thăm dò trước và đã được hỗ trợ; sau đó truy vấn các khối vừa chèn trước khi
+định dạng. Trước khi dựa vào `--before` hay `--after` cho một lần nhập nhiều khối, hãy diễn tập đúng
+hành vi đó trên bản copy template. Nếu không, hãy dùng cách chèn/di chuyển có kiểu thông qua các ID
+ổn định.
 
-## Typed, clone, and raw
+## Có kiểu, nhân bản, và raw
 
-Use typed paragraph/table/equation/etc. insertion for special roles. Clone (`--from`) only after
-a template-specific rehearsal proves it does not duplicate prohibited child objects. Use `raw-set`
-only after DOM inadequacy, a bounded inspected target, recorded XPath/action, rehearsal, and
-post-change validate/readback/render. Raw is never a shortcut around an unknown semantic choice.
+Dùng cách chèn có kiểu cho paragraph/table/equation và tương tự, với các vai trò đặc biệt. Chỉ nhân
+bản (`--from`) sau khi một lần diễn tập riêng cho template đó chứng minh rằng nó không nhân đôi các
+đối tượng con bị cấm. Chỉ dùng `raw-set` sau khi đã xác định DOM không đủ dùng, đã khoanh vùng và
+khảo sát mục tiêu, đã ghi lại XPath và hành động, đã diễn tập, và đã validate/readback/render sau
+khi thay đổi. Raw không bao giờ là lối tắt để né một lựa chọn ngữ nghĩa còn chưa rõ.
 
-## Visual audit
+## Soi bằng mắt
 
 ```bash
 officecli view output.docx screenshot --grid auto --out render/contact-sheet.png --json
 ```
 
-Use this operation for the template baseline, each repair iteration, and final output. Request
-page-specific screenshots only after checking the current OfficeCLI help. Do not test an invented
-`render` subcommand. If `screenshot` itself reports an unavailable browser/backend, preserve the
-output and delta ledger and use `BLOCKED — VISUAL BACKEND` with the exact error.
+Dùng thao tác này cho chuẩn đối chiếu của template, cho từng vòng sửa chữa, và cho bản đầu ra cuối
+cùng. Chỉ yêu cầu screenshot theo trang cụ thể sau khi đã kiểm tra help hiện hành của OfficeCLI.
+Không thử một lệnh con `render` do bạn tự bịa ra. Nếu chính `screenshot` báo không có
+browser/backend, hãy giữ lại file đầu ra cùng sổ ghi delta và dùng `BLOCKED — VISUAL BACKEND` kèm
+lỗi chính xác.

@@ -1,41 +1,43 @@
-# Template model
+# Mô hình template
 
-## Physical section
+## Section vật lý
 
-A Word section is a layout region carried by `sectPr`/a section-break paragraph. Profile its index,
-carrier/break type, geometry, columns, page numbering, header/footer references, and a cautious
-semantic interpretation such as `cover`, `main`, or `appendix-landscape`. Never infer it from
-heading depth.
+Một section của Word là một vùng bố cục, được mang bởi `sectPr` hoặc bởi một đoạn ngắt section. Lập
+hồ sơ cho nó gồm: chỉ số, kiểu carrier/ngắt, hình học trang, số cột, cách đánh số trang, các tham
+chiếu header/footer, và một diễn giải ngữ nghĩa thận trọng như `cover`, `main`, hay
+`appendix-landscape`. Tuyệt đối không suy ra section từ độ sâu của heading.
 
-## Semantic slot
+## Slot ngữ nghĩa
 
-A slot is an editable, bounded region in a physical section. It has semantic ID, start/end anchor,
-mode (`replace`, `append-before`, `append-after`, `fill-placeholder`), supported component kinds,
-default/exception exemplars, preserved neighbours, and rehearsal result. One section may contain
-several slots; a group may span more than one section only when each placement is explicit.
+Một slot là một vùng sửa được, có ranh giới, nằm trong một section vật lý. Nó có ID ngữ nghĩa,
+anchor đầu và cuối, mode (`replace`, `append-before`, `append-after`, `fill-placeholder`), các loại
+thành phần được hỗ trợ, exemplar mặc định và exemplar ngoại lệ, các hàng xóm được bảo toàn, và kết
+quả diễn tập. Một section có thể chứa nhiều slot; một nhóm chỉ được trải qua nhiều section khi từng
+vị trí đặt nội dung đều được nêu tường minh.
 
-## Mutation authority
+## Thẩm quyền sửa đổi
 
-The authority declares whether the template is `strict-slot`, `hybrid-scaffold`, or
-`managed-manuscript`. It assigns every surface to either `preserved` or `managed` ownership and
-states the permitted post-build action. It is defined in
-[the mutation-authority reference](mutation-authority.md), not inferred from the existence of
-old manuscript content.
+Thẩm quyền tuyên bố template thuộc loại `strict-slot`, `hybrid-scaffold`, hay `managed-manuscript`.
+Nó gán mọi bề mặt vào một trong hai quyền sở hữu — `preserved` hoặc `managed` — và nêu rõ hành động
+được phép sau khi dựng. Thẩm quyền được định nghĩa trong
+[tài liệu thẩm quyền sửa đổi](mutation-authority.md), không được suy ra từ việc template có sẵn
+nội dung cũ.
 
-## Preserved region
+## Vùng bảo toàn
 
-Default-preserve header/footer, section carriers, fields/TOC, bookmarks, numbering, theme, media,
-cover ornament, legal text, form/signature regions, and any unclassified content outside a slot.
-Every preserved region needs an anchor and a post-build check. A managed region needs the same
-proof plus a stated replacement/regeneration/removal outcome.
+Mặc định bảo toàn: header/footer, section carrier, field/TOC, bookmark, numbering, theme, media,
+hoạ tiết trang bìa, text pháp lý, vùng biểu mẫu/chữ ký, và mọi nội dung chưa được phân loại nằm
+ngoài một slot. Mỗi vùng bảo toàn cần một anchor và một phép kiểm tra sau khi dựng. Một vùng managed
+cần đúng những bằng chứng đó, cộng thêm một kết cục thay thế/tái sinh/xoá bỏ đã được nêu rõ.
 
 ## Exemplar
 
-An exemplar is a real element selected by semantic role. Use a clone recipe only when its children
-are clone-safe; otherwise measure its typed properties from independent readback. A style name is
-supporting evidence, never enough by itself.
+Một exemplar là một phần tử có thật, được chọn theo vai trò ngữ nghĩa. Chỉ dùng công thức nhân bản
+khi các phần tử con của nó an toàn để nhân bản; nếu không, hãy đo các property đã gõ của nó bằng
+readback độc lập. Tên style là bằng chứng hỗ trợ, tự nó không bao giờ đủ.
 
-## Support result
+## Kết quả hỗ trợ
 
-`SUPPORTED` needs a slot, exemplar, writer/readback path, and rehearsal. `SUPPORTED WITH REVIEW`
-needs a specific visual/semantic exception review. `UNSUPPORTED` means one of these is absent.
+`SUPPORTED` cần có slot, exemplar, đường ghi/readback, và diễn tập. `SUPPORTED WITH REVIEW` cần một
+lượt rà soát ngoại lệ cụ thể về thị giác hoặc ngữ nghĩa. `UNSUPPORTED` nghĩa là thiếu một trong
+những thứ trên.

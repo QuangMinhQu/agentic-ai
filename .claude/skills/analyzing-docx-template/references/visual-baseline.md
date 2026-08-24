@@ -1,51 +1,56 @@
-# Visual baseline and repair eligibility
+# Chuẩn đối chiếu thị giác và điều kiện được sửa chữa
 
-## Purpose
+## Mục đích
 
-A profile must provide more than a style name. For every role that a build may create, capture a
-template exemplar that lets a later builder diagnose a visual mismatch: exact OfficeCLI path,
-typed readback, a rendered page/crop when rendering is available, and the semantic reason it is
-the comparison target.
+Một hồ sơ phải cung cấp nhiều hơn là một cái tên style. Với mọi vai trò mà một lần dựng có thể tạo
+ra, hãy ghi lại một exemplar của template đủ để builder về sau chẩn đoán được sai lệch thị giác:
+đường dẫn OfficeCLI chính xác, readback có kiểu, một trang hoặc một vùng cắt đã render khi có thể
+render, và lý do ngữ nghĩa khiến nó là mục tiêu đối chiếu.
 
-Compare roles, not whole documents pixel-for-pixel. A manuscript with new text naturally
-repaginates; its H2/body/table-header/reference roles must nevertheless match the corresponding
-template exemplars unless the policy records an accepted difference.
+Đối chiếu theo vai trò, không so từng pixel giữa hai tài liệu. Một bản thảo có text mới thì đương
+nhiên phân trang lại; nhưng các vai trò H2, body, header của bảng và tài liệu tham khảo của nó vẫn
+phải khớp với các exemplar tương ứng trong template, trừ khi policy đã ghi nhận một khác biệt được
+chấp nhận.
 
-## Repair eligibility
+## Điều kiện để được xếp là sửa chữa được
 
-A role is `REPAIRABLE` when all are true:
+Một vai trò là `REPAIRABLE` khi hội đủ tất cả các điều sau:
 
-1. The output targets are inside an approved managed zone or explicit strict slot.
-2. The template has a semantic exemplar and typed property readback.
-3. The profile records an OfficeCLI mutation/readback recipe for the role.
-4. The recipe has a scope that cannot alter preserved surfaces or unrelated output roles.
+1. Các mục tiêu đầu ra nằm bên trong một managed zone đã được duyệt, hoặc một strict slot tường minh.
+2. Template có một exemplar ngữ nghĩa và có readback property có kiểu.
+3. Hồ sơ đã ghi một công thức sửa đổi/readback bằng OfficeCLI cho vai trò đó.
+4. Công thức đó có phạm vi không thể chạm tới các bề mặt được bảo toàn hay các vai trò đầu ra không
+   liên quan.
 
-For example, an imported H2 may be repaired using a measured H2 exemplar only on imported H2
-paragraph IDs inside the managed zone. Editing every paragraph with a shared `Normal` style is
-not a scoped repair when a cover or header also uses that style.
+Ví dụ, một H2 nhập vào chỉ được sửa bằng một exemplar H2 đã đo, và chỉ trên các ID đoạn H2 đã nhập
+nằm trong managed zone. Sửa mọi đoạn mang style `Normal` dùng chung không phải là sửa có phạm vi,
+khi trang bìa hay header cũng đang dùng chính style đó.
 
-## Required baseline record
+## Bản ghi chuẩn đối chiếu bắt buộc
 
-For each body, heading, list, table-header/table-cell, caption, reference, and approved exception
-record:
+Với mỗi vai trò body, heading, danh sách, header/cell của bảng, caption, tài liệu tham khảo, và mỗi
+ngoại lệ đã được duyệt, hãy ghi:
 
-| Item | Required evidence |
+| Hạng mục | Bằng chứng bắt buộc |
 |---|---|
-| Semantic role | Why this exemplar is the correct comparison target |
-| Structural target | Stable template path and expected output target scope |
-| Typed baseline | Fonts in every relevant slot, size, color, emphasis, alignment, spacing, indents, pagination flags, table/cell properties as applicable |
-| Visual baseline | Render page/crop or `VISUAL BACKEND BLOCKED` with exact environment error |
-| Repair recipe | Measured OfficeCLI operation and post-mutation readback |
+| Vai trò ngữ nghĩa | Vì sao exemplar này là mục tiêu đối chiếu đúng |
+| Mục tiêu cấu trúc | Đường dẫn template ổn định và phạm vi mục tiêu đầu ra dự kiến |
+| Chuẩn có kiểu | Font ở mọi slot liên quan, cỡ chữ, màu, nhấn mạnh, canh lề, giãn dòng, thụt lề, cờ phân trang, và property của bảng/cell nếu áp dụng |
+| Chuẩn thị giác | Trang render hoặc vùng cắt, hoặc `VISUAL BACKEND BLOCKED` kèm lỗi môi trường chính xác |
+| Công thức sửa chữa | Thao tác OfficeCLI đã đo và readback sau khi sửa đổi |
 
-If the renderer is unavailable, capture the typed baseline and continue capability/rehearsal work.
-The profile's visual status is `BLOCKED`, not `UNSUPPORTED`; a later visual environment must
-finish the visual comparison before any delivery claim.
+Nếu không có bộ render, hãy ghi lại chuẩn có kiểu và tiếp tục phần việc năng lực/diễn tập. Trạng
+thái thị giác của hồ sơ khi đó là `BLOCKED`, không phải `UNSUPPORTED`; một môi trường xem được bằng
+mắt sau này phải hoàn tất việc đối chiếu thị giác trước mọi tuyên bố bàn giao.
 
-## Classification
+## Phân loại
 
-- `MATCHED`: typed/readback and visual comparison accepted.
-- `REPAIRABLE`: a scoped role mismatch exists or visual proof is pending, but a safe recipe is
-  available. It requires the builder's repair loop; it is not delivery authorization.
-- `UNSUPPORTED`: no safe target scope, exemplar, write/readback recipe, or authority exists.
+- `MATCHED`: đã chấp nhận cả đối chiếu có kiểu/readback lẫn đối chiếu thị giác.
+- `REPAIRABLE`: tồn tại một sai lệch vai trò có phạm vi rõ, hoặc bằng chứng thị giác còn treo, nhưng
+  đã có sẵn một công thức an toàn. Nó đòi hỏi vòng lặp sửa chữa của builder; nó không phải giấy phép
+  bàn giao.
+- `UNSUPPORTED`: không tồn tại phạm vi mục tiêu an toàn, exemplar, công thức ghi/readback, hay thẩm
+  quyền nào.
 
-Never use a style name, a generic Markdown heading, or a successful import as a visual match.
+Tuyệt đối không lấy một tên style, một heading Markdown chung chung, hay một lần nhập liệu thành
+công làm bằng chứng khớp về thị giác.
