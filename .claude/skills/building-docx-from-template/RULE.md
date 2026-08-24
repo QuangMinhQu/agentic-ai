@@ -1,41 +1,53 @@
-# Rules — build DOCX from template (V3)
+# Quy tắc — dựng DOCX từ template (V3)
 
-## Non-negotiable rules
+## Quy tắc bắt buộc
 
-1. Read the request, exact qualified profile, content plan, and build plan before mutating a file.
-   The original template and original content are immutable.
-2. Every content group has one primary slot; every visible component is covered by a default group
-   policy, an exception recipe, or an explicit `UNSUPPORTED` decision. Never let an orphan fall
-   through to body formatting.
-3. Use qualified stable anchors. If an anchor no longer resolves uniquely, stop and re-profile or
-   update the plan; do not fall back to an old numeric index.
-4. Mutations must originate in a complete `build-plan.md`. Make the output by copying the template,
-   use OfficeCLI MCP first/CLI fallback, batch related mutations atomically, and re-query after
-   structural changes.
-5. Preserve all profile invariants except the explicit, approved managed actions in the template
-   policy. Section carriers and section properties are infrastructure, not disposable content.
-   Do not clone an exemplar known to carry a field, bookmark, or relationship without its
-   rehearsed cleanup recipe.
-6. Pandoc is an optional Markdown inspector only. Do not use Pandoc, LibreOffice, Word automation,
-   python-docx, project scripts, or ZIP/XML editing to write the delivery DOCX.
-7. Never silently omit, flatten, or semantically rewrite content. Equation or component transforms
-   require explicit user permission and a before/after record in `content-plan.md`.
-8. Independently query the saved output, render it, inspect the render, and rerun affected gates
-   after every fix. A successful command or schema validation alone is not a delivery result.
-9. `hybrid-scaffold` and `managed-manuscript` require an approved policy, a matching qualified
-   profile, and a complete ownership map. A proposal, prior output, or the existence of stale
-   manuscript content is not authority to remove, regenerate, or keep it.
-10. A formatting or visual mismatch on a role with a qualified scoped target is a mandatory
-    `REPAIRING` state. Create/update `fidelity-delta.md`, attempt distinct bounded repairs, and
-    re-run affected gates. Reject only under the termination evidence in
-    [repair-loop.md](references/repair-loop.md); never use a broad shared-style edit to make the
-    first render look better.
-11. A missing screenshot backend is `BLOCKED — VISUAL BACKEND`. Continue safe typed/readback
-    repair and hand the artifact to an available visual environment; do not claim visual PASS or
-    call the template unsupported for an environment-only failure.
+1. Đọc yêu cầu, đúng hồ sơ đã thẩm định đó, kế hoạch nội dung và kế hoạch dựng, trước khi sửa bất kỳ
+   file nào. Template gốc và nội dung gốc là bất khả xâm phạm.
+2. Mỗi nhóm nội dung có đúng một slot chính; mỗi thành phần nhìn thấy được đều phải được phủ bởi một
+   chính sách nhóm mặc định, một công thức ngoại lệ, hoặc một quyết định `UNSUPPORTED` tường minh.
+   Tuyệt đối không để một orphan rơi tự do xuống thành định dạng body.
+3. Dùng anchor ổn định đã thẩm định. Nếu một anchor không còn phân giải ra kết quả duy nhất, dừng lại
+   và lập hồ sơ lại hoặc cập nhật kế hoạch; không được quay về dùng chỉ số đếm theo vị trí cũ.
+4. Mọi thao tác sửa đổi phải bắt nguồn từ một `build-plan.md` hoàn chỉnh. Tạo file đầu ra bằng cách
+   copy template, ưu tiên MCP OfficeCLI và fallback sang CLI, gom các thao tác liên quan vào batch
+   nguyên khối, và truy vấn lại sau mỗi thay đổi cấu trúc.
+5. Bảo toàn mọi bất biến trong hồ sơ, trừ đúng những hành động managed đã được nêu rõ và được duyệt
+   trong policy của template. Section carrier và thuộc tính section là hạ tầng, không phải nội dung
+   vứt đi được. Không nhân bản một exemplar đã biết là có mang field, bookmark hay relationship, nếu
+   chưa có công thức dọn dẹp đã diễn tập cho nó.
+6. Pandoc chỉ là công cụ khảo sát Markdown tuỳ chọn. Không dùng Pandoc, LibreOffice, tự động hoá Word,
+   python-docx, script riêng của dự án, hay sửa ZIP/XML để ghi file DOCX bàn giao.
+7. Tuyệt đối không âm thầm bỏ bớt, làm phẳng, hay viết lại nội dung về mặt ngữ nghĩa. Việc biến đổi
+   phương trình hoặc thành phần đặc biệt đòi hỏi người dùng cho phép tường minh, kèm một bản ghi
+   trước/sau trong `content-plan.md`.
+8. Truy vấn độc lập file đầu ra đã lưu, render nó, xem bản render, và chạy lại các gate bị ảnh hưởng
+   sau mỗi lần sửa. Một lệnh chạy thành công hay một lần validate schema đạt, tự nó không phải là
+   kết quả bàn giao.
+9. `hybrid-scaffold` và `managed-manuscript` đòi hỏi một policy đã được duyệt, một hồ sơ đã thẩm định
+   khớp với nó, và một bản đồ quyền sở hữu đầy đủ. Một bản đề xuất, một file đầu ra cũ, hay sự tồn tại
+   của nội dung tồn đọng, đều không phải là thẩm quyền để xoá, tái sinh hay giữ lại nội dung đó.
+10. Một sai lệch định dạng hoặc sai lệch thị giác trên một vai trò đã có mục tiêu thẩm định và có
+    phạm vi rõ là một trạng thái `REPAIRING` bắt buộc. Tạo hoặc cập nhật `fidelity-delta.md`, thử các
+    lần sửa có giới hạn và khác nhau, rồi chạy lại các gate bị ảnh hưởng. Chỉ được từ chối khi hội đủ
+    bằng chứng kết thúc nêu trong [repair-loop.md](references/repair-loop.md); tuyệt đối không sửa
+    một style dùng chung trên diện rộng chỉ để bản render đầu tiên trông đẹp hơn.
+11. Thiếu backend chụp ảnh là `BLOCKED — VISUAL BACKEND`. Vẫn tiếp tục các bước sửa an toàn bằng gõ
+    tay và readback, rồi chuyển artifact sang một môi trường xem được bằng mắt; không được tuyên bố
+    đã đạt phần thị giác, cũng không được gọi template là không hỗ trợ chỉ vì lỗi thuộc về môi trường.
 
-## Claims
+## Ngôn ngữ của artifact
 
-`QA VERIFIED` requires all QA gates, including visual review, to pass. It is not exhaustive
-machine proof. `FORMALLY VERIFIED` additionally requires recorded exhaustive comparison evidence.
-If a required gate is not run, lower the claim; do not infer a pass.
+Mọi file Markdown do skill này sinh ra — `content-plan.md`, `build-plan.md`, `run-log.md`,
+`fidelity-delta.md`, `qa-report.md` — phải viết bằng **tiếng Việt** kỹ thuật, trung tính. Giữ nguyên
+tiếng Anh các token đóng băng: verdict (`QA VERIFIED`, `FORMALLY VERIFIED`, `REPAIRING`, `REJECT`,
+`UNSUPPORTED`, `NOT RUN`, `BLOCKED — VISUAL BACKEND`, `PASS`, `FAIL`), authority mode
+(`strict-slot`, `hybrid-scaffold`, `managed-manuscript`), khoá và enum YAML trong policy, tên file
+artifact, số hiệu gate, lệnh OfficeCLI, và tên phần tử OOXML. Không dùng emoji hay giọng hội thoại
+trong artifact.
+
+## Tuyên bố
+
+`QA VERIFIED` đòi hỏi mọi gate QA đều đạt, kể cả việc xem bằng mắt. Nó không phải chứng minh máy vét
+cạn. `FORMALLY VERIFIED` đòi hỏi thêm bằng chứng đối chiếu vét cạn đã được ghi lại. Nếu một gate bắt
+buộc không được chạy, hạ mức tuyên bố xuống; không được suy diễn rằng nó đã đạt.

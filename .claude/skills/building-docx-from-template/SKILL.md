@@ -1,55 +1,60 @@
 ---
 name: building-docx-from-template
-description: "Build a DOCX by placing semantic Markdown content groups into qualified template slots through OfficeCLI, with Markdown plans and evidence-based QA."
+description: "Dựng file DOCX bằng cách đặt các nhóm nội dung Markdown vào những slot template đã thẩm định thông qua OfficeCLI, với kế hoạch bằng Markdown và QA dựa trên bằng chứng. Dùng khi cần build/tạo tài liệu .docx từ nội dung markdown theo đúng format của một template có sẵn."
 ---
 
-# Build DOCX from a template (V3)
+# Dựng DOCX từ template (V3)
 
-Build on a copy of a qualified template. The source of truth is a reviewed set of Markdown
-artifacts: `request.md`, `template-profile.md`, `content-plan.md`, `build-plan.md`, `run-log.md`,
-`fidelity-delta.md`, and `qa-report.md`. OfficeCLI is the sole DOCX engine.
+Dựng trên một bản copy của template đã thẩm định. Mọi quyết định đều lấy từ một bộ artifact Markdown
+đã được rà soát: `request.md`, `template-profile.md`, `content-plan.md`, `build-plan.md`,
+`run-log.md`, `fidelity-delta.md`, và `qa-report.md`. OfficeCLI là engine DOCX duy nhất.
 
-## Start here
+## Bắt đầu ở đây
 
-1. Read the request, exact template profile, content, and [RULE.md](RULE.md).
-   For `hybrid-scaffold` or `managed-manuscript`, also require an approved `template-policy.md`.
-2. Create a group-level [content plan](templates/content-plan.md); do not default to a decision
-   for every paragraph.
-3. Check each component against the profile's support matrix before copying or opening the output.
-4. Write a complete [build plan](templates/build-plan.md) before every mutation.
-5. Execute only the plan on a template copy, then complete the run log and [QA report](templates/qa-report.md).
+1. Đọc yêu cầu, đúng hồ sơ template đó, nội dung, và [RULE.md](RULE.md). Với `hybrid-scaffold`
+   hoặc `managed-manuscript`, bắt buộc phải có thêm một `template-policy.md` đã được duyệt.
+2. Lập [kế hoạch nội dung](templates/content-plan.md) ở mức nhóm; không mặc định ra quyết định
+   riêng cho từng đoạn.
+3. Đối chiếu từng thành phần với support matrix trong hồ sơ, trước khi copy hoặc mở file đầu ra.
+4. Viết đầy đủ [kế hoạch dựng](templates/build-plan.md) trước mọi thao tác sửa đổi.
+5. Chỉ thực thi đúng kế hoạch, trên một bản copy của template, rồi hoàn tất run log và
+   [báo cáo QA](templates/qa-report.md).
 
-## Read only what the input needs
+## Chỉ đọc phần mà đầu vào thật sự cần
 
-- Always before a build: [input normalization](references/input-normalization.md),
-  [content grouping](references/content-grouping.md),
-  [placement and mutation](references/placement-and-mutation.md), and [QA gates](references/qa-gates.md).
-- When authority exceeds strict slots: [mutation-authority execution](references/mutation-authority-execution.md).
-- When output formatting or visual review differs from an exemplar: [mandatory repair loop](references/repair-loop.md).
-- When selecting or executing an OfficeCLI mutation: [OfficeCLI recipes](references/officecli-recipes.md).
-- When content includes a special component: [component support](references/component-support.md).
+- Luôn đọc trước khi dựng: [chuẩn hoá đầu vào](references/input-normalization.md),
+  [gom nhóm nội dung](references/content-grouping.md),
+  [đặt nội dung và sửa đổi](references/placement-and-mutation.md), và
+  [gate QA](references/qa-gates.md).
+- Khi thẩm quyền vượt ra ngoài phạm vi strict slot:
+  [thực thi thẩm quyền sửa đổi](references/mutation-authority-execution.md).
+- Khi định dạng đầu ra hoặc kết quả xem thị giác lệch so với exemplar:
+  [vòng lặp sửa chữa bắt buộc](references/repair-loop.md).
+- Khi chọn hoặc thực thi một thao tác sửa đổi bằng OfficeCLI:
+  [công thức OfficeCLI](references/officecli-recipes.md).
+- Khi nội dung có một thành phần đặc biệt: [hỗ trợ thành phần](references/component-support.md).
 
-## Required workflow
+## Workflow bắt buộc
 
-`read contract/policy → inspect/normalize content → group → map groups to slots or managed zones
-→ compatibility gate → plan → mutate copy → independent readback → render/audit → diagnose delta
-→ mandatory scoped repair loop → re-check → deliver`
+`đọc hợp đồng/policy → khảo sát và chuẩn hoá nội dung → gom nhóm → ánh xạ nhóm vào slot hoặc
+managed zone → gate tương thích → lập kế hoạch → sửa đổi trên bản copy → readback độc lập →
+render/soi → chẩn đoán delta → vòng lặp sửa chữa bắt buộc có phạm vi → kiểm lại → bàn giao`
 
-Use OfficeCLI MCP first and the matching CLI fallback second. Keep one resident document session
-when practical; use 1–3 coherent atomic batches, re-query anchors after structural changes, and
-save/close before outside tools inspect the output. Pandoc may inspect or normalize Markdown; it
-must never write the delivery DOCX.
+Ưu tiên MCP OfficeCLI, fallback sang đúng lệnh CLI tương ứng. Giữ một phiên tài liệu resident khi
+khả thi; dùng 1–3 batch nguyên khối mạch lạc, truy vấn lại anchor sau mỗi thay đổi cấu trúc, và
+save/close trước khi công cụ bên ngoài đọc file đầu ra. Pandoc được phép khảo sát hoặc chuẩn hoá
+Markdown; tuyệt đối không được dùng để ghi file DOCX bàn giao.
 
-## Delivery claims
+## Tuyên bố bàn giao
 
-- `QA VERIFIED`: Gates 0–7 in `qa-report.md` pass, including actual visual review. This is
-  representative formatting/readback assurance, not exhaustive proof.
-- `FORMALLY VERIFIED`: `QA VERIFIED` plus recorded exhaustive machine evidence from OfficeCLI or
-  the V2 bridge.
-- Otherwise, use `REJECT`, `UNSUPPORTED`, or `NOT RUN` honestly. Never silently omit, rewrite,
-  flatten, or move content merely to make a document build.
-- Use `BLOCKED — VISUAL BACKEND` when a renderer is unavailable. Preserve the repair artifact for
-  a visual-review environment; do not mislabel an environment failure as template unsupported.
+- `QA VERIFIED`: Gate 0–7 trong `qa-report.md` đều đạt, bao gồm cả việc thật sự xem bằng mắt. Đây là
+  mức bảo đảm về định dạng và readback trên các mẫu đại diện, không phải chứng minh vét cạn.
+- `FORMALLY VERIFIED`: đạt `QA VERIFIED`, cộng thêm bằng chứng máy vét cạn đã được ghi lại từ
+  OfficeCLI hoặc từ cầu nối V2.
+- Ngoài ra, dùng `REJECT`, `UNSUPPORTED` hoặc `NOT RUN` một cách trung thực. Tuyệt đối không âm thầm
+  bỏ bớt, viết lại, làm phẳng hay dời nội dung chỉ để tài liệu dựng được.
+- Dùng `BLOCKED — VISUAL BACKEND` khi không có bộ render. Giữ lại artifact sửa chữa để chuyển sang
+  một môi trường xem được bằng mắt; không được gán nhãn một lỗi môi trường thành template không hỗ trợ.
 
-V2 remains available at `docx_fidelity_v2/` for migration comparison only; no V2 script belongs
-in the default V3 build path.
+V2 vẫn còn ở `docx_fidelity_v2/`, chỉ để đối chiếu khi di trú; không script V2 nào thuộc đường dựng
+V3 mặc định.

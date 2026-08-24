@@ -1,56 +1,60 @@
 ---
 name: analyzing-docx-template
-description: "Profile a DOCX template as a reusable V3 Markdown scaffold: physical sections, editable semantic slots, preserved regions, exemplars, and rehearsed support boundaries."
+description: "Lập hồ sơ một template DOCX thành scaffold Markdown V3 dùng lại được: section vật lý, slot ngữ nghĩa sửa được, vùng bảo toàn, exemplar và ranh giới hỗ trợ đã diễn tập. Dùng khi cần analyze/profile một template .docx bằng OfficeCLI trước khi dựng tài liệu."
 ---
 
-# Analyze a DOCX template (V3)
+# Khảo sát template DOCX (V3)
 
-Create one human-readable `template-profile.md` for the exact template and OfficeCLI version.
-The profile is evidence for safe scaffold editing, not a reconstruction recipe or a JSON schema.
-Its only delivery result is a qualified profile plus a disposable rehearsal copy/contact sheet in
-the selected work directory.
+Tạo đúng một file `template-profile.md` người đọc được, cho đúng template và đúng phiên bản
+OfficeCLI đó. Hồ sơ là bằng chứng để sửa scaffold an toàn, không phải công thức dựng lại tài liệu
+và cũng không phải JSON schema. Kết quả bàn giao duy nhất là một hồ sơ đã thẩm định, kèm bản
+diễn tập và contact sheet dùng một lần trong thư mục làm việc đã chọn.
 
-## Start here
+## Bắt đầu ở đây
 
-1. Copy the template into `work/rehearsal.docx`; the original is immutable.
-2. Create `request.md` from [the template](templates/request.md), then record template hash and
+1. Copy template sang `work/rehearsal.docx`; bản gốc là bất khả xâm phạm.
+2. Tạo `request.md` từ [mẫu có sẵn](templates/request.md), rồi ghi lại hash của template và
    `officecli --version`.
-3. Read [RULE.md](RULE.md) before any mutation. If the template is populated or has no bounded
-   slot, obtain or draft the required [mutation policy](templates/template-policy.md).
-4. Inspect with OfficeCLI, profile ownership, slots/exemplars, rehearse every operation that a
-   build will use, and write [the profile](templates/template-profile.md).
-5. Return `QUALIFIED` only for rehearsed slots. Return `UNSUPPORTED` before a destructive
-   mutation when an anchor, preservation boundary, or recipe cannot be proven.
+3. Đọc [RULE.md](RULE.md) trước mọi thao tác sửa đổi. Nếu template đã có nội dung hoặc không có
+   slot nào được giới hạn rõ, phải xin hoặc soạn [policy sửa đổi](templates/template-policy.md).
+4. Khảo sát bằng OfficeCLI, lập hồ sơ quyền sở hữu, slot và exemplar, diễn tập mọi thao tác mà
+   một lần dựng sẽ dùng tới, rồi viết [hồ sơ](templates/template-profile.md).
+5. Chỉ trả về `QUALIFIED` cho các slot đã diễn tập. Trả về `UNSUPPORTED` trước khi thực hiện một
+   thao tác sửa đổi phá huỷ, khi không chứng minh được anchor, ranh giới bảo toàn hoặc công thức.
 
-## Read only what the template needs
+## Chỉ đọc phần mà template thật sự cần
 
-- Always: [OfficeCLI inspection](references/officecli-inspection.md),
-  [template model](references/template-model.md), [mutation authority](references/mutation-authority.md), and
-  [qualification gates](references/qualification-gates.md).
-- Selecting anchors or replacement boundaries: [slot and anchor design](references/slot-and-anchor-design.md).
-- Recognising a cover, paper, form, appendix, or multi-section template:
-  [document patterns](references/document-patterns.md).
-- Establishing output role comparisons and repair scope: [visual baseline](references/visual-baseline.md).
+- Luôn đọc: [khảo sát bằng OfficeCLI](references/officecli-inspection.md),
+  [mô hình template](references/template-model.md),
+  [thẩm quyền sửa đổi](references/mutation-authority.md), và
+  [gate thẩm định](references/qualification-gates.md).
+- Khi chọn anchor hoặc ranh giới thay thế: [thiết kế slot và anchor](references/slot-and-anchor-design.md).
+- Khi nhận diện template dạng bìa, paper, biểu mẫu, phụ lục hoặc nhiều section:
+  [mẫu hình tài liệu](references/document-patterns.md).
+- Khi thiết lập cơ sở đối chiếu vai trò đầu ra và phạm vi sửa chữa:
+  [chuẩn đối chiếu thị giác](references/visual-baseline.md).
 
-## Required workflow
+## Workflow bắt buộc
 
-`intake → authority/policy check → help/capability check → inventory → visual/semantic inspection
-→ preserved/managed map → slots → exemplars/support matrix → rehearsal → profile verdict`
+`tiếp nhận → kiểm tra thẩm quyền/policy → kiểm tra help/năng lực → kiểm kê → khảo sát thị giác và
+ngữ nghĩa → bản đồ vùng bảo toàn/managed → slot → exemplar và support matrix → diễn tập →
+phán quyết hồ sơ`
 
-Use `officecli` MCP when available; use the same CLI operation only as fallback. Record commands
-and concise evidence in Markdown, never a generated JSON profile or a raw OOXML dump. Do not use
-project-specific scripts, Pandoc as a DOCX writer, LibreOffice, Word automation, or ZIP/XML tools.
+Dùng MCP `officecli` khi có; chỉ dùng đúng thao tác đó qua CLI khi phải fallback. Ghi lệnh và
+bằng chứng ngắn gọn bằng Markdown, tuyệt đối không sinh hồ sơ JSON và không dump OOXML thô. Không
+dùng script riêng của dự án, không dùng Pandoc để ghi DOCX, không dùng LibreOffice, không tự động
+hoá Word, không dùng công cụ ZIP/XML.
 
-## Claim vocabulary
+## Từ vựng phán quyết
 
-- `PROFILED`: inspected but not rehearsed; never a delivery authorization.
-- `QUALIFIED`: every named slot or managed operation has stable anchors, the approved ownership
-  policy, preservation checks, rehearsed recipes, and accepted visual evidence.
-- `REPAIRABLE`: structure/ownership is safe and the profile provides a scoped role recipe, but
-  formatting or visual matching still needs the builder's mandatory repair loop. It is not a
-  delivery authorization.
-- `UNSUPPORTED`: a requested slot/component has no safe, proven path. It is a boundary result,
-  not permission to substitute body formatting.
+- `PROFILED`: đã khảo sát nhưng chưa diễn tập; không bao giờ là giấy phép bàn giao.
+- `QUALIFIED`: mọi slot được nêu tên hoặc mọi thao tác managed đều có anchor ổn định, policy quyền
+  sở hữu đã được duyệt, kiểm tra bảo toàn, công thức đã diễn tập và bằng chứng thị giác được chấp nhận.
+- `REPAIRABLE`: cấu trúc và quyền sở hữu đã an toàn, hồ sơ cũng đã cung cấp công thức vai trò có
+  phạm vi rõ, nhưng định dạng hoặc mức khớp thị giác vẫn cần vòng lặp sửa chữa bắt buộc của
+  builder. Đây không phải giấy phép bàn giao.
+- `UNSUPPORTED`: một slot hoặc thành phần được yêu cầu không có đường đi nào an toàn và đã được
+  chứng minh. Đây là kết quả ranh giới, không phải giấy phép thay thế bằng định dạng body.
 
-V2 under `docx_fidelity_v2/` remains the rollback and optional formal-comparison bridge. It is
-not part of this skill's normal workflow.
+V2 dưới `docx_fidelity_v2/` vẫn là bản rollback và là cầu nối đối chiếu hình thức tuỳ chọn. Nó
+không thuộc workflow thông thường của skill này.

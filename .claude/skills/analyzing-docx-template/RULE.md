@@ -1,39 +1,50 @@
-# Rules — analyze DOCX template (V3)
+# Quy tắc — khảo sát template DOCX (V3)
 
-## Non-negotiable rules
+## Quy tắc bắt buộc
 
-1. Treat the supplied template as immutable. Rehearse only on a named copy and record the
-   template identity (relative path, checksum, and OfficeCLI version).
-2. Use OfficeCLI MCP first; use the CLI with the same command only when MCP is unavailable.
-   Read `officecli help` before relying on an unfamiliar element, property, enum, or selector.
-3. Separate physical Word sections, semantic slots, and content groups. A heading is not a
-   section and a section is not automatically a slot.
-4. Choose anchors in order: unique bookmark, stable `paraId`, unique verified text/role signature,
-   then a V3-namespaced bookmark created on the rehearsal copy. Numeric indexes are local to one
-   unchanged batch only.
-5. Preserve fields, TOC, bookmarks, header/footer, section carriers, theme, numbering, media,
-   logo/ornament, fixed legal/form text, and every region outside an explicit editable slot or
-   an approved managed zone. A policy must explicitly own each field/bookmark/media action;
-   populated content is not implicit deletion permission.
-6. Select exemplars by their real semantic role and readback, not style name or majority count.
-   Prefer clone recipes only after confirming that a clone cannot duplicate fields, bookmarks, or
-   relationships; otherwise use a measured typed recipe.
-7. Do not fabricate a fallback. Missing anchor, exemplar, writer capability, or preservation proof
-   is `UNSUPPORTED` for that slot/component.
-8. A generated render is not a reviewed render. `QUALIFIED` requires structural readback and a
-   human visual inspection of representative pages.
-9. Classify the authority as `strict-slot`, `hybrid-scaffold`, or `managed-manuscript`. Only an
-   approved policy may widen authority beyond strict slots; a proposed policy is evidence, not
-   permission.
-10. A visual or role-format mismatch inside a scoped, policy-authorized target is `REPAIRABLE`,
-    not an immediate refusal. Capture its exemplar, typed delta, and safe repair recipe so the
-    builder must attempt correction. Only a missing authority/scope/recipe is `UNSUPPORTED`.
+1. Coi template được cung cấp là bất khả xâm phạm. Chỉ diễn tập trên một bản copy có tên rõ ràng,
+   và ghi lại danh tính template: đường dẫn tương đối, checksum, và phiên bản OfficeCLI.
+2. Ưu tiên MCP OfficeCLI; chỉ dùng CLI với đúng lệnh đó khi MCP không khả dụng. Đọc `officecli help`
+   trước khi dựa vào một element, property, enum hay selector mà bạn chưa quen.
+3. Phân biệt rạch ròi ba thứ: section vật lý của Word, slot ngữ nghĩa, và nhóm nội dung. Một heading
+   không phải là một section, và một section không mặc nhiên là một slot.
+4. Chọn anchor theo thứ tự: bookmark duy nhất, `paraId` ổn định, chữ ký text hoặc vai trò duy nhất
+   đã kiểm chứng, rồi mới đến bookmark tạo mới trên bản diễn tập với namespace V3. Chỉ số đếm
+   theo vị trí chỉ có giá trị trong đúng một batch chưa thay đổi gì.
+5. Bảo toàn field, TOC, bookmark, header/footer, section carrier, theme, numbering, media,
+   logo/hoạ tiết, phần text pháp lý hoặc biểu mẫu cố định, và mọi vùng nằm ngoài một slot sửa được
+   đã khai báo rõ hoặc một managed zone đã được duyệt. Mỗi thao tác lên field/bookmark/media phải
+   được một policy nhận quyền sở hữu tường minh; việc template đã có sẵn nội dung không phải là
+   giấy phép ngầm để xoá.
+6. Chọn exemplar theo vai trò ngữ nghĩa thật và theo readback, không theo tên style hay theo cái
+   nào nhiều nhất. Chỉ ưu tiên công thức nhân bản sau khi xác nhận rằng nhân bản không kéo theo
+   field, bookmark hay relationship; nếu không, dùng công thức gõ tay đã đo đạc.
+7. Không bịa ra phương án dự phòng. Thiếu anchor, thiếu exemplar, thiếu năng lực ghi, hoặc thiếu
+   bằng chứng bảo toàn thì slot/thành phần đó là `UNSUPPORTED`.
+8. Một bản render được sinh ra không phải là một bản render đã được xem. `QUALIFIED` đòi hỏi cả
+   readback cấu trúc lẫn việc con người thật sự nhìn các trang đại diện.
+9. Phân loại thẩm quyền thành `strict-slot`, `hybrid-scaffold` hoặc `managed-manuscript`. Chỉ một
+   policy đã được duyệt mới được mở rộng thẩm quyền ra ngoài phạm vi strict slot; một policy mới ở
+   dạng đề xuất là bằng chứng, không phải giấy phép.
+10. Một sai lệch thị giác hoặc sai lệch định dạng vai trò, nằm trong một mục tiêu có phạm vi rõ và
+    được policy cho phép, là `REPAIRABLE` chứ không phải lý do từ chối ngay. Ghi lại exemplar, delta
+    đã đo và công thức sửa chữa an toàn của nó, để builder buộc phải thử sửa. Chỉ khi thiếu thẩm
+    quyền, thiếu phạm vi hoặc thiếu công thức thì mới là `UNSUPPORTED`.
 
-## Evidence and claims
+## Ngôn ngữ của artifact
 
-Keep evidence concise and reproducible: command/MCP action, stable path or ID, observed result,
-and the conclusion it supports. Do not paste raw XML or giant query dumps into the profile.
+Mọi file Markdown do skill này sinh ra — `request.md`, `template-policy.md`, `template-profile.md` —
+phải viết bằng **tiếng Việt** kỹ thuật, trung tính. Giữ nguyên tiếng Anh các token đóng băng: verdict
+(`PROFILED`, `QUALIFIED`, `REPAIRABLE`, `UNSUPPORTED`), authority mode (`strict-slot`,
+`hybrid-scaffold`, `managed-manuscript`), khoá và enum YAML trong policy, tên file artifact, lệnh
+OfficeCLI, và tên phần tử OOXML. Không dùng emoji hay giọng hội thoại trong artifact.
 
-`PROFILED` means inspected only. `QUALIFIED` applies only to explicitly named, rehearsed slots.
-`UNSUPPORTED` is a safe final result and must state the exact boundary. Never call a profile
-formally verified: that term requires an exhaustive comparison outside this analysis workflow.
+## Bằng chứng và tuyên bố
+
+Giữ bằng chứng ngắn gọn và tái lập được: lệnh hoặc hành động MCP, đường dẫn hay ID ổn định, kết quả
+quan sát được, và kết luận mà nó chống đỡ. Không dán XML thô hay dump truy vấn khổng lồ vào hồ sơ.
+
+`PROFILED` nghĩa là mới chỉ khảo sát. `QUALIFIED` chỉ áp dụng cho đúng những slot đã được nêu tên và
+đã diễn tập. `UNSUPPORTED` là một kết quả cuối cùng an toàn, và phải nêu rõ ranh giới cụ thể. Tuyệt
+đối không gọi một hồ sơ là đã kiểm chứng hình thức: cụm đó đòi hỏi một cuộc đối chiếu vét cạn nằm
+ngoài workflow khảo sát này.
