@@ -47,7 +47,7 @@ Quy ước trạng thái trong tài liệu:
 | Phần | Trạng thái | Bằng chứng hiện có | Việc còn lại |
 |---|---|---|---|
 | Milestone 0 — Đóng băng V1 | `COMPLETE` | Branch riêng, baseline manifest, V1 unit/build regression khớp 3/3 baseline | Giữ V1 nguyên trạng tới khi migration xong |
-| Milestone 1 — Strict spec | `COMPLETE` | `STRICT_FIDELITY_SPEC.md`, support matrix, status/tolerance/refusal rules | Chỉ cập nhật khi support boundary mở rộng |
+| Milestone 1 — Strict spec | `COMPLETE` | `docx_fidelity_v2/docs/STRICT_FIDELITY_SPEC.md`, support matrix, status/tolerance/refusal rules | Chỉ cập nhật khi support boundary mở rộng |
 | Milestone 2 — Capability probe | `COMPLETE` | OfficeCLI 1.0.144, 16 runtime probes gồm field/TOC/bookmark/`updateFields`/positional insert/raw field-region replay | Chỉ thêm probe khi xuất hiện raw OOXML fallback mới |
 | Milestone 3 — Analyzer V2 | `COMPLETE` | Full paragraph/table/cell/section measurement, base/direct/effective formatting, font slots, provenance, body/field/bookmark/picture/relationship inventory, accounting 139/139 trên `style` | Chỉ mở rộng khi support boundary đổi |
 | Milestone 4 — Semantic binding | `COMPLETE` | Stable AST IDs, `binding-review-v1` một quyết định + một lý do cho mỗi block, blanket confirm bị strict mode từ chối, role overlay V2 không tự claim | Chỉ mở rộng khi thêm role/selector mới |
@@ -377,7 +377,7 @@ machine đã được version hóa.
 
 ### Deliverable
 
-- `STRICT_FIDELITY_SPEC.md`.
+- `docx_fidelity_v2/docs/STRICT_FIDELITY_SPEC.md`.
 - Support matrix theo element/property.
 - Bộ acceptance examples và counterexamples.
 
@@ -412,7 +412,7 @@ Kết quả quyết định thiết kế:
 ### Deliverable
 
 - Capability probe script.
-- `officecli-capabilities.json`.
+- `docx_fidelity_v2/officecli-capabilities.json`.
 - Regression tests cho capability parser.
 
 ### Exit criteria
@@ -838,7 +838,7 @@ V2 chỉ được coi là sẵn sàng thay V1 khi:
 ## 18. Bước thực hiện đầu tiên sau khi duyệt plan
 
 1. Tạo branch V2 từ checkpoint `ddcdc3c`.
-2. Viết `STRICT_FIDELITY_SPEC.md`.
+2. Viết `docx_fidelity_v2/docs/STRICT_FIDELITY_SPEC.md`.
 3. Xây capability probe nhỏ nhất cho paragraph/style/run.
 4. Chứng minh một vertical slice duy nhất:
    - đo body exemplar;
@@ -1008,8 +1008,8 @@ Nếu chưa có self-reconstruction và holdout `PASS`, trạng thái phải đ�
 Agent tiếp theo bắt đầu bằng cách đọc theo thứ tự:
 
 1. mục 1.1–1.3 của tài liệu này;
-2. `STRICT_FIDELITY_SPEC.md`;
-3. `DOCX_FIDELITY_V2_SUPPORT_MATRIX.md`;
+2. `docx_fidelity_v2/docs/STRICT_FIDELITY_SPEC.md`;
+3. `docx_fidelity_v2/docs/SUPPORT_MATRIX.md`;
 4. `docx_fidelity_v2/README.md`;
 5. performance/fault reports và các artifact `style_self` đã liệt kê ở trên.
 

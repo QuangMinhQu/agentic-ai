@@ -1,7 +1,7 @@
 # DOCX Fidelity V2 support matrix
 
 Measured with OfficeCLI 1.0.144 by `probe_officecli_capabilities.py` (16 runtime checks). The JSON evidence is
-`officecli-capabilities.json`; this document summarizes delivery policy rather than replacing
+`docx_fidelity_v2/officecli-capabilities.json`; this document summarizes delivery policy rather than replacing
 the probe.
 
 | Element / property family | Runtime result | Strict V2 policy |

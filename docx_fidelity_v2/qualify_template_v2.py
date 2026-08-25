@@ -11,7 +11,7 @@ from typing import Any
 from common import load_json, normalize_color, officecli_json, sha256, write_json
 from verify_fidelity_v2 import package_readback
 
-# The delivery-critical property scope of STRICT_FIDELITY_SPEC.md. Qualification compares these
+# The delivery-critical property scope of docx_fidelity_v2/docs/STRICT_FIDELITY_SPEC.md. Qualification compares these
 # and nothing outside them; everything else is reported as an explicit divergence census rather
 # than silently dropped or turned into a gate that no writer could ever pass.
 CRITICAL_KEYS = {

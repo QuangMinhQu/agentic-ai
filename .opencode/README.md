@@ -19,7 +19,7 @@ tool `skill` của vận hành viên DOCX.
 Hai skill, file agent, và mọi artifact mà skill sinh ra đều viết bằng **tiếng Việt**. Các token đóng
 băng vẫn giữ tiếng Anh — verdict, authority mode, khoá và enum YAML trong policy, tên file artifact,
 lệnh OfficeCLI, tên phần tử OOXML — vì chúng có consumer bên ngoài: chính khối `permission` ở trên,
-`opencode.json`, và toàn bộ log thực nghiệm đã ghi. Bảng thuật ngữ đầy đủ ở `SKILLS_VI_GLOSSARY.md`;
+`opencode.json`, và toàn bộ log thực nghiệm đã ghi. Bảng thuật ngữ đầy đủ ở `docs/SKILLS_VI_GLOSSARY.md`;
 kiểm tra bằng `tools/check_skill_translation.py`.
 
 ## Hợp đồng V3

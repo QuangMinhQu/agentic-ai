@@ -36,7 +36,7 @@ outside the prose: skill ids and directory names, artifact filenames, verdict
 tokens (`QUALIFIED`, `UNSUPPORTED`, `QA VERIFIED`, `NOT RUN`, …), authority modes
 (`strict-slot`, `hybrid-scaffold`, `managed-manuscript`), policy YAML keys and
 enums, gate numbers, and the OfficeCLI/OOXML surface. The full table is
-`SKILLS_VI_GLOSSARY.md`; `tools/check_skill_translation.py` fails the build when
+`docs/SKILLS_VI_GLOSSARY.md`; `tools/check_skill_translation.py` fails the build when
 a translation drops one.
 
 The rest of the repo — research reports, plans, experiment logs, LaTeX — is
