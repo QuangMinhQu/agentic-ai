@@ -7,6 +7,11 @@ Cập nhật lần cuối: YYYY-MM-DD
 
 <!-- Cây heading, cùng ranh giới của phần mở đầu. -->
 
+## Sổ ánh xạ heading và component nguồn
+
+| ID/thứ tự nguồn | Heading/component và payload/hash | Biểu diễn native/composite duy nhất | Anchor/sentinel đích | Recipe/readback/cleanup | Trạng thái |
+|---:|---|---|---|---|---|
+
 ## Các nhóm ngữ nghĩa
 
 | Nhóm | Ranh giới/thứ tự | Chính sách vai trò mặc định | Nhóm con | Căn cứ rà soát |
@@ -42,6 +47,11 @@ Cập nhật lần cuối: YYYY-MM-DD
 | Nguồn | Trước | Sau | Thẩm quyền cho phép |
 |---|---|---|---|
 
+## Transaction component và rollback
+
+| Pha/adapter | File staging hoặc batch | Điều kiện promote | Trigger rollback | Bằng chứng sau cleanup |
+|---|---|---|---|---|
+
 ## Kiểm tra độ phủ
 
-<!-- Chứng minh mọi khối cấp cao đều được phủ bởi một nhóm hoặc một ngoại lệ, hoặc được đánh dấu không hỗ trợ một cách tường minh. -->
+<!-- Chứng minh mọi heading/khối cấp cao đều được phủ bởi một nhóm hoặc một ngoại lệ, hoặc được đánh dấu không hỗ trợ một cách tường minh; đối chiếu thứ tự heading nguồn với đầu ra dự kiến. -->

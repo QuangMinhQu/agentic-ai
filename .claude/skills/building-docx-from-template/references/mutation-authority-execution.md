@@ -8,7 +8,8 @@ Builder chỉ được dùng `hybrid-scaffold` hoặc `managed-manuscript` khi h
    bản template đó.
 2. Hồ sơ template ghi nhận một lần diễn tập `QUALIFIED` cho mọi managed zone và mọi thao tác thuộc
    quyền policy, trên cùng phiên bản OfficeCLI.
-3. `content-plan.md` ánh xạ mọi nhóm nguồn và mọi phần khuyết ở nguồn vào policy.
+3. `content-plan.md` ánh xạ mọi heading/nhóm nguồn và mọi phần khuyết ở nguồn vào policy, đồng thời
+   phân loại mọi text tồn đọng trong managed zone là giữ lại, thay thế, xoá, hoặc sinh mới có nguồn.
 4. `build-plan.md` ghi lại đường dẫn policy, việc phê duyệt, mode, và bản kiểm kê dự kiến sau khi dựng.
 
 Nếu không, chỉ được thực thi `strict-slot`; tuyệt đối không coi một template đã có nội dung là giấy
@@ -33,7 +34,8 @@ cung cấp và đã được duyệt, cùng một công thức đã thẩm đị
 
 1. Copy/mở file đầu ra từ template đã thẩm định, rồi phân giải mọi zone và mọi anchor được bảo toàn.
 2. Chụp lại bản kiểm kê liên quan tới policy: section/carrier, header/footer, field, bookmark,
-   media, bảng, và các exemplar định dạng bắt buộc.
+   media, bảng, text tồn đọng trong managed zone, và các exemplar định dạng bắt buộc. Ghi định danh
+   và trạng thái trước cho từng bề mặt, thay vì chỉ ghi một count tổng quát.
 3. Chỉ cài đặt những bookmark anchor V3 đã diễn tập, khi hồ sơ yêu cầu.
 4. Xoá nội dung tồn đọng khỏi các managed zone, theo đúng thứ tự từ cuối lên đầu đã dự tính. Không
    xoá section carrier hay hàng xóm được bảo toàn.
@@ -51,8 +53,9 @@ hoặc `UNSUPPORTED`. Không giữ lại phần nội dung template tồn đọn
 ## Bằng chứng bắt buộc
 
 Với mọi hành động thuộc quyền policy, ghi lại bản kiểm kê đầu vào, selector/công thức, bản kiểm kê
-kết quả, và vị trí thị giác. Với mọi bề mặt được bảo toàn, ghi lại bất biến trước/sau. Tuyên bố QA
-cuối cùng phải nói rõ policy đã được tuân thủ đầy đủ hay chưa; một lần `validate` chung chung là
-không đủ. Với các mục tiêu trong thân tài liệu được policy cho phép, hãy ghi thẩm quyền sửa chữa và
-giới hạn số vòng lặp vào kế hoạch dựng; tuyệt đối không dùng quyền sở hữu theo policy làm thẩm quyền
-để đổi style toàn cục một cách không giới hạn.
+kết quả, vị trí thị giác và phép so sánh trước/sau. Với mọi bề mặt được bảo toàn, ghi lại bất biến
+trước/sau; với managed text, chứng minh không còn phần tồn đọng ngoài những câu được policy xếp là
+giữ lại. Tuyên bố QA cuối cùng phải nói rõ policy đã được tuân thủ đầy đủ hay chưa; một lần
+`validate` chung chung là không đủ. Với các mục tiêu trong thân tài liệu được policy cho phép, hãy
+ghi thẩm quyền sửa chữa và giới hạn số vòng lặp vào kế hoạch dựng; tuyệt đối không dùng quyền sở hữu
+theo policy làm thẩm quyền để đổi style toàn cục một cách không giới hạn.

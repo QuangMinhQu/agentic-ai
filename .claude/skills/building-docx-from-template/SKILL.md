@@ -15,7 +15,9 @@ Dựng trên một bản copy của template đã thẩm định. Mọi quyết 
    hoặc `managed-manuscript`, bắt buộc phải có thêm một `template-policy.md` đã được duyệt.
 2. Lập [kế hoạch nội dung](templates/content-plan.md) ở mức nhóm; không mặc định ra quyết định
    riêng cho từng đoạn.
-3. Đối chiếu từng thành phần với support matrix trong hồ sơ, trước khi copy hoặc mở file đầu ra.
+3. Lập inventory mọi thành phần và heading của nguồn, rồi đối chiếu từng mục với support matrix,
+   help và diễn tập native trong hồ sơ trước khi copy hoặc mở file đầu ra. Giới hạn importer Markdown
+   không phải là phán quyết về năng lực DOCX native.
 4. Viết đầy đủ [kế hoạch dựng](templates/build-plan.md) trước mọi thao tác sửa đổi.
 5. Chỉ thực thi đúng kế hoạch, trên một bản copy của template, rồi hoàn tất run log và
    [báo cáo QA](templates/qa-report.md).
@@ -33,12 +35,16 @@ Dựng trên một bản copy của template đã thẩm định. Mọi quyết 
 - Khi chọn hoặc thực thi một thao tác sửa đổi bằng OfficeCLI:
   [công thức OfficeCLI](references/officecli-recipes.md).
 - Khi nội dung có một thành phần đặc biệt: [hỗ trợ thành phần](references/component-support.md).
+- Khi một component cần viết native hoặc gồm nhiều node: [adapter thành phần native](references/component-adapters.md).
+- Khi nội dung có display equation hoặc inline math: [adapter phương trình](references/equation-adapter.md).
 
 ## Workflow bắt buộc
 
-`đọc hợp đồng/policy → khảo sát và chuẩn hoá nội dung → gom nhóm → ánh xạ nhóm vào slot hoặc
-managed zone → gate tương thích → lập kế hoạch → sửa đổi trên bản copy → readback độc lập →
-render/soi → chẩn đoán delta → vòng lặp sửa chữa bắt buộc có phạm vi → kiểm lại → bàn giao`
+`đọc hợp đồng/policy → inventory nguồn và khảo sát/chuẩn hoá nội dung → gom nhóm → ánh xạ mọi
+heading/nhóm vào slot hoặc managed zone → gate tương thích → lập kế hoạch → sửa đổi trên bản copy →
+đối chiếu inventory trước/sau và readback độc lập → render/soi có phủ trang → cleanup marker sau
+thành công → chẩn đoán delta →
+vòng lặp sửa chữa bắt buộc có phạm vi → kiểm lại → bàn giao`
 
 Ưu tiên MCP OfficeCLI, fallback sang đúng lệnh CLI tương ứng. Giữ một phiên tài liệu resident khi
 khả thi; dùng 1–3 batch nguyên khối mạch lạc, truy vấn lại anchor sau mỗi thay đổi cấu trúc, và

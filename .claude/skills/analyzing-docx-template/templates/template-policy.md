@@ -24,11 +24,24 @@ Cập nhật lần cuối: YYYY-MM-DD
 | Zone | Anchor đầu/cuối | Thao tác: replace/remove/append/fill | Thành phần được phép | Trạng thái dự kiến sau khi dựng |
 |---|---|---|---|---|
 
+## Text tồn đọng trong managed zone
+
+<!-- Liệt kê từng câu/khối template đã có: giữ lại, thay thế từ nguồn, xoá, hoặc sinh mới có nguồn. Mọi text không được liệt kê là lỗi policy, không phải mặc định được giữ. -->
+
+| Zone | Anchor/định danh text | Phân loại: preserve/replace/remove/generate | Nguồn hoặc lý do đã duyệt | Phép kiểm sau dựng |
+|---|---|---|---|---|
+
+## Asset từ nguồn và component ghép
+
+| Asset/component | Đường dẫn hoặc định danh nguồn | Quyền dùng/thay thế | Vị trí/anchor dự kiến | Bất biến hoặc phép kiểm sau dựng |
+|---|---|---|---|---|
+
 ## Cấu trúc template thuộc quyền sở hữu
 
 | Cấu trúc | Quyền sở hữu hiện tại | Hành động của policy | Cần công thức/diễn tập | Trạng thái dự kiến sau khi dựng |
 |---|---|---|---|---|
 | Field của TOC | | preserve / regenerate / remove | | |
+| Danh mục hình/bảng và field dẫn hướng khác | | preserve / regenerate / remove | | |
 | Bookmark của heading | | preserve / regenerate / remove | | |
 | Bookmark khác | | preserve / regenerate / remove | | |
 | Media/caption thuộc quyền nội dung | | preserve / replace / remove | | |

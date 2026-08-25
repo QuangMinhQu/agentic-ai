@@ -12,6 +12,18 @@ nhiên phân trang lại; nhưng các vai trò H2, body, header của bảng và
 phải khớp với các exemplar tương ứng trong template, trừ khi policy đã ghi nhận một khác biệt được
 chấp nhận.
 
+## Phạm vi xem và độ đọc được
+
+Contact sheet là bản đồ điều hướng, không phải mặc định là bằng chứng thị giác. Chỉ tính một ảnh là
+đã xem khi chữ, ký hiệu, đường viền và lỗi bố cục của vùng đang kiểm tra còn đọc được ở kích thước
+được mở; một dải trang bị co đến mức không thể phân biệt nội dung không thể chứng minh `MATCHED`.
+
+Với tài liệu ngắn, xem từng trang. Với tài liệu dài, lập bảng phủ trang: mọi trang có ranh giới
+managed/preserved, chuyển section, bảng/ảnh/phương trình, field hoặc danh sách tái sinh, và mỗi vai
+trò mới/sửa phải có một trang cỡ đầy đủ. Bổ sung các trang từ đầu, giữa và cuối của từng section dài
+để tránh bỏ sót phần đuôi. Ghi tổng số trang, trang đã xem và khoảng trống không được phủ; vùng
+không được xem không được dùng làm căn cứ cho một verdict thị giác toàn tài liệu.
+
 ## Điều kiện để được xếp là sửa chữa được
 
 Một vai trò là `REPAIRABLE` khi hội đủ tất cả các điều sau:

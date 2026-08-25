@@ -8,7 +8,7 @@ description: "Lập hồ sơ một template DOCX thành scaffold Markdown V3 dù
 Tạo đúng một file `template-profile.md` người đọc được, cho đúng template và đúng phiên bản
 OfficeCLI đó. Hồ sơ là bằng chứng để sửa scaffold an toàn, không phải công thức dựng lại tài liệu
 và cũng không phải JSON schema. Kết quả bàn giao duy nhất là một hồ sơ đã thẩm định, kèm bản
-diễn tập và contact sheet dùng một lần trong thư mục làm việc đã chọn.
+diễn tập và các render/bằng chứng phủ thị giác dùng một lần trong thư mục làm việc đã chọn.
 
 ## Bắt đầu ở đây
 
@@ -17,8 +17,9 @@ diễn tập và contact sheet dùng một lần trong thư mục làm việc đ
    `officecli --version`.
 3. Đọc [RULE.md](RULE.md) trước mọi thao tác sửa đổi. Nếu template đã có nội dung hoặc không có
    slot nào được giới hạn rõ, phải xin hoặc soạn [policy sửa đổi](templates/template-policy.md).
-4. Khảo sát bằng OfficeCLI, lập hồ sơ quyền sở hữu, slot và exemplar, diễn tập mọi thao tác mà
-   một lần dựng sẽ dùng tới, rồi viết [hồ sơ](templates/template-profile.md).
+4. Lập một inventory thành phần của template và yêu cầu dự kiến, tra help của từng bề mặt sẽ dùng,
+   rồi khảo sát quyền sở hữu, slot và exemplar. Diễn tập mọi thao tác mà một lần dựng sẽ dùng tới,
+   bao gồm đường ghi/readback native của từng thành phần, rồi viết [hồ sơ](templates/template-profile.md).
 5. Chỉ trả về `QUALIFIED` cho các slot đã diễn tập. Trả về `UNSUPPORTED` trước khi thực hiện một
    thao tác sửa đổi phá huỷ, khi không chứng minh được anchor, ranh giới bảo toàn hoặc công thức.
 
@@ -33,11 +34,15 @@ diễn tập và contact sheet dùng một lần trong thư mục làm việc đ
   [mẫu hình tài liệu](references/document-patterns.md).
 - Khi thiết lập cơ sở đối chiếu vai trò đầu ra và phạm vi sửa chữa:
   [chuẩn đối chiếu thị giác](references/visual-baseline.md).
+- Khi yêu cầu hoặc template có component native/ghép như equation, note, ảnh–caption, field hay
+  drawing: đọc thêm [khảo sát bằng OfficeCLI](references/officecli-inspection.md) theo inventory
+  component; hồ sơ phải thẩm định placement và cleanup, không chỉ thao tác `add`.
 
 ## Workflow bắt buộc
 
-`tiếp nhận → kiểm tra thẩm quyền/policy → kiểm tra help/năng lực → kiểm kê → khảo sát thị giác và
-ngữ nghĩa → bản đồ vùng bảo toàn/managed → slot → exemplar và support matrix → diễn tập →
+`tiếp nhận → kiểm tra thẩm quyền/policy → inventory thành phần → kiểm tra help/năng lực theo
+thành phần → kiểm kê → khảo sát thị giác và ngữ nghĩa → bản đồ vùng bảo toàn/managed → slot →
+exemplar và support matrix → diễn tập →
 phán quyết hồ sơ`
 
 Dùng MCP `officecli` khi có; chỉ dùng đúng thao tác đó qua CLI khi phải fallback. Ghi lệnh và

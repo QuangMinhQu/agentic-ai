@@ -11,6 +11,8 @@ quyết định riêng cho từng đoạn với phần text body lặp lại. Gi
 giả, abstract/từ khoá, caption, bảng, ảnh, phương trình, code/trích dẫn, và tài liệu tham khảo — ở
 dạng ngoại lệ tường minh.
 
-Phép kiểm tra độ phủ phải cho thấy mọi khối cấp cao nhìn thấy được đều thuộc về một nhóm hoặc một
-ngoại lệ, và mỗi thứ đó đều có một slot mục tiêu và một công thức được hỗ trợ. Một orphan thì cần
-được rà soát, hoặc là `UNSUPPORTED`; nó không được phép trở thành body một cách vô tình.
+Phép kiểm tra độ phủ phải liệt kê mọi heading và khối cấp cao nhìn thấy được theo thứ tự nguồn, rồi
+chỉ ra đúng một biểu diễn đầu ra: heading được chèn, heading scaffold được tái sử dụng, hoặc ngoại
+lệ được phép. Mọi khối phải thuộc về một nhóm hoặc một ngoại lệ, và mỗi thứ đó đều có một slot mục
+tiêu và một công thức được hỗ trợ. Một orphan thì cần được rà soát, hoặc là `UNSUPPORTED`; nó không
+được phép trở thành body một cách vô tình.

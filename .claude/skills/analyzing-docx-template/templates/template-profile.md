@@ -17,6 +17,11 @@ Cập nhật lần cuối: YYYY-MM-DD
 | Bookmark | | | |
 | Media/relationship | | | |
 
+## Inventory thành phần và năng lực đã kiểm
+
+| Thành phần/biến thể | Có trong template/yêu cầu | Help theo element/operation | Diễn tập placement/ghi/readback/cleanup | Trạng thái và giới hạn |
+|---|---|---|---|---|
+
 ## Section vật lý
 
 | Section | Kiểu ngắt/carrier | Hình học | Tham chiếu header/footer | Diễn giải ngữ nghĩa | Bằng chứng |
@@ -35,6 +40,11 @@ Mode: strict-slot | hybrid-scaffold | managed-manuscript
 
 | ID | Vùng/anchor | Lý do bảo toàn | Phép kiểm bằng readback |
 |---|---|---|---|
+
+## Baseline trước/sau cho bề mặt bảo toàn và managed
+
+| Bề mặt | Chủ sở hữu/trạng thái sau policy | Inventory trước | Phép đối chiếu sau | Delta được phép |
+|---|---|---|---|---|
 
 ## Các slot ngữ nghĩa
 
@@ -64,6 +74,11 @@ Mode: strict-slot | hybrid-scaffold | managed-manuscript
 
 | Slot | Độ phủ của sentinel | Kết quả cấu trúc/bảo toàn | Đã xem bản render | Kết quả |
 |---|---|---|---|---|
+
+## Phủ thị giác diễn tập
+
+| Tổng số trang | Trang đã xem ở cỡ đọc được | Ranh giới/vai trò được phủ | Khoảng trống còn lại | Trạng thái |
+|---:|---|---|---|---|
 
 ## Giới hạn đã biết
 

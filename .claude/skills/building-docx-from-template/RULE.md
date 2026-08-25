@@ -7,6 +7,12 @@
 2. Mỗi nhóm nội dung có đúng một slot chính; mỗi thành phần nhìn thấy được đều phải được phủ bởi một
    chính sách nhóm mặc định, một công thức ngoại lệ, hoặc một quyết định `UNSUPPORTED` tường minh.
    Tuyệt đối không để một orphan rơi tự do xuống thành định dạng body.
+   Mọi heading nguồn phải có đúng một biểu diễn đầu ra theo thứ tự — được chèn, được ánh xạ vào một
+   heading scaffold đã nêu tên, hoặc là một ngoại lệ được phép — để không bỏ sót hay nhân đôi phần
+   cuối tài liệu.
+   Với component special/native, `content-plan.md` phải có manifest ID nguồn, native/composite đích,
+   anchor/sentinel, recipe, readback, cleanup và verdict; một hàng support matrix chung chung không
+   thay thế manifest.
 3. Dùng anchor ổn định đã thẩm định. Nếu một anchor không còn phân giải ra kết quả duy nhất, dừng lại
    và lập hồ sơ lại hoặc cập nhật kế hoạch; không được quay về dùng chỉ số đếm theo vị trí cũ.
 4. Mọi thao tác sửa đổi phải bắt nguồn từ một `build-plan.md` hoàn chỉnh. Tạo file đầu ra bằng cách
@@ -19,11 +25,17 @@
 6. Pandoc chỉ là công cụ khảo sát Markdown tuỳ chọn. Không dùng Pandoc, LibreOffice, tự động hoá Word,
    python-docx, script riêng của dự án, hay sửa ZIP/XML để ghi file DOCX bàn giao.
 7. Tuyệt đối không âm thầm bỏ bớt, làm phẳng, hay viết lại nội dung về mặt ngữ nghĩa. Việc biến đổi
-   phương trình hoặc thành phần đòi hỏi người dùng cho phép tường minh, kèm một bản ghi
-   trước/sau trong `content-plan.md`.
-8. Truy vấn độc lập file đầu ra đã lưu, render nó, xem bản render, và chạy lại các gate bị ảnh hưởng
-   sau mỗi lần sửa. Một lệnh chạy thành công hay một lần validate schema đạt, tự nó không phải là
-   kết quả bàn giao.
+   phương trình hoặc thành phần đòi hỏi người dùng cho phép tường minh, kèm một bản ghi trước/sau
+   trong `content-plan.md`. Một giới hạn của importer chỉ buộc phải tra help và thử đường native đã
+   được hồ sơ thẩm định; nó không cho phép đưa syntax nguồn ra như plain text hay gọi thành phần là
+   `UNSUPPORTED` bằng suy diễn.
+8. Truy vấn độc lập file đầu ra đã lưu, đối chiếu inventory trước/sau của mọi bề mặt policy sở hữu,
+   render nó, xem bản render với phủ trang ghi lại, và chạy lại các gate bị ảnh hưởng sau mỗi lần sửa.
+   Một lệnh chạy thành công, một lần validate schema đạt, hay một contact sheet không đọc được, tự nó
+   không phải là kết quả bàn giao.
+   Component mutation phải chạy trên staging copy hoặc batch có rollback đã diễn tập. Không dùng
+   `|| true` hay cơ chế tương đương để che warning/lỗi, không xoá source marker trước write/readback
+   thành công, và không tiếp tục trên file ở trạng thái một phần.
 9. `hybrid-scaffold` và `managed-manuscript` đòi hỏi một policy đã được duyệt, một hồ sơ đã thẩm định
    khớp với nó, và một bản đồ quyền sở hữu đầy đủ. Một bản đề xuất, một file đầu ra cũ, hay sự tồn tại
    của nội dung tồn đọng, đều không phải là thẩm quyền để xoá, tái sinh hay giữ lại nội dung đó.

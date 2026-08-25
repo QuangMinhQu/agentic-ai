@@ -19,20 +19,24 @@ Tạo `fidelity-delta.md` trước lần sửa đầu tiên, và cập nhật n�
 
 Đối chiếu các property liên quan, không đối chiếu tên style: các slot font, cỡ chữ, màu, độ đậm,
 nhấn mạnh, canh lề, giãn cách, quy tắc dòng, thụt lề, thiết lập keep/widow, hình học
-numbering/danh sách, và kích thước/định dạng của bảng hoặc cell. Dẫn bằng chứng thị giác cho việc
-xuống dòng, cắt xén, phân cấp, giãn cách và phân trang.
+numbering/danh sách, và kích thước/định dạng của bảng hoặc cell. Ghi selector, số mục tiêu và giá
+trị exemplar/đầu ra cho mỗi property đã đánh giá; một kết luận `MATCHED` không có readback mới sau
+lần sửa là không hợp lệ. Dẫn bằng chứng thị giác cho việc xuống dòng, cắt xén, phân cấp, giãn cách
+và phân trang.
 
 ## Chu trình sửa chữa
 
 1. Truy vấn lại các ID mục tiêu ở đầu ra, và chứng minh mọi mục tiêu đều nằm trong zone được cho phép.
 2. Đối chiếu readback của mục tiêu và mẫu đã render với exemplar template đã ghi.
-3. Phân loại nguyên nhân gốc: sai vai trò khi nhập, thiếu property có kiểu, thừa kế style dùng chung
-   không an toàn, hình học danh sách/bảng, vấn đề vị trí/phân trang, hoặc vấn đề render/môi trường.
+3. Phân loại nguyên nhân gốc: sai vai trò khi nhập, manifest/anchor sai, component native thiếu
+   placement hoặc cleanup, parser/payload không tương thích, thiếu property có kiểu, thừa kế style
+   dùng chung không an toàn, hình học danh sách/bảng, vấn đề vị trí/phân trang, hoặc vấn đề
+   render/môi trường.
 4. Bổ sung vào `build-plan.md` đúng một giả thuyết có giới hạn cùng kết quả readback dự kiến sau đó.
    Tuyệt đối không phát ra một lệnh định dạng hàng loạt ngoài kế hoạch.
 5. Chỉ áp dụng công thức có kiểu đã đo lên đúng các mục tiêu đầu ra đã xác định, rồi save và truy vấn lại.
-6. Chạy lại phần tuân thủ policy về cấu trúc, các phép kiểm ngữ nghĩa/định dạng bị ảnh hưởng, và
-   phần xem bằng mắt.
+6. Chạy lại phần tuân thủ policy về cấu trúc, đối chiếu inventory bị ảnh hưởng, các phép kiểm ngữ
+   nghĩa/định dạng bị ảnh hưởng, và phần xem bằng mắt với các trang rủi ro được chỉ rõ.
 7. Chỉ giữ lại thay đổi nếu nó làm giảm delta đã ghi mà không làm hỏng một bất biến được bảo toàn;
    nếu không, huỷ bản copy đầu ra hoặc rollback batch nguyên khối đó, và ghi lại kết quả.
 

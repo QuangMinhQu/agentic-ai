@@ -12,6 +12,15 @@ item. Vì vậy, mặc định hãy khảo sát Markdown một cách trực ti�
 
 Chỉ dùng Pandoc để khảo sát hoặc chuẩn tắc hoá các AST inline phức tạp, công thức toán hiển thị,
 citation, khối raw, hoặc Markdown còn nhập nhằng. Nó có thể sinh ra bằng chứng tạm thời hoặc Markdown
-đã được rà soát; nó tuyệt đối không được ghi file `.docx` bàn giao. Phương trình, relationship của
-ảnh, hay bất kỳ cấu trúc nào khác nằm ngoài hồ sơ đã thẩm định đều là `UNSUPPORTED`, trừ khi có một
-phép biến đổi tương thích được người dùng cho phép và được ghi lại.
+đã được rà soát; nó tuyệt đối không được ghi file `.docx` bàn giao. Giới hạn của importer không phải
+là phán quyết `UNSUPPORTED` cho phương trình, ảnh hay cấu trúc native khác: trước hết đối chiếu
+support matrix và help/diễn tập của element native, rồi dùng đúng đường ghi/readback đã thẩm định.
+Chỉ khi đường native cũng không có hoặc không an toàn mới là `UNSUPPORTED`, trừ khi có một phép biến
+đổi tương thích được người dùng cho phép và được ghi lại. Không được để marker nguồn như LaTeX, URL
+ảnh hay caption rời thành plain text để lách một thành phần chưa được xử lý.
+
+Trước khi import, tách component special thành manifest có ID ổn định và Markdown staging. Marker
+staging chỉ là cơ chế placement, không phải nội dung bàn giao: query nó sau import, ghi native
+component theo recipe đã diễn tập, rồi chỉ xoá marker khi query/validate/render của component đạt.
+Đừng xử lý tất cả cú pháp `$...$` như display math: inline component phải có recipe đặt chính xác
+trong run/paragraph, nếu không là `UNSUPPORTED`.

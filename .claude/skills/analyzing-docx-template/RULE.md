@@ -5,7 +5,12 @@
 1. Coi template được cung cấp là bất khả xâm phạm. Chỉ diễn tập trên một bản copy có tên rõ ràng,
    và ghi lại danh tính template: đường dẫn tương đối, checksum, và phiên bản OfficeCLI.
 2. Ưu tiên MCP OfficeCLI; chỉ dùng CLI với đúng lệnh đó khi MCP không khả dụng. Đọc `officecli help`
-   trước khi dựa vào một element, property, enum hay selector mà bạn chưa quen.
+   và `officecli help docx <element>` trước khi dựa vào một element, property, enum hay selector mà
+   bạn chưa quen. Với mỗi thành phần có trong template hoặc dự kiến xuất hiện ở đầu ra, phải phân
+   biệt rõ giới hạn của importer với đường ghi DOCX native; không được suy từ việc import Markdown
+   không tạo được một thành phần sang kết luận OfficeCLI không hỗ trợ thành phần đó.
+   Năng lực `add` đơn lẻ cũng không chứng minh được placement, relationship, cleanup marker, hay
+   readback của một component ghép; phải diễn tập các phần đó theo đúng biến thể đầu ra.
 3. Phân biệt rạch ròi ba thứ: section vật lý của Word, slot ngữ nghĩa, và nhóm nội dung. Một heading
    không phải là một section, và một section không mặc nhiên là một slot.
 4. Chọn anchor theo thứ tự: bookmark duy nhất, `paraId` ổn định, chữ ký text hoặc vai trò duy nhất
@@ -19,8 +24,10 @@
 6. Chọn exemplar theo vai trò ngữ nghĩa thật và theo readback, không theo tên style hay theo cái
    nào nhiều nhất. Chỉ ưu tiên công thức nhân bản sau khi xác nhận rằng nhân bản không kéo theo
    field, bookmark hay relationship; nếu không, dùng công thức gõ tay đã đo đạc.
-7. Không bịa ra phương án dự phòng. Thiếu anchor, thiếu exemplar, thiếu năng lực ghi, hoặc thiếu
-   bằng chứng bảo toàn thì slot/thành phần đó là `UNSUPPORTED`.
+7. Không bịa ra phương án dự phòng. Chỉ kết luận thiếu năng lực ghi sau khi đã ghi help hiện hành,
+   thử đường native có phạm vi tối thiểu trên bản diễn tập, và thử readback/validate phù hợp. Thiếu
+   anchor, exemplar, năng lực đã kiểm như vậy, hoặc bằng chứng bảo toàn thì slot/thành phần đó là
+   `UNSUPPORTED`.
 8. Một bản render được sinh ra không phải là một bản render đã được xem. `QUALIFIED` đòi hỏi cả
    readback cấu trúc lẫn việc con người thật sự nhìn các trang đại diện.
 9. Phân loại thẩm quyền thành `strict-slot`, `hybrid-scaffold` hoặc `managed-manuscript`. Chỉ một

@@ -26,6 +26,26 @@ Cập nhật lần cuối: YYYY-MM-DD
 | Hành động managed | Trạng thái sau bắt buộc | Trạng thái sau quan sát được | Trạng thái |
 |---|---|---|---|
 
+## Đối chiếu inventory trước/sau
+
+| Bề mặt | Định danh/baseline trước | Kết quả sau | Delta policy cho phép | Trạng thái |
+|---|---|---|---|---|
+
+## Độ phủ nội dung và thị giác
+
+| Hạng mục | Bằng chứng |
+|---|---|
+| Heading/khối nguồn | |
+| Sentinel, placeholder và text tồn đọng | |
+| Tổng số trang và trang đã xem ở cỡ đọc được | |
+| Ranh giới/role thành phần được phủ | |
+| Khoảng trống chưa được xem | |
+
+## Đối chiếu manifest component
+
+| Source ID/component | Native/composite output | Placement/readback | Cleanup marker/syntax | Trang đã xem | Trạng thái |
+|---|---|---|---|---|---|
+
 ## Delta độ trung thực và vòng lặp sửa chữa
 
 Sổ ghi: `fidelity-delta.md`

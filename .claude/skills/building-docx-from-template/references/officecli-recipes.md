@@ -1,7 +1,9 @@
 # Công thức OfficeCLI
 
-Chạy `officecli help docx` và help của từng element cụ thể trước khi dùng một công thức. Ưu tiên
-phản hồi từ MCP; các lệnh CLI tương đương dưới đây là ví dụ cho phương án fallback.
+Chạy `officecli help docx` và help của từng element/operation cụ thể trước khi dùng một công thức.
+Ghi lệnh help đó vào support matrix hoặc build plan, đặc biệt khi một Markdown importer không biểu
+diễn được thành phần nhưng OfficeCLI có đường native. Ưu tiên phản hồi từ MCP; các lệnh CLI tương
+đương dưới đây là ví dụ cho phương án fallback.
 
 ## Phiên resident và batch
 
@@ -15,6 +17,11 @@ officecli close output.docx
 Giữ mỗi batch nguyên khối cho đúng một mục đích, ví dụ thay thế một slot chính, hoặc định dạng phần
 tài liệu tham khảo. Ghi lại việc commit/rollback của batch cùng các cảnh báo vào `run-log.md`. Truy
 vấn lại sau khi batch đó làm đổi cấu trúc.
+
+Với adapter native, ưu tiên output staging mới và chỉ promote khi toàn pha đạt `validate`, query và
+kiểm tra marker/duplicate. Nếu batch có thể rollback theo OfficeCLI, diễn tập rollback trước. Không
+thêm `|| true` vào chain OfficeCLI: lỗi/warning có ảnh hưởng payload phải dừng pha, giữ log và quay
+về copy sạch hoặc rollback nguyên khối.
 
 ## Nhóm nội dung Markdown
 
@@ -30,7 +37,8 @@ hành vi đó trên bản copy template. Nếu không, hãy dùng cách chèn/di
 
 ## Có kiểu, nhân bản, và raw
 
-Dùng cách chèn có kiểu cho paragraph/table/equation và tương tự, với các vai trò đặc biệt. Chỉ nhân
+Sau khi đã tra help, đọc [adapter thành phần native](component-adapters.md) và diễn tập, dùng cách
+chèn có kiểu cho paragraph/table/equation/picture và tương tự, với các vai trò đặc biệt. Chỉ nhân
 bản (`--from`) sau khi một lần diễn tập riêng cho template đó chứng minh rằng nó không nhân đôi các
 đối tượng con bị cấm. Chỉ dùng `raw-set` sau khi đã xác định DOM không đủ dùng, đã khoanh vùng và
 khảo sát mục tiêu, đã ghi lại XPath và hành động, đã diễn tập, và đã validate/readback/render sau

@@ -16,6 +16,16 @@ Cập nhật lần cuối: YYYY-MM-DD
 
 ## Các bất biến được bảo toàn
 
+## Inventory trước/sau bắt buộc
+
+| Bề mặt policy sở hữu | Định danh/baseline trước | Trạng thái sau dự kiến | Query/so sánh độc lập |
+|---|---|---|---|
+
+## Transaction component
+
+| Pha/adapter | Copy staging hoặc batch | Component/marker bị ảnh hưởng | Điều kiện commit/promote | Rollback/copy sạch |
+|---|---|---|---|---|
+
 ## Quyền sở hữu managed và trạng thái dự kiến sau khi dựng
 
 | Zone/cấu trúc | Hành động của policy | Kiểm kê trước | Trạng thái dự kiến sau khi dựng | Điểm kiểm tra bằng chứng |
@@ -42,7 +52,7 @@ Cập nhật lần cuối: YYYY-MM-DD
 
 ## Các batch OfficeCLI
 
-<!-- Nhúng từng batch nguyên khối dưới dạng JSON trong code fence, hoặc mô tả chính xác thao tác MCP. -->
+<!-- Nhúng từng batch nguyên khối dưới dạng JSON trong code fence, hoặc mô tả chính xác thao tác MCP. Không dùng || true. Với native component, chỉ rõ source ID, anchor/sentinel, command, query/readback và cleanup sau commit. -->
 
 ## Quy tắc rollback/thử lại
 
