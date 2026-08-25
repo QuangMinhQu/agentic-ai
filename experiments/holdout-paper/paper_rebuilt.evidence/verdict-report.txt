@@ -1,5 +1,0 @@
-Title                    size=16.5pt bold=true align=ce truthful
-heading 1                size=14pt bold=true            truthful
-heading 2                size=12pt bold=true            truthful
-
-TRUTHFUL+ROLES   truthful=True  map_required=True (48 paragraphs on Normal carry real text)

@@ -1,5 +1,0 @@
-    22  TableGrid1
-    14  TableGrid
-    13  V\259n b\7843n n\7897i dung
-     9  Normal (Web)
-     2  Other_

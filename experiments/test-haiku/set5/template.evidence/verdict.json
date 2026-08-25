@@ -1,9 +1,0 @@
-{
-  "definitions_truthful": true,
-  "map_required": true,
-  "label": "TRUTHFUL+ROLES",
-  "contradicted": [],
-  "normal_real_text": 23,
-  "font_silent": true,
-  "font_note": "no used style declares a font; it falls through to docDefaults"
-}

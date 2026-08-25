@@ -1,1 +1,0 @@
-/styles/Heading2 (style) "heading 2" id=Heading2 name=heading 2 type=paragraph basedOn=Normal basedOn.path=/styles/Normal next=Normal linked=Heading2Char autoRedefine=true customStyle=false uiPriority=9 qFormat=true bold=true bold.cs=true italic.cs=true align=both spaceBefore=6pt lineSpacing=1.5x lineRule=auto outlineLvl=1 keepNext=true numId=1 ilvl=1

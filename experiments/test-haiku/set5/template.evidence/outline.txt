@@ -1,8 +1,0 @@
-File: format_template.docx | 30 paragraphs | 1 tables | 1 images
-Header: "2"
-Footer: "[PAGE]"
-
-  ├── [1] "ĐẢNG CỘNG SẢN VIỆT NAM" (Normal)
-    ├── [11] "1. Khái quát vấn đề cụ thể, cấp thiết của địa phương" (Normal)
-    ├── [13] "2. Thực trạng, khó khăn, vướng mắc và nguyên nhân" (Normal)
-    ├── [15] "3. Kiến nghị, đề xuất đối với Ban Thường vụ Thành ủy" (Normal)

@@ -1,1 +1,0 @@
-/styles/Title (style) "Title" id=Title name=Title type=paragraph basedOn=Normal basedOn.path=/styles/Normal next=Normal customStyle=false font.ascii=Book Antiqua font.ea=Book Antiqua font.hAnsi=Book Antiqua font.cs=Book Antiqua size=14pt size.cs=14pt bold=true bold.cs=true align=center leftIndent=3.85pt rightIndent=0.5pt

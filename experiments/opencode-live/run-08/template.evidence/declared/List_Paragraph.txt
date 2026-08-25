@@ -1,1 +1,0 @@
-/styles/ListParagraph (style) "List Paragraph" id=ListParagraph name=List Paragraph type=paragraph basedOn=Normal basedOn.path=/styles/Normal linked=ListParagraphChar customStyle=false uiPriority=34 qFormat=true font.ea=Arial size.cs=11pt align=both spaceBefore=4pt lineSpacing=1.5x lineRule=auto leftIndent=54pt contextualSpacing=true numId=23

@@ -1,3 +1,0 @@
-REJECT: the content carries 64 math node(s), and officecli cannot write OMML (measured: 6 of 6 display equations came out as literal LaTeX).
-  -> keep the pandoc-writer path for maths-bearing content, or re-run with
-     --allow-math-loss to accept them as italic literal text.

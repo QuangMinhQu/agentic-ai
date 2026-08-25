@@ -1,8 +1,0 @@
-List Paragraph
-Normal
-heading 1
-heading 2
-heading 3
-toc 1
-toc 2
-toc 3

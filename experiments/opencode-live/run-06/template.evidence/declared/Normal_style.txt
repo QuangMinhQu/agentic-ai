@@ -1,1 +1,0 @@
-/styles/Normalstyle (style) "Normal_style" id=Normalstyle name=Normal_style type=paragraph basedOn=Normal basedOn.path=/styles/Normal linked=NormalstyleChar customStyle=true qFormat=true align=both spaceBefore=4pt lineSpacing=1.5x lineRule=auto firstLineIndent=28.35pt widowControl=false

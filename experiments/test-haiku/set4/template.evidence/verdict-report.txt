@@ -1,5 +1,0 @@
-Normal (Web)             size=12pt                      size=12pt but 9/9 paragraphs say otherwise
-Văn bản nội dung         size=14pt                      size=14pt but 15/15 paragraphs say otherwise
-style=                   -                              truthful
-
-DIRECT-FORMATTED   truthful=False  map_required=True (2863 paragraphs on Normal carry real text)

@@ -1,4 +1,0 @@
-heading 1                lineRule=auto spaceAfter=2.95p indent=0.5pt but 4/4 paragraphs say otherwise; hangingIndent=0.5pt but 3/4 paragraphs say otherwise; numId=7 but 1/4 paragraphs say otherwise
-heading 2                lineRule=auto spaceAfter=2.95p indent=0.55pt but 5/5 paragraphs say otherwise; hangingIndent=0.5pt but 5/5 paragraphs say otherwise
-
-DIRECT-FORMATTED   truthful=False  map_required=True (169 paragraphs on Normal carry real text)

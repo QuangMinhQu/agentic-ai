@@ -1,1 +1,0 @@
-/styles/TableofFigures (style) "table of figures" id=TableofFigures name=table of figures type=paragraph basedOn=Normal basedOn.path=/styles/Normal next=Normal autoRedefine=true customStyle=false uiPriority=99 bold.cs=true spaceBefore=6pt hangingIndent=28.05pt leftIndent=28.05pt tabs=[{pos=9072,val=right,leader=dot}]

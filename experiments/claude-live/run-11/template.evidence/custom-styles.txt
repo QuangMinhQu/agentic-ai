@@ -1,8 +1,0 @@
-    16  Hyperlink
-     6  toc 1
-     4  toc 2
-     3  table of figures
-     3  Normal_style
-     2  toc 3
-     2  B\7843ng bi\7875u - title
-     1  List Paragraph

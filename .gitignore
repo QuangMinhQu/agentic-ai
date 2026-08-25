@@ -55,9 +55,9 @@ wandb/
 *.ckpt
 *.pt
 
-# Regenerable docx-pipeline build products (.docx / contact-sheet .png).
-# Inputs live in experiments/templates and experiments/content and ARE tracked.
-experiments/output/
+# Every DOCX pipeline input — templates and content, the user's own and the
+# generated fixtures — is consolidated under inputs/ and IS tracked. Old
+# locations are symlinks into it. No rule below may exclude anything under it.
 
 # V3 DOCX run directories retain Markdown decisions beside source fixtures, but their copied
 # inputs, temporary OfficeCLI query captures, renders, and delivery binaries are regenerable.
@@ -78,32 +78,31 @@ experiments/docx-fidelity-v3/**/output/
 overview_grid.png
 **/*.build/page_*.png
 **/*.build/pages/
-/ket_p*.png
-/tpl_p*.png
+**/ket_p*.png
+**/tpl_p*.png
 
 # Pandoc round-trip probes inside a *.evidence/ ledger — survey.py rebuilds
 # both from the template (~8 MB). The .tsv/.txt/.json ledger stays tracked.
 **/*.evidence/rt.docx
 **/*.evidence/pandoc-ref.docx
 
-# Per-run copies of a template. Verified byte-identical by md5 (2026-08-16) to
-# experiments/templates/*.docx, which ARE tracked (~12 MB of duplication).
-experiments/claude-live/*/template.docx
-experiments/opencode-live/*/template.docx
+# Per-run copies of a template. The runs that produced them were deleted on
+# 2026-08-25; the rule stays only for `test-haiku/set5`, which survives as the
+# input pair for `docx-fidelity-v3/blind-set5-terra`. That pair is now a symlink
+# into inputs/, so it must be tracked — hence the negation.
 experiments/test-haiku/*/template.docx
-experiments/skill-eval/**/outputs/*_format_template.docx
+!experiments/test-haiku/set5/template.docx
 
-# Throwaway probes and compiler-bump recompiles; nothing here is cited.
-experiments/scratch/
-
-# Isolated workspaces the regression harnesses stage their fixtures into. Every
-# byte in here is rebuilt by scripts/run_evals.py from tracked inputs; the
-# harnesses' own outputs (evals/expectations.json, any --json summary) are not
-# in this directory and DO stay tracked.
+# Isolated workspace the skill-eval harness staged fixtures into. Deleted
+# 2026-08-25 along with the recorded iterations; the rule is kept so a stray
+# re-run cannot commit one.
 experiments/skill-eval/.work/
 
 # Evidence ledger written when a script was run from the repo root by mistake.
 /template.evidence/
+
+# Pytest cache. The tests themselves are tracked; this is regenerated on every run.
+.pytest_cache/
 
 # V3 Vietnamese-skill testbed: keep the Markdown evidence, drop the regenerable
 # binaries and the copied inputs.

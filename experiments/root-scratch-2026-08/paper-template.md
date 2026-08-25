@@ -1,0 +1,1 @@
+../../inputs/content/paper-template.md
