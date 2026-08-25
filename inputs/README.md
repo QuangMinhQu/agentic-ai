@@ -31,7 +31,7 @@ paths no existing template exercised.
 | `templates/paper.docx` | 938,613 | `75451867` | **yours** | The holdout paper |
 | `templates/style_format_template.docx` | 824,882 | `ab62b4f5` | fixture `d26e3f1` | Vietnamese AKI/AXKI student paper — carries its look in named styles |
 | `templates/no_style_format_template.docx` | 431,404 | `8794924e` | fixture `d26e3f1` | Springer Nature Word template instructions |
-| `templates/test_format_template.docx` | 202,035 | `427afa2c` | fixture `d26e3f1` | Two sections, `bookmarkEnd`, `widowControl`, equations — the capability-gap fixture |
+| `templates/test_format_template.docx` | 175,594 | `c9f7cfbb` | fixture `d26e3f1`, extended 2026-08-25 | Two sections, `bookmarkEnd`, `widowControl`, equations — the capability-gap fixture. Re-serialized and extended with one sample table and one Office Math equation; see below |
 | `templates/slot_report_template.docx` | 6,979 | `27721d8c` | generated `ec068ea` | An EMPTY strict-slot scaffold. Every other template is a populated manuscript, which forces `managed-manuscript`; this is the only fixture that exercises `strict-slot` |
 | `templates/form_contract_template.docx` | 6,350 | `2f9a90f7` | generated `ec068ea` | Form and signature boundary |
 | `templates/thesis_landscape_template.docx` | 7,091 | `53ddf493` | generated `ec068ea` | Multi-section landscape thesis |
@@ -88,6 +88,25 @@ explicit `managed-manuscript` policy. The image fixture resolves
 | `component_footnotes_links.md` | Two footnote references and their independently readable note bodies; external and internal links remain native relationships. |
 | `component_equation_modes.md` | The display block is a native display equation at the correct boundary. Inline math must be `UNSUPPORTED` until an in-run placement recipe is rehearsed; it must not be silently left as literal math while claiming full QA. |
 | `component_table_caption.md` | One rectangular table and one visible caption paragraph; accessibility metadata alone does not satisfy the caption check. |
+
+## The one input that was edited in place
+
+`templates/test_format_template.docx` was extended on 2026-08-25 with one sample
+table and one Office Math equation, so the fixture exercises the native table and
+equation adapters. `../tools/add_table_and_equation_to_template.py` produced it and
+writes to `../outputs/`; the result was then moved over the input by hand. Re-running
+that script against the pre-extension bytes reproduces this file's `word/document.xml`
+byte-for-byte, so the extension is reproducible even though the zip container is not.
+
+python-docx re-serialized every part in the process, so the file is smaller
+(202,035 -> 175,594 bytes) and its md5 changed (`427afa2c` -> `c9f7cfbb`) even where
+the content did not.
+
+This breaks the immutability rule below, deliberately and once. The pre-extension
+bytes are recoverable with `git show 42339c9:inputs/templates/test_format_template.docx`;
+any run recorded against md5 `427afa2c` was run against those bytes and not these.
+Every run under `../artifacts/` records SHA-256 `49a36b1d...` and therefore used the
+extended file. A future extension gets a new filename instead.
 
 ## Two things worth knowing
 
