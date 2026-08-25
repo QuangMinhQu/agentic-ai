@@ -1,0 +1,64 @@
+{
+  "success": true,
+  "data": {
+    "fileName": "rehearsal.docx",
+    "paragraphs": 61,
+    "tables": 2,
+    "images": 1,
+    "equations": 1,
+    "headers": [
+      "v",
+      "51"
+    ],
+    "headings": [
+      {
+        "line": 32,
+        "text": "DANH MỤC CÁC KÝ HIỆU, CHỮ VIẾT TẮT",
+        "style": "Normal",
+        "level": 1
+      },
+      {
+        "line": 36,
+        "text": "DANH MỤC CÁC HÌNH VẼ",
+        "style": "Normal",
+        "level": 1
+      },
+      {
+        "line": 43,
+        "text": "GIỚI THIỆU",
+        "style": "heading 1",
+        "level": 1
+      },
+      {
+        "line": 45,
+        "text": "CƠ SỞ LÝ THUYẾT",
+        "style": "heading 1",
+        "level": 1
+      },
+      {
+        "line": 46,
+        "text": "Tầm quan trọng dữ liệu ảnh huấn luyện trong thị giác máy tính ",
+        "style": "heading 2",
+        "level": 2
+      },
+      {
+        "line": 51,
+        "text": "Thu thập dữ liệu ảnh thủ công",
+        "style": "heading 3",
+        "level": 3
+      },
+      {
+        "line": 58,
+        "text": "KẾT LUẬN",
+        "style": "heading 1",
+        "level": 1
+      },
+      {
+        "line": 60,
+        "text": "TÀI LIỆU THAM KHẢO",
+        "style": "heading 1",
+        "level": 1
+      }
+    ]
+  }
+}

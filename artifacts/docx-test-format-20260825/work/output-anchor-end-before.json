@@ -1,0 +1,285 @@
+{
+  "success": true,
+  "data": {
+    "matches": 2,
+    "results": [
+      {
+        "path": "/body/p[@paraId=5334AB56]",
+        "type": "paragraph",
+        "text": "KẾT LUẬN\t15",
+        "preview": "KẾT LUẬN\t15",
+        "style": "toc 1",
+        "childCount": 8,
+        "format": {
+          "paraId": "5334AB56",
+          "style": "TOC1",
+          "styleId": "TOC1",
+          "styleName": "toc 1",
+          "markRPr.bold": false,
+          "markRPr.size": "12pt",
+          "markRPr.size.cs": "12pt",
+          "markRPr.kern": "2",
+          "markRPr.font.asciiTheme": "minorHAnsi",
+          "markRPr.font.hAnsiTheme": "minorHAnsi",
+          "markRPr.font.eaTheme": "minorEastAsia",
+          "markRPr.font.csTheme": "minorBidi",
+          "markRPr.xml": "<w:rPr xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:rFonts w:asciiTheme=\"minorHAnsi\" w:hAnsiTheme=\"minorHAnsi\" w:eastAsiaTheme=\"minorEastAsia\" w:cstheme=\"minorBidi\" /><w:b w:val=\"0\" /><w:noProof /><w:kern w:val=\"2\" /><w:sz w:val=\"24\" /><w:szCs w:val=\"24\" /><w14:ligatures w14:val=\"standardContextual\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" /></w:rPr>",
+          "effective.size": "14pt",
+          "effective.size.src": "/styles/Normal",
+          "effective.font.ascii": "Times New Roman",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "Times New Roman",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "Times New Roman",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.bold": true,
+          "effective.bold.src": "/styles/TOC1",
+          "effective.spaceBefore": "6pt",
+          "effective.spaceBefore.src": "/styles/TOC1"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=5334AB56]/r[1]",
+            "type": "run",
+            "text": "KẾT LUẬN",
+            "childCount": 0,
+            "format": {
+              "noproof": true,
+              "rStyle": "Hyperlink",
+              "isHyperlink": true,
+              "anchor": "_Toc229985285",
+              "history": true,
+              "effective.size": "14pt",
+              "effective.size.src": "/styles/Normal",
+              "effective.font.ascii": "Times New Roman",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "Times New Roman",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "Times New Roman",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.bold": true,
+              "effective.bold.src": "/styles/TOC1",
+              "effective.color": "#0000FF",
+              "effective.color.src": "/styles/Hyperlink",
+              "effective.underline": "single",
+              "effective.underline.src": "/styles/Hyperlink",
+              "_hyperlinkParent": "/body/p[@paraId=5334AB56]/hyperlink[1]"
+            },
+            "children": []
+          },
+          {
+            "path": "/body/p[@paraId=5334AB56]/r[2]",
+            "type": "tab",
+            "text": "",
+            "childCount": 0,
+            "format": {
+              "noproof": true,
+              "webHidden": true,
+              "isHyperlink": true,
+              "anchor": "_Toc229985285",
+              "history": true,
+              "_hyperlinkParent": "/body/p[@paraId=5334AB56]/hyperlink[1]"
+            },
+            "children": []
+          },
+          {
+            "path": "/body/p[@paraId=5334AB56]/r[3]",
+            "type": "fieldChar",
+            "text": "",
+            "childCount": 0,
+            "format": {
+              "_hyperlinkParent": "/body/p[@paraId=5334AB56]/hyperlink[1]",
+              "webHidden": true,
+              "fieldCharType": "begin",
+              "isHyperlink": true,
+              "anchor": "_Toc229985285",
+              "history": true
+            },
+            "children": []
+          },
+          {
+            "path": "/body/p[@paraId=5334AB56]/r[4]",
+            "type": "instrText",
+            "text": " PAGEREF _Toc229985285 \\h ",
+            "childCount": 0,
+            "format": {
+              "_hyperlinkParent": "/body/p[@paraId=5334AB56]/hyperlink[1]",
+              "webHidden": true,
+              "instruction": " PAGEREF _Toc229985285 \\h ",
+              "isHyperlink": true,
+              "anchor": "_Toc229985285",
+              "history": true
+            },
+            "children": []
+          },
+          {
+            "path": "/body/p[@paraId=5334AB56]/r[5]",
+            "type": "run",
+            "text": "",
+            "childCount": 0,
+            "format": {
+              "noproof": true,
+              "webHidden": true,
+              "isHyperlink": true,
+              "anchor": "_Toc229985285",
+              "history": true,
+              "effective.size": "14pt",
+              "effective.size.src": "/styles/Normal",
+              "effective.font.ascii": "Times New Roman",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "Times New Roman",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "Times New Roman",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.bold": true,
+              "effective.bold.src": "/styles/TOC1",
+              "_hyperlinkParent": "/body/p[@paraId=5334AB56]/hyperlink[1]"
+            },
+            "children": []
+          },
+          {
+            "path": "/body/p[@paraId=5334AB56]/r[6]",
+            "type": "fieldChar",
+            "text": "",
+            "childCount": 0,
+            "format": {
+              "_hyperlinkParent": "/body/p[@paraId=5334AB56]/hyperlink[1]",
+              "webHidden": true,
+              "fieldCharType": "separate",
+              "isHyperlink": true,
+              "anchor": "_Toc229985285",
+              "history": true
+            },
+            "children": []
+          },
+          {
+            "path": "/body/p[@paraId=5334AB56]/r[7]",
+            "type": "run",
+            "text": "15",
+            "childCount": 0,
+            "format": {
+              "noproof": true,
+              "webHidden": true,
+              "isHyperlink": true,
+              "anchor": "_Toc229985285",
+              "history": true,
+              "effective.size": "14pt",
+              "effective.size.src": "/styles/Normal",
+              "effective.font.ascii": "Times New Roman",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "Times New Roman",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "Times New Roman",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.bold": true,
+              "effective.bold.src": "/styles/TOC1",
+              "_hyperlinkParent": "/body/p[@paraId=5334AB56]/hyperlink[1]"
+            },
+            "children": []
+          },
+          {
+            "path": "/body/p[@paraId=5334AB56]/r[8]",
+            "type": "fieldChar",
+            "text": "",
+            "childCount": 0,
+            "format": {
+              "_hyperlinkParent": "/body/p[@paraId=5334AB56]/hyperlink[1]",
+              "webHidden": true,
+              "fieldCharType": "end",
+              "isHyperlink": true,
+              "anchor": "_Toc229985285",
+              "history": true
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=37D21BE6]",
+        "type": "paragraph",
+        "text": "KẾT LUẬN",
+        "preview": "KẾT LUẬN",
+        "style": "heading 1",
+        "childCount": 1,
+        "format": {
+          "paraId": "37D21BE6",
+          "style": "Heading1",
+          "styleId": "Heading1",
+          "styleName": "heading 1",
+          "numId": "0",
+          "numLevel": "0",
+          "effective.size": "14pt",
+          "effective.size.src": "/styles/Normal",
+          "effective.font.ascii": "Times New Roman",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "Times New Roman",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "Times New Roman",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.bold": true,
+          "effective.bold.src": "/styles/Heading1",
+          "effective.alignment": "center",
+          "effective.alignment.src": "/styles/Heading1",
+          "effective.spaceBefore": "6pt",
+          "effective.spaceBefore.src": "/styles/Heading1",
+          "effective.lineSpacing": "1.5x",
+          "effective.lineSpacing.src": "/styles/Heading1"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=37D21BE6]/bookmark[1]",
+            "type": "bookmark",
+            "text": "KẾT LUẬN",
+            "childCount": 0,
+            "format": {
+              "name": "_Toc229985285",
+              "id": "9",
+              "_spanOpen": true
+            },
+            "children": []
+          },
+          {
+            "path": "/body/p[@paraId=37D21BE6]/r[1]",
+            "type": "run",
+            "text": "KẾT LUẬN",
+            "childCount": 0,
+            "format": {
+              "effective.size": "14pt",
+              "effective.size.src": "/styles/Normal",
+              "effective.font.ascii": "Times New Roman",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "Times New Roman",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "Times New Roman",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.bold": true,
+              "effective.bold.src": "/styles/Heading1"
+            },
+            "children": []
+          },
+          {
+            "path": "/body/p[@paraId=37D21BE6]/bookmarkEnd[@id=9]",
+            "type": "bookmarkEnd",
+            "childCount": 0,
+            "format": {
+              "name": "_Toc229985285"
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}

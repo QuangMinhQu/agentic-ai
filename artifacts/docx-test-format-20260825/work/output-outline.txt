@@ -1,0 +1,20 @@
+File: test_format_template_built.docx | 145 paragraphs | 10 tables | 0 images | 1 equations
+Header: "v"
+Header: "51"
+
+├── [32] "DANH MỤC CÁC KÝ HIỆU, CHỮ VIẾT TẮT" (Normal)
+├── [36] "DANH MỤC CÁC HÌNH VẼ" (Normal)
+├── [43] "GIỚI THIỆU" (heading 1)
+├── [45] "CƠ SỞ LÝ THUYẾT" (heading 1)
+  ├── [46] "Tầm quan trọng dữ liệu ảnh huấn luyện trong thị giác máy tính" (heading 2)
+  ├── [54] "Các thách thức phổ biến liên quan đến dữ liệu" (heading 2)
+  ├── [65] "Các lĩnh vực ứng dụng chính" (heading 2)
+  ├── [73] "Các phương pháp sinh dữ liệu ảnh truyền thống" (heading 2)
+    ├── [75] "Thu thập dữ liệu ảnh thủ công" (heading 3)
+    ├── [83] "Tăng cường dữ liệu ảnh" (heading 3)
+├── [91] "ỨNG DỤNG VÀ ĐỊNH HƯỚNG PHÁT TRIỂN AI " (heading 1)
+  ├── [92] "Tối ưu hóa hiệu năng và trí tuệ nhân tạo trên thiết bị biên" (heading 2)
+  ├── [111] "Retrieval-Augmented Generation, quản lý tri thức và trách nhiệm AI" (heading 2)
+├── [127] "TÀI LIỆU THAM KHẢO" (heading 1)
+├── [142] "KẾT LUẬN" (heading 1)
+├── [144] "TÀI LIỆU THAM KHẢO" (heading 1)

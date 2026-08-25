@@ -1,0 +1,108 @@
+{
+  "success": true,
+  "data": {
+    "matches": 10,
+    "results": [
+      {
+        "path": "/body/oMathPara[1]",
+        "type": "equation",
+        "text": "\\mathcal{\\mathrm{E}}(N) \\approx\\mathcal{\\mathrm{E}}_{\\infty} + c \\cdot N^{-\\alpha}, \\alpha\\in[0.1, 0.4]",
+        "childCount": 0,
+        "format": {
+          "mode": "display"
+        },
+        "children": []
+      },
+      {
+        "path": "/body/oMathPara[2]",
+        "type": "equation",
+        "text": "x_{\\text{new}} = x_i + \\delta(x_{nn} - x_i), \\delta\\sim\\mathcal{\\mathrm{U}}(0,1)",
+        "childCount": 0,
+        "format": {
+          "mode": "display"
+        },
+        "children": []
+      },
+      {
+        "path": "/body/oMathPara[3]",
+        "type": "equation",
+        "text": "\\mathrm{FL}(p_t) = -\u2009\\alpha_t\u2009(1 - p_t)^{\\gamma}\u2009\\log(p_t)",
+        "childCount": 0,
+        "format": {
+          "mode": "display"
+        },
+        "children": []
+      },
+      {
+        "path": "/body/oMathPara[4]",
+        "type": "equation",
+        "text": "\\mathrm{NDVI} = \\frac{\\rho_{\\text{NIR}} - \\rho_{\\text{RED}}}{\\rho_{\\text{NIR}} + \\rho_{\\text{RED}}}",
+        "childCount": 0,
+        "format": {
+          "mode": "display"
+        },
+        "children": []
+      },
+      {
+        "path": "/body/oMathPara[5]",
+        "type": "equation",
+        "text": "\\kappa= \\frac{p_o - p_e}{1 - p_e}",
+        "childCount": 0,
+        "format": {
+          "mode": "display"
+        },
+        "children": []
+      },
+      {
+        "path": "/body/oMathPara[6]",
+        "type": "equation",
+        "text": "\\tilde{y} = \\lambda y_i + (1 - \\lambda)\u2009y_j, \\lambda\\sim\\mathrm{Beta}(\\alpha, \\alpha)",
+        "childCount": 0,
+        "format": {
+          "mode": "display"
+        },
+        "children": []
+      },
+      {
+        "path": "/body/oMathPara[7]",
+        "type": "equation",
+        "text": "\\mathcal{\\mathrm{L}}_{\\text{KD}} = (1 - \\alpha)\u2009\\mathcal{\\mathrm{L}}_{\\text{CE}}\\big(y,\u2009\\sigma(z_s)\\big) + \\alpha\\tau^2\u2009\\mathrm{KL}\\big(\\sigma(z_t/\\tau)\u2009‖\u2009\\sigma(z_s/\\tau)\\big)",
+        "childCount": 0,
+        "format": {
+          "mode": "display"
+        },
+        "children": []
+      },
+      {
+        "path": "/body/oMathPara[8]",
+        "type": "equation",
+        "text": "x_q = \\mathrm{round}(\\frac{x}{s}), s = \\frac{x_{\\max} - x_{\\min}}{2^b - 1}",
+        "childCount": 0,
+        "format": {
+          "mode": "display"
+        },
+        "children": []
+      },
+      {
+        "path": "/body/oMathPara[9]",
+        "type": "equation",
+        "text": "\\mathrm{sim}(\\mathbf{q}, \\mathbf{d}) = \\cos\\theta= \\frac{\\mathbf{q} \\cdot\\mathbf{d}}{‖ \\mathbf{q} ‖ ‖ \\mathbf{d} ‖}",
+        "childCount": 0,
+        "format": {
+          "mode": "display"
+        },
+        "children": []
+      },
+      {
+        "path": "/body/oMathPara[10]",
+        "type": "equation",
+        "text": "\\mathrm{BM25}(q, d) = \\sum_{t \\in q} \\mathrm{IDF}(t) \\cdot\\frac{f(t, d)\u2009(k_1 + 1)}{f(t, d) + k_1(1 - b + b\u2009\\frac{|d|}{\\text{avgdl}})}",
+        "childCount": 0,
+        "format": {
+          "mode": "display"
+        },
+        "children": []
+      }
+    ]
+  }
+}

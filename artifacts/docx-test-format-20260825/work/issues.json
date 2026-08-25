@@ -1,0 +1,854 @@
+{
+  "success": true,
+  "data": {
+    "count": 108,
+    "issues": [
+      {
+        "id": "S1",
+        "type": 2,
+        "severity": 0,
+        "path": "/styles",
+        "message": "Duplicate style name 'Char Char Char Char Char Char Char Char Char Char Char Char Char Char Char Char Char Char' (2 occurrences)",
+        "suggestion": "Rename so each style has a unique display name."
+      },
+      {
+        "id": "S2",
+        "type": 2,
+        "severity": 0,
+        "path": "/styles",
+        "message": "Duplicate style name 'Char5 Char Char Char Char Char Char Char Char Char Char Char Char Char Char Char' (2 occurrences)",
+        "suggestion": "Rename so each style has a unique display name."
+      },
+      {
+        "id": "S3",
+        "type": 2,
+        "severity": 0,
+        "path": "/styles",
+        "message": "Duplicate style name 'Char Char Char Char' (2 occurrences)",
+        "suggestion": "Rename so each style has a unique display name."
+      },
+      {
+        "id": "S4",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=5E9CB3ED]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S5",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=32B41AD9]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S6",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=61AC199D]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S7",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=460B6396]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S8",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=79942BDE]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S9",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=44D02F0C]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S10",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=66105842]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S11",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=331B1895]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S12",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=36E4C0F1]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S13",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=7A7499CF]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S14",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=641441CE]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S15",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=02614FCD]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S16",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=31E9F98E]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S17",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=53CCB46B]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S18",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=27CCBD33]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S19",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=0ACB56CA]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S20",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=7EF204A2]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "F21",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=47DD4FDA]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F22",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB28FC5]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F23",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB28FC7]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F24",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB28FC9]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F25",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB28FCB]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F26",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB28FCD]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F27",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB28FCF]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F28",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB28FD1]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F29",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB28FD5]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F30",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB28FD7]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F31",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB28FD9]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F32",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB28FDB]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F33",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB28FDD]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F34",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB28FDF]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F35",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB28FE1]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F36",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB28FE3]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F37",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB28FE5]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F38",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB28FFF]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F39",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29003]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F40",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29005]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F41",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29007]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F42",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29009]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F43",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB2900B]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F44",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB2900D]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F45",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB2900F]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F46",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29031]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F47",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29035]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F48",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29037]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F49",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29039]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F50",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB2903B]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F51",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB2903D]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F52",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB2903F]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F53",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29061]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F54",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29065]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F55",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29067]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F56",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29069]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F57",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB2906B]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F58",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB2906D]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F59",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB2906F]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F60",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB2908F]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F61",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29095]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F62",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29097]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F63",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29099]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F64",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB2909B]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F65",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB290CD]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F66",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB290CF]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F67",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB290D1]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F68",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB290D3]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F69",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB290D5]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F70",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB290D7]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F71",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB290D9]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F72",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB290DB]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F73",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB290DD]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F74",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB290F7]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F75",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB290F9]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F76",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29113]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F77",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29115]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F78",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29117]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F79",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB2911B]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F80",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB2911D]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F81",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB2911F]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F82",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29121]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F83",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29123]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F84",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29125]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F85",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29127]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F86",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29129]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F87",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29149]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F88",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB2914B]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F89",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB2916B]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F90",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB2916D]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F91",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB2916F]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F92",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29171]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F93",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29173]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F94",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29177]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F95",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29179]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F96",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB2917B]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F97",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB2917D]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F98",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB2917F]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F99",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29181]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F100",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29183]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F101",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29185]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F102",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29187]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F103",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB29189]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F104",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB2918B]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F105",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB2918D]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F106",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB2918F]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "S107",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB28FBF]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "F108",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7AFAB967]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      }
+    ]
+  }
+}

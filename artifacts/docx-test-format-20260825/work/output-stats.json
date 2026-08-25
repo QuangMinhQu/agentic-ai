@@ -1,0 +1,34 @@
+{
+  "success": true,
+  "data": {
+    "paragraphs": 145,
+    "words": 10189,
+    "totalCharacters": 49452,
+    "emptyParagraphs": 18,
+    "consecutiveSpaces": 0,
+    "oleObjects": 0,
+    "styleDistribution": {
+      "Normal": 113,
+      "toc 1": 6,
+      "heading 1": 6,
+      "heading 2": 6,
+      "toc 2": 4,
+      "table of figures": 3,
+      "toc 3": 2,
+      "Normal_style": 2,
+      "heading 3": 2,
+      "List Paragraph": 1
+    },
+    "fontUsage": {
+      "Times New Roman": 263,
+      "Arial": 2
+    },
+    "fontSizeUsage": {
+      "14pt": 249,
+      "16pt": 6,
+      "15pt": 4,
+      "10pt": 4,
+      "18pt": 2
+    }
+  }
+}

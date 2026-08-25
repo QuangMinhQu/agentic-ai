@@ -1,0 +1,629 @@
+@inputs/templates/test_format_template.docx @inputs/content/test_noidung.md thuc hien cho toi tao 1 file docx moi dua vao 2 input nay
+ File  inputs/content/test_noidung.md 
++ Thought: Planning skill call and analysis · 1.7s
+# Todos
+[•] Lập hồ sơ template DOCX bằng skill analyzing-docx-template
+[ ] Dựng DOCX mới từ template và Markdown bằng skill building-docx-from-template
+[ ] Kiểm tra readback và render trực quan theo các gate V3
+→Skill "analyzing-docx-template"
++ Thought: Planning parallel document reads · 9.8s
+→Read .opencode/skills/analyzing-docx-template/RULE.md [offset=1, limit=400]
+→Read .opencode/skills/analyzing-docx-template/references/officecli-inspection.md [offset=1, limit=300]
+→Read .opencode/skills/analyzing-docx-template/references/template-model.md [offset=1, limit=300]
+→Read .opencode/skills/analyzing-docx-template/references/mutation-authority.md [offset=1, limit=300]
+→Read .opencode/skills/analyzing-docx-template/references/qualification-gates.md [offset=1, limit=300]
+→Read .opencode/skills/analyzing-docx-template/references/slot-and-anchor-design.md [offset=1, limit=300]
+→Read .opencode/skills/analyzing-docx-template/references/document-patterns.md [offset=1, limit=300]
+→Read .opencode/skills/analyzing-docx-template/references/visual-baseline.md [offset=1, limit=300]
+→Read .opencode/skills/analyzing-docx-template/templates/request.md [offset=1, limit=200]
+→Read .opencode/skills/analyzing-docx-template/templates/template-policy.md [offset=1, limit=200]
++ Thought: Creating artifact directory and verifying officecli · 2.0s
+$ ls inputs && ls inputs/templates && ls inputs/content && officecli --version && officecli help docx
+README.md
+content
+templates
+form_contract_template.docx
+format_template.docx
+no_style_format_template.docx
+paper.docx
+slot_report_template.docx
+style_format_template.docx
+test_format_template.docx
+…
+Click to expand
++ Thought: Creating artifact with hash and request.md · 409ms
+$ mkdir -p "artifacts/docx-test-format-20260825/inputs" "artifacts/docx-test-format-20260825/work" "artifacts/docx-test-format-20260825/output" && cp "inputs/templates/test_format_template.docx" "artifacts/docx-test-format-20260825/work/rehearsal.docx" && cp "inputs/templates/test_format_template.docx" "artifacts/docx-test-format-20260825/inputs/template.docx" && cp "inputs/content/test_noidung.md" "artifacts/docx-test-format-20260825/inputs/content.md" && sha256sum "inputs/templates/test_format_template.docx" > "artifacts/docx-test-format-20260825/inputs/template.sha256" && officecli --version > "artifacts/docx-test-format-20260825/inputs/officecli-version.txt"
+(no output)
++ Thought: Planning patch application and inspection commands · 1.6s
+# Created artifacts/docx-test-format-20260825/inputs/request.md
+# Yêu cầu DOCX
+
+Trạng thái: READY
+Cập nhật lần cuối: 2026-08-25
+
+## Yêu cầu gốc
+
+@inputs/templates/test_format_template.docx @inputs/content/test_noidung.md thuc hien cho toi tao 1 file docx moi dua vao 2 input nay
+
+## Đầu ra mong muốn
+
+- Người đọc và mục đích: Tạo một tài liệu DOCX mới từ template và nội dung Markdown được cung cấp.
+- Mức độ trung thực nhắm tới: Bảo toàn tối đa cấu trúc và định dạng của template trong phạm vi được OfficeCLI và hồ sơ template chứng minh.
+- Đường dẫn đầu ra: `artifacts/docx-test-format-20260825/output/test_format_template_built.docx`
+
+## Đầu vào được phép dùng
+
+- Template: `inputs/templates/test_format_template.docx`
+- Policy sửa đổi template, nếu có: Chưa có; chỉ sử dụng `strict-slot` nếu hồ sơ chứng minh được slot an toàn.
+- Nội dung, nếu đã biết: `inputs/content/test_noidung.md`
+
+## Chính sách về nội dung và tra cứu
+
+- Được phép viết lại: không.
+- Được phép bỏ bớt: không.
+- Được phép tra cứu: không; chỉ sử dụng nội dung Markdown đã cung cấp.
+
+## Quyết định và điểm còn nhập nhằng
+
+- Chỉ thay đổi vùng nội dung có anchor và quyền sở hữu được hồ sơ template chứng minh.
+- Không tự ý xoá hoặc sửa header/footer, section carrier, field, bookmark, media, theme, numbering hoặc nội dung template ngoài slot.
+
+## Thẩm quyền sửa đổi
+
+- Mode yêu cầu: strict-slot
+- Người duyệt/chủ sở hữu policy: Người yêu cầu trong phiên này; chưa mở rộng ngoài strict-slot.
+- Cho phép tường minh với thao tác TOC/bookmark/media: Không; preserve.
+$ officecli view "artifacts/docx-test-format-20260825/work/rehearsal.docx" outline > "artifacts/docx-test-format-20260825/work/outline.txt" && officecli view "artifacts/docx-test-format-20260825/work/rehearsal.docx" stats --json > "artifacts/docx-test-format-20260825/work/stats.json" && officecli query "artifacts/docx-test-format-20260825/work/rehearsal.docx" section --json > "artifacts/docx-test-format-20260825/work/sections.json" && officecli query "artifacts/docx-test-format-20260825/work/rehearsal.docx" paragraph --json > "artifacts/docx-test-format-20260825/work/paragraphs.json" && officecli query "artifacts/docx-test-format-20260825/work/rehearsal.docx" table --json > "artifacts/docx-test-format-20260825/work/tables.json" && officecli query "artifacts/docx-test-format-20260825/work/rehearsal.docx" field --json > "artifacts/docx-test-format-20260825/work/fields.json" && officecli query "artifacts/docx-test-format-20260825/work/rehearsal.docx" bookmark --json > "artifacts/docx-test-format-20260825/work/bookmarks.json" && officecli view "artifacts/docx-test-format-20260825/work/rehearsal.docx" screenshot --grid auto --out "artifacts/docx-test-format-20260825/work/template-contact.png" --json > "artifacts/docx-test-format-20260825/work/template-screenshot.json"
+(no output)
++ Thought: Inspecting output files · 6.9s
+→Read artifacts/docx-test-format-20260825/work/outline.txt [offset=1, limit=300]
+→Read artifacts/docx-test-format-20260825/work/stats.json [offset=1, limit=100]
+→Read artifacts/docx-test-format-20260825/work/sections.json [offset=1, limit=200]
+→Read artifacts/docx-test-format-20260825/work/paragraphs.json [offset=1, limit=300]
+→Read artifacts/docx-test-format-20260825/work/tables.json [offset=1, limit=200]
+→Read artifacts/docx-test-format-20260825/work/fields.json [offset=1, limit=100]
+→Read artifacts/docx-test-format-20260825/work/bookmarks.json [offset=1, limit=100]
+→Read artifacts/docx-test-format-20260825/work/template-screenshot.json [offset=1, limit=100]
++ Thought: Planning to read image attachment · 827ms
+→Read artifacts/docx-test-format-20260825/work/template-contact.png [offset=1, limit=20]
+- Thought: Planning placeholder detection in template · 4.5s
+✱Grep "GIỚI THIỆU|CƠ SỞ LÝ THUYẾT|KẾT LUẬN|TÀI LIỆU THAM KHẢO|DANH MỤC" in artifacts/docx-test-format-20260825/work (43 matches)
+✱Grep "text": "[^"]+"" in artifacts/docx-test-format-20260825/work (100 matches)
+$ officecli help query && officecli help set && officecli help add && officecli help remove
+Description:
+  Query document elements with CSS-like selectors
+
+Usage:
+  officecli query <file> <selector> [options]
+
+Arguments:
+  <file>      Office document path (required even with open/close mode)
+  <selector>  CSS-like selector (e.g. paragraph[style=Normal] > run[font!=Arial])
+
+Options:
+  --json             Output as JSON (AI-friendly)
+  --find <find>      Filter results to elements containing this text (case-insensitive substring)
+  --compact          One line per element in document order: path<TAB>[label]<TAB>"text(truncated at 60, … mark)"; empty text shows (empty); tables fold to [table RxC]. Final line is always 'total: N of M elements / K slides' (pptx) or 'total: N of M elements' (docx — never gains a container segment): N = element lines above (lineCount-1 == N proves you read everything), M = all top-level frames. Full-document listing: selector '*' lists all top-level frames/blocks in document order and makes N == M (docx '*' folds tables without descending into cell paragraphs; 'paragraph, table' descends). Labels are a closed set (pptx: title/placeholder/textbox/shape/picture/chart/connector/group/equation + 'table RxC'; docx: style name). This format is a stability contract: columns/labels may be added, never changed or reordered. pptx/docx only (xlsx: use 'view text --range'). Add columns with --fields.
+  --fields <fields>  Comma-separated Format keys appended as extra k=v columns in --compact output (e.g. x,y,width)
+  -?, -h, --help     Show help and usage information
+
+Description:
+  Modify a document node's properties
+
+Usage:
+  officecli set <file> <path> [options] [[--] <additional arguments>...]]
+
+Arguments:
+  <file>  Office document path (required even with open/close mode)
+  <path>  DOM path to the element. The 'selected' pseudo-path is deprecated for mutations: use `get selected` to capture path(s) first, then `set <path>` (or a `batch` file for multi-select) so the target lives in the command line, not in transient watch-server state.
+
+Options:
+  --prop <prop>        Property to set (key=value)
+  --find <find>        Find this text/pattern (literal substring; `r"..."` prefix enables regex). Equivalent to --prop find=VALUE.
+  --replace <replace>  Replacement text for --find matches. Equivalent to --prop replace=VALUE.
+  --json               Output as JSON (AI-friendly)
+  --force              Force write even if document is protected
+  -?, -h, --help       Show help and usage information
+
+Additional Arguments:
+  Arguments passed to the application that is being run.
+
+Description:
+  Add a new element to the document
+
+Usage:
+  officecli add <file> <parent> [options] [[--] <additional arguments>...]]
+
+Arguments:
+  <file>    Office document path (required even with open/close mode)
+  <parent>  Parent DOM path. Conventions per handler: docx uses /body (or /body/p[N] for nested adds); xlsx uses /Sheet1 (or any sheet name); pptx slide uses '/' (slides hang off the presentation root), pptx shape uses /slide[N]. Wrap paths containing brackets in single quotes for zsh: '/slide[1]'.
+
+Options:
+  --type <type>      Element type to add (e.g. paragraph, run, table, sheet, row, cell, slide, shape, picture, diagram/flowchart, ole, video)
+  --from <from>      Copy from an existing element path (e.g. /slide[1]/shape[2])
+  --index <index>    Insert position (0-based). If omitted, appends to end
+  --after <after>    Insert after the element at this path (e.g. p[@paraId=1A2B3C4D])
+  --before <before>  Insert before the element at this path
+  --prop <prop>      Property to set (key=value, e.g. --prop src=image.png --prop width=6in)
+  --json             Output as JSON (AI-friendly)
+  --force            Force write even if document is protected
+  -?, -h, --help     Show help and usage information
+
+Additional Arguments:
+  Arguments passed to the application that is being run.
+
+Description:
+  Remove an element from the document
+
+Usage:
+  officecli remove <file> <path> [options]
+
+Arguments:
+  <file>  Office document path (required even with open/close mode)
+  <path>  DOM path of the element to remove
+
+Options:
+  --shift <shift>  (Excel cell only) Shift surrounding cells to fill the gap: left | up. For full row/col delete with metadata adjustments, target the row/col path directly.
+  --prop <prop>    Modifier property (key=value). Phase 4: --prop trackChange.author=<name> on a Word Run or Paragraph path records a w:del revision instead of physically deleting.
+  --json           Output as JSON (AI-friendly)
+  -?, -h, --help   Show help and usage information
+Click to collapse
++ Thought: Planning template-profile creation from thesis body · 6.9s
++ Thought: Evaluating content replacement strategy within thesis template · 935ms
++ Thought: Planning paragraph extraction with officecli queries · 221ms
+$ officecli query "artifacts/docx-test-format-20260825/work/rehearsal.docx" paragraph --find "CƠ SỞ LÝ THUYẾT" --json > "artifacts/docx-test-format-20260825/work/anchor-co-so.json" && officecli query "artifacts/docx-test-format-20260825/work/rehearsal.docx" paragraph --find "KẾT LUẬN" --json > "artifacts/docx-test-format-20260825/work/anchor-ket-luan.json" && officecli query "artifacts/docx-test-format-20260825/work/rehearsal.docx" paragraph --find "Tầm quan trọng dữ liệu ảnh huấn luyện" --json > "artifacts/docx-test-format-20260825/work/exemplar-h2.json" && officecli query "artifacts/docx-test-format-20260825/work/rehearsal.docx" paragraph --find "Thu thập dữ liệu ảnh thủ công" --json > "artifacts/docx-test-format-20260825/work/exemplar-h3.json" && officecli query "artifacts/docx-test-format-20260825/work/rehearsal.docx" paragraph --find "Thị giác máy tính" --json > "artifacts/docx-test-format-20260825/work/exemplar-body.json"
+(no output)
+→Read artifacts/docx-test-format-20260825/work/anchor-co-so.json [offset=1, limit=180]
+→Read artifacts/docx-test-format-20260825/work/anchor-ket-luan.json [offset=1, limit=180]
+→Read artifacts/docx-test-format-20260825/work/exemplar-h2.json [offset=1, limit=180]
+→Read artifacts/docx-test-format-20260825/work/exemplar-h3.json [offset=1, limit=180]
+→Read artifacts/docx-test-format-20260825/work/exemplar-body.json [offset=1, limit=180]
++ Thought: Planning template profile with paragraph anchors · 3.3s
+→Read artifacts/docx-test-format-20260825/work/paragraphs.json [offset=5320, limit=230]
++ Thought: Defining strict content slot between headings · 6.2s
++ Thought: Planning profile creation and mutation rehearsal · 108ms
+$ officecli help docx markdown && officecli help docx paragraph && officecli help get
+...
+
+eId targets the OOXML styleId; styleName resolves the display name through the styles part (lenient, falls back to verbatim if no match).
+    example: --prop style=Heading1
+    example: --prop styleId=Heading1
+    example: --prop styleName="Heading 1"
+    readback: styleId as stored on the paragraph
+  spaceBefore   length   [add/set/get]   aliases: spacebefore
+    example: --prop spaceBefore=12pt
+    readback: unit-qualified, e.g. "12pt"
+…
+Click to expand
++ Thought: Planning safe content replacement strategy · 300ms
+→Read artifacts/docx-test-format-20260825/work/paragraphs.json [offset=6870, limit=150]
++ Thought: Planning strict slot replacement between headings · 7.2s
++ Thought: Designing non-destructive heading insertion method · 764ms
++ Thought: Preparing batch removal for build skill · 56ms
+# Created artifacts/docx-test-format-20260825/template-profile.md
+# Hồ sơ template DOCX
+
+Trạng thái hồ sơ: QUALIFIED
+Verdict phạm vi: `QUALIFIED` cho slot `main_body_after_cover`; các bề mặt khác là `preserved`.
+Ngày lập: 2026-08-25
+
+## Danh tính và bằng chứng tiếp nhận
+
+- Template gốc: `inputs/templates/test_format_template.docx`
+- Bản sao diễn tập: `work/rehearsal.docx`
+- SHA-256: xem `inputs/template.sha256`.
+- OfficeCLI: xem `inputs/officecli-version.txt`; phiên bản quan sát được là `1.0.144`.
+- Nội dung đầu vào: `inputs/content.md`.
+- Yêu cầu: `inputs/request.md`.
+
+## Kiểm kê cấu trúc
+
+- Outline: `work/outline.txt`.
+- Template có 2 section vật lý, 61 paragraph, 2 bảng, 1 hình ảnh và 1 phương trình.
+- Section 1: `/section[1]`, A4, lề trên 2.5 cm, dưới 2 cm, trái 3.5 cm, phải 1.5 cm, đánh số `lowerRoman`, `titlePage=true`, header mặc định `/header[2]`, header trang đầu `/header[1]`, footer `/footer[1]`.
+- Section 2: `/section[2]`, `oddPage`, A4, lề tương đương, header mặc định `/header[3]`; carrier và hình học phải được bảo toàn.
+- Field: 17 field, gồm TOC và `PAGEREF`; bằng chứng: `work/fields.json`.
+- Bookmark: query độc lập trả về 0 kết quả ở cấp selector bookmark; các bookmark nội tại của heading được quan sát trong readback paragraph, ví dụ `_Toc229985278` trên `/body/p[@paraId=051169A1]`. Không được xoá hoặc tái sinh chúng trong slot.
+- Media: 1 hình ảnh; phương trình: 1; bảo toàn.
+- Bảng: `/body/tbl[1]` là 11x2, `/body/tbl[2]` là 4x3; bảo toàn vì không có quyền managed cho bảng.
+
+## Thẩm quyền
+
+Mode: `strict-slot`.
+
+- `preserved`: cover, phần đầu tài liệu, TOC/field, bookmark, header/footer, section carrier và hình học, numbering/theme/style dùng chung, media, phương trình, hai bảng, `GIỚI THIỆU`, `KẾT LUẬN`, `TÀI LIỆU THAM KHẢO`.
+- `managed`: chỉ nội dung thân bài nằm giữa heading `CƠ SỞ LÝ THUYẾT` và heading `KẾT LUẬN`, với thao tác thay thế có ranh giới.
+- Không có quyền với TOC, bookmark, media, header/footer, section hoặc style dùng chung.
+
+## Slot ngữ nghĩa
+
+### `main_body_after_cover`
+
+- Section: `/section[2]`.
+- Anchor đầu: `/body/p[@paraId=051169A1]`, text nguyên văn `CƠ SỞ LÝ THUYẾT`, có bookmark `_Toc229985278`; heading này là carrier được bảo toàn. Nội dung nguồn có heading cùng nghĩa; builder phải ánh xạ heading nguồn vào exemplar này, không tạo heading trùng.
+- Anchor cuối: `/body/p[@paraId=37D21BE6]`, text nguyên văn `KẾT LUẬN`, có bookmark `_Toc229985285`; heading này và phần sau được bảo toàn.
+- Operation: thay thế phần tử nằm sau heading đầu và trước heading cuối; không xoá hai anchor.
+- Components: heading cấp 2 và cấp 3, paragraph, bảng, equation dạng text Markdown được OfficeCLI hỗ trợ.
+- Exemplar H1: `/body/p[@paraId=051169A1]`, `Heading1`, Times New Roman 14 pt, đậm, căn giữa, line spacing 1.5x.
+- Exemplar H2: `/body/p[@paraId=... ]` trong `work/exemplar-h2.json`; readback template cho vai trò TOC không được dùng thay cho H2 thân bài. Builder phải query lại exemplar thân bài theo `style=Heading2` trước khi ghi.
+- Exemplar H3: `work/exemplar-h3.json`; chỉ dùng để đối chiếu cấu trúc, không sửa style dùng chung.
+- Exemplar body: paragraph `Normal_style` trong vùng thân bài; template readback ghi Times New Roman 14 pt, căn đều, spaceBefore 4 pt, line spacing 1.5x.
+- Hàng xóm bảo toàn: section carrier, heading đầu, heading cuối, header/footer, TOC/field, bảng/hình/phương trình ngoài slot.
+
+## Diễn tập và support matrix
+
+- Đã chạy `officecli view ... outline`, `stats --json`, query section/paragraph/table/field/bookmark; bằng chứng nằm trong `work/`.
+- Đã chạy `officecli help docx`, `officecli help docx markdown`, `officecli help docx paragraph`, `officecli help set`, `officecli help add`, `officecli help remove`, và `officecli help get` trước khi dựa vào thao tác.
+- Đã render template bằng `officecli view work/rehearsal.docx screenshot --grid auto --out work/template-contact.png --json` và đã xem `work/template-contact.png`; trạng thái hình ảnh template: `MATCHED`.
+- Đường ghi được hỗ trợ: `officecli add <file> /body --type markdown --prop src=<markdown>`; đây là add-only và tạo native Word elements.
+- Đường readback: query paragraph/table/field/bookmark/section, `validate`, outline, stats.
+- Slot body dài: `SUPPORTED WITH REVIEW`; cần builder kiểm tra phân trang và cập nhật TOC/field mà không phá bookmark.
+- Tính năng equation `$...$` trong Markdown không được OfficeCLI markdown hỗ trợ như equation native; nội dung công thức được giữ nguyên dưới dạng text nếu builder không có công thức OfficeCLI đã thẩm định. Không được tuyên bố `FORMALLY VERIFIED` cho công thức.
+
+## Ranh giới hỗ trợ
+
+- `QUALIFIED`: thay thế nội dung native trong slot đã nêu, với anchor ổn định và readback sau mỗi batch.
+- `REPAIRABLE`: khác biệt cục bộ về giãn dòng, phân trang hoặc bảng sau render, nếu vẫn nằm trong slot và có công thức sửa giới hạn.
+- `UNSUPPORTED`: xoá/sửa cover, TOC, bookmark, header/footer, section, media, bảng template hoặc style dùng chung; giữ nguyên mọi nội dung nguồn không có đường OfficeCLI đã thẩm định.
+
+## Bằng chứng
+
+- `work/outline.txt`
+- `work/stats.json`
+- `work/sections.json`
+- `work/paragraphs.json`
+- `work/tables.json`
+- `work/fields.json`
+- `work/bookmarks.json`
+- `work/template-contact.png`
+- `work/template-screenshot.json`
+▣  Docx · GPT-5.6 Luna · interrupted
+thuc hien tiep di
+# Todos
+[✓] Lập hồ sơ template DOCX bằng skill analyzing-docx-template
+[•] Dựng DOCX mới từ template và Markdown bằng skill building-docx-from-template
+[ ] Kiểm tra readback và render trực quan theo các gate V3
+→Skill "building-docx-from-template"
++ Thought: Planning to review RULE and references · 10.4s
+→Read .opencode/skills/building-docx-from-template/RULE.md [offset=1, limit=400]
+→Read .opencode/skills/building-docx-from-template/references/input-normalization.md [offset=1, limit=300]
+→Read .opencode/skills/building-docx-from-template/references/content-grouping.md [offset=1, limit=300]
+→Read .opencode/skills/building-docx-from-template/references/placement-and-mutation.md [offset=1, limit=350]
+→Read .opencode/skills/building-docx-from-template/references/qa-gates.md [offset=1, limit=350]
+→Read .opencode/skills/building-docx-from-template/references/officecli-recipes.md [offset=1, limit=350]
+→Read .opencode/skills/building-docx-from-template/references/component-support.md [offset=1, limit=300]
+→Read .opencode/skills/building-docx-from-template/references/repair-loop.md [offset=1, limit=300]
+→Read .opencode/skills/building-docx-from-template/references/mutation-authority-execution.md [offset=1, limit=300]
+→Read .opencode/skills/building-docx-from-template/templates/run-log.md [offset=1, limit=250]
++ Thought: Planning content parsing with equations · 7.4s
++ Thought: Designing paragraph and table removal strategy · 2.3s
++ Thought: Evaluating OfficeCLI markdown insertion limits · 95ms
++ Thought: Evaluating OfficeCLI content insertion methods · 6.6s
++ Thought: Assessing paragraph removal strategies with OfficeCLI · 2.0s
++ Thought: Inspecting placeholder content structure · 332ms
+$ officecli query "artifacts/docx-test-format-20260825/work/rehearsal.docx" "paragraph, table" --compact > "artifacts/docx-test-format-20260825/work/top-level.txt"
+(no output)
+→Read artifacts/docx-test-format-20260825/work/top-level.txt [offset=1, limit=250]
++ Thought: Planning TOC pruning and equation preservation · 9.0s
++ Thought: Planning reverse-order paragraph and table removal · 927ms
++ Thought: Defining stable-ID removals and markdown insertion · 30ms
++ Thought: Planning markdown normalization without manual rewriting · 5.9s
++ Thought: Designing heading replacement strategy preserving bookmarks · 87ms
+# Created artifacts/docx-test-format-20260825/content-plan.md
+# Kế hoạch nội dung
+
+Trạng thái: PLANNED
+Nguồn bất khả xâm phạm: `inputs/content.md`.
+
+## Phạm vi và chuẩn hoá
+
+- Đọc trực tiếp Markdown gốc; không viết lại nội dung nguồn.
+- Dùng OfficeCLI Markdown importer để tạo các phần tử Word native.
+- Dòng heading đầu tiên `# CƠ SỞ LÝ THUYẾT` được ánh xạ vào heading `CƠ SỞ LÝ THUYẾT` đã có trong template để tránh tạo heading trùng; đây là ánh xạ slot, không phải bỏ nội dung.
+- Các biểu thức `$$...$$` được giữ nguyên như text nhìn thấy nếu importer không tạo native equation. Đây là giới hạn hỗ trợ đã ghi rõ, không tuyên bố equation native.
+- Không có ảnh nguồn hợp lệ trong Markdown; dòng hình `[Hình ...]` được giữ như text theo hành vi importer, không tự tạo media.
+
+## Nhóm nội dung và slot
+
+| Nhóm | Phạm vi nguồn | Slot chính | Thành phần | Quyết định |
+|---|---|---|---|---|
+| Thân bản thảo | Từ heading đầu `CƠ SỞ LÝ THUYẾT` đến hết file | `main_body_after_cover` | H1/H2/H3, paragraph, GFM tables, text equation | Chèn native bằng OfficeCLI; heading đầu ánh xạ vào anchor template |
+| Phương trình | Các khối `$$...$$` | `main_body_after_cover` | Text công thức | `SUPPORTED WITH REVIEW`; không biến đổi âm thầm thành equation |
+| Hình/caption | `[Hình ...]` | `main_body_after_cover` | Paragraph text | `SUPPORTED WITH REVIEW`; không có media relationship |
+
+## Độ phủ
+
+- Tất cả nhóm nhìn thấy được trong Markdown đều có một slot hoặc ngoại lệ nêu trên.
+- Không tạo nội dung giới thiệu, kết luận hoặc tài liệu tham khảo mới vì nguồn không có các phần đó; giữ các vùng template tương ứng theo hồ sơ.
+- Không sửa TOC/field/bookmark/media/header/footer/section/table template ngoài slot.
+# Created artifacts/docx-test-format-20260825/build-plan.md
+# Kế hoạch dựng
+
+Trạng thái: PLANNED
+Đầu ra: `output/test_format_template_built.docx`
+Template: `inputs/template.docx`
+Hồ sơ: `template-profile.md`
+Authority mode: `strict-slot`
+
+## Bất biến bắt buộc
+
+- Bảo toàn 2 section, hình học, section carrier, header/footer, cover, field/TOC, bookmark, numbering/theme, media, phương trình template và các bảng ngoài slot.
+- Bảo toàn anchor đầu `/body/p[@paraId=051169A1]` và anchor cuối `/body/p[@paraId=37D21BE6]`.
+- Không sửa style dùng chung toàn cục.
+
+## Batch cấu trúc
+
+1. Copy `inputs/template.docx` thành output.
+2. Query lại hai anchor bằng `paraId`; nếu không duy nhất thì dừng.
+3. Xoá từ cuối lên đầu các paragraph/table tồn đọng giữa hai anchor: `p[55]`, `p[54]`, `p[53]`, `/body/p[@paraId=409677A3]`, `/body/tbl[2]`, `/body/p[@paraId=4C9C80FE]`, `/body/p[@paraId=15D7D3CD]`, `/body/p[@paraId=450E8917]`, `/body/p[@paraId=114C20C7]`, `/body/p[@paraId=4A77C03D]`, `/body/p[@paraId=3B91656F]`, `/body/p[@paraId=05E2D782]`.
+4. Query lại anchor và chèn `inputs/content.md` bằng `officecli add ... /body --type markdown --prop src=... --after <anchor đầu>`.
+5. Query các paragraph mới; xoá đúng paragraph H1 đầu do importer tạo nếu nó trùng `CƠ SỞ LÝ THUYẾT`, giữ heading/bookmark template.
+6. Query lại section/field/bookmark/table/outline/stats sau batch.
+
+## Batch định dạng và QA
+
+- Chỉ áp dụng định dạng có kiểu trên các paragraph mới trong slot nếu readback cho thấy delta so với exemplar; không sửa style toàn cục.
+- Chạy `officecli validate`, `officecli view ... issues --json`, readback cấu trúc và render screenshot.
+- Nếu có delta định dạng/thị giác trong slot, chuyển `REPAIRING`, ghi `fidelity-delta.md`, sửa có giới hạn rồi chạy lại gate bị ảnh hưởng.
+- Save/close trước khi đọc output độc lập.
+
+## Ranh giới không thực hiện
+
+- Không refresh/regenerate TOC, bookmark, media hoặc equation native vì chưa có quyền và công thức đã thẩm định.
+- Không dùng Pandoc để ghi DOCX, không dùng Python, LibreOffice, OOXML/ZIP hoặc script dự án.
+# Created artifacts/docx-test-format-20260825/fidelity-delta.md
+# Delta độ trung thực
+
+Trạng thái: NOT RUN trước khi có bản dựng.
+
+| Vai trò/mục tiêu | Exemplar template và chuẩn có kiểu | Readback/quan sát đầu ra | Delta và lý do | Sửa chữa có phạm vi | Vòng | Kết quả |
+|---|---|---|---|---|---:|---|
+| Body | `Normal_style`: Times New Roman 14 pt, justify, 1.5x, spaceBefore 4 pt | Chưa có | Chưa đo | Chỉ các paragraph body mới trong slot | 0 | NOT RUN |
+| H2/H3 | Heading exemplar trong slot, Times New Roman 14 pt, đậm, 1.5x | Chưa có | Chưa đo | Chỉ heading mới trong slot | 0 | NOT RUN |
+| Bảng Markdown | Bảng template 4x3 là exemplar tham khảo | Chưa có | Chưa đo | Chỉ bảng được importer tạo trong slot | 0 | NOT RUN |
+| Equation text | Không có đường native đã thẩm định | Chưa có | Giới hạn importer | Không chuyển đổi âm thầm | 0 | SUPPORTED WITH REVIEW |
+# Created artifacts/docx-test-format-20260825/run-log.md
+# Nhật ký chạy
+
+Đầu ra: `output/test_format_template_built.docx`
+Cập nhật lần cuối: 2026-08-25
+
+| Thứ tự/thời điểm | Hành động hoặc lệnh | Kết quả/ID | Cảnh báo, rollback, hoặc sai lệch |
+|---|---|---|---|
+| 1 | Kế hoạch nội dung và kế hoạch dựng | PLANNED | Chưa sửa output |
+
+## Sai lệch so với kế hoạch dựng
+
+None.
+
+## Các hành động thuộc quyền policy
+
+| Cấu trúc | Hành động của policy | Bằng chứng trước/sau | Kết quả |
+|---|---|---|---|
+| Slot `main_body_after_cover` | strict-slot replace/insert | Sẽ ghi sau batch | PLANNED |
+
+## Các vòng lặp sửa chữa độ trung thực
+
+| Vòng | Vai trò/vấn đề | Giả thuyết và các mục tiêu có phạm vi | Readback trước/sau | Kết quả thị giác | Giữ lại hay rollback |
+|---:|---|---|---|---|---|
++ Thought: Executing ordered removal operations · 3.4s
+$ cp "inputs/templates/test_format_template.docx" "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" && officecli query "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" paragraph --find "CƠ SỞ LÝ THUYẾT" --json > "artifacts/docx-test-format-20260825/work/output-anchor-before.json" && officecli query "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" paragraph --find "KẾT LUẬN" --json > "artifacts/docx-test-format-20260825/work/output-anchor-end-before.json" && officecli remove "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" '/body/p[55]' --json && officecli remove "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" '/body/p[54]' --json && officecli remove "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" '/body/p[53]' --json && officecli remove "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" '/body/p[@paraId=409677A3]' --json && officecli remove "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" '/body/tbl[2]' --json && officecli remove "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" '/body/p[@paraId=4C9C80FE]' --json && officecli remove "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" '/body/p[@paraId=15D7D3CD]' --json && officecli remove "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" '/body/p[@paraId=450E8917]' --json && officecli remove "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" '/body/p[@paraId=114C20C7]' --json && officecli remove "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" '/body/p[@paraId=4A77C03D]' --json && officecli remove "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" '/body/p[@paraId=3B91656F]' --json && officecli remove "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" '/body/p[@paraId=05E2D782]' --json > "artifacts/docx-test-format-20260825/work/removal-log.txt" && officecli query "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" paragraph --find "CƠ SỞ LÝ THUYẾT" --json > "artifacts/docx-test-format-20260825/work/output-anchor-after-removal.json" && officecli query "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" paragraph --find "KẾT LUẬN" --json > "artifacts/docx-test-format-20260825/work/output-anchor-end-after-removal.json"
+{
+  "success": true,
+  "data": "Removed /body/p[55]",
+  "message": "Removed /body/p[55]"
+}
+{
+  "success": true,
+  "data": "Removed /body/p[54]",
+  "message": "Removed /body/p[54]"
+}
+…
+Click to expand
++ Thought: Inspecting anchors after removal · 3.5s
+→Read artifacts/docx-test-format-20260825/work/output-anchor-after-removal.json [offset=1, limit=80]
+→Read artifacts/docx-test-format-20260825/work/output-anchor-end-after-removal.json [offset=1, limit=80]
+→Read artifacts/docx-test-format-20260825/work/removal-log.txt [offset=1, limit=100]
++ Thought: Verifying anchor with paraId lookup · 1.5s
+$ officecli get "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" '/body/p[@paraId=051169A1]' --json > "artifacts/docx-test-format-20260825/work/output-start-anchor.json" && officecli get "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" '/body/p[@paraId=37D21BE6]' --json > "artifacts/docx-test-format-20260825/work/output-end-anchor.json" && officecli add "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" /body --type markdown --prop src="/home/minhquang/research/agentic-ai/inputs/content/test_noidung.md" --after '/body/p[@paraId=051169A1]' --json > "artifacts/docx-test-format-20260825/work/markdown-add.json"
+(no output)
++ Thought: Inspecting add result and anchor · 3.9s
+→Read artifacts/docx-test-format-20260825/work/output-start-anchor.json [offset=1, limit=80]
+→Read artifacts/docx-test-format-20260825/work/markdown-add.json [offset=1, limit=100]
+$ officecli query "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" "paragraph, table" --compact > "artifacts/docx-test-format-20260825/work/top-level-output-after-add.txt"
+(no output)
++ Thought: Removing generated first H1 paragraph · 1.1s
+✱Grep "CƠ SỞ LÝ THUYẾT|ỨNG DỤNG VÀ ĐỊNH HƯỚNG|Tầm quan trọng dữ liệu" in artifacts/docx-test-format-20260825/work/top-level-output-after-add.txt (6 matches)
++ Thought: Removing initial output and querying results · 937ms
+$ officecli remove "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" '/body/p[@paraId=7FB28FC1]' --json > "artifacts/docx-test-format-20260825/work/remove-duplicate-heading.json" && officecli query "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" paragraph --find "CƠ SỞ LÝ THUYẾT" --json > "artifacts/docx-test-format-20260825/work/output-anchor-after-add.json" && officecli query "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" "paragraph, table" --compact > "artifacts/docx-test-format-20260825/work/top-level-output-final.txt" && officecli validate "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" --json > "artifacts/docx-test-format-20260825/work/validate.json" && officecli view "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" issues --json > "artifacts/docx-test-format-20260825/work/issues.json" && officecli view "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" outline > "artifacts/docx-test-format-20260825/work/output-outline.txt" && officecli view "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" stats --json > "artifacts/docx-test-format-20260825/work/output-stats.json" && officecli query "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" section --json > "artifacts/docx-test-format-20260825/work/output-sections.json" && officecli query "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" field --json > "artifacts/docx-test-format-20260825/work/output-fields.json" && officecli query "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" bookmark --json > "artifacts/docx-test-format-20260825/work/output-bookmarks.json" && officecli save "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" && officecli close "artifacts/docx-test-format-20260825/output/test_format_template_built.docx"
+Saved test_format_template_built.docx
+Resident closed for test_format_template_built.docx
++ Thought: Preparing final screenshot and validation · 866ms
+$ officecli view "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" screenshot --grid auto --out "artifacts/docx-test-format-20260825/output/final-contact.png" --json > "artifacts/docx-test-format-20260825/work/final-screenshot.json"
+(no output)
++ Thought: Reviewing key outputs and final image · 8.5s
+→Read artifacts/docx-test-format-20260825/work/validate.json [offset=1, limit=100]
+→Read artifacts/docx-test-format-20260825/work/issues.json [offset=1, limit=120]
+→Read artifacts/docx-test-format-20260825/work/output-outline.txt [offset=1, limit=100]
+→Read artifacts/docx-test-format-20260825/work/output-stats.json [offset=1, limit=100]
+→Read artifacts/docx-test-format-20260825/work/output-sections.json [offset=1, limit=100]
+→Read artifacts/docx-test-format-20260825/work/output-fields.json [offset=1, limit=80]
+→Read artifacts/docx-test-format-20260825/work/output-anchor-after-add.json [offset=1, limit=60]
+→Read artifacts/docx-test-format-20260825/work/final-screenshot.json [offset=1, limit=50]
+→Read artifacts/docx-test-format-20260825/output/final-contact.png [offset=1, limit=10]
++ Thought: Inspecting severity 2 issues with grep · 5.1s
++ Thought: Confirming reference heading placement · 3.4s
+✱Grep ""severity": 2|"severity": 3|"severity": "error"" in artifacts/docx-test-format-20260825/work 
+✱Grep ""text": "\$\$|"text": "CƠ SỞ LÝ THUYẾT"|"text": "ỨNG DỤNG" in artifacts/docx-test-format-20260825/work 
+→Read artifacts/docx-test-format-20260825/work/output-bookmarks.json [offset=1, limit=60]
++ Thought: Updating QA report with issue summary · 3.3s
++ Thought: Planning full-size screenshot capture · 181ms
+$ officecli view --help && officecli view "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" screenshot --help
+Description:
+  View document in different modes
+
+Usage:
+  officecli view <file> <mode> [options]
+
+Arguments:
+  <file>  Office document path (.docx, .xlsx, .pptx)
+  <mode>  View mode: text, annotated, outline, stats, issues, html, svg, screenshot, pdf, forms. text mode (xlsx): each cell is rendered as <A1>=<value>, tab-separated; empty cells are omitted, so a sparse row lists only its populated cells (e.g. 'B2=120000\tD2=Beijing').
+
+…
+Click to expand
++ Thought: Planning multi-page screenshot capture · 2.0s
+$ officecli view "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" stats --page-count --json > "artifacts/docx-test-format-20260825/work/output-page-count.json" && officecli view "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" screenshot --page 1 --out "artifacts/docx-test-format-20260825/output/page-1.png" --json > "artifacts/docx-test-format-20260825/work/page-1.json" && officecli view "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" screenshot --page 4 --out "artifacts/docx-test-format-20260825/output/page-4.png" --json > "artifacts/docx-test-format-20260825/work/page-4.json" && officecli view "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" screenshot --page 8 --out "artifacts/docx-test-format-20260825/output/page-8.png" --json > "artifacts/docx-test-format-20260825/work/page-8.json" && officecli view "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" screenshot --page 12 --out "artifacts/docx-test-format-20260825/output/page-12.png" --json > "artifacts/docx-test-format-20260825/work/page-12.json"
+(no output)
++ Thought: Reading page count and images · 5.5s
+→Read artifacts/docx-test-format-20260825/work/output-page-count.json [offset=1, limit=60]
+→Read artifacts/docx-test-format-20260825/output/page-1.png [offset=1, limit=5]
+→Read artifacts/docx-test-format-20260825/output/page-4.png [offset=1, limit=5]
+→Read artifacts/docx-test-format-20260825/output/page-8.png [offset=1, limit=5]
+→Read artifacts/docx-test-format-20260825/output/page-12.png [offset=1, limit=5]
++ Thought: Planning standalone screenshot runs · 1.8s
+$ officecli view "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" screenshot --page 1 --out "artifacts/docx-test-format-20260825/output/page-1.png" --json > "artifacts/docx-test-format-20260825/work/page-1.json"; officecli view "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" screenshot --page 4 --out "artifacts/docx-test-format-20260825/output/page-4.png" --json > "artifacts/docx-test-format-20260825/work/page-4.json"; officecli view "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" screenshot --page 8 --out "artifacts/docx-test-format-20260825/output/page-8.png" --json > "artifacts/docx-test-format-20260825/work/page-8.json"; officecli view "artifacts/docx-test-format-20260825/output/test_format_template_built.docx" screenshot --page 12 --out "artifacts/docx-test-format-20260825/output/page-12.png" --json > "artifacts/docx-test-format-20260825/work/page-12.json"
+(no output)
+→Read artifacts/docx-test-format-20260825/output/page-1.png [offset=1, limit=5]
+→Read artifacts/docx-test-format-20260825/output/page-4.png [offset=1, limit=5]
+→Read artifacts/docx-test-format-20260825/output/page-8.png [offset=1, limit=5]
+→Read artifacts/docx-test-format-20260825/output/page-12.png [offset=1, limit=5]
++ Thought: Determining final report status · 4.4s
++ Thought: Finalizing QA report and run-log · 159ms
+← Patched artifacts/docx-test-format-20260825/run-log.md
+Cập nhật lần cuối: 2026-08-25
+
+| Thứ tự/thời điểm | Hành động hoặc lệnh | Kết quả/ID | Cảnh báo, rollback, hoặc sai lệch |
+|---|---|---|---|
+| 1 | Kế hoạch nội dung và kế hoạch dựng | PLANNED | Chưa sửa output |
+| 1 | Kế hoạch nội dung và kế hoạch dựng | EXECUTED | Đã tạo artifact trước khi sửa |
+| 2 | Copy template sang `output/test_format_template_built.docx` | EXECUTED | Template gốc không đổi |
+| 3 | Query anchor `051169A1` và `37D21BE6` | EXECUTED | Mỗi anchor phân giải duy nhất trong thân tài liệu |
+| 4 | Remove các paragraph/table tồn đọng theo thứ tự cuối về đầu | EXECUTED | Giữ lại heading/bookmark đầu và cuối; log lệnh tại `work/removal-log.txt` |
+| 5 | `officecli add ... /body --type markdown --prop src=inputs/content/test_noidung.md --after /body/p[@paraId=051169A1]` | EXECUTED | Tạo native paragraphs/headings/tables; first generated H1 `7FB28FC1` được xoá để ánh xạ vào anchor template |
+| 6 | Query lại outline/stats/section/field/bookmark và `officecli validate` | EXECUTED | Validate passed; section và 17 field giữ nguyên |
+| 7 | `officecli view ... screenshot --grid auto --out output/final-contact.png --json` | EXECUTED | Đã xem contact sheet và các trang đại diện 1, 4, 8, 12 |
+
+## Sai lệch so với kế hoạch dựng
+
+None.
+Không có sai lệch thao tác. Giới hạn đã biết: Markdown importer giữ công thức `$$...$$` dưới dạng text literal; TOC/figure list được preserve theo strict-slot nên số trang/cache không được tái sinh.
+
+## Các hành động thuộc quyền policy
+
+| Cấu trúc | Hành động của policy | Bằng chứng trước/sau | Kết quả |
+|---|---|---|---|
+| Slot `main_body_after_cover` | strict-slot replace/insert | Sẽ ghi sau batch | PLANNED |
+| Slot `main_body_after_cover` | strict-slot replace/insert | `work/output-anchor-before.json`, `work/output-anchor-after-removal.json`, `work/output-anchor-after-add.json`, `work/output-sections.json` | EXECUTED; anchor và section được bảo toàn |
+
+## Các vòng lặp sửa chữa độ trung thực
+
+| Vòng | Vai trò/vấn đề | Giả thuyết và các mục tiêu có phạm vi | Readback trước/sau | Kết quả thị giác | Giữ lại hay rollback |
+|---:|---|---|---|---|---|
+| 1 | Equation Markdown | Importer không có đường native equation đã thẩm định | Page 12 cho thấy text `$$...$$` | `UNSUPPORTED` native equation; không âm thầm biến đổi | Giữ nguyên text nguồn |
+| 1 | TOC/figure list | Field và bookmark thuộc vùng preserved | 17 field còn lại; cache chưa tái sinh | Không có quyền refresh | Giữ nguyên template |
+# Created artifacts/docx-test-format-20260825/qa-report.md
+# Báo cáo QA DOCX V3
+
+Verdict tổng: `SUPPORTED WITH REVIEW`
+Tuyên bố: `NOT QA VERIFIED` cho mức bàn giao hình thức đầy đủ; file đầu ra đã được lưu và đã xem render.
+Đầu ra: `output/test_format_template_built.docx`
+
+## Gate 0 — Phạm vi và toàn vẹn nội dung
+
+Kết quả: PASS có giới hạn.
+
+- Dùng đúng template và Markdown trong `inputs/`.
+- Template gốc và Markdown gốc không bị sửa.
+- Output readback có 145 paragraph, 10 bảng, 1 equation template và toàn bộ các heading chính của Markdown.
+- Không còn placeholder `Nội dung...` trong slot chính.
+- Giới hạn: công thức Markdown được importer giữ dưới dạng text literal.
+
+## Gate 1 — Điều kiện tiên quyết
+
+Kết quả: PASS.
+
+- Hồ sơ đúng template, OfficeCLI `1.0.144`, mode `strict-slot`.
+- Anchor đầu `051169A1` và cuối `37D21BE6` được query lại và giữ nguyên.
+- Không dùng policy mở rộng, raw OOXML, Python, LibreOffice hoặc Pandoc để ghi DOCX.
+
+## Gate 2 — Toàn vẹn thực thi
+
+Kết quả: PASS.
+
+- Output là bản copy của template.
+- Các thao tác khớp `build-plan.md`.
+- Đã save và close resident document.
+
+## Gate 3 — Schema và issue
+
+Kết quả: PASS với cảnh báo template.
+
+- `officecli validate`: `Validation passed: no errors found.`
+- `issues.json` báo 108 issue mức style/empty paragraph kế thừa; không có lỗi schema nghiêm trọng quan sát được.
+
+## Gate 4 — Tuân thủ policy cấu trúc
+
+Kết quả: PASS cho bề mặt bảo toàn đã kiểm tra.
+
+- Hai section, hình học, header/footer reference và 17 field giữ nguyên theo `output-sections.json` và `output-fields.json`.
+- Cover và các bảng template ngoài slot không bị thay đổi chủ ý.
+- TOC/figure list được preserve, không refresh; vì vậy cache số trang có thể không phản ánh bản thảo mới.
+
+## Gate 5 — Cấu trúc ngữ nghĩa
+
+Kết quả: PASS có giới hạn.
+
+- Outline giữ được H1/H2/H3 và các bảng Markdown được tạo native.
+- Heading đầu nguồn được ánh xạ vào heading template để bảo toàn bookmark.
+- Hình `[Hình ...]` không tạo relationship ảnh; được giữ như text theo giới hạn importer.
+
+## Gate 6 — Readback định dạng
+
+Kết quả: SUPPORTED WITH REVIEW.
+
+- Readback cho thấy nội dung body dùng Times New Roman và heading hierarchy được nhận diện.
+- Bảng Markdown hiển thị được và đã kiểm tra trên trang đại diện.
+- Công thức `$$...$$` hiển thị literal, không phải native equation; không được tuyên bố hỗ trợ equation đầy đủ.
+
+## Gate 7 — Soi bằng mắt
+
+Kết quả: PASS cho render đã xem, nhưng không đủ để nâng lên `QA VERIFIED` do các giới hạn nêu trên.
+
+- Đã chạy đúng lệnh screenshot với `--grid auto` và đã xem `output/final-contact.png`.
+- Đã xem các trang đại diện `output/page-1.png`, `page-4.png`, `page-8.png`, `page-12.png`.
+- Quan sát: cover/figure list giữ bố cục; body xuống dòng và bảng đọc được; công thức literal là sai lệch đã ghi trong `fidelity-delta.md`.
+
+## Kết luận bàn giao
+
+- File đã tạo: `output/test_format_template_built.docx`.
+- Mức kết luận trung thực: `SUPPORTED WITH REVIEW`.
+- Không gắn `QA VERIFIED` hoặc `FORMALLY VERIFIED` vì native equation chưa được thẩm định và TOC/figure list chưa được tái sinh.
++ Thought: Planning fidelity delta update · 770ms
+← Patched artifacts/docx-test-format-20260825/fidelity-delta.md
+# Delta độ trung thực
+
+Trạng thái: NOT RUN trước khi có bản dựng.
+Trạng thái: REPAIRING/REVIEWED; không có vòng sửa native equation vì chưa có công thức được thẩm định.
+
+| Vai trò/mục tiêu | Exemplar template và chuẩn có kiểu | Readback/quan sát đầu ra | Delta và lý do | Sửa chữa có phạm vi | Vòng | Kết quả |
+|---|---|---|---|---|---:|---|
+| Body | `Normal_style`: Times New Roman 14 pt, justify, 1.5x, spaceBefore 4 pt | Chưa có | Chưa đo | Chỉ các paragraph body mới trong slot | 0 | NOT RUN |
+| H2/H3 | Heading exemplar trong slot, Times New Roman 14 pt, đậm, 1.5x | Chưa có | Chưa đo | Chỉ heading mới trong slot | 0 | NOT RUN |
+| Bảng Markdown | Bảng template 4x3 là exemplar tham khảo | Chưa có | Chưa đo | Chỉ bảng được importer tạo trong slot | 0 | NOT RUN |
+| Equation text | Không có đường native đã thẩm định | Chưa có | Giới hạn importer | Không chuyển đổi âm thầm | 0 | SUPPORTED WITH REVIEW |
+| Body | `Normal_style`: Times New Roman 14 pt, justify, 1.5x, spaceBefore 4 pt | Paragraph body render được, xuống dòng và căn lề ổn định ở trang 8 | Không phát hiện delta nghiêm trọng trong mẫu đã xem | Không cần sửa style dùng chung | 0 | MATCHED trong mẫu |
+| H2/H3 | Heading exemplar trong slot, Times New Roman 14 pt, đậm, 1.5x | Outline nhận đúng 6 H2 và 2 H3; render body giữ phân cấp | Không phát hiện delta nghiêm trọng trong mẫu đã xem | Không cần sửa style dùng chung | 0 | MATCHED trong mẫu |
+| Bảng Markdown | Bảng template 4x3 là exemplar tham khảo | Bảng 3 cột trên trang 8 và 12 không bị cắt xén | Có thể cần rà soát thêm với toàn bộ bảng dài | Chỉ sửa cell/table trong slot nếu người dùng yêu cầu | 0 | SUPPORTED WITH REVIEW |
+| Equation text | Không có đường native đã thẩm định | Trang 12 hiển thị literal `$$\kappa = ...$$` | Native equation chưa được tạo; do giới hạn importer | Không chuyển đổi âm thầm; cần yêu cầu riêng để sinh native equation | 0 | UNSUPPORTED native equation |
+- Thought: Marking task as completed · 1.1s
+# Todos
+[✓] Lập hồ sơ template DOCX bằng skill analyzing-docx-template
+[✓] Dựng DOCX mới từ template và Markdown bằng skill building-docx-from-template
+[✓] Kiểm tra readback và render trực quan theo các gate V3
+Đã tạo file DOCX mới:
+artifacts/docx-test-format-20260825/output/test_format_template_built.docx
+Đã kiểm tra bằng OfficeCLI, validate thành công và xem render trực quan. Trạng thái: SUPPORTED WITH REVIEW.
+Lưu ý: công thức Markdown hiện được giữ dưới dạng text literal; TOC chưa được tái sinh.
+▣  Docx · GPT-5.6 Luna · 6m 37s
+Docx·GPT-5.6 LunaOpenAI·medium
+122.0K (12%)ctrl+p commands

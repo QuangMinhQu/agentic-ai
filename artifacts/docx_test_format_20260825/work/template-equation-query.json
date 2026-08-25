@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "data": {
+    "matches": 1,
+    "results": [
+      {
+        "path": "/body/oMathPara[1]",
+        "type": "equation",
+        "text": "E = mc^2",
+        "childCount": 0,
+        "format": {
+          "mode": "display"
+        },
+        "children": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,103 @@
+/body/p[@paraId=5E9CB3ED]	[Normal]	(empty)
+/body/p[@paraId=32B41AD9]	[Normal]	(empty)
+/body/p[@paraId=61AC199D]	[Normal]	(empty)
+/body/p[@paraId=460B6396]	[Normal]	(empty)
+/body/p[@paraId=79942BDE]	[Normal]	(empty)
+/body/p[@paraId=44D02F0C]	[Normal]	(empty)
+/body/p[@paraId=66105842]	[Normal]	(empty)
+/body/p[@paraId=331B1895]	[Normal]	(empty)
+/body/p[@paraId=36E4C0F1]	[Normal]	(empty)
+/body/p[@paraId=7A7499CF]	[Normal]	(empty)
+/body/p[@paraId=641441CE]	[Normal]	(empty)
+/body/p[@paraId=3FD0B2F5]	[Normal]	"BÁO CÁO CHUYÊN ĐỀ"
+/body/p[@paraId=02614FCD]	[Normal]	(empty)
+/body/p[@paraId=739F7B5F]	[Normal]	"NGHIÊN CỨU VÀ ĐÁNH GIÁ PHƯƠNG PHÁP SINH DỮ LIỆU HUẤN LUYỆN S…"
+/body/p[@paraId=31E9F98E]	[Normal]	(empty)
+/body/p[@paraId=0F796C34]	[Normal]	(empty)
+/body/p[@paraId=7D417905]	[Normal]	"MỤC LỤC"
+/body/p[@paraId=53CCB46B]	[Normal]	(empty)
+/body/p[@paraId=6F325398]	[Normal]	"Trang"
+/body/p[@paraId=3E2F376D]	[toc 1]	"DANH MỤC CÁC KÝ HIỆU, CHỮ VIẾT TẮT\tiii"
+/body/p[@paraId=346E1F46]	[toc 1]	"DANH MỤC CÁC HÌNH VẼ\tiv"
+/body/p[@paraId=7FB28FA0]	[toc 1]	"GIỚI THIỆU\t1"
+/body/p[@paraId=003CED1B]	[toc 1]	"CHƯƠNG 1. CƠ SỞ LÝ THUYẾT\t4"
+/body/p[@paraId=3C60E193]	[toc 2]	"1.1. Tầm quan trọng dữ liệu ảnh huấn luyện trong thị giác má…"
+/body/p[@paraId=6BBAAA27]	[toc 2]	"1.2. Các thách thức phổ biến liên quan đến dữ liệu\t5"
+/body/p[@paraId=731E9C04]	[toc 2]	"1.3. Các lĩnh vực ứng dụng chính\t9"
+/body/p[@paraId=78543D69]	[toc 2]	"1.4. Các phương pháp sinh dữ liệu ảnh truyền thống\t11"
+/body/p[@paraId=52C4DE01]	[toc 3]	"1.4.1. Thu thập dữ liệu ảnh thủ công\t11"
+/body/p[@paraId=6585A5C0]	[toc 3]	"1.4.2. Tăng cường dữ liệu ảnh\t12"
+/body/p[@paraId=5334AB56]	[toc 1]	"KẾT LUẬN\t15"
+/body/p[@paraId=269DF45C]	[toc 1]	"TÀI LIỆU THAM KHẢO\t15"
+/body/p[@paraId=55DA03B3]	[Normal]	"DANH MỤC CÁC KÝ HIỆU, CHỮ VIẾT TẮT"
+/body/p[@paraId=27CCBD33]	[Normal]	(empty)
+/body/tbl[1]/tr[1]/tc[1]/p[@paraId=748318D4]	[Normal]	"AI"
+/body/tbl[1]/tr[1]/tc[2]/p[@paraId=645C6BE8]	[Normal]	"Trí tuệ nhân tạo (Artificial Intelligence)"
+/body/tbl[1]/tr[2]/tc[1]/p[@paraId=6E23A919]	[Normal]	"ANN"
+/body/tbl[1]/tr[2]/tc[2]/p[@paraId=691B0EDA]	[Normal]	"Mạng nơ ron nhân tạo (Artificial Neural Network)"
+/body/tbl[1]/tr[3]/tc[1]/p[@paraId=32BD8255]	[Normal]	"CMCN 4.0"
+/body/tbl[1]/tr[3]/tc[2]/p[@paraId=2B3DC8ED]	[Normal]	"Cách mạng công nghiệp 4.0"
+/body/tbl[1]/tr[4]/tc[1]/p[@paraId=712240B6]	[Normal]	"CNN"
+/body/tbl[1]/tr[4]/tc[2]/p[@paraId=4A197A2E]	[Normal]	"Mạng nơ ron tích chập (Convolutional Neural Network)"
+/body/tbl[1]/tr[5]/tc[1]/p[@paraId=09480773]	[Normal]	"DA"
+/body/tbl[1]/tr[5]/tc[2]/p[@paraId=2B527024]	[Normal]	"Tăng cường dữ liệu (Data Augmentation)"
+/body/tbl[1]/tr[6]/tc[1]/p[@paraId=4AB21056]	[Normal]	"DL"
+/body/tbl[1]/tr[6]/tc[2]/p[@paraId=2C299E04]	[Normal]	"Học sâu (Deep Learning)"
+/body/tbl[1]/tr[7]/tc[1]/p[@paraId=4CEEF0B2]	[Normal]	"DRL"
+/body/tbl[1]/tr[7]/tc[2]/p[@paraId=0594BC20]	[Normal]	"Học sâu tăng cường (Deep Reinforcement Learning)"
+/body/tbl[1]/tr[8]/tc[1]/p[@paraId=2E17B749]	[Normal]	"ML"
+/body/tbl[1]/tr[8]/tc[2]/p[@paraId=5EDF4A4D]	[Normal]	"Học máy (Machine Learning)"
+/body/tbl[1]/tr[9]/tc[1]/p[@paraId=0AB9136F]	[Normal]	"NLP"
+/body/tbl[1]/tr[9]/tc[2]/p[@paraId=792B395A]	[Normal]	"Xử lý ngôn ngữ tự nhiên (Natural Language Processing)"
+/body/tbl[1]/tr[10]/tc[1]/p[@paraId=4A354649]	[Normal]	"RNN"
+/body/tbl[1]/tr[10]/tc[2]/p[@paraId=78D62E51]	[Normal]	"Mạng nơ ron hồi quy (Recurrent Neural Network)"
+/body/tbl[1]/tr[11]/tc[1]/p[@paraId=7454774D]	[Normal]	"TTNT"
+/body/tbl[1]/tr[11]/tc[2]/p[@paraId=6771BD88]	[Normal]	"Trí tuệ nhân tạo"
+/body/p[@paraId=0ACB56CA]	[Normal]	(empty)
+/body/p[@paraId=35CD336A]	[Normal]	(empty)
+/body/p[@paraId=1C3A2D8C]	[Normal]	"DANH MỤC CÁC HÌNH VẼ"
+/body/p[@paraId=7EF204A2]	[Normal]	(empty)
+/body/p[@paraId=25A8C492]	[Normal]	"Trang"
+/body/p[@paraId=0682C4FA]	[table of figures]	"Hình 1.1. Các bước xây dựng mô hình học máy\t4"
+/body/p[@paraId=61CB5E72]	[table of figures]	"Hình 1.2. Vai trò của dữ liệu đối với xây dựng và đánh giá m…"
+/body/p[@paraId=51F31B06]	[table of figures]	"Hình 1.3. Minh hoạ một số phương pháp tăng cường ảnh truyền …"
+/body/p[@paraId=49349C0D]	[Normal]	(empty)
+/body/p[@paraId=04C2E2D0]	[heading 1]	"GIỚI THIỆU"
+/body/p[@paraId=47DD4FDA]	[Normal_style]	"Nội dung …"
+/body/p[@paraId=051169A1]	[heading 1]	"CƠ SỞ LÝ THUYẾT"
+/body/p[@paraId=05E2D782]	[heading 2]	"Tầm quan trọng dữ liệu ảnh huấn luyện trong thị giác máy tín…"
+/body/p[@paraId=3B91656F]	[Normal]	"Nội dung..."
+/body/p[@paraId=4A77C03D]	[Normal]	(empty)
+/body/p[@paraId=114C20C7]	[Bảng biểu - title]	(empty)
+/body/p[@paraId=450E8917]	[Bảng biểu - title]	"Hình .. Các bước xây dựng mô hình học máy"
+/body/p[@paraId=15D7D3CD]	[heading 3]	"Thu thập dữ liệu ảnh thủ công"
+/body/p[@paraId=4C9C80FE]	[Normal_style]	"Nội dung "
+/body/p[53]	[Normal_style]	"Ví dụ bảng và công thức để kiểm thử định dạng:"
+/body/p[54]	[Bảng biểu - title]	"Bảng 1. Dữ liệu kiểm thử mẫu"
+/body/tbl[2]/tr[1]/tc[1]/p[1]	[Normal]	"STT"
+/body/tbl[2]/tr[1]/tc[2]/p[1]	[Normal]	"Hạng mục"
+/body/tbl[2]/tr[1]/tc[3]/p[1]	[Normal]	"Giá trị"
+/body/tbl[2]/tr[2]/tc[1]/p[1]	[Normal]	"1"
+/body/tbl[2]/tr[2]/tc[2]/p[1]	[Normal]	"Mẫu A"
+/body/tbl[2]/tr[2]/tc[3]/p[1]	[Normal]	"12"
+/body/tbl[2]/tr[3]/tc[1]/p[1]	[Normal]	"2"
+/body/tbl[2]/tr[3]/tc[2]/p[1]	[Normal]	"Mẫu B"
+/body/tbl[2]/tr[3]/tc[3]/p[1]	[Normal]	"24"
+/body/tbl[2]/tr[4]/tc[1]/p[1]	[Normal]	"3"
+/body/tbl[2]/tr[4]/tc[2]/p[1]	[Normal]	"Mẫu C"
+/body/tbl[2]/tr[4]/tc[3]/p[1]	[Normal]	"36"
+/body/p[55]	[Normal_style]	"Công thức (1):"
+/body/p[@paraId=409677A3]	[Normal]	(empty)
+/body/p[@paraId=37D21BE6]	[heading 1]	"KẾT LUẬN"
+/body/p[@paraId=7AFAB967]	[Normal_style]	"Nội dung..."
+/body/p[@paraId=7FA7A178]	[heading 1]	"TÀI LIỆU THAM KHẢO"
+/body/p[@paraId=3F0FE4AF]	[List Paragraph]	"The comprehensive Vietnamese virtual assistant on VinFast's …"
+/header[1]/p[@paraId=3A661A5A]	[header]	(empty)
+/header[3]/p[@paraId=2F4D66D4]	[header]	(empty)
+/footnote[1]/p[@paraId=03C99D46]	[Normal]	(empty)
+/footnote[2]/p[@paraId=58B4EDAB]	[Normal]	(empty)
+/endnote[1]/p[@paraId=3B9008E0]	[Normal]	(empty)
+/endnote[2]/p[@paraId=6E4B73C0]	[Normal]	(empty)
+/body/tbl[1]	[table 11x2]
+/body/tbl[2]	[table 4x3]
+total: 102 of 64 elements

@@ -1,0 +1,205 @@
+{
+  "success": true,
+  "data": {
+    "count": 27,
+    "issues": [
+      {
+        "id": "S1",
+        "type": 2,
+        "severity": 0,
+        "path": "/styles",
+        "message": "Duplicate style name 'Char Char Char Char Char Char Char Char Char Char Char Char Char Char Char Char Char Char' (2 occurrences)",
+        "suggestion": "Rename so each style has a unique display name."
+      },
+      {
+        "id": "S2",
+        "type": 2,
+        "severity": 0,
+        "path": "/styles",
+        "message": "Duplicate style name 'Char5 Char Char Char Char Char Char Char Char Char Char Char Char Char Char Char' (2 occurrences)",
+        "suggestion": "Rename so each style has a unique display name."
+      },
+      {
+        "id": "S3",
+        "type": 2,
+        "severity": 0,
+        "path": "/styles",
+        "message": "Duplicate style name 'Char Char Char Char' (2 occurrences)",
+        "suggestion": "Rename so each style has a unique display name."
+      },
+      {
+        "id": "S4",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=5E9CB3ED]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S5",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=32B41AD9]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S6",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=61AC199D]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S7",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=460B6396]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S8",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=79942BDE]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S9",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=44D02F0C]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S10",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=66105842]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S11",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=331B1895]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S12",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=36E4C0F1]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S13",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=7A7499CF]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S14",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=641441CE]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S15",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=02614FCD]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S16",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=31E9F98E]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S17",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=53CCB46B]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S18",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=27CCBD33]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S19",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=0ACB56CA]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "S20",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=7EF204A2]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "F21",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=47DD4FDA]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "S22",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=4A77C03D]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "F23",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=4C9C80FE]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F24",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB28FA1]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "F25",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB28FBD]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      },
+      {
+        "id": "S26",
+        "type": 2,
+        "severity": 1,
+        "path": "/body/p[@paraId=7FB28FBF]",
+        "message": "Empty paragraph"
+      },
+      {
+        "id": "F27",
+        "type": 0,
+        "severity": 1,
+        "path": "/body/p[@paraId=7AFAB967]",
+        "message": "Body paragraph missing first-line indent",
+        "suggestion": "Set first-line indent to 2 characters"
+      }
+    ]
+  }
+}

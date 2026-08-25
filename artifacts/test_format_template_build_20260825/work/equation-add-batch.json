@@ -1,0 +1,12 @@
+[
+  {"command":"add","parent":"/body","type":"equation","props":{"mode":"display","formula":"\\mathcal{E}(N) \\;\\approx\\; \\mathcal{E}_{\\infty} + c \\cdot N^{-\\alpha}, \\qquad \\alpha \\in [0.1,\\ 0.4]"}},
+  {"command":"add","parent":"/body","type":"equation","props":{"mode":"display","formula":"x_{\\text{new}} = x_i + \\delta\\,(x_{nn} - x_i), \\qquad \\delta \\sim \\mathcal{U}(0,1)"}},
+  {"command":"add","parent":"/body","type":"equation","props":{"mode":"display","formula":"\\mathrm{FL}(p_t) = -\\,\\alpha_t\\,(1 - p_t)^{\\gamma}\\,\\log(p_t)"}},
+  {"command":"add","parent":"/body","type":"equation","props":{"mode":"display","formula":"\\mathrm{NDVI} = \\frac{\\rho_{\\text{NIR}} - \\rho_{\\text{RED}}}{\\rho_{\\text{NIR}} + \\rho_{\\text{RED}}}"}},
+  {"command":"add","parent":"/body","type":"equation","props":{"mode":"display","formula":"\\kappa = \\frac{p_o - p_e}{1 - p_e}"}},
+  {"command":"add","parent":"/body","type":"equation","props":{"mode":"display","formula":"\\tilde{y} = \\lambda\\,y_i + (1 - \\lambda)\\,y_j, \\qquad \\lambda \\sim \\mathrm{Beta}(\\alpha, \\alpha)"}},
+  {"command":"add","parent":"/body","type":"equation","props":{"mode":"display","formula":"\\mathcal{L}_{\\text{KD}} = (1 - \\alpha)\\,\\mathcal{L}_{\\text{CE}}(y,\\, \\sigma(z_s)) + \\alpha\\,\\tau^{2}\\,\\mathrm{KL}(\\sigma(z_t/\\tau)\\,\\|\\,\\sigma(z_s/\\tau))"}},
+  {"command":"add","parent":"/body","type":"equation","props":{"mode":"display","formula":"x_q = \\mathrm{round}\\!\\left(\\frac{x}{s}\\right), \\qquad s = \\frac{x_{\\max} - x_{\\min}}{2^{b} - 1}"}},
+  {"command":"add","parent":"/body","type":"equation","props":{"mode":"display","formula":"\\mathrm{sim}(\\mathbf{q}, \\mathbf{d}) = \\cos\\theta = \\frac{\\mathbf{q} \\cdot \\mathbf{d}}{\\lVert \\mathbf{q} \\rVert \\, \\lVert \\mathbf{d} \\rVert}"}},
+  {"command":"add","parent":"/body","type":"equation","props":{"mode":"display","formula":"\\mathrm{BM25}(q, d) = \\sum_{t \\in q} \\mathrm{IDF}(t) \\cdot \\frac{f(t, d)\\,(k_1 + 1)}{f(t, d) + k_1\\!\\left(1 - b + b\\,\\dfrac{|d|}{\\text{avgdl}}\\right)}"}}
+]

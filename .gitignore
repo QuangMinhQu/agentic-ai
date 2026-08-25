@@ -109,3 +109,10 @@ experiments/skill-eval/.work/
 experiments/vi-skills-testbed/runs/**/inputs/
 experiments/vi-skills-testbed/runs/**/*.docx
 experiments/vi-skills-testbed/runs/**/*.png
+
+# V3 skill runs recorded under artifacts/. Same rule as the testbed above: the
+# Markdown decisions and the JSON/txt readback captures are the evidence and stay
+# tracked, while the page renders and the delivered .docx are regenerable from a
+# tracked template plus a tracked plan. 35 MB of the 43 MB measured 2026-08-25.
+artifacts/**/*.png
+artifacts/**/*.docx

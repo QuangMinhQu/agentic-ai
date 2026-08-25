@@ -1,0 +1,87 @@
+{
+  "success": true,
+  "data": {
+    "matches": 1,
+    "results": [
+      {
+        "path": "/body/p[@paraId=3B91656F]",
+        "type": "paragraph",
+        "text": "Nội dung...",
+        "preview": "Nội dung...",
+        "style": "Normal",
+        "childCount": 2,
+        "format": {
+          "paraId": "3B91656F",
+          "align": "justify",
+          "spaceBefore": "4pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "firstLineIndent": "28.35pt",
+          "widowControl": false,
+          "effective.size": "14pt",
+          "effective.size.src": "/styles/Normal",
+          "effective.font.ascii": "Times New Roman",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "Times New Roman",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "Times New Roman",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=3B91656F]/bookmark[1]",
+            "type": "bookmark",
+            "text": "Nội dung...",
+            "childCount": 0,
+            "format": {
+              "name": "_Hlk192689521",
+              "id": "6",
+              "_spanOpen": true
+            },
+            "children": []
+          },
+          {
+            "path": "/body/p[@paraId=3B91656F]/r[1]",
+            "type": "run",
+            "text": "Nội dung..",
+            "childCount": 0,
+            "format": {
+              "effective.size": "14pt",
+              "effective.size.src": "/styles/Normal",
+              "effective.font.ascii": "Times New Roman",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "Times New Roman",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "Times New Roman",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          },
+          {
+            "path": "/body/p[@paraId=3B91656F]/r[2]",
+            "type": "run",
+            "text": ".",
+            "childCount": 0,
+            "format": {
+              "effective.size": "14pt",
+              "effective.size.src": "/styles/Normal",
+              "effective.font.ascii": "Times New Roman",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "Times New Roman",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "Times New Roman",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}

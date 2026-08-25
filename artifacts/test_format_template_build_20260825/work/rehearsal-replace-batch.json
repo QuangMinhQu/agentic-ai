@@ -1,0 +1,22 @@
+[
+  {"command":"remove","path":"/body/p[56]"},
+  {"command":"remove","path":"/body/p[55]"},
+  {"command":"remove","path":"/body/p[54]"},
+  {"command":"remove","path":"/body/p[53]"},
+  {"command":"remove","path":"/body/tbl[2]"},
+  {"command":"remove","path":"/body/oMathPara[1]"},
+  {"command":"remove","path":"/body/p[@paraId=3F0FE4AF]"},
+  {"command":"remove","path":"/body/p[@paraId=7FA7A178]"},
+  {"command":"remove","path":"/body/p[@paraId=7AFAB967]"},
+  {"command":"remove","path":"/body/p[@paraId=37D21BE6]"},
+  {"command":"remove","path":"/body/p[@paraId=4C9C80FE]"},
+  {"command":"remove","path":"/body/p[@paraId=15D7D3CD]"},
+  {"command":"remove","path":"/body/p[@paraId=450E8917]"},
+  {"command":"remove","path":"/body/p[@paraId=4A77C03D]"},
+  {"command":"remove","path":"/body/p[@paraId=3B91656F]"},
+  {"command":"remove","path":"/body/p[@paraId=05E2D782]"},
+  {"command":"remove","path":"/body/p[@paraId=051169A1]"},
+  {"command":"remove","path":"/body/p[@paraId=47DD4FDA]"},
+  {"command":"remove","path":"/body/p[@paraId=04C2E2D0]"},
+  {"command":"add","parent":"/body","type":"paragraph","props":{"text":"[[OCLI_V3_SENTINEL]]","style":"Normal"}}
+]

@@ -1,0 +1,28 @@
+{
+  "success": true,
+  "data": {
+    "matches": 2,
+    "results": [
+      {
+        "path": "/body/oMathPara[1]",
+        "type": "equation",
+        "text": "a = b",
+        "childCount": 0,
+        "format": {
+          "mode": "display"
+        },
+        "children": []
+      },
+      {
+        "path": "/body/oMathPara[2]",
+        "type": "equation",
+        "text": "x^2 + y^2 = z^2",
+        "childCount": 0,
+        "format": {
+          "mode": "display"
+        },
+        "children": []
+      }
+    ]
+  }
+}
