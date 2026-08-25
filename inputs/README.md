@@ -50,6 +50,10 @@ paths no existing template exercised.
 | `content/luan_van_thi_giac_may_tinh.md` | 64,378 | `5654cd4a` | sanitized `255895a` | `test_format_template.docx`. `test_noidung.md` minus one figure placeholder and all math |
 | `content/bao_cao_quy.md` | 3,815 | `53b9fe05` | generated `ec068ea` | `slot_report_template.docx` |
 | `content/tieu_luan_khong_khop.md` | 1,887 | `70e2b1ab` | generated `ec068ea` | `form_contract_template.docx` — deliberately mismatched content |
+| `content/component_figure_caption.md` | generated | n/a | component fixture | `test_format_template.docx` — image, relative asset path, and visible caption |
+| `content/component_footnotes_links.md` | generated | n/a | component fixture | `test_format_template.docx` — footnotes, external hyperlink, and internal link |
+| `content/component_equation_modes.md` | generated | n/a | component fixture | `test_format_template.docx` — display equation plus intentionally unsupported inline math |
+| `content/component_table_caption.md` | generated | n/a | component fixture | `test_format_template.docx` — rectangular table and visible caption |
 
 ## Pairs that have actually been run
 
@@ -69,6 +73,21 @@ files it actually copied — not inferred from names.
 
 Never run under V3: `no_style_format_template.docx` + `no_style_noidung.md`, and
 `style_noidung.md`. Both were script-era fixtures.
+
+## Component fixtures
+
+The four `content/component_*.md` files are small, independent acceptance fixtures for the native
+component adapters. They are meant to be run with `templates/test_format_template.docx` under an
+explicit `managed-manuscript` policy. The image fixture resolves
+`assets/computer-vision-workflow.png` relative to its Markdown file; its SHA-256 is
+`aeff29e604ce06cbba7018589e62547a384608534d35c5d15577d50d000eecda`.
+
+| Fixture | Acceptance check |
+|---|---|
+| `component_figure_caption.md` | Exactly one embedded picture with the source asset, non-empty alt text, a visible caption directly below it, and no literal Markdown image syntax in the body. |
+| `component_footnotes_links.md` | Two footnote references and their independently readable note bodies; external and internal links remain native relationships. |
+| `component_equation_modes.md` | The display block is a native display equation at the correct boundary. Inline math must be `UNSUPPORTED` until an in-run placement recipe is rehearsed; it must not be silently left as literal math while claiming full QA. |
+| `component_table_caption.md` | One rectangular table and one visible caption paragraph; accessibility metadata alone does not satisfy the caption check. |
 
 ## Two things worth knowing
 
