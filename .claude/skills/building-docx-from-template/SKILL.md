@@ -42,9 +42,14 @@ Dựng trên một bản copy của template đã thẩm định. Mọi quyết 
 
 `đọc hợp đồng/policy → inventory nguồn và khảo sát/chuẩn hoá nội dung → gom nhóm → ánh xạ mọi
 heading/nhóm vào slot hoặc managed zone → gate tương thích → lập kế hoạch → sửa đổi trên bản copy →
-đối chiếu inventory trước/sau và readback độc lập → render/soi có phủ trang → cleanup marker sau
-thành công → chẩn đoán delta →
+đối chiếu inventory trước/sau và readback độc lập → readback định dạng phủ HẾT số đoạn của vùng →
+render/soi có phủ trang → đối chiếu song song template ↔ đầu ra theo từng vai trò → cleanup marker
+sau thành công → chẩn đoán delta →
 vòng lặp sửa chữa bắt buộc có phạm vi → kiểm lại → bàn giao`
+
+Hai bước in đậm ở trên là hai bước dễ bị bỏ nhất, và bỏ chúng thì `QA VERIFIED` trở thành một tuyên
+bố sai: đo hết số đoạn chứ không chỉ những đoạn mình vừa sửa, và xem đầu ra **cạnh** template chứ
+không xem một mình.
 
 Ưu tiên MCP OfficeCLI, fallback sang đúng lệnh CLI tương ứng. Giữ một phiên tài liệu resident khi
 khả thi; dùng 1–3 batch nguyên khối mạch lạc, truy vấn lại anchor sau mỗi thay đổi cấu trúc, và

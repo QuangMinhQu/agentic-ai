@@ -1,1 +1,0 @@
-../../../inputs/content/luan_van_thi_giac_may_tinh.md

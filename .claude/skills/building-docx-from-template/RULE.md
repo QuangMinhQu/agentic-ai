@@ -47,6 +47,17 @@
 11. Thiếu backend chụp ảnh là `BLOCKED — VISUAL BACKEND`. Vẫn tiếp tục các bước sửa an toàn bằng gõ
     tay và readback, rồi chuyển artifact sang một môi trường xem được bằng mắt; không được tuyên bố
     `PASS` thị giác, cũng không được gọi template là không hỗ trợ chỉ vì lỗi thuộc về môi trường.
+12. Phạm vi của gate 6 và gate 7 là **nội dung của file đầu ra**, không phải danh sách thao tác mà
+    lần chạy này đã làm. Tuyệt đối không kết luận `PASS` bằng cách chỉ đo những mục tiêu chính mình
+    vừa sửa: mọi đoạn có text nằm trong slot hoặc managed zone đều phải được gán một vai trò và được
+    đo, và số đoạn đã đo phải khớp với tổng số đoạn của vùng đó. Một đoạn không mang định dạng tường
+    minh nào không phải là một đoạn "đạt"; nó là một đoạn **chưa được đo**, và phải được đối chiếu với
+    exemplar của vai trò tương ứng.
+13. Mọi vai trò mà lần dựng tạo ra đều phải được xem **cạnh exemplar tương ứng trong template**, ở cỡ
+    đọc được, trước khi tuyên bố `QA VERIFIED`. Phần đầu tài liệu — title, tác giả, đơn vị công tác,
+    abstract — là bắt buộc, vì đó là chỗ Markdown importer ánh xạ sai nhiều nhất: một `# Tiêu đề` của
+    nguồn rất dễ rơi vào style `heading 1` dành cho heading mục thay vì vào vai trò title của
+    template. Một bản render đầu ra xem một mình không phải là bằng chứng đối chiếu.
 
 ## Ngôn ngữ của artifact
 

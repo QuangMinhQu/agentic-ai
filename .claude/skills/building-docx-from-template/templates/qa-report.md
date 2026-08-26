@@ -41,6 +41,25 @@ Cập nhật lần cuối: YYYY-MM-DD
 | Ranh giới/role thành phần được phủ | |
 | Khoảng trống chưa được xem | |
 
+## Độ phủ readback định dạng
+
+<!-- Phạm vi là nội dung của đầu ra, không phải danh sách thao tác đã làm.
+     "Đã đo" phải bằng "tổng số đoạn"; chênh lệch là FAIL. -->
+
+| Slot/managed zone | Tổng số đoạn có text | Số đoạn đã đo | Số đoạn không có định dạng tường minh | Trạng thái |
+|---|---:|---:|---:|---|
+
+## Đối chiếu song song template ↔ đầu ra
+
+<!-- Mỗi vai trò: mở trang template và trang đầu ra CẠNH NHAU ở cỡ đọc được.
+     Ba dòng đầu là bắt buộc khi nguồn có phần đầu tài liệu. -->
+
+| Vai trò | Trang template | Trang đầu ra | Họ font | Cỡ chữ | Đậm/nghiêng | Canh lề | Chữ hoa | Trạng thái |
+|---|---|---|---|---|---|---|---|---|
+| Title | | | | | | | | |
+| Tác giả | | | | | | | | |
+| Đơn vị công tác | | | | | | | | |
+
 ## Đối chiếu manifest component
 
 | Source ID/component | Native/composite output | Placement/readback | Cleanup marker/syntax | Trang đã xem | Trạng thái |

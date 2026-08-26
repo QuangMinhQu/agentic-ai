@@ -1,21 +1,43 @@
-# ARIS runtime
-.aris/traces/
-.aris/pending_review/
-.aris/meta/
+# What this repository publishes, as of 2026-08-26
+# ------------------------------------------------
+# The two DOCX skills, the PowerPoint skill, the agent/runtime config that runs
+# them, and the docs that go with them. Everything else in this working tree is
+# research and test material and stays local: the recorded runs under
+# artifacts/, the experiment trees, the fixtures they consume, the presentation
+# build. Those directories were tracked until this commit; the files are still
+# on disk and still in history, they are simply no longer published.
+
+# --- Research and test material, local only ----------------------------------
+/artifacts/
+/experiments/
+/experts/
+/research-reports/
+/docx_fidelity_v2/
+/inputs/
+/tests/
+/output/
+/outputs/
+/paper/
+/research-wiki/
+/PRESENTATION_PLAN.md
+/present_idea.md
+*.pptx
+
+# tools/ holds one published check — the skill-translation guard CLAUDE.md
+# points at — beside local fixture scripts.
+/tools/*
+!/tools/check_skill_translation.py
+
+# --- ARIS runtime, machine-local ---------------------------------------------
+/.aris/
 .env
 
-# Machine-local symlinks into the ARIS repo — regenerate with install_aris.sh.
-# The manifest that drives that install (.aris/installed-skills.txt) IS tracked.
-.aris/tools
-# `/*` and not `/`: git cannot re-include anything below an excluded DIRECTORY, so excluding
-# the directory itself would make the two negations under it dead lines.
+# --- The skills themselves ---------------------------------------------------
+# `/*` and not `/`: git cannot re-include anything below an excluded DIRECTORY,
+# so excluding the directory itself would make the two negations dead lines.
+# Installing ARIS fills .claude/skills/ with symlinks into another repo; this
+# project's own two skills are real files and ARE tracked.
 .claude/skills/*
-
-# …except this project's own two skills, which are real files and not symlinks — they ARE
-# the product this repo exists to build. They moved here from .opencode/skills/ on
-# 2026-08-17 and landed inside a rule written for the 63 ARIS symlinks, so for the length of
-# that migration the entire deliverable was untracked while the eval manifest still pointed
-# at the old, already-deleted location.
 !.claude/skills/analyzing-docx-template/
 !.claude/skills/building-docx-from-template/
 
@@ -32,87 +54,9 @@
 # Timestamped backups written by the opencode config helpers
 *.bak.*
 
-# LaTeX build
-paper/*.aux
-paper/*.log
-paper/*.out
-paper/*.bbl
-paper/*.blg
-paper/*.fls
-paper/*.fdb_latexmk
-paper/*.synctex.gz
-
-# Python
+# --- Python ------------------------------------------------------------------
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .venv/
-
-# Experiment output
-runs/
-checkpoints/
-wandb/
-*.ckpt
-*.pt
-
-# Every DOCX pipeline input — templates and content, the user's own and the
-# generated fixtures — is consolidated under inputs/ and IS tracked. Old
-# locations are symlinks into it. No rule below may exclude anything under it.
-
-# V3 DOCX run directories retain Markdown decisions beside source fixtures, but their copied
-# inputs, temporary OfficeCLI query captures, renders, and delivery binaries are regenerable.
-experiments/docx-fidelity-v3/**/inputs/
-experiments/docx-fidelity-v3/**/work/
-experiments/docx-fidelity-v3/**/output/
-
-# --- Regenerable artefacts of a recorded run ---------------------------------
-# The rule below: a run's *inputs* (noidung.md, the map, the contract) and its
-# *unique products* (ketqua.docx / out.docx, ops.json, logs, gates.txt, the
-# evidence .tsv/.txt ledger) stay tracked, because a live-model run cannot be
-# replayed. Anything that is a deterministic function of a file already in the
-# repo is ignored. Sizes measured 2026-08-16 on 57 MB of untracked files.
-
-# Page renders of a .docx that is itself tracked or reproducible (~26 MB).
-# The build.log / gates.txt beside them in *.build/ stay tracked.
-*.contact.png
-overview_grid.png
-**/*.build/page_*.png
-**/*.build/pages/
-**/ket_p*.png
-**/tpl_p*.png
-
-# Pandoc round-trip probes inside a *.evidence/ ledger — survey.py rebuilds
-# both from the template (~8 MB). The .tsv/.txt/.json ledger stays tracked.
-**/*.evidence/rt.docx
-**/*.evidence/pandoc-ref.docx
-
-# Per-run copies of a template. The runs that produced them were deleted on
-# 2026-08-25; the rule stays only for `test-haiku/set5`, which survives as the
-# input pair for `docx-fidelity-v3/blind-set5-terra`. That pair is now a symlink
-# into inputs/, so it must be tracked — hence the negation.
-experiments/test-haiku/*/template.docx
-!experiments/test-haiku/set5/template.docx
-
-# Isolated workspace the skill-eval harness staged fixtures into. Deleted
-# 2026-08-25 along with the recorded iterations; the rule is kept so a stray
-# re-run cannot commit one.
-experiments/skill-eval/.work/
-
-# Evidence ledger written when a script was run from the repo root by mistake.
-/template.evidence/
-
-# Pytest cache. The tests themselves are tracked; this is regenerated on every run.
 .pytest_cache/
-
-# V3 Vietnamese-skill testbed: keep the Markdown evidence, drop the regenerable
-# binaries and the copied inputs.
-experiments/vi-skills-testbed/runs/**/inputs/
-experiments/vi-skills-testbed/runs/**/*.docx
-experiments/vi-skills-testbed/runs/**/*.png
-
-# V3 skill runs recorded under artifacts/. Same rule as the testbed above: the
-# Markdown decisions and the JSON/txt readback captures are the evidence and stay
-# tracked, while the page renders and the delivered .docx are regenerable from a
-# tracked template plus a tracked plan. 35 MB of the 43 MB measured 2026-08-25.
-artifacts/**/*.png
-artifacts/**/*.docx

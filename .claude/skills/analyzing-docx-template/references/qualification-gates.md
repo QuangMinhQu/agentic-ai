@@ -27,6 +27,13 @@ Từ chối khi: có lỗi schema hoặc issue nghiêm trọng, hình học sect
 bị đổi, bản kiểm kê vùng bảo toàn bị đổi, trạng thái sau khi dựng của phần thuộc quyền policy không
 khớp, thiếu anchor, xuất hiện trang trắng ngoài dự kiến, hoặc đầu ra thị giác không được chấp nhận.
 
+Cũng từ chối khi **hồ sơ không có bản ghi exemplar cho một vai trò mà lần dựng sẽ tạo ra**. Một hồ sơ
+chỉ có contact sheet làm "render baseline" là chưa lập hồ sơ xong: contact sheet định vị được trang,
+nhưng không đo được property của một vai trò. Bảng exemplar theo vai trò là mục bắt buộc, và phải phủ
+cả phần đầu tài liệu — title, tác giả, đơn vị công tác, abstract, từ khoá — chứ không chỉ heading và
+body. Đây chính là những vai trò mà Markdown importer hay ánh xạ sai nhất: một `# Tiêu đề` của nguồn
+rất dễ rơi vào style `heading 1` dành cho heading mục, thay vì vào vai trò title của template.
+
 Nếu một vai trò khác biệt về mặt thị giác nhưng phạm vi mục tiêu và công thức gõ tay của nó vẫn an
 toàn, hãy ghi `REPAIRABLE` kèm delta của vai trò đó, thay vì từ chối trước khi builder kịp sửa. Nếu
 không có bộ render, ghi `BLOCKED — VISUAL BACKEND`; đó là một lần bàn giao sang môi trường khác,

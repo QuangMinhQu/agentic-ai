@@ -1,1 +1,0 @@
-../../../inputs/content/bao_cao_quy.md

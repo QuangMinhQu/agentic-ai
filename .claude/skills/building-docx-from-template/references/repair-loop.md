@@ -53,6 +53,13 @@ Chỉ được bàn giao ở mức `REJECT` sau khi sổ ghi chứng minh đư�
 - mọi ứng viên sửa chữa có giới hạn đều làm hỏng một bất biến được bảo vệ;
 - đã dùng hết số vòng lặp sửa chữa khác biệt được phép mà vẫn không có delta nào được chấp nhận.
 
+Cột `Vòng` bằng `0` không chứng minh được điều nào trong bốn điều trên. Một vai trò `REPAIRABLE` có
+phạm vi mục tiêu và có công thức đã đo, mà sổ ghi ghi 0 vòng, thì lần chạy vẫn đang ở `REPAIRING`:
+phải thử ít nhất một vòng có phạm vi và ghi lại kết quả thật của nó trước khi được nói tới `REJECT`.
+"Chưa đủ bằng chứng để sửa an toàn" không phải một điều kiện kết thúc — nếu hồ sơ đã ghi exemplar và
+công thức cho vai trò đó thì bằng chứng đã có sẵn; nếu hồ sơ chưa ghi, thì lỗi nằm ở bước lập hồ sơ
+và phải quay lại đó, không phải dừng ở đây.
+
 Trước hết hãy thử `officecli view <output.docx> screenshot --grid auto --out <path> --json`; một
 lệnh `render` chung chung không tồn tại thì không phải là một phép kiểm tra backend thị giác. Nếu
 chính thao tác screenshot không khả dụng, đánh dấu lần chạy đó là `BLOCKED — VISUAL BACKEND`, và giữ

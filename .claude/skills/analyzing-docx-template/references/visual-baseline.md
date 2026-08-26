@@ -12,6 +12,12 @@ nhiên phân trang lại; nhưng các vai trò H2, body, header của bảng và
 phải khớp với các exemplar tương ứng trong template, trừ khi policy đã ghi nhận một khác biệt được
 chấp nhận.
 
+"Không so từng pixel" **không** có nghĩa là không đặt cạnh nhau. Với mỗi vai trò, bản render của
+exemplar trong template và bản render của chính vai trò đó trong đầu ra phải được mở cùng lúc và so
+trực tiếp. Một đầu ra sai họ font, sai canh lề, mất in nghiêng hay mất kiểu chữ hoa vẫn trông hoàn
+toàn hợp lý khi xem một mình; nó chỉ lộ ra khi có template nằm bên cạnh. Xem một mình bản đầu ra
+không phải là một lần đối chiếu.
+
 ## Phạm vi xem và độ đọc được
 
 Contact sheet là bản đồ điều hướng, không phải mặc định là bằng chứng thị giác. Chỉ tính một ảnh là
@@ -49,7 +55,7 @@ ngoại lệ đã được duyệt, hãy ghi:
 | Mục tiêu cấu trúc | Đường dẫn template ổn định và phạm vi mục tiêu đầu ra dự kiến |
 | Chuẩn có kiểu | Font ở mọi slot liên quan, cỡ chữ, màu, nhấn mạnh, canh lề, giãn dòng, thụt lề, cờ phân trang, và property của bảng/cell nếu áp dụng |
 | Chuẩn thị giác | Trang render hoặc vùng cắt, hoặc `BLOCKED — VISUAL BACKEND` kèm lỗi môi trường chính xác |
-| Công thức sửa chữa | Thao tác OfficeCLI đã đo và readback sau khi sửa đổi |
+| Công thức sửa chữa | Thao tác OfficeCLI đã đo và readback sau khi sửa đổi. Phải là một lệnh **chạy được**: đúng element/operation, đúng các `--prop` mang giá trị đã đo, và selector khoanh vùng mục tiêu. Một cụm từ như "paragraph target trong zone" không phải công thức — builder sẽ đọc nó thành "chưa đủ bằng chứng để sửa an toàn" rồi bỏ dở. |
 
 Nếu không có bộ render, hãy ghi lại chuẩn có kiểu và tiếp tục phần việc năng lực/diễn tập. Trạng
 thái thị giác của hồ sơ khi đó là `BLOCKED — VISUAL BACKEND`, không phải `UNSUPPORTED`; một môi
